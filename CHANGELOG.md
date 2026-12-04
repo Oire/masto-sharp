@@ -152,5 +152,13 @@ in a major one.
   `RegistrationParameters`, whose `ToString` leaves the password out; deprecated by Mastodon 5.0
   in favor of the OAuth sign-up, still the way on other servers), and sending the confirmation
   e-mail again (`ResendConfirmationEmailAsync`).
+- The user's own profile and preferences: `Accounts.UpdateCredentialsAsync` changes the account
+  (`UpdateCredentialsParameters`: the display name, bio, avatar and header with their
+  descriptions, the profile's fields and settings, and the posting defaults), as JSON or, with
+  an image, as a multipart form, sending only what is given; `Accounts.GetPreferencesAsync`
+  reads the user's preferences (`UserPreferences`, with the `MediaDisplay` open enum);
+  `MastodonClient.Profile` reads and changes the profile as written on Mastodon 4.6 (`Profile`,
+  `UpdateProfileParameters`, with its Media and Featured tabs), and removes the avatar or the
+  header image (Mastodon 4.2).
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

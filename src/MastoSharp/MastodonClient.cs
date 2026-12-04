@@ -50,6 +50,7 @@ public sealed class MastodonClient {
         Media = new MediaApi(this);
         Notifications = new NotificationsApi(this);
         Polls = new PollsApi(this);
+        Profile = new ProfileApi(this);
         ScheduledStatuses = new ScheduledStatusesApi(this);
         Statuses = new StatusesApi(this);
         Streaming = new StreamingApi(this);
@@ -106,6 +107,14 @@ public sealed class MastodonClient {
     /// (<see cref="ServerFeature.Polls"/>).
     /// </summary>
     public PollsApi Polls { get; }
+
+    /// <summary>
+    /// Gets the profile API: the user's profile as written, for a profile editor, changing it,
+    /// and removing the avatar or the header image. Reading and changing it need Mastodon 4.6
+    /// (<see cref="ServerFeature.ProfileApi"/>); elsewhere, <see cref="AccountsApi.UpdateCredentialsAsync"/>
+    /// changes the profile.
+    /// </summary>
+    public ProfileApi Profile { get; }
 
     /// <summary>
     /// Gets the scheduled statuses API: the user's statuses waiting to be posted, moving one to

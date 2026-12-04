@@ -263,7 +263,7 @@ public sealed class MediaApi {
             + "and this one is missing, empty or white space.",
             parameterName);
 
-    private static void ValidateFile(Stream? stream, string? fileName, string? contentType, string parameterName) {
+    internal static void ValidateFile(Stream? stream, string? fileName, string? contentType, string parameterName) {
         if (stream is null || !stream.CanRead) {
             throw new ArgumentException("The file's stream must be readable.", parameterName);
         }

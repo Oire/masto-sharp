@@ -34,6 +34,8 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(SaveMarkersBody))]
 [JsonSerializable(typeof(TranslateBody))]
 [JsonSerializable(typeof(UnreadCount))]
+[JsonSerializable(typeof(UpdateCredentialsBody))]
+[JsonSerializable(typeof(UpdateProfileBody))]
 [JsonSerializable(typeof(VoteBody))]
 [JsonSerializable(typeof(WebFingerResult))]
 [JsonSerializable(typeof(WrappedAsyncRefresh))]

@@ -45,6 +45,64 @@ public sealed class AccountsApi {
     }
 
     /// <summary>
+    /// Changes the user's own account (<c>PATCH /api/v1/accounts/update_credentials</c>): the
+    /// profile, its images and settings, and the posting defaults. Only the members given are
+    /// sent. As a multipart form when an image is given, within
+    /// <see cref="MastodonClientOptions.UploadTimeout"/>; otherwise as JSON.
+    /// </summary>
+    /// <remarks>
+    /// Every server takes this method. On Mastodon 4.6 and later, <see cref="ProfileApi"/> reads
+    /// and changes the profile on its own, with the profile's tabs too.
+    /// </remarks>
+    /// <param name="parameters">The changes.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The user's account, changed.</returns>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="parameters"/> changes nothing, has an image with an unreadable stream, an
+    /// empty file name or a media type that is not one, or has a field or an attribution domain
+    /// that is null.
+    /// </exception>
+    /// <exception cref="MastodonValidationException">
+    /// The server refused a change, such as a field over its length limit or an image it does not
+    /// take, with each field's details.
+    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<CredentialAccount> UpdateCredentialsAsync(
+        UpdateCredentialsParameters parameters, CancellationToken cancellationToken = default) {
+        ArgumentNullException.ThrowIfNull(parameters);
+
+        if (parameters.IsEmpty) {
+            throw new ArgumentException("Give at least one change to the account.", nameof(parameters));
+        }
+
+        ProfileContent.Validate(
+            parameters.Avatar, parameters.Header, parameters.Fields, parameters.AttributionDomains, nameof(parameters));
+
+        var hasImage = parameters.Avatar is not null || parameters.Header is not null;
+        var content = ProfileContent.Create(
+            parameters.ToBody(), InternalJsonContext.Default.UpdateCredentialsBody, parameters.Avatar,
+            parameters.Header);
+
+        return client.Http.SendAsync(
+            HttpMethod.Patch, AccountsPath + "/update_credentials", query: null, content,
+            MastodonJsonContext.Default.CredentialAccount, cancellationToken,
+            hasImage ? client.Options.UploadTimeout : null);
+    }
+
+    /// <summary>
+    /// Gets the preferences the user set in their account settings (<c>GET /api/v1/preferences</c>),
+    /// which every client is meant to follow: the posting defaults, and how to show media and
+    /// content warnings. Mastodon 2.8.
+    /// </summary>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The preferences.</returns>
+    /// <exception cref="MastodonUnauthorizedException">The token is missing, expired or revoked.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<UserPreferences> GetPreferencesAsync(CancellationToken cancellationToken = default) =>
+        client.Http.GetAsync(
+            "/api/v1/preferences", query: null, MastodonJsonContext.Default.UserPreferences, cancellationToken);
+
+    /// <summary>
     /// Gets a page of an account's posts (<c>GET /api/v1/accounts/:id/statuses</c>), newest first:
     /// the public ones without a token, and those the user may see with one.
     /// </summary>

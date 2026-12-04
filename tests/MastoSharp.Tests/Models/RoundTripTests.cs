@@ -125,6 +125,27 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void TheProfileAndPreferences_RoundTrip() {
+        AssertRoundTrips("mastodon/profile.json", MastodonJsonContext.Default.Profile);
+        AssertRoundTrips("mastodon/preferences.json", MastodonJsonContext.Default.UserPreferences);
+    }
+
+    [Fact]
+    public void ThePreferences_WriteTheirColonSeparatedKeys() {
+        var preferences = JsonSerializer.Deserialize(
+            Fixture.Read("mastodon/preferences.json"), MastodonJsonContext.Default.UserPreferences)!;
+
+        using var json = JsonDocument.Parse(
+            JsonSerializer.Serialize(preferences, MastodonJsonContext.Default.UserPreferences));
+        var root = json.RootElement;
+
+        root.GetProperty("posting:default:visibility").GetString().Should().Be("unlisted");
+        root.GetProperty("posting:default:quote_policy").GetString().Should().Be("followers");
+        root.GetProperty("reading:expand:media").GetString().Should().Be("show_all");
+        root.GetProperty("reading:autoplay:gifs").GetBoolean().Should().BeFalse();
+    }
+
+    [Fact]
     public void AContextWithItsRefresh_RoundTrips() {
         var read = JsonSerializer.Deserialize(
             Fixture.Read("mastodon/context.json"), MastodonJsonContext.Default.StatusContext)!;
