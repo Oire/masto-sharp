@@ -52,6 +52,14 @@ public class ServerFeaturesTests {
         ServerFeatures.Get(Mastodon("4.6.0", apiVersion), ServerFeature.AdminReportsUnresolvedFilter)
             .Should().Be(expected);
 
+    [Theory]
+    [InlineData("4.1.4", FeatureSupport.Unsupported)]
+    [InlineData("4.2.0", FeatureSupport.Supported)]
+    public void ReviewingTrends_IsGatedAt420(string version, FeatureSupport expected) {
+        ServerFeatures.Get(Mastodon(version), ServerFeature.AdminTrendsReview).Should().Be(expected);
+        ServerFeatures.Get(Mastodon(version), ServerFeature.AdminTrends).Should().Be(FeatureSupport.Supported);
+    }
+
     [Fact]
     public void FiltersV1_AreOnEveryMastodon() =>
         ServerFeatures.Get(Mastodon("2.0.0"), ServerFeature.FiltersV1).Should().Be(FeatureSupport.Supported);

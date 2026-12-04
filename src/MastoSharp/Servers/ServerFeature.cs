@@ -191,37 +191,40 @@ public enum ServerFeature {
     /// </summary>
     FiltersV1,
 
-    /// <summary>The admin accounts API.</summary>
+    /// <summary>The admin accounts API. Mastodon 2.9.1.</summary>
     AdminAccounts,
 
-    /// <summary>The admin reports API.</summary>
+    /// <summary>The admin reports API. Mastodon 2.9.1.</summary>
     AdminReports,
 
-    /// <summary>The admin domain blocks API.</summary>
+    /// <summary>The admin domain blocks API. Mastodon 4.0.0.</summary>
     AdminDomainBlocks,
 
-    /// <summary>The admin domain allows API.</summary>
+    /// <summary>The admin domain allows API. Mastodon 4.0.0.</summary>
     AdminDomainAllows,
 
-    /// <summary>The admin e-mail domain blocks API.</summary>
+    /// <summary>The admin e-mail domain blocks API. Mastodon 4.0.0.</summary>
     AdminEmailDomainBlocks,
 
-    /// <summary>The admin IP blocks API.</summary>
+    /// <summary>The admin IP blocks API. Mastodon 4.0.0.</summary>
     AdminIpBlocks,
 
-    /// <summary>The admin canonical e-mail blocks API.</summary>
+    /// <summary>The admin canonical e-mail blocks API. Mastodon 4.0.0.</summary>
     AdminCanonicalEmailBlocks,
 
-    /// <summary>The admin trends API.</summary>
+    /// <summary>
+    /// The admin trends API: the trending links, statuses and hashtags, those waiting for review
+    /// included. Mastodon 3.5.0.
+    /// </summary>
     AdminTrends,
 
-    /// <summary>The admin hashtags API.</summary>
+    /// <summary>The admin hashtags API. Mastodon 4.2.0.</summary>
     AdminTags,
 
-    /// <summary>The admin metrics (measures and dimensions) API.</summary>
+    /// <summary>The admin metrics (measures and dimensions) API. Mastodon 3.5.0.</summary>
     AdminMetrics,
 
-    /// <summary>The admin retention API.</summary>
+    /// <summary>The admin retention API. Mastodon 3.5.0.</summary>
     AdminRetention,
 
     /// <summary>Emoji reactions on posts (Akkoma, Pleroma, Fedibird, glitch-soc and others), not Mastodon's.</summary>
@@ -267,4 +270,10 @@ public enum ServerFeature {
     /// report. Mastodon 4.6.0 (API version 10).
     /// </summary>
     AdminReportsUnresolvedFilter,
+
+    /// <summary>
+    /// Allowing and refusing trending links, statuses and hashtags, and the link publishers, in the
+    /// admin trends API. Mastodon 4.2.0.
+    /// </summary>
+    AdminTrendsReview,
 }

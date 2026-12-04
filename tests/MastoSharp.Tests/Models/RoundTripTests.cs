@@ -195,6 +195,31 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void TheAdminServerEntities_RoundTrip() {
+        AssertRoundTrips(
+            "mastodon/admin-domain-blocks.json", MastodonJsonContext.Default.IReadOnlyListAdminDomainBlock);
+        AssertRoundTrips(
+            "mastodon/admin-domain-allows.json", MastodonJsonContext.Default.IReadOnlyListAdminDomainAllow);
+        AssertRoundTrips(
+            "mastodon/admin-email-domain-blocks.json", MastodonJsonContext.Default.IReadOnlyListAdminEmailDomainBlock);
+        AssertRoundTrips("mastodon/admin-ip-blocks.json", MastodonJsonContext.Default.IReadOnlyListAdminIpBlock);
+        AssertRoundTrips(
+            "mastodon/admin-canonical-email-blocks.json",
+            MastodonJsonContext.Default.IReadOnlyListAdminCanonicalEmailBlock);
+        AssertRoundTrips("mastodon/admin-tags.json", MastodonJsonContext.Default.IReadOnlyListAdminTag);
+        AssertRoundTrips("mastodon/admin-trends-links.json", MastodonJsonContext.Default.IReadOnlyListAdminTrendsLink);
+        AssertRoundTrips(
+            "mastodon/admin-trends-statuses.json", MastodonJsonContext.Default.IReadOnlyListAdminTrendsStatus);
+        AssertRoundTrips(
+            "mastodon/admin-link-publishers.json", MastodonJsonContext.Default.IReadOnlyListAdminLinkPublisher);
+        AssertRoundTrips("mastodon/admin-dimensions.json", MastodonJsonContext.Default.IReadOnlyListAdminDimension);
+        AssertRoundTrips("mastodon/admin-measures.json", MastodonJsonContext.Default.IReadOnlyListAdminMeasure);
+        AssertRoundTrips("mastodon/admin-retention.json", MastodonJsonContext.Default.IReadOnlyListAdminCohort);
+        AssertRoundTrips(
+            "mastodon/admin-server-checks.json", MastodonJsonContext.Default.IReadOnlyListAdminServerCheck);
+    }
+
+    [Fact]
     public void APushSubscription_RoundTrips() =>
         AssertRoundTrips("mastodon/push-subscription.json", MastodonJsonContext.Default.WebPushSubscription);
 

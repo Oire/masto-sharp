@@ -1,0 +1,50 @@
+[
+  {
+    "key": "languages",
+    "data": [
+      {
+        "key": "en",
+        "human_key": "English",
+        "value": "1240"
+      },
+      {
+        "key": "uk",
+        "human_key": "Ukrainian",
+        "value": "312"
+      }
+    ]
+  },
+  {
+    "key": "space_usage",
+    "data": [
+      {
+        "key": "postgresql",
+        "human_key": "PostgreSQL",
+        "value": "2147483648",
+        "unit": "bytes",
+        "human_value": "2 GB"
+      }
+    ]
+  },
+  {
+    "key": "software_versions",
+    "data": [
+      {
+        "key": "mastodon",
+        "human_key": "Mastodon",
+        "value": "5.0.0",
+        "human_value": "5.0.0"
+      }
+    ]
+  },
+  {
+    "key": "tag_servers",
+    "data": [
+      {
+        "key": "example.org",
+        "human_key": "example.org",
+        "value": "17"
+      }
+    ]
+  }
+]

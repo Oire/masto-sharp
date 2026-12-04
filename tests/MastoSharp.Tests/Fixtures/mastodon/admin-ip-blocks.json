@@ -1,0 +1,18 @@
+[
+  {
+    "id": "5",
+    "ip": "192.0.2.0/24",
+    "severity": "sign_up_requires_approval",
+    "comment": "Sign-up spam from this range.",
+    "created_at": "2026-12-02T16:20:00.000Z",
+    "expires_at": "2027-01-01T16:20:00.000Z"
+  },
+  {
+    "id": "2",
+    "ip": "2001:db8::/32",
+    "severity": "no_access",
+    "comment": "",
+    "created_at": "2026-05-10T11:00:00.000Z",
+    "expires_at": null
+  }
+]

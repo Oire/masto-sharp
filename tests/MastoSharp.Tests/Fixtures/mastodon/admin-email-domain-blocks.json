@@ -1,0 +1,26 @@
+[
+  {
+    "id": "21",
+    "domain": "throwaway.example.net",
+    "created_at": "2026-11-28T12:00:00.000Z",
+    "history": [
+      {
+        "day": "1796256000",
+        "accounts": "4",
+        "uses": "6"
+      },
+      {
+        "day": "1796169600",
+        "accounts": "0",
+        "uses": "0"
+      }
+    ],
+    "allow_with_approval": true
+  },
+  {
+    "id": "9",
+    "domain": "mailinator.example.org",
+    "created_at": "2024-06-01T07:45:00.000Z",
+    "history": []
+  }
+]

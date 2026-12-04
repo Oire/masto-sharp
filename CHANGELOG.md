@@ -235,5 +235,23 @@ in a major one.
   Mastodon 4.6 included) and one by its ID, changes a report's category and rules, assigns it to
   the user or to no one, and resolves and reopens it. `ServerFeature.AdminAccountsV2` and
   `ServerFeature.AdminReportsUnresolvedFilter` answer for the v2 account list and the new filter.
+- The rest of the moderation API on `MastodonClient.Admin`: `DomainBlocks` (`AdminDomainBlock`,
+  created and changed with `AdminDomainBlockParameters`; `DomainBlockSeverity` gains `Noop`),
+  `DomainAllows` (`AdminDomainAllow`), `EmailDomainBlocks` (`AdminEmailDomainBlock`, with its
+  history and Mastodon 4.3's sign-ups with approval), `IpBlocks` (`AdminIpBlock`, the
+  `AdminIpBlockSeverity` open enum, `AdminIpBlockParameters`) and `CanonicalEmailBlocks`
+  (`AdminCanonicalEmailBlock`, blocking by address or by hash, and testing an address), each
+  listed a page at a time, read by its ID, created and lifted; `Trends`, the trending links,
+  statuses and hashtags as moderators see them (`AdminTrendsLink`, `AdminTrendsStatus`,
+  `AdminTag`), allowing and refusing each, and the link publishers (`AdminLinkPublisher`);
+  `Tags`, the server's hashtags (`AdminTag`, changed with `AdminTagParameters`); `Metrics`, the
+  dashboard's dimensions, measures and retention (`AdminDimension`, `AdminMeasure`, `AdminCohort`
+  and their data, with the `AdminDimensionKey`, `AdminMeasureKey` and `AdminCohortFrequency`
+  open enums, `AdminDimensionParameters` and `AdminMeasureParameters`), over a period of
+  `DateOnly` dates sent in ISO 8601; and `ServerChecks`, Mastodon 5.0's server checks
+  (`AdminServerCheck`, with the `AdminServerCheckKey`, `AdminServerCheckStatus`,
+  `AdminServerCheckSeverity` and `AdminServerCheckCategory` open enums).
+  `ServerFeature.AdminTrendsReview` answers for allowing and refusing trends (Mastodon 4.2), and
+  `Status` is now a plain record, so that `AdminTrendsStatus` can derive from it.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

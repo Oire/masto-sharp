@@ -1,0 +1,34 @@
+[
+  {
+    "id": "411",
+    "name": "NightTrains",
+    "url": "https://social.example.com/tags/nighttrains",
+    "history": [
+      {
+        "day": "1796256000",
+        "accounts": "31",
+        "uses": "48"
+      },
+      {
+        "day": "1796169600",
+        "accounts": "9",
+        "uses": "12"
+      }
+    ],
+    "following": false,
+    "featuring": false,
+    "trendable": true,
+    "usable": true,
+    "requires_review": false,
+    "listable": true
+  },
+  {
+    "id": "990",
+    "name": "freecoins",
+    "url": "https://social.example.com/tags/freecoins",
+    "history": [],
+    "trendable": false,
+    "usable": true,
+    "requires_review": true
+  }
+]

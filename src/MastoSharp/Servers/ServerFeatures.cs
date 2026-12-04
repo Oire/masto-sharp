@@ -88,6 +88,7 @@ public static class ServerFeatures {
             [ServerFeature.AdminIpBlocks] = (4, 0, 0, null),
             [ServerFeature.AdminCanonicalEmailBlocks] = (4, 0, 0, null),
             [ServerFeature.AdminTrends] = (3, 5, 0, null),
+            [ServerFeature.AdminTrendsReview] = (4, 2, 0, null),
             [ServerFeature.AdminTags] = (4, 2, 0, null),
             [ServerFeature.AdminMetrics] = (3, 5, 0, null),
             [ServerFeature.AdminRetention] = (3, 5, 0, null),

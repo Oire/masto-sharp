@@ -67,8 +67,9 @@ The solution file is **`Oire.MastoSharp.slnx`** (XML format), not a `.sln`.
   JSON names and notification type spell "favorite" the British way, and a server understands
   only its own spelling, so those wire strings live in one place, `Http/WireNames.cs` (and in
   the `[JsonPropertyName]` attributes that refer to it).
-- Public models are `sealed record` with `init` accessors (except `Account` and `PreviewCard`,
-  plain `record`s so that `CredentialAccount` and `TrendsLink` can derive from them).
+- Public models are `sealed record` with `init` accessors (except `Account`, `PreviewCard` and
+  `Status`, plain `record`s so that `CredentialAccount`, `TrendsLink`, `AdminTrendsLink` and
+  `AdminTrendsStatus` can derive from them).
   Collections are `IReadOnlyList<T>`, never null: a missing or `null` collection reads as empty.
   No public setters, no `List<T>` on the public surface. The JSON source generator sets every
   `init` property, passing `null` for one the JSON lacks, which overwrites an initializer, so a

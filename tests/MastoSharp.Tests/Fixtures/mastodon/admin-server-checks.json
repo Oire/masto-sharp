@@ -1,0 +1,46 @@
+[
+  {
+    "key": "database_schema",
+    "status": "ok",
+    "ignored": false,
+    "severity": "critical",
+    "category": "completed",
+    "checked_at": "2026-12-04T09:00:00.000+00:00",
+    "title": "The database is up to date",
+    "explanation": null,
+    "setup_url": null
+  },
+  {
+    "key": "elastic_search",
+    "status": "pending",
+    "ignored": false,
+    "severity": "suggestion",
+    "category": "suggestion",
+    "checked_at": "2026-12-04T09:00:01.000+00:00",
+    "title": "Full-text search is not set up",
+    "explanation": "<p>Searching posts by their words needs Elasticsearch.</p>",
+    "setup_url": "https://docs.example.org/admin/elasticsearch/"
+  },
+  {
+    "key": "rules",
+    "status": "unprocessed",
+    "ignored": true,
+    "severity": "warning",
+    "category": "ignored",
+    "checked_at": null,
+    "title": "The server has no rules",
+    "explanation": null,
+    "setup_url": "https://social.example.com/admin/rules"
+  },
+  {
+    "key": "relay_health",
+    "status": "stalled",
+    "ignored": false,
+    "severity": "notice",
+    "category": "notice",
+    "checked_at": "2026-12-04T09:00:02.000+00:00",
+    "title": "A relay is slow",
+    "explanation": null,
+    "setup_url": null
+  }
+]

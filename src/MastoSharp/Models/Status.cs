@@ -6,13 +6,14 @@ namespace Oire.MastoSharp.Models;
 /// <summary>
 /// A status (a post, or toot): its text, media, poll, quote and counts, and what the signed-in
 /// user did with it. A reblog (a boost) is a status of its own whose <see cref="Reblog"/> is the
-/// boosted one.
+/// boosted one. A plain record, not sealed, so that a trending status as moderators see it
+/// (<see cref="Admin.AdminTrendsStatus"/>) can add whether it waits for review.
 /// </summary>
 /// <remarks>
 /// <see cref="Content"/> is HTML as the server sent it: untrusted, for the caller to sanitize.
 /// Mastodon 5.0's interface calls favorites "likes"; the API, and the library, keep the old name.
 /// </remarks>
-public sealed record Status {
+public record Status {
     /// <summary>
     /// Gets the status's ID on this server: a string, not always a number. Order IDs with
     /// <see cref="MastodonId.Compare"/>.
