@@ -1,0 +1,21 @@
+namespace Oire.MastoSharp.Http;
+
+/// <summary>
+/// The wire strings the naming policy cannot produce from the library's C# names. The library's
+/// names are American English (<c>Favorited</c>); Mastodon's paths, JSON names and notification
+/// type spell the word the British way, and a server understands only its own spelling, so those
+/// strings live here and nowhere else. Each task adds the ones its endpoints and entities use.
+/// </summary>
+internal static class WireNames {
+    /// <summary>The <c>favourited</c> JSON name: whether the user favorited a status.</summary>
+    public const string Favorited = "favourited";
+
+    /// <summary>The <c>favourited_by</c> path segment: the accounts that favorited a status.</summary>
+    public const string FavoritedBy = "favourited_by";
+
+    /// <summary>The <c>favourites_count</c> JSON name: how many times a status was favorited.</summary>
+    public const string FavoritesCount = "favourites_count";
+
+    /// <summary>The <c>unfavourite</c> path segment: undoes a favorite.</summary>
+    public const string Unfavorite = "unfavourite";
+}

@@ -1,0 +1,244 @@
+using System.Globalization;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using Oire.MastoSharp.Json;
+
+namespace Oire.MastoSharp.Http;
+
+/// <summary>
+/// The request pipeline every API call goes through: it builds the URI, adds the headers (the
+/// access token per request, never on the shared <see cref="HttpClient"/>), applies the timeout,
+/// reads the rate-limit and <c>Link</c> headers, and maps every failure to its exception.
+/// </summary>
+/// <remarks>
+/// Safe to use from several threads at once: its only mutable state is the latest rate-limit
+/// status, read and written atomically.
+/// </remarks>
+internal sealed partial class MastodonHttp {
+    private const int BodyExcerptLength = 512;
+
+    private readonly Uri baseUri;
+    private readonly string? accessToken;
+    private readonly MastodonClientOptions options;
+    private readonly HttpClient httpClient;
+    private readonly ILogger logger;
+    private RateLimitStatus? lastRateLimit;
+
+    public MastodonHttp(Uri baseUri, string? accessToken, MastodonClientOptions options) {
+        this.baseUri = baseUri;
+        this.accessToken = accessToken;
+        this.options = options;
+        httpClient = options.HttpClient ?? DefaultHttpClient.Instance;
+        logger = options.LoggerFactory?.CreateLogger<MastodonClient>() ?? NullLogger<MastodonClient>.Instance;
+    }
+
+    /// <summary>Gets the latest response's rate-limit status.</summary>
+    public RateLimitStatus? LastRateLimit => Volatile.Read(ref lastRateLimit);
+
+    /// <summary>Builds the absolute URI of a path (with its leading slash) and a query.</summary>
+    public Uri BuildUri(string path, QueryBuilder? query = null) {
+        var queryString = query?.ToString();
+
+        return new Uri(baseUri, string.IsNullOrEmpty(queryString) ? path : $"{path}?{queryString}");
+    }
+
+    /// <summary>Creates a JSON body through <see cref="MastodonJsonContext"/>'s type information.</summary>
+    public static HttpContent CreateJsonContent<TBody>(TBody body, JsonTypeInfo<TBody> bodyType) =>
+        JsonContent.Create(body, bodyType);
+
+    /// <summary>Sends a GET and reads the response as <typeparamref name="T"/>.</summary>
+    public Task<T> GetAsync<T>(string path, QueryBuilder? query, JsonTypeInfo<T> responseType,
+        CancellationToken cancellationToken) =>
+        SendAsync(HttpMethod.Get, path, query, content: null, responseType, cancellationToken);
+
+    /// <summary>
+    /// Sends a GET for one page of a list, and reads its <c>Link</c> header into the paging of
+    /// the pages beside it.
+    /// </summary>
+    public Task<Page<T>> GetPageAsync<T>(string path, QueryBuilder? query, JsonTypeInfo<IReadOnlyList<T>> responseType,
+        CancellationToken cancellationToken) =>
+        SendCoreAsync(
+            HttpMethod.Get, BuildUri(path, query), content: null, options.RequestTimeout,
+            (response, body) => {
+                var items = ParseBody(response, body, responseType);
+                var (next, previous) = LinkHeader.Read(response);
+
+                return new Page<T>(items, next, previous);
+            },
+            cancellationToken);
+
+    /// <summary>
+    /// Sends a request with an optional body (JSON, form or multipart) and reads the response as
+    /// <typeparamref name="T"/>, within <c>timeout</c>, or <see cref="MastodonClientOptions.RequestTimeout"/>
+    /// when it is null.
+    /// </summary>
+    public Task<T> SendAsync<T>(HttpMethod method, string path, QueryBuilder? query, HttpContent? content,
+        JsonTypeInfo<T> responseType, CancellationToken cancellationToken, TimeSpan? timeout = null) =>
+        SendCoreAsync(
+            method, BuildUri(path, query), content, timeout ?? options.RequestTimeout,
+            (response, body) => ParseBody(response, body, responseType),
+            cancellationToken);
+
+    /// <summary>Sends a request with a JSON body and reads the response as <typeparamref name="T"/>.</summary>
+    public Task<T> SendJsonAsync<TBody, T>(HttpMethod method, string path, TBody body, JsonTypeInfo<TBody> bodyType,
+        JsonTypeInfo<T> responseType, CancellationToken cancellationToken) =>
+        SendAsync(method, path, query: null, CreateJsonContent(body, bodyType), responseType, cancellationToken);
+
+    /// <summary>Sends a request whose response body, if any, the caller does not need.</summary>
+    public Task SendAsync(HttpMethod method, string path, QueryBuilder? query, HttpContent? content,
+        CancellationToken cancellationToken) =>
+        SendCoreAsync(
+            method, BuildUri(path, query), content, options.RequestTimeout, (_, _) => true, cancellationToken);
+
+    private async Task<TResult> SendCoreAsync<TResult>(
+        HttpMethod method, Uri uri, HttpContent? content, TimeSpan timeout,
+        Func<HttpResponseMessage, byte[], TResult> readResponse, CancellationToken cancellationToken) {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        // The path alone, never the query, goes into logs and exception messages.
+        var path = uri.AbsolutePath;
+
+        using var timeoutSource = new CancellationTokenSource(timeout, options.TimeProvider);
+        using var linkedSource =
+            CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeoutSource.Token);
+        using var request = CreateRequest(method, uri, content);
+
+        LogSending(method.Method, path);
+
+        try {
+            using var response = await httpClient
+                .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, linkedSource.Token)
+                .ConfigureAwait(false);
+
+            var rateLimit = RateLimitHeaders.Read(response);
+
+            if (rateLimit is not null) {
+                Volatile.Write(ref lastRateLimit, rateLimit);
+            }
+
+            var body = await response.Content.ReadAsByteArrayAsync(linkedSource.Token).ConfigureAwait(false);
+
+            LogReceived(method.Method, path, (int)response.StatusCode);
+
+            if (!response.IsSuccessStatusCode) {
+                throw CreateApiException(response, body, rateLimit);
+            }
+
+            return readResponse(response, body);
+        } catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+            // Only a cancellation the caller asked for stays a cancellation, with the caller's token.
+            cancellationToken.ThrowIfCancellationRequested();
+            throw;
+        } catch (OperationCanceledException exception) when (timeoutSource.IsCancellationRequested) {
+            LogFailed(method.Method, path, exception);
+            throw new MastodonConnectionException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"{method.Method} {path} did not complete within {timeout.TotalSeconds:0.###} seconds."),
+                exception);
+        } catch (OperationCanceledException exception) {
+            // Neither the caller nor the library's timeout: an HttpClient's own Timeout.
+            LogFailed(method.Method, path, exception);
+            throw new MastodonConnectionException(
+                $"{method.Method} {path} was canceled by the HttpClient, most likely by its own Timeout.", exception);
+        } catch (HttpRequestException exception) {
+            LogFailed(method.Method, path, exception);
+            throw new MastodonConnectionException($"{method.Method} {path} failed: {exception.Message}", exception);
+        } catch (IOException exception) {
+            LogFailed(method.Method, path, exception);
+            throw new MastodonConnectionException(
+                $"{method.Method} {path} failed while reading the response: {exception.Message}", exception);
+        }
+    }
+
+    private HttpRequestMessage CreateRequest(HttpMethod method, Uri uri, HttpContent? content) {
+        var request = new HttpRequestMessage(method, uri) { Content = content };
+
+        request.Headers.TryAddWithoutValidation("Accept", "application/json");
+        request.Headers.TryAddWithoutValidation("User-Agent", options.UserAgent);
+
+        if (accessToken is not null) {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+        }
+
+        return request;
+    }
+
+    private MastodonApiException CreateApiException(
+        HttpResponseMessage response, byte[] body, RateLimitStatus? rateLimit) {
+        var errorResponse = TryParseError(body);
+        var error = errorResponse?.Error;
+        var description = errorResponse?.ErrorDescription;
+        var statusCode = response.StatusCode;
+
+        return (int)statusCode switch {
+            400 => new MastodonBadRequestException(error, description, rateLimit),
+            401 => new MastodonUnauthorizedException(error, description, rateLimit),
+            403 => new MastodonForbiddenException(error, description, rateLimit),
+            404 => new MastodonNotFoundException(error, description, rateLimit),
+            409 => new MastodonConflictException(error, description, rateLimit),
+            422 => new MastodonValidationException(error, description, ToDetails(errorResponse?.Details), rateLimit),
+            429 => new MastodonRateLimitException(
+                error, description, rateLimit,
+                RateLimitHeaders.ReadRetryAfter(response, rateLimit, options.TimeProvider)),
+            >= 500 and <= 599 => new MastodonServerException(statusCode, error, description, rateLimit),
+            _ => new MastodonApiException(statusCode, error, description, rateLimit),
+        };
+    }
+
+    // An error body that is not the expected JSON (a proxy's HTML page) still maps by its status.
+    private static ErrorResponse? TryParseError(byte[] body) {
+        if (body.Length == 0) {
+            return null;
+        }
+
+        try {
+            return JsonSerializer.Deserialize(body, InternalJsonContext.Default.ErrorResponse);
+        } catch (JsonException) {
+            return null;
+        }
+    }
+
+    private static Dictionary<string, IReadOnlyList<ValidationErrorDetail>>? ToDetails(
+        Dictionary<string, ValidationErrorDetail[]>? details) =>
+        details?.ToDictionary(
+            field => field.Key,
+            IReadOnlyList<ValidationErrorDetail> (field) => field.Value ?? [],
+            StringComparer.Ordinal);
+
+    private static T ParseBody<T>(HttpResponseMessage response, byte[] body, JsonTypeInfo<T> responseType) {
+        var request = $"{response.RequestMessage?.Method.Method} {response.RequestMessage?.RequestUri?.AbsolutePath}";
+
+        try {
+            return JsonSerializer.Deserialize(body, responseType)
+                ?? throw new MastodonResponseException(
+                    $"The response to {request} was null where {typeof(T).Name} was expected.",
+                    response.StatusCode, Excerpt(body), innerException: null);
+        } catch (JsonException exception) {
+            throw new MastodonResponseException(
+                $"The response to {request} is not the JSON expected for {typeof(T).Name}: {exception.Message}",
+                response.StatusCode, Excerpt(body), exception);
+        }
+    }
+
+    private static string Excerpt(byte[] body) {
+        // Four bytes are enough for any one character, so this many bytes hold the excerpt.
+        var text = Encoding.UTF8.GetString(body, 0, Math.Min(body.Length, BodyExcerptLength * 4));
+
+        return text.Length <= BodyExcerptLength ? text : text[..BodyExcerptLength];
+    }
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Sending {Method} {Path}")]
+    private partial void LogSending(string method, string path);
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "{Method} {Path} answered {StatusCode}")]
+    private partial void LogReceived(string method, string path, int statusCode);
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "{Method} {Path} failed")]
+    private partial void LogFailed(string method, string path, Exception exception);
+}

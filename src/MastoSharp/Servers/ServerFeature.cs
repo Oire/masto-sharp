@@ -1,0 +1,246 @@
+namespace Oire.MastoSharp.Servers;
+
+/// <summary>
+/// A feature some servers support and others do not, which a member of the library names in its
+/// documentation when it needs one. Each Mastodon feature gives the version that added it (and,
+/// since Mastodon 4.3, the API version); the other servers' support comes from their own
+/// documentation.
+/// </summary>
+public enum ServerFeature {
+    /// <summary>Direct conversations (<c>/api/v1/conversations</c>). Mastodon 2.6.0.</summary>
+    Conversations,
+
+    /// <summary>Scheduled posts (<c>scheduled_at</c>, <c>/api/v1/scheduled_statuses</c>). Mastodon 2.7.0.</summary>
+    ScheduledStatuses,
+
+    /// <summary>Polls. Mastodon 2.8.0.</summary>
+    Polls,
+
+    /// <summary>Timeline read markers (<c>/api/v1/markers</c>). Mastodon 3.0.0.</summary>
+    Markers,
+
+    /// <summary>The profile directory (<c>/api/v1/directory</c>). Mastodon 3.0.0.</summary>
+    Directory,
+
+    /// <summary>Featured hashtags on profiles. Mastodon 3.0.0.</summary>
+    FeaturedTags,
+
+    /// <summary>Bookmarks (saved posts in Mastodon 5.0's interface). Mastodon 3.1.0.</summary>
+    Bookmarks,
+
+    /// <summary>Asynchronous media upload (<c>/api/v2/media</c>). Mastodon 3.1.3.</summary>
+    MediaV2,
+
+    /// <summary>Private notes on accounts. Mastodon 3.2.0.</summary>
+    AccountNotes,
+
+    /// <summary>Mutes that expire (<c>duration</c>). Mastodon 3.3.0.</summary>
+    MuteDuration,
+
+    /// <summary>Notifications of an account's new posts (<c>notify</c> on follow). Mastodon 3.3.0.</summary>
+    FollowNotify,
+
+    /// <summary>Several streams over one WebSocket. Mastodon 3.3.0.</summary>
+    StreamingMultiplex,
+
+    /// <summary>Looking up an account by its handle (<c>/api/v1/accounts/lookup</c>). Mastodon 3.4.0.</summary>
+    AccountLookup,
+
+    /// <summary>Follow suggestions with their sources (<c>/api/v2/suggestions</c>). Mastodon 3.4.0.</summary>
+    SuggestionsV2,
+
+    /// <summary>Editing posts, and their edit history. Mastodon 3.5.0.</summary>
+    Edit,
+
+    /// <summary>Followers in common (<c>/api/v1/accounts/familiar_followers</c>). Mastodon 3.5.0.</summary>
+    FamiliarFollowers,
+
+    /// <summary>Removing an account from the user's followers. Mastodon 3.5.0.</summary>
+    RemoveFromFollowers,
+
+    /// <summary>Trending posts and links. Mastodon 3.5.0.</summary>
+    TrendingStatusesAndLinks,
+
+    /// <summary>The instance document v2 (<c>/api/v2/instance</c>). Mastodon 4.0.0.</summary>
+    InstanceV2,
+
+    /// <summary>Filters v2 (<c>/api/v2/filters</c>). Mastodon 4.0.0.</summary>
+    FiltersV2,
+
+    /// <summary>Translating posts. Mastodon 4.0.0.</summary>
+    Translation,
+
+    /// <summary>Following hashtags. Mastodon 4.0.0.</summary>
+    FollowedTags,
+
+    /// <summary>Following an account only in some languages (<c>languages</c> on follow). Mastodon 4.0.0.</summary>
+    FollowLanguages,
+
+    /// <summary>Exclusive lists, whose members leave the home timeline. Mastodon 4.2.0.</summary>
+    ExclusiveLists,
+
+    /// <summary>Grouped notifications (<c>/api/v2/notifications</c>). Mastodon 4.3.0.</summary>
+    GroupedNotifications,
+
+    /// <summary>The notification policy and filtered notification requests. Mastodon 4.3.0.</summary>
+    NotificationPolicy,
+
+    /// <summary>The unread notification count. Mastodon 4.3.0.</summary>
+    UnreadCount,
+
+    /// <summary>Fetching several accounts or posts in one request. Mastodon 4.3.0.</summary>
+    MultipleAccountsAndStatuses,
+
+    /// <summary>The timeline of posts about a trending link. Mastodon 4.3.0.</summary>
+    LinkTimeline,
+
+    /// <summary>
+    /// The OAuth authorization server metadata (<c>/.well-known/oauth-authorization-server</c>).
+    /// Mastodon 4.3.0.
+    /// </summary>
+    AuthorizationServerMetadata,
+
+    /// <summary>Reading quotes (<c>quote</c> on a post). Mastodon 4.4.0.</summary>
+    QuotesRead,
+
+    /// <summary>Endorsed (featured) accounts on profiles. Mastodon 4.4.0.</summary>
+    Endorsements,
+
+    /// <summary>Featuring and unfeaturing a hashtag by its name. Mastodon 4.4.0.</summary>
+    FeatureTagsByName,
+
+    /// <summary>Filters that blur instead of hiding or warning. Mastodon 4.4.0.</summary>
+    FilterBlur,
+
+    /// <summary>Deleting an unattached media upload. Mastodon 4.4.0.</summary>
+    DeleteMedia,
+
+    /// <summary>
+    /// Posting quotes, the quote policy, listing and revoking quotes. Mastodon 4.5.0 (API version 7).
+    /// </summary>
+    QuotesWrite,
+
+    /// <summary>A thread's context that refreshes remote replies asynchronously. Mastodon 4.5.0.</summary>
+    ContextAsyncRefresh,
+
+    /// <summary>The profile API (<c>/api/v1/profile</c>). Mastodon 4.6.0.</summary>
+    ProfileApi,
+
+    /// <summary>
+    /// The notification types a client supports (<c>supported_types[]</c>) and the
+    /// <c>fallback</c> attribute. Mastodon 4.6.0.
+    /// </summary>
+    NotificationSupportedTypes,
+
+    /// <summary>Leaving direct posts out of an account's posts. Mastodon 4.6.0 (API version 10).</summary>
+    ExcludeDirect,
+
+    /// <summary>Generating an annual report on request. Mastodon 4.6.0 (API version 8).</summary>
+    AnnualReportGeneration,
+
+    /// <summary>Collections. Mastodon 4.6.0 (API version 10).</summary>
+    Collections,
+
+    /// <summary>Descriptions of the avatar and the header image. Mastodon 4.6.1 (API version 11).</summary>
+    ImageDescriptions,
+
+    /// <summary>
+    /// The home timeline's filters (<c>exclude_direct</c>, <c>exclude_reblogs</c>,
+    /// <c>exclude_quotes</c>, <c>exclude_replies</c>). Mastodon 5.0.0 (API version 12).
+    /// </summary>
+    HomeTimelineFilters,
+
+    /// <summary>
+    /// Signing up through OAuth (<c>prompt=create</c> and <c>invite_code</c>). Mastodon 5.0.0
+    /// (API version 12).
+    /// </summary>
+    OAuthSignUp,
+
+    /// <summary>
+    /// The state of an account that cannot use the API yet (<c>allow_nonfunctional</c>). Mastodon
+    /// 5.0.0 (API version 12).
+    /// </summary>
+    AccountState,
+
+    /// <summary>Announcements that may turn reactions off. Mastodon 5.0.0 (API version 12).</summary>
+    AnnouncementReactionsSwitch,
+
+    /// <summary>
+    /// The admin server checks (<c>/api/v2/admin/server_checks</c>). Mastodon 5.0.0 (API version 12).
+    /// </summary>
+    AdminServerChecks,
+
+    /// <summary>Web Push subscriptions. Mastodon 2.4.0.</summary>
+    WebPush,
+
+    /// <summary>Announcements. Mastodon 3.1.0.</summary>
+    Announcements,
+
+    /// <summary>Annual reports. Mastodon 4.3.0.</summary>
+    AnnualReports,
+
+    /// <summary>
+    /// Filters v1 (<c>/api/v1/filters</c>), which every Mastodon version still serves; unsupported
+    /// on a server that has only filters v2.
+    /// </summary>
+    FiltersV1,
+
+    /// <summary>The admin accounts API.</summary>
+    AdminAccounts,
+
+    /// <summary>The admin reports API.</summary>
+    AdminReports,
+
+    /// <summary>The admin domain blocks API.</summary>
+    AdminDomainBlocks,
+
+    /// <summary>The admin domain allows API.</summary>
+    AdminDomainAllows,
+
+    /// <summary>The admin e-mail domain blocks API.</summary>
+    AdminEmailDomainBlocks,
+
+    /// <summary>The admin IP blocks API.</summary>
+    AdminIpBlocks,
+
+    /// <summary>The admin canonical e-mail blocks API.</summary>
+    AdminCanonicalEmailBlocks,
+
+    /// <summary>The admin trends API.</summary>
+    AdminTrends,
+
+    /// <summary>The admin hashtags API.</summary>
+    AdminTags,
+
+    /// <summary>The admin metrics (measures and dimensions) API.</summary>
+    AdminMetrics,
+
+    /// <summary>The admin retention API.</summary>
+    AdminRetention,
+
+    /// <summary>Emoji reactions on posts (Akkoma, Pleroma, Fedibird, glitch-soc and others), not Mastodon's.</summary>
+    EmojiReactions,
+
+    /// <summary>Pleroma's and Akkoma's chats, not Mastodon's.</summary>
+    Chats,
+
+    /// <summary>Akkoma's bubble timeline, not Mastodon's.</summary>
+    BubbleTimeline,
+
+    /// <summary>
+    /// Posts that stay on their server (<c>local_only</c> or the <c>local</c> visibility), not Mastodon's.
+    /// </summary>
+    LocalOnlyPosts,
+
+    /// <summary>Posts that delete themselves after a time (<c>expires_in</c>), not Mastodon's.</summary>
+    ExpiringPosts,
+
+    /// <summary>GoToSocial's interaction policies, not Mastodon's.</summary>
+    InteractionPolicies,
+
+    /// <summary>
+    /// Posting in formats other than plain text (Markdown, HTML), as the server's instance document
+    /// lists them.
+    /// </summary>
+    PostFormats,
+}

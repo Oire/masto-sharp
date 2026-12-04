@@ -1,4 +1,235 @@
 #nullable enable
+Oire.MastoSharp.GapFill<T>
+Oire.MastoSharp.GapFill<T>.<Clone>$() -> Oire.MastoSharp.GapFill<T>!
+Oire.MastoSharp.GapFill<T>.Complete.get -> bool
+Oire.MastoSharp.GapFill<T>.Complete.init -> void
+Oire.MastoSharp.GapFill<T>.Deconstruct(out System.Collections.Generic.IReadOnlyList<T>! Items, out bool Complete) -> void
+Oire.MastoSharp.GapFill<T>.Equals(Oire.MastoSharp.GapFill<T>? other) -> bool
+Oire.MastoSharp.GapFill<T>.GapFill(System.Collections.Generic.IReadOnlyList<T>! Items, bool Complete) -> void
+Oire.MastoSharp.GapFill<T>.Items.get -> System.Collections.Generic.IReadOnlyList<T>!
+Oire.MastoSharp.GapFill<T>.Items.init -> void
+Oire.MastoSharp.Json.MastodonJsonContext
+Oire.MastoSharp.Json.MastodonJsonContext.MastodonJsonContext() -> void
+Oire.MastoSharp.Json.MastodonJsonContext.MastodonJsonContext(System.Text.Json.JsonSerializerOptions! options) -> void
 Oire.MastoSharp.MastoSharpInfo
+Oire.MastoSharp.MastodonApiException
+Oire.MastoSharp.MastodonApiException.Error.get -> string?
+Oire.MastoSharp.MastodonApiException.ErrorDescription.get -> string?
+Oire.MastoSharp.MastodonApiException.MastodonApiException(System.Net.HttpStatusCode statusCode, string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MastodonApiException.RateLimit.get -> Oire.MastoSharp.RateLimitStatus?
+Oire.MastoSharp.MastodonApiException.StatusCode.get -> System.Net.HttpStatusCode
+Oire.MastoSharp.MastodonBadRequestException
+Oire.MastoSharp.MastodonBadRequestException.MastodonBadRequestException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MastodonClient
+Oire.MastoSharp.MastodonClient.BaseUri.get -> System.Uri!
+Oire.MastoSharp.MastodonClient.HasAccessToken.get -> bool
+Oire.MastoSharp.MastodonClient.LastRateLimit.get -> Oire.MastoSharp.RateLimitStatus?
+Oire.MastoSharp.MastodonClient.MastodonClient(System.Uri! baseUri, string? accessToken, Oire.MastoSharp.MastodonClientOptions? options = null) -> void
+Oire.MastoSharp.MastodonClientOptions
+Oire.MastoSharp.MastodonClientOptions.<Clone>$() -> Oire.MastoSharp.MastodonClientOptions!
+Oire.MastoSharp.MastodonClientOptions.Equals(Oire.MastoSharp.MastodonClientOptions? other) -> bool
+Oire.MastoSharp.MastodonClientOptions.HttpClient.get -> System.Net.Http.HttpClient?
+Oire.MastoSharp.MastodonClientOptions.HttpClient.init -> void
+Oire.MastoSharp.MastodonClientOptions.LoggerFactory.get -> Microsoft.Extensions.Logging.ILoggerFactory?
+Oire.MastoSharp.MastodonClientOptions.LoggerFactory.init -> void
+Oire.MastoSharp.MastodonClientOptions.MastodonClientOptions() -> void
+Oire.MastoSharp.MastodonClientOptions.RequestTimeout.get -> System.TimeSpan
+Oire.MastoSharp.MastodonClientOptions.RequestTimeout.init -> void
+Oire.MastoSharp.MastodonClientOptions.TimeProvider.get -> System.TimeProvider!
+Oire.MastoSharp.MastodonClientOptions.TimeProvider.init -> void
+Oire.MastoSharp.MastodonClientOptions.UploadTimeout.get -> System.TimeSpan
+Oire.MastoSharp.MastodonClientOptions.UploadTimeout.init -> void
+Oire.MastoSharp.MastodonClientOptions.UserAgent.get -> string!
+Oire.MastoSharp.MastodonClientOptions.UserAgent.init -> void
+Oire.MastoSharp.MastodonConflictException
+Oire.MastoSharp.MastodonConflictException.MastodonConflictException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MastodonConnectionException
+Oire.MastoSharp.MastodonConnectionException.MastodonConnectionException(string! message, System.Exception? innerException) -> void
+Oire.MastoSharp.MastodonException
+Oire.MastoSharp.MastodonException.MastodonException(string! message) -> void
+Oire.MastoSharp.MastodonException.MastodonException(string! message, System.Exception? innerException) -> void
+Oire.MastoSharp.MastodonForbiddenException
+Oire.MastoSharp.MastodonForbiddenException.MastodonForbiddenException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MastodonId
+Oire.MastoSharp.MastodonNotFoundException
+Oire.MastoSharp.MastodonNotFoundException.MastodonNotFoundException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MastodonRateLimitException
+Oire.MastoSharp.MastodonRateLimitException.MastodonRateLimitException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit, System.TimeSpan? retryAfter) -> void
+Oire.MastoSharp.MastodonRateLimitException.RetryAfter.get -> System.TimeSpan?
+Oire.MastoSharp.MastodonResponseException
+Oire.MastoSharp.MastodonResponseException.BodyExcerpt.get -> string!
+Oire.MastoSharp.MastodonResponseException.MastodonResponseException(string! message, System.Net.HttpStatusCode statusCode, string! bodyExcerpt, System.Exception? innerException) -> void
+Oire.MastoSharp.MastodonResponseException.StatusCode.get -> System.Net.HttpStatusCode
+Oire.MastoSharp.MastodonServerException
+Oire.MastoSharp.MastodonServerException.MastodonServerException(System.Net.HttpStatusCode statusCode, string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MastodonUnauthorizedException
+Oire.MastoSharp.MastodonUnauthorizedException.MastodonUnauthorizedException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MastodonValidationException
+Oire.MastoSharp.MastodonValidationException.Details.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.ValidationErrorDetail!>!>!
+Oire.MastoSharp.MastodonValidationException.MastodonValidationException(string? error, string? errorDescription, System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.ValidationErrorDetail!>!>? details, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.Page<T>
+Oire.MastoSharp.Page<T>.<Clone>$() -> Oire.MastoSharp.Page<T>!
+Oire.MastoSharp.Page<T>.Deconstruct(out System.Collections.Generic.IReadOnlyList<T>! Items, out Oire.MastoSharp.Paging? Next, out Oire.MastoSharp.Paging? Previous) -> void
+Oire.MastoSharp.Page<T>.Equals(Oire.MastoSharp.Page<T>? other) -> bool
+Oire.MastoSharp.Page<T>.Items.get -> System.Collections.Generic.IReadOnlyList<T>!
+Oire.MastoSharp.Page<T>.Items.init -> void
+Oire.MastoSharp.Page<T>.Next.get -> Oire.MastoSharp.Paging?
+Oire.MastoSharp.Page<T>.Next.init -> void
+Oire.MastoSharp.Page<T>.Page(System.Collections.Generic.IReadOnlyList<T>! Items, Oire.MastoSharp.Paging? Next, Oire.MastoSharp.Paging? Previous) -> void
+Oire.MastoSharp.Page<T>.Previous.get -> Oire.MastoSharp.Paging?
+Oire.MastoSharp.Page<T>.Previous.init -> void
+Oire.MastoSharp.Pagination
+Oire.MastoSharp.Paging
+Oire.MastoSharp.Paging.<Clone>$() -> Oire.MastoSharp.Paging!
+Oire.MastoSharp.Paging.Deconstruct(out string? MaxId, out string? MinId, out string? SinceId, out int? Limit) -> void
+Oire.MastoSharp.Paging.Equals(Oire.MastoSharp.Paging? other) -> bool
+Oire.MastoSharp.Paging.Limit.get -> int?
+Oire.MastoSharp.Paging.Limit.init -> void
+Oire.MastoSharp.Paging.MaxId.get -> string?
+Oire.MastoSharp.Paging.MaxId.init -> void
+Oire.MastoSharp.Paging.MinId.get -> string?
+Oire.MastoSharp.Paging.MinId.init -> void
+Oire.MastoSharp.Paging.Paging(string? MaxId = null, string? MinId = null, string? SinceId = null, int? Limit = null) -> void
+Oire.MastoSharp.Paging.SinceId.get -> string?
+Oire.MastoSharp.Paging.SinceId.init -> void
+Oire.MastoSharp.RateLimitStatus
+Oire.MastoSharp.RateLimitStatus.<Clone>$() -> Oire.MastoSharp.RateLimitStatus!
+Oire.MastoSharp.RateLimitStatus.Deconstruct(out int Limit, out int Remaining, out System.DateTimeOffset? ResetsAt) -> void
+Oire.MastoSharp.RateLimitStatus.Equals(Oire.MastoSharp.RateLimitStatus? other) -> bool
+Oire.MastoSharp.RateLimitStatus.Limit.get -> int
+Oire.MastoSharp.RateLimitStatus.Limit.init -> void
+Oire.MastoSharp.RateLimitStatus.RateLimitStatus(int Limit, int Remaining, System.DateTimeOffset? ResetsAt) -> void
+Oire.MastoSharp.RateLimitStatus.Remaining.get -> int
+Oire.MastoSharp.RateLimitStatus.Remaining.init -> void
+Oire.MastoSharp.RateLimitStatus.ResetsAt.get -> System.DateTimeOffset?
+Oire.MastoSharp.RateLimitStatus.ResetsAt.init -> void
+Oire.MastoSharp.Servers.FeatureSupport
+Oire.MastoSharp.Servers.FeatureSupport.Supported = 1 -> Oire.MastoSharp.Servers.FeatureSupport
+Oire.MastoSharp.Servers.FeatureSupport.Unknown = 0 -> Oire.MastoSharp.Servers.FeatureSupport
+Oire.MastoSharp.Servers.FeatureSupport.Unsupported = 2 -> Oire.MastoSharp.Servers.FeatureSupport
+Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AccountLookup = 12 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AccountNotes = 8 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AccountState = 45 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminAccounts = 52 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminCanonicalEmailBlocks = 58 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminDomainAllows = 55 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminDomainBlocks = 54 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminEmailDomainBlocks = 56 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminIpBlocks = 57 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminMetrics = 61 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminReports = 53 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminRetention = 62 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminServerChecks = 47 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminTags = 60 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminTrends = 59 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AnnouncementReactionsSwitch = 46 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Announcements = 49 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AnnualReportGeneration = 40 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AnnualReports = 50 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AuthorizationServerMetadata = 29 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Bookmarks = 6 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.BubbleTimeline = 65 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Chats = 64 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Collections = 41 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.ContextAsyncRefresh = 36 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Conversations = 0 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.DeleteMedia = 34 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Directory = 4 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Edit = 14 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.EmojiReactions = 63 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Endorsements = 31 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.ExcludeDirect = 39 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.ExclusiveLists = 23 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.ExpiringPosts = 67 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FamiliarFollowers = 15 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FeatureTagsByName = 32 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FeaturedTags = 5 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FilterBlur = 33 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FiltersV1 = 51 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FiltersV2 = 19 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FollowLanguages = 22 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FollowNotify = 10 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.FollowedTags = 21 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.GroupedNotifications = 24 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.HomeTimelineFilters = 43 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.ImageDescriptions = 42 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.InstanceV2 = 18 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.InteractionPolicies = 68 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.LinkTimeline = 28 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.LocalOnlyPosts = 66 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Markers = 3 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.MediaV2 = 7 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.MultipleAccountsAndStatuses = 27 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.MuteDuration = 9 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.NotificationPolicy = 25 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.NotificationSupportedTypes = 38 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.OAuthSignUp = 44 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Polls = 2 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.PostFormats = 69 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.ProfileApi = 37 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.QuotesRead = 30 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.QuotesWrite = 35 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.RemoveFromFollowers = 16 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.ScheduledStatuses = 1 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.StreamingMultiplex = 11 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.SuggestionsV2 = 13 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.Translation = 20 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.TrendingStatusesAndLinks = 17 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.UnreadCount = 26 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.WebPush = 48 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.ValidationErrorDetail
+Oire.MastoSharp.ValidationErrorDetail.<Clone>$() -> Oire.MastoSharp.ValidationErrorDetail!
+Oire.MastoSharp.ValidationErrorDetail.Description.get -> string?
+Oire.MastoSharp.ValidationErrorDetail.Description.init -> void
+Oire.MastoSharp.ValidationErrorDetail.Equals(Oire.MastoSharp.ValidationErrorDetail? other) -> bool
+Oire.MastoSharp.ValidationErrorDetail.Error.get -> string?
+Oire.MastoSharp.ValidationErrorDetail.Error.init -> void
+Oire.MastoSharp.ValidationErrorDetail.ValidationErrorDetail() -> void
+override Oire.MastoSharp.GapFill<T>.Equals(object? obj) -> bool
+override Oire.MastoSharp.GapFill<T>.GetHashCode() -> int
+override Oire.MastoSharp.GapFill<T>.ToString() -> string!
+override Oire.MastoSharp.Json.MastodonJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Oire.MastoSharp.MastodonApiException.IsTransient.get -> bool
+override Oire.MastoSharp.MastodonClientOptions.Equals(object? obj) -> bool
+override Oire.MastoSharp.MastodonClientOptions.GetHashCode() -> int
+override Oire.MastoSharp.MastodonClientOptions.ToString() -> string!
+override Oire.MastoSharp.MastodonConnectionException.IsTransient.get -> bool
+override Oire.MastoSharp.MastodonRateLimitException.IsTransient.get -> bool
+override Oire.MastoSharp.Page<T>.Equals(object? obj) -> bool
+override Oire.MastoSharp.Page<T>.GetHashCode() -> int
+override Oire.MastoSharp.Page<T>.ToString() -> string!
+override Oire.MastoSharp.Paging.Equals(object? obj) -> bool
+override Oire.MastoSharp.Paging.GetHashCode() -> int
+override Oire.MastoSharp.Paging.ToString() -> string!
+override Oire.MastoSharp.RateLimitStatus.Equals(object? obj) -> bool
+override Oire.MastoSharp.RateLimitStatus.GetHashCode() -> int
+override Oire.MastoSharp.RateLimitStatus.ToString() -> string!
+override Oire.MastoSharp.ValidationErrorDetail.Equals(object? obj) -> bool
+override Oire.MastoSharp.ValidationErrorDetail.GetHashCode() -> int
+override Oire.MastoSharp.ValidationErrorDetail.ToString() -> string!
+static Oire.MastoSharp.GapFill<T>.operator !=(Oire.MastoSharp.GapFill<T>? left, Oire.MastoSharp.GapFill<T>? right) -> bool
+static Oire.MastoSharp.GapFill<T>.operator ==(Oire.MastoSharp.GapFill<T>? left, Oire.MastoSharp.GapFill<T>? right) -> bool
+static Oire.MastoSharp.Json.MastodonJsonContext.Default.get -> Oire.MastoSharp.Json.MastodonJsonContext!
 static Oire.MastoSharp.MastoSharpInfo.UserAgent.get -> string!
 static Oire.MastoSharp.MastoSharpInfo.Version.get -> string!
+static Oire.MastoSharp.MastodonClientOptions.operator !=(Oire.MastoSharp.MastodonClientOptions? left, Oire.MastoSharp.MastodonClientOptions? right) -> bool
+static Oire.MastoSharp.MastodonClientOptions.operator ==(Oire.MastoSharp.MastodonClientOptions? left, Oire.MastoSharp.MastodonClientOptions? right) -> bool
+static Oire.MastoSharp.MastodonId.Compare(string? x, string? y) -> int
+static Oire.MastoSharp.MastodonId.Comparer.get -> System.Collections.Generic.IComparer<string?>!
+static Oire.MastoSharp.Page<T>.operator !=(Oire.MastoSharp.Page<T>? left, Oire.MastoSharp.Page<T>? right) -> bool
+static Oire.MastoSharp.Page<T>.operator ==(Oire.MastoSharp.Page<T>? left, Oire.MastoSharp.Page<T>? right) -> bool
+static Oire.MastoSharp.Pagination.EnumerateAsync<T>(System.Func<Oire.MastoSharp.Paging!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Oire.MastoSharp.Page<T>!>!>! fetch, Oire.MastoSharp.Paging? start = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<T>!
+static Oire.MastoSharp.Pagination.FetchNewerAsync<T>(System.Func<Oire.MastoSharp.Paging!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Oire.MastoSharp.Page<T>!>!>! fetch, string! newestKnownId, int maxItems, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Oire.MastoSharp.GapFill<T>!>!
+static Oire.MastoSharp.Paging.Latest(int? limit = null) -> Oire.MastoSharp.Paging!
+static Oire.MastoSharp.Paging.Newer(string! minId, int? limit = null) -> Oire.MastoSharp.Paging!
+static Oire.MastoSharp.Paging.Older(string! maxId, int? limit = null) -> Oire.MastoSharp.Paging!
+static Oire.MastoSharp.Paging.operator !=(Oire.MastoSharp.Paging? left, Oire.MastoSharp.Paging? right) -> bool
+static Oire.MastoSharp.Paging.operator ==(Oire.MastoSharp.Paging? left, Oire.MastoSharp.Paging? right) -> bool
+static Oire.MastoSharp.RateLimitStatus.operator !=(Oire.MastoSharp.RateLimitStatus? left, Oire.MastoSharp.RateLimitStatus? right) -> bool
+static Oire.MastoSharp.RateLimitStatus.operator ==(Oire.MastoSharp.RateLimitStatus? left, Oire.MastoSharp.RateLimitStatus? right) -> bool
+static Oire.MastoSharp.ValidationErrorDetail.operator !=(Oire.MastoSharp.ValidationErrorDetail? left, Oire.MastoSharp.ValidationErrorDetail? right) -> bool
+static Oire.MastoSharp.ValidationErrorDetail.operator ==(Oire.MastoSharp.ValidationErrorDetail? left, Oire.MastoSharp.ValidationErrorDetail? right) -> bool
+virtual Oire.MastoSharp.MastodonException.IsTransient.get -> bool
+~Oire.MastoSharp.Json.MastodonJsonContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Oire.MastoSharp.Json.MastodonJsonContext.ValidationErrorDetail.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.ValidationErrorDetail>

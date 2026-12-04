@@ -15,6 +15,12 @@
     <!-- Every public member needs an XML doc comment: with TreatWarningsAsErrors, a missing one
          (CS1591) fails the build. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- RS0041 (a public member uses nullable-oblivious types) fires only on the JSON source
+         generator's output, which declares MastodonJsonContext's public properties without
+         nullable annotations (`JsonTypeInfo<string> String`). The library's own code has
+         nullable enabled everywhere, so the rule has nothing else to find; an .editorconfig
+         section cannot reach generated files. -->
+    <NoWarn>$(NoWarn);RS0041</NoWarn>
     <!-- The library ships no reflection-based serialization: all JSON goes through the
          source-generated MastodonJsonContext, so it is safe to trim and to publish AOT. The
          sample's NativeAOT publish in CI enforces it. -->

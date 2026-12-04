@@ -1,0 +1,21 @@
+{
+  "error": "Validation failed: Username has already been taken, E-mail is invalid",
+  "details": {
+    "username": [
+      {
+        "error": "ERR_TAKEN",
+        "description": "has already been taken"
+      }
+    ],
+    "email": [
+      {
+        "error": "ERR_INVALID",
+        "description": "is invalid"
+      },
+      {
+        "error": "ERR_BLOCKED",
+        "description": "uses a disallowed e-mail provider"
+      }
+    ]
+  }
+}

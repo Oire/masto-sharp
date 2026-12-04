@@ -46,3 +46,9 @@ dotnet_analyzer_diagnostic.category-reliability.severity = warning
 # Roslynator: require ConfigureAwait(false) in library code
 dotnet_diagnostic.RCS1090.severity = warning
 roslynator_configure_await = true
+
+# Roslynator: the library's exceptions carry what a response said (its status, error and rate
+# limit) and have only the constructors that set it. The parameterless and message-only
+# constructors RCS1194 asks for would make exceptions without it.
+dotnet_diagnostic.RCS1194.severity = none
+

@@ -13,5 +13,21 @@ in a major one.
 
 - `MastoSharpInfo`: the library's version, and the default `User-Agent` product token it sends
   to servers (`Oire.MastoSharp/<version>`).
+- `MastodonClient` and `MastodonClientOptions`: a thread-safe client for one server and one
+  account (or anonymous), over the caller's `HttpClient` or one shared process-wide, with the
+  token sent only in each request's `Authorization` header, a per-request timeout, and the
+  latest rate-limit headers in `LastRateLimit`.
+- Typed errors: `MastodonBadRequestException` (400), `MastodonUnauthorizedException` (401),
+  `MastodonForbiddenException` (403), `MastodonNotFoundException` (404),
+  `MastodonConflictException` (409), `MastodonValidationException` (422, with each field's
+  details), `MastodonRateLimitException` (429, with `RetryAfter`), `MastodonServerException`
+  (5xx), `MastodonConnectionException` (no response, or a timeout) and
+  `MastodonResponseException` (a body that does not parse), with `IsTransient` for a retry
+  policy.
+- Paging: `Paging`, `Page<T>` (its `Next` and `Previous` read from the `Link` header),
+  `Pagination.FetchNewerAsync` to fill a gap after a known ID, `Pagination.EnumerateAsync`, and
+  `MastodonId.Compare` to order IDs of any server's format.
+- `MastodonJsonContext`, the public source-generated JSON context, and `ServerFeature` and
+  `FeatureSupport`, which the documentation of gated members names.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

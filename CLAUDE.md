@@ -75,7 +75,13 @@ The solution file is **`Oire.MastoSharp.slnx`** (XML format), not a `.sln`.
 - Library code awaits with `ConfigureAwait(false)` (Roslynator `RCS1090`, an error under
   `TreatWarningsAsErrors`).
 - All JSON goes through `MastodonJsonContext`. Reflection-based `JsonSerializer` calls break
-  trimming and are not allowed.
+  trimming and are not allowed. Internal wire types that never reach a caller (an error body, a
+  wrapper the client unwraps) go in the internal `InternalJsonContext` instead, because the
+  public context's generated properties are public. Its options must stay the same.
+- API calls go through the internal `MastodonHttp` (`MastodonClient.Http`), which adds the
+  token per request, applies the timeout, reads the rate-limit and `Link` headers, and maps
+  every failure to its exception. Query names are C# names that `QueryBuilder` turns into
+  snake_case (`nameof(Paging.MaxId)` becomes `max_id`).
 - No UI and no user-facing text: exception and log messages are plain English for developers.
 - Secrets (an access token, a client secret, a PKCE verifier, an authorization code) never
   appear in a log message, an exception message or a `ToString()`.

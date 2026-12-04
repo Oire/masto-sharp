@@ -384,7 +384,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `Conversation`: `Conversation` (Task 11)
 - [ ] `CustomEmoji`: `CustomEmoji` (Task 4)
 - [ ] `DomainBlock` (the instance's moderated servers): Task 6, with `Instance.GetDomainBlocksAsync`
-- [ ] `Error`: `ErrorResponse`, read into the typed exceptions (Task 3)
+- [x] `Error`: `ErrorResponse`, read into the typed exceptions (Task 3)
 - [ ] `ExtendedDescription`: Task 6, with `Instance.GetExtendedDescriptionAsync`
 - [ ] `FamiliarFollowers`: `FamiliarFollowers` (Task 16)
 - [ ] `FeatureApproval` (4.6, `Account.feature_approval`): Task 4, with `Account`
