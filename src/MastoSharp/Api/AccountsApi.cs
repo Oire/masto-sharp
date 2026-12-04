@@ -426,10 +426,11 @@ public sealed class AccountsApi {
     /// </summary>
     /// <remarks>
     /// Mastodon 4.4 renamed the endpoint (<see cref="ServerFeature.Endorsements"/>). The method
-    /// asks the client's server (<see cref="MastodonClient.GetServerAsync"/>): on Mastodon 4.4
-    /// and later it sends <c>POST /api/v1/accounts/:id/endorse</c>, before it the older
-    /// <c>…/pin</c>; on a server whose version does not settle it (another server, or one that
-    /// could not be detected), it sends <c>…/endorse</c> and, if that is not found, <c>…/pin</c>.
+    /// asks the client's server (<see cref="MastodonClient.GetServerAsync"/>): where the feature
+    /// is supported (Mastodon 4.4 and later, and the other servers that have it) it sends
+    /// <c>POST /api/v1/accounts/:id/endorse</c>, where it is unsupported the older <c>…/pin</c>; on a
+    /// server the library cannot answer for (one it does not know, or one that could not be
+    /// detected), it sends <c>…/endorse</c> and, if that is not found, <c>…/pin</c>.
     /// </remarks>
     /// <param name="id">The account's ID.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -446,10 +447,11 @@ public sealed class AccountsApi {
     /// </summary>
     /// <remarks>
     /// Mastodon 4.4 renamed the endpoint (<see cref="ServerFeature.Endorsements"/>). The method
-    /// asks the client's server (<see cref="MastodonClient.GetServerAsync"/>): on Mastodon 4.4
-    /// and later it sends <c>POST /api/v1/accounts/:id/unendorse</c>, before it the older
-    /// <c>…/unpin</c>; on a server whose version does not settle it (another server, or one that
-    /// could not be detected), it sends <c>…/unendorse</c> and, if that is not found, <c>…/unpin</c>.
+    /// asks the client's server (<see cref="MastodonClient.GetServerAsync"/>): where the feature
+    /// is supported (Mastodon 4.4 and later, and the other servers that have it) it sends
+    /// <c>POST /api/v1/accounts/:id/unendorse</c>, where it is unsupported the older <c>…/unpin</c>; on a
+    /// server the library cannot answer for (one it does not know, or one that could not be
+    /// detected), it sends <c>…/unendorse</c> and, if that is not found, <c>…/unpin</c>.
     /// </remarks>
     /// <param name="id">The account's ID.</param>
     /// <param name="cancellationToken">Cancels the request.</param>

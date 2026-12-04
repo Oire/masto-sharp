@@ -282,5 +282,11 @@ in a major one.
   `ParentVisible` and `PinnedAt`; `Account.IsAdmin`, `IsModerator`, `BackgroundImage`,
   `AcceptsChatMessages`, `Favicon`, `UnreadConversationCount` and `UnreadNotificationsCount`;
   and `Marker.UnreadCount`.
+- `ServerFeatures` answers for the other servers: GoToSocial, Akkoma, Pleroma, Friendica, Mitra,
+  Iceshrimp.NET, Sharkey, Pixelfed and Fedibird each have a table, written from their
+  documentation, changelogs and source code, that gives each feature the release that added it,
+  says where the server lacks it, and leaves it `Unknown` where no source settles it or the
+  server has it only in part; glitch-soc and Hometown, known by their build label, are answered
+  for the features Mastodon lacks (local-only posts and the rest).
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

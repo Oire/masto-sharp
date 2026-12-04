@@ -552,7 +552,7 @@ public class AccountsApiTests {
     public async Task Endorse_OnAnotherServer_FallsBackToPin_WhenEndorseIsNotFound() {
         handler.On(HttpMethod.Post, AccountUri + "/pin").WithBody(RelationshipJson);
 
-        var relationship = await CreateClientFor(ServerSoftware.GoToSocial, "0.20.1").Accounts.EndorseAsync(
+        var relationship = await CreateClientFor(new ServerSoftware("examplesoft"), "1.0.0").Accounts.EndorseAsync(
             "109302436954721982");
 
         handler.Requests.Select(request => request.Uri.AbsolutePath).Should().Equal(
@@ -564,7 +564,7 @@ public class AccountsApiTests {
     public async Task Unendorse_OnAnotherServer_FallsBackToUnpin_WhenUnendorseIsNotFound() {
         handler.On(HttpMethod.Post, AccountUri + "/unpin").WithBody(RelationshipJson);
 
-        await CreateClientFor(ServerSoftware.Akkoma, "3.15.2").Accounts.UnendorseAsync("109302436954721982");
+        await CreateClientFor(new ServerSoftware("examplesoft"), "1.0.0").Accounts.UnendorseAsync("109302436954721982");
 
         handler.Requests.Select(request => request.Uri.AbsolutePath).Should().Equal(
             "/api/v1/accounts/109302436954721982/unendorse", "/api/v1/accounts/109302436954721982/unpin");
@@ -574,9 +574,19 @@ public class AccountsApiTests {
     public async Task Endorse_OnAnotherServer_WithEndorse_SendsOneRequest() {
         handler.On(HttpMethod.Post, AccountUri + "/endorse").WithBody(RelationshipJson);
 
-        await CreateClientFor(ServerSoftware.GoToSocial, "0.20.1").Accounts.EndorseAsync("109302436954721982");
+        await CreateClientFor(new ServerSoftware("examplesoft"), "1.0.0").Accounts.EndorseAsync("109302436954721982");
 
         handler.Requests.Should().ContainSingle();
+    }
+
+    [Fact]
+    public async Task Endorse_OnAServerWithoutEndorse_UsesPin() {
+        handler.On(HttpMethod.Post, AccountUri + "/pin").WithBody(RelationshipJson);
+
+        await CreateClientFor(ServerSoftware.Akkoma, "3.20.1").Accounts.EndorseAsync("109302436954721982");
+
+        handler.Requests.Should().ContainSingle().Which.Uri.AbsolutePath
+            .Should().Be("/api/v1/accounts/109302436954721982/pin");
     }
 
     [Fact]

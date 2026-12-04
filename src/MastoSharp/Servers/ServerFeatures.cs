@@ -11,9 +11,21 @@ namespace Oire.MastoSharp.Servers;
 /// For Mastodon (glitch-soc and Hometown included), each feature has the version that added it,
 /// compared through <see cref="ServerVersion.IsAtLeast"/> (so a prerelease counts as its release),
 /// and, for the features added since Mastodon 4.5, the API version
-/// (<see cref="ServerInfo.MastodonApiVersion"/>), which wins when the server reports one. Fedibird
-/// is answered by its Mastodon API version alone. Every other server is
-/// <see cref="FeatureSupport.Unknown"/> for now, and so is a software the library does not know.
+/// (<see cref="ServerInfo.MastodonApiVersion"/>), which wins when the server reports one. The
+/// features Mastodon lacks (emoji reactions, chats and the rest) are unsupported on Mastodon, and
+/// answered for glitch-soc and Hometown, known by their build label (<c>5.0.0+glitch</c>,
+/// <c>4.4.10+hometown-1.1.2</c>), from their own sources; on another build label they are
+/// <see cref="FeatureSupport.Unknown"/>.
+/// </para>
+/// <para>
+/// The other servers are answered from a table written from each one's documentation, changelog
+/// or source code, comparing its own version: a feature is supported from the release that added
+/// it, unsupported before that release or where the server lacks it, and
+/// <see cref="FeatureSupport.Unknown"/> where no source settles it, where the server has it only in
+/// part, or where the server reports no version. Fedibird, whose version is always <c>0.1</c>, is
+/// answered from its current code, and by its Mastodon API version should it report one. A
+/// software the library does not know is always <see cref="FeatureSupport.Unknown"/>. The sources
+/// are listed in <c>docs/coverage.md</c>.
 /// </para>
 /// <para>
 /// <see cref="ServerFeature.PostFormats"/> is answered on every server from
@@ -94,8 +106,7 @@ public static class ServerFeatures {
             [ServerFeature.AdminRetention] = (3, 5, 0, null),
         };
 
-    // Features of other servers that Mastodon itself lacks; its forks (glitch-soc, Hometown) may
-    // have some of them, which the feature table for the other servers settles.
+    // Features of other servers that Mastodon itself lacks.
     private static readonly HashSet<ServerFeature> NotMastodon = [
         ServerFeature.EmojiReactions,
         ServerFeature.Chats,
@@ -104,6 +115,20 @@ public static class ServerFeatures {
         ServerFeature.ExpiringPosts,
         ServerFeature.InteractionPolicies,
     ];
+
+    // The table of each server other than Mastodon, from its own sources (named in each table).
+    private static readonly Dictionary<ServerSoftware, IReadOnlyDictionary<ServerFeature, FeatureGate>> OtherServers =
+        new() {
+            [ServerSoftware.Akkoma] = AkkomaFeatures.Gates,
+            [ServerSoftware.Fedibird] = FedibirdFeatures.Gates,
+            [ServerSoftware.Friendica] = FriendicaFeatures.Gates,
+            [ServerSoftware.GoToSocial] = GoToSocialFeatures.Gates,
+            [ServerSoftware.IceshrimpNet] = IceshrimpNetFeatures.Gates,
+            [ServerSoftware.Mitra] = MitraFeatures.Gates,
+            [ServerSoftware.Pixelfed] = PixelfedFeatures.Gates,
+            [ServerSoftware.Pleroma] = PleromaFeatures.Gates,
+            [ServerSoftware.Sharkey] = SharkeyFeatures.Gates,
+        };
 
     /// <summary>Gets whether a server supports a feature.</summary>
     /// <param name="server">The server, as <see cref="ServerDetector"/> found it.</param>
@@ -123,13 +148,17 @@ public static class ServerFeatures {
             return GetMastodon(server, feature);
         }
 
+        // Fedibird, a Mastodon fork, is answered by its Mastodon API version where it reports one
+        // (it does not yet), as Mastodon is, and by its own table otherwise.
         if (server.Software == ServerSoftware.Fedibird
-            && Mastodon.TryGetValue(feature, out var gate) && gate.ApiVersion is { } apiVersion
+            && Mastodon.TryGetValue(feature, out var mastodonGate) && mastodonGate.ApiVersion is { } apiVersion
             && server.MastodonApiVersion is { } serverApiVersion) {
             return serverApiVersion >= apiVersion ? FeatureSupport.Supported : FeatureSupport.Unsupported;
         }
 
-        return FeatureSupport.Unknown;
+        return OtherServers.TryGetValue(server.Software, out var table) && table.TryGetValue(feature, out var gate)
+            ? gate.Evaluate(server.Version)
+            : FeatureSupport.Unknown;
     }
 
     /// <summary>
@@ -144,8 +173,19 @@ public static class ServerFeatures {
 
     private static FeatureSupport GetMastodon(ServerInfo server, ServerFeature feature) {
         if (NotMastodon.Contains(feature)) {
-            // Mastodon itself has none of them; a fork's build label (+glitch) may mean it does.
-            return server.Version is { Build: null } ? FeatureSupport.Unsupported : FeatureSupport.Unknown;
+            // Mastodon itself has none of them; a fork, known by its build label, may.
+            return server.Version switch {
+                { Build: null } => FeatureSupport.Unsupported,
+                { Build: { } build } when IsFork(build, "glitch") =>
+                    GlitchSocFeatures.Gates.TryGetValue(feature, out var glitch)
+                        ? glitch.Evaluate(server.Version)
+                        : FeatureSupport.Unknown,
+                { Build: { } build } when IsFork(build, "hometown") =>
+                    HometownFeatures.Gates.TryGetValue(feature, out var hometown)
+                        ? hometown.Evaluate(server.Version)
+                        : FeatureSupport.Unknown,
+                _ => FeatureSupport.Unknown,
+            };
         }
 
         if (!Mastodon.TryGetValue(feature, out var gate)) {
@@ -164,6 +204,12 @@ public static class ServerFeatures {
             ? FeatureSupport.Supported
             : FeatureSupport.Unsupported;
     }
+
+    // A build label names a fork when it is the fork's name, or starts with it and a hyphen or a
+    // dot (hometown-1.1.2).
+    private static bool IsFork(string build, string fork) =>
+        build.StartsWith(fork, StringComparison.OrdinalIgnoreCase)
+        && (build.Length == fork.Length || build[fork.Length] is '-' or '.');
 
     private static FeatureSupport GetPostFormats(ServerInfo server) {
         if (server.PostFormats.Count == 0) {
