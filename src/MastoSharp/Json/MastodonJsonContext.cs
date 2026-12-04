@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Oire.MastoSharp.Auth;
 using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Push;
 using Oire.MastoSharp.Servers;
 
 namespace Oire.MastoSharp.Json;
@@ -110,6 +111,8 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(PreviewCardAuthor))]
 [JsonSerializable(typeof(PrivacyPolicy))]
 [JsonSerializable(typeof(Profile))]
+[JsonSerializable(typeof(PushAlerts))]
+[JsonSerializable(typeof(PushNotification))]
 [JsonSerializable(typeof(Quote))]
 [JsonSerializable(typeof(QuoteApproval))]
 [JsonSerializable(typeof(Relationship))]
@@ -144,6 +147,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(TrendsLinkHistory))]
 [JsonSerializable(typeof(UserPreferences))]
 [JsonSerializable(typeof(ValidationErrorDetail))]
+[JsonSerializable(typeof(WebPushSubscription))]
 [JsonSerializable(typeof(IReadOnlyList<Account>))]
 [JsonSerializable(typeof(IReadOnlyList<AccountSuggestion>))]
 [JsonSerializable(typeof(IReadOnlyList<Announcement>))]

@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Push;
 using Oire.MastoSharp.Servers;
 using Oire.MastoSharp.Streaming;
 
@@ -42,6 +43,8 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(NotificationRequestIdsBody))]
 [JsonSerializable(typeof(NotificationRequestsMerged))]
 [JsonSerializable(typeof(PostStatusBody))]
+[JsonSerializable(typeof(PushSubscriptionBody))]
+[JsonSerializable(typeof(PushUpdateBody))]
 [JsonSerializable(typeof(QuotePolicyBody))]
 [JsonSerializable(typeof(ReblogBody))]
 [JsonSerializable(typeof(RegistrationBody))]

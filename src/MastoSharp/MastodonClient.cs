@@ -63,6 +63,7 @@ public sealed class MastodonClient {
         Notifications = new NotificationsApi(this);
         Polls = new PollsApi(this);
         Profile = new ProfileApi(this);
+        Push = new PushApi(this);
         Reports = new ReportsApi(this);
         ScheduledStatuses = new ScheduledStatusesApi(this);
         Search = new SearchApi(this);
@@ -210,6 +211,14 @@ public sealed class MastodonClient {
     /// changes the profile.
     /// </summary>
     public ProfileApi Profile { get; }
+
+    /// <summary>
+    /// Gets the Web Push API: the token's push subscription, for an application with an endpoint
+    /// that receives pushes (a mobile app, or a relay a desktop application polls). Mastodon 2.4
+    /// (<see cref="ServerFeature.WebPush"/>). A desktop application that stays connected uses
+    /// <see cref="Streaming"/> instead.
+    /// </summary>
+    public PushApi Push { get; }
 
     /// <summary>
     /// Gets the reports API: reporting an account, and some of its posts, to the server's

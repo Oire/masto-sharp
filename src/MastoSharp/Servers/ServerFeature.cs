@@ -249,4 +249,10 @@ public enum ServerFeature {
     /// lists them.
     /// </summary>
     PostFormats,
+
+    /// <summary>
+    /// Web Push encrypted as RFC 8291 says (<c>aes128gcm</c>), asked for with
+    /// <c>subscription[standard]</c>; older servers use the draft's <c>aesgcm</c>. Mastodon 4.4.0.
+    /// </summary>
+    StandardWebPush,
 }

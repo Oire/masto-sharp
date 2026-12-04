@@ -226,10 +226,10 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v2/notifications/:group_key/accounts`: `GroupedNotifications.GetGroupAccountsAsync` (Task 8)
 - [x] `GET /api/v2/notifications/unread_count`: `GroupedNotifications.GetUnreadCountAsync`, with `GroupedUnreadCountParameters` (Task 8)
 - [ ] `/api/v2_alpha/notifications` and its sub-paths (the 4.3 alpha): not planned, replaced by `/api/v2/notifications` (Task 33)
-- [ ] `POST /api/v1/push/subscription`: `Push.SubscribeAsync` (Task 26)
-- [ ] `GET /api/v1/push/subscription`: `Push.GetAsync` (Task 26)
-- [ ] `PUT /api/v1/push/subscription`: `Push.UpdateAsync` (Task 26)
-- [ ] `DELETE /api/v1/push/subscription`: `Push.UnsubscribeAsync` (Task 26)
+- [x] `POST /api/v1/push/subscription`: `Push.SubscribeAsync`, with `PushSubscriptionParameters`, `PushAlerts` and `PushPolicy` (Task 26)
+- [x] `GET /api/v1/push/subscription`: `Push.GetAsync` (Task 26)
+- [x] `PUT /api/v1/push/subscription`: `Push.UpdateAsync` (Task 26)
+- [x] `DELETE /api/v1/push/subscription`: `Push.UnsubscribeAsync` (Task 26)
 
 #### Search
 
@@ -440,7 +440,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `V1::Filter`: `LegacyFilter` (Task 19)
 - [x] `V1::Instance`: `LegacyInstance` (Task 6)
 - [ ] `V1::NotificationPolicy` (deprecated): not planned, the documentation says it never shipped in a release, and v2 replaces it (Task 23; Task 33 confirms)
-- [ ] `WebPushSubscription`: `WebPushSubscription` (Task 26)
+- [x] `WebPushSubscription`: `WebPushSubscription`, its `alerts` a `PushAlerts` (Task 26)
 
 ## Part 2: The other servers
 

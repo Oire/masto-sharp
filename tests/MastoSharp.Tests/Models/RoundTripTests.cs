@@ -187,6 +187,10 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void APushSubscription_RoundTrips() =>
+        AssertRoundTrips("mastodon/push-subscription.json", MastodonJsonContext.Default.WebPushSubscription);
+
+    [Fact]
     public void TheStreamedAnnouncement_RoundTrips() {
         using var message = JsonDocument.Parse(Fixture.Read("mastodon/stream-announcement.json"));
 

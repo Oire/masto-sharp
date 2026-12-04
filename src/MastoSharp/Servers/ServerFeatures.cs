@@ -74,6 +74,7 @@ public static class ServerFeatures {
             [ServerFeature.AnnouncementReactionsSwitch] = (5, 0, 0, 12),
             [ServerFeature.AdminServerChecks] = (5, 0, 0, 12),
             [ServerFeature.WebPush] = (2, 4, 0, null),
+            [ServerFeature.StandardWebPush] = (4, 4, 0, null),
             [ServerFeature.Announcements] = (3, 1, 0, null),
             [ServerFeature.AnnualReports] = (4, 3, 0, null),
             [ServerFeature.FiltersV1] = (0, 0, 0, null),

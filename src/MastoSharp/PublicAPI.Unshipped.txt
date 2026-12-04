@@ -496,6 +496,11 @@ Oire.MastoSharp.Api.PublicTimelineParameters.OnlyMedia.init -> void
 Oire.MastoSharp.Api.PublicTimelineParameters.PublicTimelineParameters() -> void
 Oire.MastoSharp.Api.PublicTimelineParameters.Remote.get -> bool
 Oire.MastoSharp.Api.PublicTimelineParameters.Remote.init -> void
+Oire.MastoSharp.Api.PushApi
+Oire.MastoSharp.Api.PushApi.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.WebPushSubscription!>!
+Oire.MastoSharp.Api.PushApi.SubscribeAsync(Oire.MastoSharp.Push.PushSubscriptionParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.WebPushSubscription!>!
+Oire.MastoSharp.Api.PushApi.UnsubscribeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.PushApi.UpdateAsync(Oire.MastoSharp.Push.PushAlerts! alerts, Oire.MastoSharp.Push.PushPolicy? policy = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.WebPushSubscription!>!
 Oire.MastoSharp.Api.RegistrationParameters
 Oire.MastoSharp.Api.RegistrationParameters.<Clone>$() -> Oire.MastoSharp.Api.RegistrationParameters!
 Oire.MastoSharp.Api.RegistrationParameters.Agreement.get -> bool
@@ -923,6 +928,7 @@ Oire.MastoSharp.MastodonClient.Mutes.get -> Oire.MastoSharp.Api.MutesApi!
 Oire.MastoSharp.MastodonClient.Notifications.get -> Oire.MastoSharp.Api.NotificationsApi!
 Oire.MastoSharp.MastodonClient.Polls.get -> Oire.MastoSharp.Api.PollsApi!
 Oire.MastoSharp.MastodonClient.Profile.get -> Oire.MastoSharp.Api.ProfileApi!
+Oire.MastoSharp.MastodonClient.Push.get -> Oire.MastoSharp.Api.PushApi!
 Oire.MastoSharp.MastodonClient.Reports.get -> Oire.MastoSharp.Api.ReportsApi!
 Oire.MastoSharp.MastodonClient.ScheduledStatuses.get -> Oire.MastoSharp.Api.ScheduledStatusesApi!
 Oire.MastoSharp.MastodonClient.Search.get -> Oire.MastoSharp.Api.SearchApi!
@@ -2889,6 +2895,22 @@ Oire.MastoSharp.Models.UserPreferences.ExpandMedia.init -> void
 Oire.MastoSharp.Models.UserPreferences.ExpandSpoilers.get -> bool
 Oire.MastoSharp.Models.UserPreferences.ExpandSpoilers.init -> void
 Oire.MastoSharp.Models.UserPreferences.UserPreferences() -> void
+Oire.MastoSharp.Models.WebPushSubscription
+Oire.MastoSharp.Models.WebPushSubscription.<Clone>$() -> Oire.MastoSharp.Models.WebPushSubscription!
+Oire.MastoSharp.Models.WebPushSubscription.Alerts.get -> Oire.MastoSharp.Push.PushAlerts!
+Oire.MastoSharp.Models.WebPushSubscription.Alerts.init -> void
+Oire.MastoSharp.Models.WebPushSubscription.Endpoint.get -> string!
+Oire.MastoSharp.Models.WebPushSubscription.Endpoint.init -> void
+Oire.MastoSharp.Models.WebPushSubscription.Equals(Oire.MastoSharp.Models.WebPushSubscription? other) -> bool
+Oire.MastoSharp.Models.WebPushSubscription.Id.get -> string!
+Oire.MastoSharp.Models.WebPushSubscription.Id.init -> void
+Oire.MastoSharp.Models.WebPushSubscription.Policy.get -> Oire.MastoSharp.Push.PushPolicy
+Oire.MastoSharp.Models.WebPushSubscription.Policy.init -> void
+Oire.MastoSharp.Models.WebPushSubscription.ServerKey.get -> string!
+Oire.MastoSharp.Models.WebPushSubscription.ServerKey.init -> void
+Oire.MastoSharp.Models.WebPushSubscription.Standard.get -> bool?
+Oire.MastoSharp.Models.WebPushSubscription.Standard.init -> void
+Oire.MastoSharp.Models.WebPushSubscription.WebPushSubscription() -> void
 Oire.MastoSharp.Page<T>
 Oire.MastoSharp.Page<T>.<Clone>$() -> Oire.MastoSharp.Page<T>!
 Oire.MastoSharp.Page<T>.Deconstruct(out System.Collections.Generic.IReadOnlyList<T>! Items, out Oire.MastoSharp.Paging? Next, out Oire.MastoSharp.Paging? Previous) -> void
@@ -2914,6 +2936,85 @@ Oire.MastoSharp.Paging.MinId.init -> void
 Oire.MastoSharp.Paging.Paging(string? MaxId = null, string? MinId = null, string? SinceId = null, int? Limit = null) -> void
 Oire.MastoSharp.Paging.SinceId.get -> string?
 Oire.MastoSharp.Paging.SinceId.init -> void
+Oire.MastoSharp.Push.PushAlerts
+Oire.MastoSharp.Push.PushAlerts.<Clone>$() -> Oire.MastoSharp.Push.PushAlerts!
+Oire.MastoSharp.Push.PushAlerts.AdminReport.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.AdminReport.init -> void
+Oire.MastoSharp.Push.PushAlerts.AdminSignUp.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.AdminSignUp.init -> void
+Oire.MastoSharp.Push.PushAlerts.Equals(Oire.MastoSharp.Push.PushAlerts? other) -> bool
+Oire.MastoSharp.Push.PushAlerts.Favorite.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Favorite.init -> void
+Oire.MastoSharp.Push.PushAlerts.Follow.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Follow.init -> void
+Oire.MastoSharp.Push.PushAlerts.FollowRequest.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.FollowRequest.init -> void
+Oire.MastoSharp.Push.PushAlerts.Mention.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Mention.init -> void
+Oire.MastoSharp.Push.PushAlerts.Other.get -> System.Collections.Generic.IReadOnlyDictionary<Oire.MastoSharp.Models.NotificationType, bool>!
+Oire.MastoSharp.Push.PushAlerts.Other.init -> void
+Oire.MastoSharp.Push.PushAlerts.Poll.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Poll.init -> void
+Oire.MastoSharp.Push.PushAlerts.PushAlerts() -> void
+Oire.MastoSharp.Push.PushAlerts.Quote.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Quote.init -> void
+Oire.MastoSharp.Push.PushAlerts.QuotedUpdate.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.QuotedUpdate.init -> void
+Oire.MastoSharp.Push.PushAlerts.Reblog.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Reblog.init -> void
+Oire.MastoSharp.Push.PushAlerts.Status.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Status.init -> void
+Oire.MastoSharp.Push.PushAlerts.Update.get -> bool?
+Oire.MastoSharp.Push.PushAlerts.Update.init -> void
+Oire.MastoSharp.Push.PushAlerts.this[Oire.MastoSharp.Models.NotificationType type].get -> bool?
+Oire.MastoSharp.Push.PushNotification
+Oire.MastoSharp.Push.PushNotification.<Clone>$() -> Oire.MastoSharp.Push.PushNotification!
+Oire.MastoSharp.Push.PushNotification.AccessToken.get -> string!
+Oire.MastoSharp.Push.PushNotification.AccessToken.init -> void
+Oire.MastoSharp.Push.PushNotification.Body.get -> string!
+Oire.MastoSharp.Push.PushNotification.Body.init -> void
+Oire.MastoSharp.Push.PushNotification.Equals(Oire.MastoSharp.Push.PushNotification? other) -> bool
+Oire.MastoSharp.Push.PushNotification.Icon.get -> string?
+Oire.MastoSharp.Push.PushNotification.Icon.init -> void
+Oire.MastoSharp.Push.PushNotification.NotificationId.get -> string!
+Oire.MastoSharp.Push.PushNotification.NotificationId.init -> void
+Oire.MastoSharp.Push.PushNotification.NotificationType.get -> Oire.MastoSharp.Models.NotificationType
+Oire.MastoSharp.Push.PushNotification.NotificationType.init -> void
+Oire.MastoSharp.Push.PushNotification.PreferredLocale.get -> string?
+Oire.MastoSharp.Push.PushNotification.PreferredLocale.init -> void
+Oire.MastoSharp.Push.PushNotification.PushNotification() -> void
+Oire.MastoSharp.Push.PushNotification.Title.get -> string!
+Oire.MastoSharp.Push.PushNotification.Title.init -> void
+Oire.MastoSharp.Push.PushPolicy
+Oire.MastoSharp.Push.PushPolicy.Deconstruct(out string? Value) -> void
+Oire.MastoSharp.Push.PushPolicy.Equals(Oire.MastoSharp.Push.PushPolicy other) -> bool
+Oire.MastoSharp.Push.PushPolicy.PushPolicy() -> void
+Oire.MastoSharp.Push.PushPolicy.PushPolicy(string? Value) -> void
+Oire.MastoSharp.Push.PushPolicy.Value.get -> string?
+Oire.MastoSharp.Push.PushPolicy.Value.init -> void
+Oire.MastoSharp.Push.PushSubscriptionParameters
+Oire.MastoSharp.Push.PushSubscriptionParameters.<Clone>$() -> Oire.MastoSharp.Push.PushSubscriptionParameters!
+Oire.MastoSharp.Push.PushSubscriptionParameters.Alerts.get -> Oire.MastoSharp.Push.PushAlerts?
+Oire.MastoSharp.Push.PushSubscriptionParameters.Alerts.init -> void
+Oire.MastoSharp.Push.PushSubscriptionParameters.Auth.get -> string!
+Oire.MastoSharp.Push.PushSubscriptionParameters.Auth.init -> void
+Oire.MastoSharp.Push.PushSubscriptionParameters.Endpoint.get -> System.Uri!
+Oire.MastoSharp.Push.PushSubscriptionParameters.Endpoint.init -> void
+Oire.MastoSharp.Push.PushSubscriptionParameters.Equals(Oire.MastoSharp.Push.PushSubscriptionParameters? other) -> bool
+Oire.MastoSharp.Push.PushSubscriptionParameters.P256dh.get -> string!
+Oire.MastoSharp.Push.PushSubscriptionParameters.P256dh.init -> void
+Oire.MastoSharp.Push.PushSubscriptionParameters.Policy.get -> Oire.MastoSharp.Push.PushPolicy?
+Oire.MastoSharp.Push.PushSubscriptionParameters.Policy.init -> void
+Oire.MastoSharp.Push.PushSubscriptionParameters.PushSubscriptionParameters() -> void
+Oire.MastoSharp.Push.PushSubscriptionParameters.Standard.get -> bool
+Oire.MastoSharp.Push.PushSubscriptionParameters.Standard.init -> void
+Oire.MastoSharp.Push.WebPushDecryptionException
+Oire.MastoSharp.Push.WebPushDecryptionException.WebPushDecryptionException(string! message, System.Exception? innerException = null) -> void
+Oire.MastoSharp.Push.WebPushDecryptor
+Oire.MastoSharp.Push.WebPushKeys
+Oire.MastoSharp.Push.WebPushKeys.AuthSecret.get -> string!
+Oire.MastoSharp.Push.WebPushKeys.Export() -> string!
+Oire.MastoSharp.Push.WebPushKeys.PublicKey.get -> string!
 Oire.MastoSharp.RateLimitStatus
 Oire.MastoSharp.RateLimitStatus.<Clone>$() -> Oire.MastoSharp.RateLimitStatus!
 Oire.MastoSharp.RateLimitStatus.Deconstruct(out int Limit, out int Remaining, out System.DateTimeOffset? ResetsAt) -> void
@@ -3003,6 +3104,7 @@ Oire.MastoSharp.Servers.ServerFeature.QuotesRead = 30 -> Oire.MastoSharp.Servers
 Oire.MastoSharp.Servers.ServerFeature.QuotesWrite = 36 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.RemoveFromFollowers = 16 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.ScheduledStatuses = 1 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.StandardWebPush = 71 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.StreamingMultiplex = 11 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.SuggestionsV2 = 13 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.Translation = 20 -> Oire.MastoSharp.Servers.ServerFeature
@@ -3765,12 +3867,27 @@ override Oire.MastoSharp.Models.TrendsLinkHistory.ToString() -> string!
 override Oire.MastoSharp.Models.UserPreferences.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.UserPreferences.GetHashCode() -> int
 override Oire.MastoSharp.Models.UserPreferences.ToString() -> string!
+override Oire.MastoSharp.Models.WebPushSubscription.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.WebPushSubscription.GetHashCode() -> int
+override Oire.MastoSharp.Models.WebPushSubscription.ToString() -> string!
 override Oire.MastoSharp.Page<T>.Equals(object? obj) -> bool
 override Oire.MastoSharp.Page<T>.GetHashCode() -> int
 override Oire.MastoSharp.Page<T>.ToString() -> string!
 override Oire.MastoSharp.Paging.Equals(object? obj) -> bool
 override Oire.MastoSharp.Paging.GetHashCode() -> int
 override Oire.MastoSharp.Paging.ToString() -> string!
+override Oire.MastoSharp.Push.PushAlerts.Equals(object? obj) -> bool
+override Oire.MastoSharp.Push.PushAlerts.GetHashCode() -> int
+override Oire.MastoSharp.Push.PushAlerts.ToString() -> string!
+override Oire.MastoSharp.Push.PushNotification.Equals(object? obj) -> bool
+override Oire.MastoSharp.Push.PushNotification.GetHashCode() -> int
+override Oire.MastoSharp.Push.PushNotification.ToString() -> string!
+override Oire.MastoSharp.Push.PushPolicy.GetHashCode() -> int
+override Oire.MastoSharp.Push.PushPolicy.ToString() -> string!
+override Oire.MastoSharp.Push.PushSubscriptionParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Push.PushSubscriptionParameters.GetHashCode() -> int
+override Oire.MastoSharp.Push.PushSubscriptionParameters.ToString() -> string!
+override Oire.MastoSharp.Push.WebPushKeys.ToString() -> string!
 override Oire.MastoSharp.RateLimitStatus.Equals(object? obj) -> bool
 override Oire.MastoSharp.RateLimitStatus.GetHashCode() -> int
 override Oire.MastoSharp.RateLimitStatus.ToString() -> string!
@@ -4365,6 +4482,8 @@ static Oire.MastoSharp.Models.TrendsLinkHistory.operator !=(Oire.MastoSharp.Mode
 static Oire.MastoSharp.Models.TrendsLinkHistory.operator ==(Oire.MastoSharp.Models.TrendsLinkHistory? left, Oire.MastoSharp.Models.TrendsLinkHistory? right) -> bool
 static Oire.MastoSharp.Models.UserPreferences.operator !=(Oire.MastoSharp.Models.UserPreferences? left, Oire.MastoSharp.Models.UserPreferences? right) -> bool
 static Oire.MastoSharp.Models.UserPreferences.operator ==(Oire.MastoSharp.Models.UserPreferences? left, Oire.MastoSharp.Models.UserPreferences? right) -> bool
+static Oire.MastoSharp.Models.WebPushSubscription.operator !=(Oire.MastoSharp.Models.WebPushSubscription? left, Oire.MastoSharp.Models.WebPushSubscription? right) -> bool
+static Oire.MastoSharp.Models.WebPushSubscription.operator ==(Oire.MastoSharp.Models.WebPushSubscription? left, Oire.MastoSharp.Models.WebPushSubscription? right) -> bool
 static Oire.MastoSharp.Page<T>.operator !=(Oire.MastoSharp.Page<T>? left, Oire.MastoSharp.Page<T>? right) -> bool
 static Oire.MastoSharp.Page<T>.operator ==(Oire.MastoSharp.Page<T>? left, Oire.MastoSharp.Page<T>? right) -> bool
 static Oire.MastoSharp.Pagination.EnumerateAsync<T>(System.Func<Oire.MastoSharp.Paging!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Oire.MastoSharp.Page<T>!>!>! fetch, Oire.MastoSharp.Paging? start = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<T>!
@@ -4374,6 +4493,21 @@ static Oire.MastoSharp.Paging.Newer(string! minId, int? limit = null) -> Oire.Ma
 static Oire.MastoSharp.Paging.Older(string! maxId, int? limit = null) -> Oire.MastoSharp.Paging!
 static Oire.MastoSharp.Paging.operator !=(Oire.MastoSharp.Paging? left, Oire.MastoSharp.Paging? right) -> bool
 static Oire.MastoSharp.Paging.operator ==(Oire.MastoSharp.Paging? left, Oire.MastoSharp.Paging? right) -> bool
+static Oire.MastoSharp.Push.PushAlerts.operator !=(Oire.MastoSharp.Push.PushAlerts? left, Oire.MastoSharp.Push.PushAlerts? right) -> bool
+static Oire.MastoSharp.Push.PushAlerts.operator ==(Oire.MastoSharp.Push.PushAlerts? left, Oire.MastoSharp.Push.PushAlerts? right) -> bool
+static Oire.MastoSharp.Push.PushNotification.operator !=(Oire.MastoSharp.Push.PushNotification? left, Oire.MastoSharp.Push.PushNotification? right) -> bool
+static Oire.MastoSharp.Push.PushNotification.operator ==(Oire.MastoSharp.Push.PushNotification? left, Oire.MastoSharp.Push.PushNotification? right) -> bool
+static Oire.MastoSharp.Push.PushPolicy.All.get -> Oire.MastoSharp.Push.PushPolicy
+static Oire.MastoSharp.Push.PushPolicy.Followed.get -> Oire.MastoSharp.Push.PushPolicy
+static Oire.MastoSharp.Push.PushPolicy.Follower.get -> Oire.MastoSharp.Push.PushPolicy
+static Oire.MastoSharp.Push.PushPolicy.None.get -> Oire.MastoSharp.Push.PushPolicy
+static Oire.MastoSharp.Push.PushPolicy.operator !=(Oire.MastoSharp.Push.PushPolicy left, Oire.MastoSharp.Push.PushPolicy right) -> bool
+static Oire.MastoSharp.Push.PushPolicy.operator ==(Oire.MastoSharp.Push.PushPolicy left, Oire.MastoSharp.Push.PushPolicy right) -> bool
+static Oire.MastoSharp.Push.PushSubscriptionParameters.operator !=(Oire.MastoSharp.Push.PushSubscriptionParameters? left, Oire.MastoSharp.Push.PushSubscriptionParameters? right) -> bool
+static Oire.MastoSharp.Push.PushSubscriptionParameters.operator ==(Oire.MastoSharp.Push.PushSubscriptionParameters? left, Oire.MastoSharp.Push.PushSubscriptionParameters? right) -> bool
+static Oire.MastoSharp.Push.WebPushDecryptor.Decrypt(Oire.MastoSharp.Push.WebPushKeys! keys, System.ReadOnlySpan<byte> body, string? contentEncoding, string? encryptionHeader, string? cryptoKeyHeader) -> Oire.MastoSharp.Push.PushNotification!
+static Oire.MastoSharp.Push.WebPushKeys.Create() -> Oire.MastoSharp.Push.WebPushKeys!
+static Oire.MastoSharp.Push.WebPushKeys.Import(string! exported) -> Oire.MastoSharp.Push.WebPushKeys!
 static Oire.MastoSharp.RateLimitStatus.operator !=(Oire.MastoSharp.RateLimitStatus? left, Oire.MastoSharp.RateLimitStatus? right) -> bool
 static Oire.MastoSharp.RateLimitStatus.operator ==(Oire.MastoSharp.RateLimitStatus? left, Oire.MastoSharp.RateLimitStatus? right) -> bool
 static Oire.MastoSharp.Servers.ServerFeatures.Get(Oire.MastoSharp.Servers.ServerInfo! server, Oire.MastoSharp.Servers.ServerFeature feature) -> Oire.MastoSharp.Servers.FeatureSupport
@@ -4648,6 +4782,9 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.PreviewCardType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.PreviewCardType>
 ~Oire.MastoSharp.Json.MastodonJsonContext.PrivacyPolicy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.PrivacyPolicy>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Profile.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Profile>
+~Oire.MastoSharp.Json.MastodonJsonContext.PushAlerts.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Push.PushAlerts>
+~Oire.MastoSharp.Json.MastodonJsonContext.PushNotification.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Push.PushNotification>
+~Oire.MastoSharp.Json.MastodonJsonContext.PushPolicy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Push.PushPolicy>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Quote.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Quote>
 ~Oire.MastoSharp.Json.MastodonJsonContext.QuoteApproval.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.QuoteApproval>
 ~Oire.MastoSharp.Json.MastodonJsonContext.QuoteApprovalPolicy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.QuoteApprovalPolicy>
@@ -4691,6 +4828,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.Uri.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Uri>
 ~Oire.MastoSharp.Json.MastodonJsonContext.UserPreferences.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.UserPreferences>
 ~Oire.MastoSharp.Json.MastodonJsonContext.ValidationErrorDetail.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.ValidationErrorDetail>
+~Oire.MastoSharp.Json.MastodonJsonContext.WebPushSubscription.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.WebPushSubscription>
 ~override Oire.MastoSharp.Auth.OAuthPrompt.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.AccountStateErrorCode.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.AccountSuggestionSource.Equals(object obj) -> bool
@@ -4717,4 +4855,5 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~override Oire.MastoSharp.Models.ReportCategory.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.StatusContentType.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.StatusVisibility.Equals(object obj) -> bool
+~override Oire.MastoSharp.Push.PushPolicy.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Servers.ServerSoftware.Equals(object obj) -> bool

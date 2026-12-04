@@ -217,5 +217,11 @@ in a major one.
 - `MastodonClient.AnnualReports` (Mastodon 4.3): the user's annual reports (Wrapstodon) as
   `AnnualReportsResults`, one year's report, its `AnnualReportState` (4.6), generating it (4.6)
   and marking it read. `AnnualReport.Data` is passed on as a `JsonElement`.
+- `MastodonClient.Push`: the token's Web Push subscription (`WebPushSubscription`), subscribing
+  (`PushSubscriptionParameters`, with RFC 8291 encryption on Mastodon 4.4), reading, changing its
+  `PushAlerts` and `PushPolicy`, and unsubscribing. In `Oire.MastoSharp.Push`, `WebPushKeys`
+  makes, exports and imports the receiver's keys, and `WebPushDecryptor` decrypts a push in
+  either encoding (`aes128gcm` and the older `aesgcm`) into a `PushNotification`, failing with
+  `WebPushDecryptionException`. `ServerFeature.StandardWebPush` answers for the RFC 8291 encoding.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master
