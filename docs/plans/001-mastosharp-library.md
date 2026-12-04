@@ -28,7 +28,7 @@ After this plan:
 - [x] `MastodonClient` sends the token only in the `Authorization` header of each request, never logs it, never changes a shared `HttpClient`, and is safe to call from several threads at once (tests)
 - [x] every non-success response maps to its typed exception (400 included) with the server's `error`, `error_description` and, for 422, its field details; 429 carries the delay from `Retry-After` or `X-RateLimit-Reset`; a connection failure, the request timeout, and a caller `HttpClient`'s own timeout are a `MastodonConnectionException`, and only the caller's own cancellation stays an `OperationCanceledException` (tests)
 - [ ] `Link` headers become `Page<T>.Next` and `Page<T>.Previous`, including the opaque IDs of favorites, bookmarks, blocks, mutes and follow requests; `Pagination.FetchNewerAsync` returns everything newer than a known ID, oldest first, and says when it stopped early (tests)
-- [ ] app registration, the authorization URL (with PKCE where the server allows it, and with Mastodon 5.0's `prompt` and `invite_code` for signing up), the code exchange, the out-of-band code (a bare code or a pasted URL), the loopback listener (a real request over `127.0.0.1`, an idle browser connection before it, the state checked), the app token and token revocation work; Unix-second times read correctly, with 0 meaning "never" for a client secret (tests; manual sign-in at the checkpoints)
+- [x] app registration, the authorization URL (with PKCE where the server allows it, and with Mastodon 5.0's `prompt` and `invite_code` for signing up), the code exchange, the out-of-band code (a bare code or a pasted URL), the loopback listener (a real request over `127.0.0.1`, an idle browser connection before it, the state checked), the app token and token revocation work; Unix-second times read correctly, with 0 meaning "never" for a client secret (tests; manual sign-in at the checkpoints)
 - [x] server detection names Mastodon (glitch-soc, Hometown and Fedibird included), GoToSocial, Akkoma, Pleroma, Friendica, Mitra, Iceshrimp.NET, Sharkey, Firefish, Pixelfed and the other names in *Technical details* (*Server detection*) from nodeinfo 2.0 and 2.1, and from the instance document when nodeinfo is missing (GoToSocial without nodeinfo included); a name it does not know is kept as reported; a server with nodeinfo but no Mastodon API (Misskey) is a `MastodonApiNotSupportedException` naming the software; it finds the API host of a split-domain server from the domain or handle the user typed; and it parses each server's version format, git-describe builds and prereleases included (tests over fixtures)
 - [ ] `ServerFeatures` gives Supported, Unsupported or Unknown for every `ServerFeature`, comparing only the major, minor and patch numbers: for Mastodon by version and API version, for the other servers in the feature table from their documentation, and for post formats from the instance document (tests)
 - [ ] every method has a request test (method, path, query or body), and every method that returns an entity has a parsing test over a fixture (tests)
@@ -38,8 +38,8 @@ After this plan:
 - [x] media upload v2 polls an upload the server is still processing until it is ready, with a timeout and cancellation, and reports bytes sent; with `RequireMediaDescriptions` on, an upload without a description is refused before anything is sent (tests)
 - [ ] every endpoint and entity on docs.joinmastodon.org's *Methods* and *Entities* pages as of Mastodon 5.0 has its method and model, the deprecated registration included, each checked off in `docs/coverage.md` with the task that added it (review at Task 33)
 - [ ] the extensions of the other servers (emoji reactions on posts, Pleroma's chats, Akkoma's bubble timeline, local-only posts, post formats, GoToSocial's interaction policies) have their methods and fields, gated by `ServerFeatures` (tests)
-- [ ] the console sample detects a server, signs in, reads the home timeline and streams it, and publishes and runs under NativeAOT with no trimming warning (CI and manual)
-- [ ] **checkpoint:** the maintainer has signed in through the sample against a real server, with the loopback redirect and with an out-of-band code (manual, Task 13)
+- [x] the console sample detects a server, signs in, reads the home timeline and streams it, and publishes and runs under NativeAOT with no trimming warning (CI and manual)
+- [x] **checkpoint:** the maintainer has signed in through the sample against a real server, with the loopback redirect and with an out-of-band code (manual, Task 13)
 - [ ] the live suite passes in CI against GoToSocial and Mastodon in Docker on Ubuntu, and locally through Docker Desktop; it skips where `MASTOSHARP_LIVE_SERVER` is not set (CI run; Task 32)
 - [ ] `README.md`, `CHANGELOG.md`, `CLAUDE.md` and `TESTING.md` describe the library as built
 - [ ] all validation commands pass
@@ -376,15 +376,16 @@ The live suite is not a validation command: it runs only with `MASTOSHARP_LIVE_S
 Nothing is published here: the checkpoint tries the core against a real server early, while a problem in sign-in, detection or streaming is still cheap to fix.
 
 #### Steps
-- [ ] plan-exec stops here. The maintainer, against a real server (a personal or test account), in order:
+- [x] plan-exec stops here. The maintainer, against a real server (a personal or test account), in order:
   1. detects it: `dotnet run --project samples/MastoSharp.Samples.Cli -- detect <address>`
   2. signs in through the loopback redirect: `dotnet run --project samples/MastoSharp.Samples.Cli -- signin <address>`
   3. signs in again with an out-of-band code: `dotnet run --project samples/MastoSharp.Samples.Cli -- signin <address> --oob`
   4. reads the home timeline: `dotnet run --project samples/MastoSharp.Samples.Cli -- home <address> <token>`
   5. streams it, posting from another client meanwhile: `dotnet run --project samples/MastoSharp.Samples.Cli -- stream <address> <token>`
   6. reports anything that did not work.
-- [ ] Each command goes on the clipboard and is shown on one line in inline backticks, one at a time, with the maintainer's address and token filled in where they are known.
-- [ ] Anything the checks found becomes a "➕" task before Task 14.
+- [x] Each command goes on the clipboard and is shown on one line in inline backticks, one at a time, with the maintainer's address and token filled in where they are known.
+- [x] Anything the checks found becomes a "➕" task before Task 14.
+- As built: all five steps passed against a real Mastodon 5.0.0 server (API version 12): detection, the loopback sign-in, the out-of-band sign-in, the home timeline and streaming. Nothing was found, so no "➕" task follows.
 
 ### Task 14: Conversations and markers
 
