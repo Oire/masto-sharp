@@ -40,6 +40,9 @@ public class OpenEnumTests {
         QuoteApprovalPolicy.Public.Value.Should().Be("public");
         QuoteApprovalPolicy.Followers.Value.Should().Be("followers");
         QuoteApprovalPolicy.Nobody.Value.Should().Be("nobody");
+        ListRepliesPolicy.Followed.Value.Should().Be("followed");
+        ListRepliesPolicy.List.Value.Should().Be("list");
+        ListRepliesPolicy.None.Value.Should().Be("none");
         FilterContext.Home.Value.Should().Be("home");
         FilterContext.Notifications.Value.Should().Be("notifications");
         FilterContext.Public.Value.Should().Be("public");

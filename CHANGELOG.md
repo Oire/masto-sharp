@@ -137,5 +137,20 @@ in a major one.
 - `MastodonClient.Polls`: a poll and voting in it (Mastodon 2.8).
 - `MastodonClient.ScheduledStatuses`: the user's scheduled statuses a page at a time, one by
   its ID, moving one to another time, and canceling one (Mastodon 2.7).
+- `MastodonClient.Accounts`, further: an account by its ID, several at once (Mastodon 4.3), by
+  its handle (`LookupAsync`) and by search (`SearchAsync` with `AccountSearchParameters`); its
+  followers and the accounts it follows, a page at a time; the user's relationships with
+  accounts (the new `Relationship` model, with who blocks whom, follow requests both ways and a
+  mute's end) and their familiar followers (`FamiliarFollowers`); following (with
+  `FollowParameters`: reblogs, notifications and languages), unfollowing, removing a follower,
+  blocking, muting (with or without notifications, for a duration) and their undoing, and a
+  private note on an account; featuring an account on the profile (`EndorseAsync` and
+  `UnendorseAsync`, which choose Mastodon 4.4's endpoints or the older ones from the server),
+  an account's featured accounts and the user's own; an account's featured hashtags
+  (`FeaturedTag`) and the user's lists that hold it (`MastodonList`, with the
+  `ListRepliesPolicy` open enum); registering an account with an app token (`RegisterAsync` with
+  `RegistrationParameters`, whose `ToString` leaves the password out; deprecated by Mastodon 5.0
+  in favor of the OAuth sign-up, still the way on other servers), and sending the confirmation
+  e-mail again (`ResendConfirmationEmailAsync`).
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "109302436954721990",
+    "following": true,
+    "showing_reblogs": false,
+    "notifying": true,
+    "languages": ["en", "fr"],
+    "followed_by": false,
+    "blocking": false,
+    "blocked_by": true,
+    "muting": true,
+    "muting_notifications": false,
+    "muting_expires_at": "2026-12-11T09:30:00.000Z",
+    "requested": false,
+    "requested_by": false,
+    "domain_blocking": false,
+    "endorsed": true,
+    "note": "Met at the tea festival."
+  },
+  {
+    "id": "109302436954721995",
+    "following": false,
+    "showing_reblogs": false,
+    "notifying": false,
+    "languages": null,
+    "followed_by": true,
+    "blocking": false,
+    "blocked_by": false,
+    "muting": false,
+    "muting_notifications": false,
+    "muting_expires_at": null,
+    "requested": true,
+    "requested_by": true,
+    "domain_blocking": false,
+    "endorsed": false,
+    "note": ""
+  }
+]

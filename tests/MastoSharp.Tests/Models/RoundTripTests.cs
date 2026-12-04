@@ -117,6 +117,14 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void TheAccountsMethodsModels_RoundTrip() {
+        AssertRoundTrips("mastodon/relationships.json", MastodonJsonContext.Default.IReadOnlyListRelationship);
+        AssertRoundTrips("mastodon/familiar-followers.json", MastodonJsonContext.Default.IReadOnlyListFamiliarFollowers);
+        AssertRoundTrips("mastodon/featured-tags.json", MastodonJsonContext.Default.IReadOnlyListFeaturedTag);
+        AssertRoundTrips("mastodon/lists.json", MastodonJsonContext.Default.IReadOnlyListMastodonList);
+    }
+
+    [Fact]
     public void AContextWithItsRefresh_RoundTrips() {
         var read = JsonSerializer.Deserialize(
             Fixture.Read("mastodon/context.json"), MastodonJsonContext.Default.StatusContext)!;
