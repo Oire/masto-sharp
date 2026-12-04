@@ -21,6 +21,9 @@ namespace Oire.MastoSharp.Json;
     NumberHandling = JsonNumberHandling.AllowReadingFromString,
     UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip,
     Converters = [typeof(FlexibleDateConverter)])]
+[JsonSerializable(typeof(ChatMessageBody))]
+[JsonSerializable(typeof(ChatReadBody))]
+[JsonSerializable(typeof(DefaultInteractionPoliciesBody))]
 [JsonSerializable(typeof(Dictionary<string, string[]>))]
 [JsonSerializable(typeof(AccountNoteBody))]
 [JsonSerializable(typeof(AdminAccountActionBody))]
@@ -54,6 +57,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(NotificationPolicyBody))]
 [JsonSerializable(typeof(NotificationRequestIdsBody))]
 [JsonSerializable(typeof(NotificationRequestsMerged))]
+[JsonSerializable(typeof(PleromaAccountExtensions))]
 [JsonSerializable(typeof(PleromaStatusExtensions))]
 [JsonSerializable(typeof(PostStatusBody))]
 [JsonSerializable(typeof(PushSubscriptionBody))]

@@ -1,3 +1,6 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 namespace Oire.MastoSharp.Models;
 
 /// <summary>
@@ -20,4 +23,27 @@ public sealed record Marker {
 
     /// <summary>Gets when the marker was last saved.</summary>
     public DateTimeOffset UpdatedAt { get; init; }
+
+    /// <summary>
+    /// Gets how many items after the marker are unread, or <see langword="null"/> when the server
+    /// did not say (Akkoma's and Pleroma's <c>pleroma.unread_count</c>, on the notifications'
+    /// marker; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public int? UnreadCount =>
+        PleromaObject is { ValueKind: JsonValueKind.Object } element
+        && element.TryGetProperty("unread_count", out var count)
+        && count.ValueKind == JsonValueKind.Number && count.TryGetInt32(out var value)
+            ? value
+            : null;
+
+    /// <summary>
+    /// Gets the <c>pleroma</c> object (Akkoma, Pleroma) as the wire has it, so a marker is written
+    /// back with all of it, for <see cref="UnreadCount"/>; <see langword="null"/> when the server
+    /// sent none.
+    /// </summary>
+    [JsonInclude]
+    [JsonPropertyName("pleroma")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    internal JsonElement? PleromaObject { get; init; }
 }

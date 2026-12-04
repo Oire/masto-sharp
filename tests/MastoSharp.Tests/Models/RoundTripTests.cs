@@ -31,6 +31,10 @@ public class RoundTripTests {
         "iceshrimp/status-reactions.json",
         "sharkey/status-reactions.json",
         "mitra/status-reactions.json",
+        "pleroma/status-extensions.json",
+        "akkoma/status-quote.json",
+        "mastodon/status-local-only-glitch.json",
+        "gotosocial/status-interaction-policy.json",
     ];
 
     public static TheoryData<string> AccountFixtures => ["mastodon/account.json"];
@@ -112,6 +116,20 @@ public class RoundTripTests {
     [InlineData("mastodon/notifications-grouped-partial.json")]
     public void GroupedNotifications_RoundTrip(string fixture) =>
         AssertRoundTrips(fixture, MastodonJsonContext.Default.GroupedNotificationsResults);
+
+    [Fact]
+    public void TheOtherServersExtensions_RoundTrip() {
+        AssertRoundTrips("pleroma/chats.json", MastodonJsonContext.Default.IReadOnlyListChat);
+        AssertRoundTrips("pleroma/chat.json", MastodonJsonContext.Default.Chat);
+        AssertRoundTrips("pleroma/chat-messages.json", MastodonJsonContext.Default.IReadOnlyListChatMessage);
+        AssertRoundTrips("pleroma/chat-message.json", MastodonJsonContext.Default.ChatMessage);
+        AssertRoundTrips("pleroma/notification-chat-mention.json", MastodonJsonContext.Default.Notification);
+        AssertRoundTrips("pleroma/markers.json", MastodonJsonContext.Default.TimelineMarkers);
+        AssertRoundTrips(
+            "gotosocial/interaction-policies-defaults.json", MastodonJsonContext.Default.DefaultInteractionPolicies);
+        AssertRoundTrips(
+            "gotosocial/interaction-requests.json", MastodonJsonContext.Default.IReadOnlyListInteractionRequest);
+    }
 
     [Fact]
     public void TheStatusesMethodsModels_RoundTrip() {

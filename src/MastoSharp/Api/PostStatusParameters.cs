@@ -1,3 +1,4 @@
+using Oire.MastoSharp.Extensions;
 using Oire.MastoSharp.Models;
 
 namespace Oire.MastoSharp.Api;
@@ -62,7 +63,10 @@ public sealed record PostStatusParameters {
     /// <summary>
     /// Gets the ID of the status to quote (<c>quoted_status_id</c>), or <see langword="null"/>
     /// (the default) for none. The server refuses a quote that the quoted status's policy does not
-    /// allow. Mastodon 4.5 (<see cref="Servers.ServerFeature.QuotesWrite"/>).
+    /// allow. Mastodon 4.5 (<see cref="Servers.ServerFeature.QuotesWrite"/>). On Akkoma and
+    /// Pleroma, which take <c>quote_id</c> instead, the client sends that, from the server it talks
+    /// to (<see cref="MastodonClient.GetServerAsync"/>, which detects it on the first quote when
+    /// <see cref="MastodonClientOptions.Server"/> was not given).
     /// </summary>
     public string? QuotedStatusId { get; init; }
 
@@ -83,6 +87,30 @@ public sealed record PostStatusParameters {
     public StatusContentType? ContentType { get; init; }
 
     /// <summary>
+    /// Gets whether the status stays on the user's server, never sent to other servers
+    /// (<c>local_only</c>), or <see langword="null"/> (the default) for the server's default.
+    /// glitch-soc's, Hometown's and GoToSocial's, not Mastodon's
+    /// (<see cref="Servers.ServerFeature.LocalOnlyPosts"/>); on Akkoma and Pleroma, set
+    /// <see cref="Visibility"/> to <see cref="StatusVisibility.Local"/> instead.
+    /// </summary>
+    public bool? LocalOnly { get; init; }
+
+    /// <summary>
+    /// Gets how long after posting the status deletes itself (<c>expires_in</c>, sent in whole
+    /// seconds), or <see langword="null"/> (the default) for a status that stays. Akkoma's and
+    /// Pleroma's, not Mastodon's (<see cref="Servers.ServerFeature.ExpiringPosts"/>); both refuse
+    /// an hour or less.
+    /// </summary>
+    public TimeSpan? ExpiresIn { get; init; }
+
+    /// <summary>
+    /// Gets who may favorite, reply to and reblog the status (<c>interaction_policy</c>), or
+    /// <see langword="null"/> (the default) for the user's default for its visibility.
+    /// GoToSocial's, not Mastodon's (<see cref="Servers.ServerFeature.InteractionPolicies"/>).
+    /// </summary>
+    public InteractionPolicy? InteractionPolicy { get; init; }
+
+    /// <summary>
     /// Gets the key that makes posting idempotent (the <c>Idempotency-Key</c> header), or
     /// <see langword="null"/> (the default) for a new one on each call. A caller that retries a post
     /// after a connection failure, not knowing whether the server received it, passes the same key
@@ -90,7 +118,14 @@ public sealed record PostStatusParameters {
     /// </summary>
     public string? IdempotencyKey { get; init; }
 
-    internal void Validate(string parameterName) => ValidateContent(Text, MediaIds, Poll, parameterName);
+    internal void Validate(string parameterName) {
+        ValidateContent(Text, MediaIds, Poll, parameterName);
+
+        if (ExpiresIn is { } expiresIn && expiresIn < TimeSpan.FromSeconds(1)) {
+            throw new ArgumentOutOfRangeException(
+                parameterName, expiresIn, "A status cannot expire in less than a second.");
+        }
+    }
 
     // Shared with EditStatusParameters: a status needs text, media or a poll, and not both of the last two.
     internal static void ValidateContent(
@@ -108,7 +143,8 @@ public sealed record PostStatusParameters {
         }
     }
 
-    internal PostStatusBody ToBody(DateTimeOffset? scheduledAt) => new() {
+    // Akkoma and Pleroma take the quoted status as quote_id, every other server as quoted_status_id.
+    internal PostStatusBody ToBody(DateTimeOffset? scheduledAt, bool quoteAsQuoteId = false) => new() {
         Status = Text,
         MediaIds = MediaIds.Count > 0 ? MediaIds : null,
         Poll = Poll?.ToBody(),
@@ -118,8 +154,12 @@ public sealed record PostStatusParameters {
         Visibility = Visibility,
         Language = Language,
         ScheduledAt = scheduledAt,
-        QuotedStatusId = QuotedStatusId,
+        QuotedStatusId = quoteAsQuoteId ? null : QuotedStatusId,
+        QuoteId = quoteAsQuoteId ? QuotedStatusId : null,
         QuoteApprovalPolicy = QuoteApprovalPolicy,
         ContentType = ContentType is { Value: not null } ? ContentType : null,
+        LocalOnly = LocalOnly,
+        ExpiresIn = ExpiresIn is { } expiresIn ? (long)expiresIn.TotalSeconds : null,
+        InteractionPolicy = InteractionPolicy?.ToBody(),
     };
 }

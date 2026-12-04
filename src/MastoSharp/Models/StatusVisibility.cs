@@ -4,9 +4,8 @@ using Oire.MastoSharp.Json;
 namespace Oire.MastoSharp.Models;
 
 /// <summary>
-/// Who can see a status. An open set: a value the library does not know, such as Akkoma's and
-/// Pleroma's <c>local</c> (visible only on the author's server) or Pleroma's <c>list</c>, is kept
-/// as the server sent it, and round-trips.
+/// Who can see a status. An open set: a value the library does not know, such as Pleroma's
+/// <c>list</c>, is kept as the server sent it, and round-trips.
 /// </summary>
 /// <param name="Value">
 /// The wire value, such as <c>public</c>, or <see langword="null"/> when the server sent none.
@@ -27,6 +26,15 @@ public readonly record struct StatusVisibility(string? Value): IOpenEnum<StatusV
 
     /// <summary>Visible only to the accounts it mentions.</summary>
     public static StatusVisibility Direct { get; } = new("direct");
+
+    /// <summary>
+    /// Visible to everyone, but only on the author's server, and never sent to other servers
+    /// (<c>local</c>): Akkoma's and Pleroma's local-only posts, not Mastodon's
+    /// (<see cref="Servers.ServerFeature.LocalOnlyPosts"/>). glitch-soc, Hometown and GoToSocial
+    /// keep a post on its server with <see cref="Api.PostStatusParameters.LocalOnly"/> instead;
+    /// <see cref="Status.LocalOnly"/> reads both.
+    /// </summary>
+    public static StatusVisibility Local { get; } = new("local");
 
     /// <summary>Returns the wire value, or an empty string when there is none.</summary>
     /// <returns>The wire value.</returns>

@@ -49,6 +49,13 @@ public sealed record StreamName {
     public static StreamName Direct { get; } = new("direct");
 
     /// <summary>
+    /// Gets the user's chat messages in Pleroma's chats (<c>user:pleroma_chat</c>), each a
+    /// <see cref="Extensions.ChatUpdateEvent"/>. Pleroma's, not Mastodon's
+    /// (<see cref="Servers.ServerFeature.Chats"/>).
+    /// </summary>
+    public static StreamName UserPleromaChat { get; } = new("user:pleroma_chat");
+
+    /// <summary>
     /// Gets the stream's name on the wire, such as <c>user</c>, <c>public:local</c> or
     /// <c>hashtag</c>.
     /// </summary>

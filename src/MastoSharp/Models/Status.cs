@@ -18,6 +18,7 @@ namespace Oire.MastoSharp.Models;
 /// </remarks>
 public record Status {
     private readonly PleromaStatusExtensions? pleroma;
+    private readonly Quote? pleromaQuote;
 
     /// <summary>
     /// Gets the status's ID on this server: a string, not always a number. Order IDs with
@@ -127,7 +128,16 @@ public record Status {
     /// Gets the status this one quotes, or <see langword="null"/> when it quotes none. Mastodon 4.4
     /// (<see cref="Servers.ServerFeature.QuotesRead"/>).
     /// </summary>
-    public Quote? Quote { get; init; }
+    /// <remarks>
+    /// Read the same way on every server: Mastodon's <c>quote</c>; the quoted status itself that
+    /// Akkoma and Fedibird send as <c>quote</c>, read as an <see cref="QuoteState.Accepted"/> quote;
+    /// Akkoma's and Fedibird's <c>quote_id</c> without a status (one the user may not see), read as
+    /// <see cref="QuoteState.Unauthorized"/>; and, when there is no <c>quote</c>, Pleroma's
+    /// <c>pleroma.quote</c>, <c>pleroma.quote_id</c> and <c>pleroma.quote_visible</c>. A status
+    /// read from those servers is written back with Mastodon's <c>quote</c>, which reads back the
+    /// same.
+    /// </remarks>
+    public Quote? Quote { get => field ?? pleromaQuote ?? QuoteFromId(QuoteId); init; }
 
     /// <summary>
     /// Gets who may quote the status, and whether the user may, or <see langword="null"/> when the
@@ -207,6 +217,104 @@ public record Status {
         ReactionEmoji.Normalize(FirstNonEmpty(WireEmojiReactions, Reactions, Pleroma?.EmojiReactions));
 
     /// <summary>
+    /// Gets whether the status stays on its server, not federated to others, or
+    /// <see langword="null"/> when the server did not say. Read from glitch-soc's, Hometown's and
+    /// GoToSocial's <c>local_only</c>, and true for Akkoma's and Pleroma's
+    /// <see cref="StatusVisibility.Local"/> (<see cref="Servers.ServerFeature.LocalOnlyPosts"/>).
+    /// Not Mastodon's.
+    /// </summary>
+    [JsonIgnore]
+    public bool? LocalOnly => WireLocalOnly ?? (Visibility == StatusVisibility.Local ? true : null);
+
+    /// <summary>
+    /// Gets who may favorite, reply to and reblog the status, or <see langword="null"/> when the
+    /// server did not say. GoToSocial's, not Mastodon's
+    /// (<see cref="Servers.ServerFeature.InteractionPolicies"/>).
+    /// </summary>
+    public InteractionPolicy? InteractionPolicy { get; init; }
+
+    /// <summary>
+    /// Gets when the status deletes itself, or <see langword="null"/> when it does not or the server
+    /// did not say. Akkoma and Pleroma tell only the author (<c>pleroma.expires_at</c>,
+    /// <see cref="Servers.ServerFeature.ExpiringPosts"/>); not Mastodon's.
+    /// </summary>
+    [JsonIgnore]
+    public DateTimeOffset? ExpiresAt => PleromaStatusExtensions.ParseTime(Pleroma?.ExpiresAt);
+
+    /// <summary>
+    /// Gets the status's text as plain text, without HTML, or <see langword="null"/> when the
+    /// server did not send it (Akkoma's and Pleroma's <c>pleroma.content</c>; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public string? PlainTextContent => Pleroma?.PlainTextContent;
+
+    /// <summary>
+    /// Gets the content warning as plain text, or <see langword="null"/> when the server did not
+    /// send it (Akkoma's and Pleroma's <c>pleroma.spoiler_text</c>; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public string? PlainTextSpoilerText => Pleroma?.PlainTextSpoilerText;
+
+    /// <summary>
+    /// Gets the ID of the thread the status is in, the same for every status of the thread, or
+    /// <see langword="null"/> when the server did not send it (Akkoma's and Pleroma's
+    /// <c>pleroma.conversation_id</c>; not Mastodon's). Not a <see cref="Conversation"/>'s ID:
+    /// that is <see cref="DirectConversationId"/>.
+    /// </summary>
+    [JsonIgnore]
+    public string? ConversationId => Pleroma?.ConversationId;
+
+    /// <summary>
+    /// Gets the ID of the user's private conversation (<see cref="Conversation.Id"/>) the status
+    /// is in, or <see langword="null"/> when it is in none or the server did not say (Akkoma's and
+    /// Pleroma's <c>pleroma.direct_conversation_id</c>; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public string? DirectConversationId => Pleroma?.DirectConversationId;
+
+    /// <summary>
+    /// Gets the handle of the account the status replies to (<see cref="Account.Acct"/>), or
+    /// <see langword="null"/> when it is not a reply or the server did not say (Akkoma's and
+    /// Pleroma's <c>pleroma.in_reply_to_account_acct</c>; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public string? InReplyToAccountAcct => Pleroma?.InReplyToAccountAcct;
+
+    /// <summary>
+    /// Gets whether the user may see the status this one replies to, or <see langword="null"/>
+    /// when the server did not say (Akkoma's and Pleroma's <c>pleroma.parent_visible</c>; not
+    /// Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public bool? ParentVisible => Pleroma?.ParentVisible;
+
+    /// <summary>
+    /// Gets when the author pinned the status to their profile, or <see langword="null"/> when it
+    /// is not pinned or the server did not say (Akkoma's and Pleroma's <c>pleroma.pinned_at</c>;
+    /// not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public DateTimeOffset? PinnedAt => PleromaStatusExtensions.ParseTime(Pleroma?.PinnedAt);
+
+    /// <summary>
+    /// Gets the top-level <c>local_only</c> (glitch-soc, Hometown, GoToSocial), as the wire has it,
+    /// for <see cref="LocalOnly"/>; <see langword="null"/> when the server sent none.
+    /// </summary>
+    [JsonInclude]
+    [JsonPropertyName("local_only")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    internal bool? WireLocalOnly { get; init; }
+
+    /// <summary>
+    /// Gets the top-level <c>quote_id</c> (Akkoma, Fedibird), as the wire has it, for
+    /// <see cref="Quote"/>; <see langword="null"/> when the server sent none.
+    /// </summary>
+    [JsonInclude]
+    [JsonConverter(typeof(StringOrNumberConverter))]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    internal string? QuoteId { get; init; }
+
+    /// <summary>
     /// Gets the top-level <c>emoji_reactions</c> (Fedibird, Akkoma 3.2 and later), as the wire has
     /// it, for <see cref="EmojiReactions"/>; <see langword="null"/> when the server sent none.
     /// </summary>
@@ -240,6 +348,7 @@ public record Status {
             pleroma = value is { ValueKind: JsonValueKind.Object } element
                 ? element.Deserialize(InternalJsonContext.Default.PleromaStatusExtensions)
                 : null;
+            pleromaQuote = ReadPleromaQuote(pleroma);
         }
     }
 
@@ -248,6 +357,38 @@ public record Status {
     /// when the server sent none.
     /// </summary>
     internal PleromaStatusExtensions? Pleroma => pleroma;
+
+    // Pleroma's own quote: the quoted status, or its ID alone when the user may not see it or it
+    // is gone.
+    private static Quote? ReadPleromaQuote(PleromaStatusExtensions? extensions) {
+        if (extensions is null) {
+            return null;
+        }
+
+        if (extensions.Quote is { ValueKind: JsonValueKind.Object } element
+            && element.Deserialize(MastodonJsonContext.Default.Status) is { } quoted) {
+            return new Quote {
+                State = QuoteState.Accepted,
+                QuotedStatus = quoted,
+                QuotedStatusId = string.IsNullOrEmpty(extensions.QuoteId) ? quoted.Id : extensions.QuoteId,
+            };
+        }
+
+        if (string.IsNullOrEmpty(extensions.QuoteId)) {
+            return null;
+        }
+
+        return new Quote {
+            State = extensions.QuoteVisible == false ? QuoteState.Unauthorized : QuoteState.Deleted,
+            QuotedStatusId = extensions.QuoteId,
+        };
+    }
+
+    // Akkoma's and Fedibird's quote_id with no quote beside it: a quote the user may not see.
+    private static Quote? QuoteFromId(string? quoteId) =>
+        string.IsNullOrEmpty(quoteId)
+            ? null
+            : new Quote { State = QuoteState.Unauthorized, QuotedStatusId = quoteId };
 
     private static IReadOnlyList<EmojiReaction>? FirstNonEmpty(params ReadOnlySpan<IReadOnlyList<EmojiReaction>?> lists) {
         foreach (var list in lists) {

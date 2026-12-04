@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Microsoft.Extensions.Logging;
+using Oire.MastoSharp.Extensions;
 using Oire.MastoSharp.Json;
 
 namespace Oire.MastoSharp.Streaming;
@@ -69,6 +70,8 @@ internal sealed partial class StreamMessageParser {
                     reaction => CreateReactionEvent(eventName, payload, reaction, streams)),
                 "announcement.delete" => ParseId(eventName, payload, streams,
                     id => new AnnouncementDeleteEvent(id, streams)),
+                "pleroma:chat_update" => ParseEntity(eventName, payload, streams, MastodonJsonContext.Default.Chat,
+                    chat => new ChatUpdateEvent(chat, streams)),
                 _ => new UnknownStreamEvent(eventName, payload, streams),
             };
         }

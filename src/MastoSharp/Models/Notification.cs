@@ -1,3 +1,5 @@
+using Oire.MastoSharp.Extensions;
+
 namespace Oire.MastoSharp.Models;
 
 /// <summary>
@@ -95,4 +97,11 @@ public sealed record Notification {
     /// (<see cref="Servers.ServerFeature.EmojiReactions"/>).
     /// </summary>
     public NotificationEmojiReaction? EmojiReaction { get; init; }
+
+    /// <summary>
+    /// Gets the chat message of a <see cref="NotificationType.PleromaChatMention"/> notification,
+    /// otherwise <see langword="null"/>. Pleroma's chats, not Mastodon's
+    /// (<see cref="Servers.ServerFeature.Chats"/>).
+    /// </summary>
+    public ChatMessage? ChatMessage { get; init; }
 }

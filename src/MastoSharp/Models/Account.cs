@@ -1,3 +1,7 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Oire.MastoSharp.Json;
+
 namespace Oire.MastoSharp.Models;
 
 /// <summary>
@@ -9,6 +13,8 @@ namespace Oire.MastoSharp.Models;
 /// untrusted, for the caller to sanitize.
 /// </remarks>
 public record Account {
+    private readonly PleromaAccountExtensions? pleroma;
+
     /// <summary>
     /// Gets the account's ID on this server: a string, not always a number. Order IDs with
     /// <see cref="MastodonId.Compare"/>.
@@ -180,4 +186,79 @@ public record Account {
     /// resolve elsewhere. Mastodon 5.0.
     /// </summary>
     public bool InvalidHandle { get; init; }
+
+    /// <summary>
+    /// Gets whether the account is one of its server's administrators, or <see langword="null"/>
+    /// when the server did not say (Akkoma's and Pleroma's <c>pleroma.is_admin</c>, which they may
+    /// hide; Mastodon shows <see cref="Roles"/> instead).
+    /// </summary>
+    [JsonIgnore]
+    public bool? IsAdmin => pleroma?.IsAdmin;
+
+    /// <summary>
+    /// Gets whether the account is one of its server's moderators, or <see langword="null"/> when
+    /// the server did not say (Akkoma's and Pleroma's <c>pleroma.is_moderator</c>, which they may
+    /// hide; Mastodon shows <see cref="Roles"/> instead).
+    /// </summary>
+    [JsonIgnore]
+    public bool? IsModerator => pleroma?.IsModerator;
+
+    /// <summary>
+    /// Gets the address of the profile's background image, or <see langword="null"/> when it has
+    /// none or the server did not say (Akkoma's and Pleroma's <c>pleroma.background_image</c>; not
+    /// Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public string? BackgroundImage => pleroma?.BackgroundImage;
+
+    /// <summary>
+    /// Gets whether the account accepts chat messages, or <see langword="null"/> when the server
+    /// did not say (Pleroma's <c>pleroma.accepts_chat_messages</c>,
+    /// <see cref="Servers.ServerFeature.Chats"/>; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public bool? AcceptsChatMessages => pleroma?.AcceptsChatMessages;
+
+    /// <summary>
+    /// Gets the address of the favicon of the account's server, or <see langword="null"/> when the
+    /// server did not send it (Akkoma's and Pleroma's <c>pleroma.favicon</c>; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public string? Favicon => pleroma?.Favicon;
+
+    /// <summary>
+    /// Gets how many of the user's private conversations are unread, on the user's own account, or
+    /// <see langword="null"/> when the server did not say (Akkoma's and Pleroma's
+    /// <c>pleroma.unread_conversation_count</c>; not Mastodon's).
+    /// </summary>
+    [JsonIgnore]
+    public int? UnreadConversationCount => pleroma?.UnreadConversationCount;
+
+    /// <summary>
+    /// Gets how many of the user's notifications are unread, on the user's own account, or
+    /// <see langword="null"/> when the server did not say (Akkoma's and Pleroma's
+    /// <c>pleroma.unread_notifications_count</c>; not Mastodon's, whose count is
+    /// <see cref="Api.NotificationsApi.GetUnreadCountAsync"/>).
+    /// </summary>
+    [JsonIgnore]
+    public int? UnreadNotificationsCount => pleroma?.UnreadNotificationsCount;
+
+    /// <summary>
+    /// Gets the <c>pleroma</c> object (Akkoma, Pleroma) as the wire has it, so an account is
+    /// written back with all of it; <see langword="null"/> when the server sent none. Setting it
+    /// reads the fields above. A <see cref="JsonElement"/>, not the internal type itself, because
+    /// the public context's generated properties are public and cannot be of an internal type.
+    /// </summary>
+    [JsonInclude]
+    [JsonPropertyName("pleroma")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    internal JsonElement? PleromaObject {
+        get;
+        init {
+            field = value;
+            pleroma = value is { ValueKind: JsonValueKind.Object } element
+                ? element.Deserialize(InternalJsonContext.Default.PleromaAccountExtensions)
+                : null;
+        }
+    }
 }

@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Oire.MastoSharp.Extensions;
 using Oire.MastoSharp.Models;
 
 namespace Oire.MastoSharp.Api;
@@ -43,4 +44,16 @@ internal sealed record PostStatusBody {
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StatusContentType? ContentType { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? QuoteId { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? LocalOnly { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? ExpiresIn { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public InteractionPolicyBody? InteractionPolicy { get; init; }
 }

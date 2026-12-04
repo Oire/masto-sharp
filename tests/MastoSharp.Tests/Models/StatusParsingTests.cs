@@ -270,11 +270,12 @@ public class StatusParsingTests {
     [Theory]
     [InlineData("akkoma/status.json", "AdXF8sXQbVRh2CsJV2")]
     [InlineData("pleroma/status.json", "AdXG9pQrStUvWxYz01")]
-    public void AnAkkomaOrPleromaStatus_KeepsLocalVisibility_AndIgnoresItsExtensions(string fixture, string id) {
+    public void AnAkkomaOrPleromaStatus_ReadsTheLocalVisibility(string fixture, string id) {
         var status = Read(fixture);
 
         status.Id.Should().Be(id);
         status.Visibility.Value.Should().Be("local");
+        status.Visibility.Should().Be(StatusVisibility.Local);
         status.Visibility.Should().NotBe(StatusVisibility.Public);
         status.Pinned.Should().BeFalse();
         status.Application.Should().BeNull();

@@ -473,32 +473,46 @@ it, and corrects the path here if the source differs.
 
 ### Pleroma's chats
 
-- [ ] `GET /api/v2/pleroma/chats`: `Chats.GetAllAsync` (Task 30)
-- [ ] `POST /api/v1/pleroma/chats/by-account-id/:id`: `Chats.GetOrCreateAsync` (Task 30)
-- [ ] `GET /api/v1/pleroma/chats/:id`: `Chats.GetAsync` (Task 30)
-- [ ] `GET /api/v1/pleroma/chats/:id/messages`: `Chats.GetMessagesAsync` (Task 30)
-- [ ] `POST /api/v1/pleroma/chats/:id/messages`: `Chats.SendAsync` (Task 30)
-- [ ] `DELETE /api/v1/pleroma/chats/:id/messages/:message_id`: `Chats.DeleteMessageAsync` (Task 30)
-- [ ] `POST /api/v1/pleroma/chats/:id/read`: `Chats.MarkReadAsync` (Task 30)
-- [ ] `Chat` and `ChatMessage` entities: `Chat` and `ChatMessage` (Task 30)
-- [ ] `pleroma:chat_mention` notifications: `NotificationType.PleromaChatMention` (Task 30)
-- [ ] `pleroma:chat_update` stream events: `ChatUpdateEvent` (Task 30)
+Sources, read on 2026-12-04: Pleroma's *Chats* page (`docs-develop.pleroma.social/backend/development/API/chats/`), and its `ChatController`, `ChatOperation`, `ChatView` and `Chat.MessageReferenceView` from the official GitHub mirror (`pleroma-social/pleroma`, `develop`), since `git.pleroma.social` answered automated reads with 404. Akkoma removed chats in 2022.08 (its `CHANGELOG.md`, read from a GitHub mirror, since `akkoma.dev` refuses automated reads).
+
+- [x] `GET /api/v2/pleroma/chats` (`with_muted`, `pinned`, paged by the `Link` header): `Chats.GetAllAsync` (Task 30)
+- [x] `POST /api/v1/pleroma/chats/by-account-id/:id`: `Chats.GetOrCreateAsync` (Task 30)
+- [x] `GET /api/v1/pleroma/chats/:id`: `Chats.GetAsync` (Task 30)
+- [x] `GET /api/v1/pleroma/chats/:id/messages` (paged by the `Link` header): `Chats.GetMessagesAsync` (Task 30)
+- [x] `POST /api/v1/pleroma/chats/:id/messages` (`content`, `media_id`, the `Idempotency-Key` header): `Chats.SendAsync` with `ChatMessageParameters` (Task 30)
+- [x] `DELETE /api/v1/pleroma/chats/:id/messages/:message_id`, returning the message: `Chats.DeleteMessageAsync` (Task 30)
+- [x] `POST /api/v1/pleroma/chats/:id/read` (`last_read_id`, which Pleroma requires): `Chats.MarkReadAsync` (Task 30)
+- [x] `POST /api/v1/pleroma/chats/:id/messages/:message_id/read`: `Chats.MarkMessageReadAsync` (Task 30)
+- [x] `POST /api/v1/pleroma/chats/:id/pin` and `…/unpin`: `Chats.PinAsync` and `Chats.UnpinAsync` (Task 30)
+- [ ] `GET /api/v1/pleroma/chats`, the unpaged list `v2` replaces: not covered, `Chats.GetAllAsync` reads `v2` (Task 30)
+- [x] `Chat` (`id`, `account`, `unread`, `last_message`, `updated_at`, `pinned`) and `ChatMessage` (`id`, `chat_id`, `account_id`, `content`, `created_at`, `emojis`, `attachment`, `card`, `unread`, `idempotency_key`): `Chat` and `ChatMessage` (Task 30)
+- [x] `pleroma:chat_mention` notifications, with `chat_message`: `NotificationType.PleromaChatMention` and `Notification.ChatMessage` (Task 30)
+- [x] `pleroma:chat_update` stream events, whose payload is the chat, on `user:pleroma_chat`: `ChatUpdateEvent` and `StreamName.UserPleromaChat` (Task 30)
 
 ### Timelines and posting
 
-- [ ] `GET /api/v1/timelines/bubble` (Akkoma): `Timelines.GetBubbleAsync` (Task 30)
-- [ ] `local_only` on posting and on a status (glitch-soc, Hometown): `PostStatusParameters.LocalOnly` and `Status.LocalOnly` (Task 30)
-- [ ] The `local` visibility (Akkoma, Pleroma): `StatusVisibility.Local` (Task 30)
-- [ ] `expires_in` on posting and `pleroma.expires_at` on a status (Akkoma, Pleroma): `PostStatusParameters.ExpiresIn` and `Status.ExpiresAt` (Task 30)
-- [ ] `quote_id` on posting, and the top-level `quote` and `pleroma.quote` on a status (Akkoma, Pleroma): `Statuses.PostAsync` and `Status.Quote` (Task 30)
-- [ ] The other fields under `pleroma` and `akkoma` on `Status` and `Account` that a client can use (the plain-text content, the conversation ID, the parent's handle): nullable properties on `Status` and `Account` (Task 30)
+Sources, read on 2026-12-04: Pleroma's and Akkoma's *Differences in Mastodon API responses* pages (Akkoma's from `docs.akkoma.dev/stable/`), Pleroma's `StatusOperation` and `StatusView` (`pleroma-social/pleroma`, `develop`), Akkoma's `StatusOperation` and `StatusView` read from a GitHub mirror of its `akkoma` branch (`animeavi/pleroma`), since `akkoma.dev` refuses automated reads, glitch-soc's `Api::V1::StatusesController` (`glitch-soc/mastodon`, `main`), and GoToSocial's `internal/api/model/status.go` (Codeberg, `main`: `local_only` on posting and on a status, left out of a status when false).
+
+- [x] `GET /api/v1/timelines/bubble` (Akkoma): `Timelines.GetBubbleAsync` (Task 30)
+- [x] `local_only` on posting and on a status (glitch-soc, Hometown, GoToSocial): `PostStatusParameters.LocalOnly` and `Status.LocalOnly` (Task 30)
+- [x] The `local` visibility (Akkoma, Pleroma): `StatusVisibility.Local`, which `Status.LocalOnly` also reads (Task 30)
+- [x] `expires_in` on posting (seconds, more than an hour) and `pleroma.expires_at` on a status, which only the author sees (Akkoma, Pleroma): `PostStatusParameters.ExpiresIn` and `Status.ExpiresAt` (Task 30)
+- [x] `quote_id` on posting (Akkoma; Pleroma, where it is deprecated for `quoted_status_id` but still taken): `Statuses.PostAsync` and `Statuses.ScheduleAsync` send it to Akkoma and Pleroma, `quoted_status_id` to every other server (Task 30)
+- [x] The quote on a status: Akkoma's (and Fedibird's) top-level `quote`, the quoted status itself, with `quote_id`; Pleroma's top-level `quote`, Mastodon's form; Pleroma's `pleroma.quote`, `pleroma.quote_id` and `pleroma.quote_visible`: `Status.Quote`, one `Quote` on every server (Task 30)
+- [x] The fields of `pleroma` on a status a client can use: `content` and `spoiler_text` (`text/plain`), `conversation_id`, `direct_conversation_id`, `in_reply_to_account_acct`, `parent_visible`, `pinned_at`: `Status.PlainTextContent`, `PlainTextSpoilerText`, `ConversationId`, `DirectConversationId`, `InReplyToAccountAcct`, `ParentVisible`, `PinnedAt` (Task 30)
+- [x] The fields of `pleroma` on an account a client can use: `is_admin`, `is_moderator`, `background_image`, `accepts_chat_messages`, `favicon`, `unread_conversation_count`, `unread_notifications_count`: `Account.IsAdmin`, `IsModerator`, `BackgroundImage`, `AcceptsChatMessages`, `Favicon`, `UnreadConversationCount`, `UnreadNotificationsCount` (Task 30)
+- [x] `pleroma.unread_count` on a marker (Akkoma, Pleroma): `Marker.UnreadCount` (Task 30)
+- [ ] The rest of `pleroma` and `akkoma` (`local`, `context`, `thread_muted`, `bookmark_folder`, `list_id`, an account's `ap_id`, `tags`, `relationship`, `hide_*`, `settings_store`, `notification_settings`, Akkoma's `akkoma.source`, `akkoma.instance`, `status_ttl_days`, `permit_followback`): not covered, kept in the written object but not read, as unknown members are; `Muted`, `Uri`, `Relationship` and the Mastodon fields cover most of them (Task 30)
 
 ### GoToSocial's interaction policies
 
-- [ ] `interaction_policy` on a status and on posting: `Status.InteractionPolicy` and `PostStatusParameters.InteractionPolicy` (Task 30)
-- [ ] `GET /api/v1/interaction_policies/defaults`: `InteractionPolicies.GetDefaultsAsync` (Task 30)
-- [ ] `PATCH /api/v1/interaction_policies/defaults`: `InteractionPolicies.UpdateDefaultsAsync` (Task 30)
-- [ ] `GET /api/v1/interaction_requests`: `InteractionRequests.GetAsync` (Task 30)
-- [ ] `GET /api/v1/interaction_requests/:id`: `InteractionRequests.GetAsync(id)` (Task 30)
-- [ ] `POST /api/v1/interaction_requests/:id/authorize`: `InteractionRequests.AcceptAsync` (Task 30)
-- [ ] `POST /api/v1/interaction_requests/:id/reject`: `InteractionRequests.RejectAsync` (Task 30)
+Sources, read on 2026-12-04: GoToSocial's `internal/api/model/interactionpolicy.go` and `interaction.go`, and its `interactionrequests` and `interactionpolicies` API modules, on Codeberg (`superseriousbusiness/gotosocial`, `main`, and the `v0.20.0` tag). The documentation pages for these endpoints under `docs.gotosocial.org/en/latest/api/` answered 404, so the Go sources were read instead. GoToSocial 0.20 renamed a rule's `always` and `with_approval` to `automatic_approval` and `manual_approval` and sent both; 0.21 sends only the new names.
+
+- [x] `interaction_policy` on a status and on posting (`can_favourite`, `can_reply`, `can_reblog`, each with `automatic_approval` and `manual_approval`, or `always` and `with_approval` before 0.20): `Status.InteractionPolicy` and `PostStatusParameters.InteractionPolicy` (`InteractionPolicy`, `InteractionPolicyRule` with `AutomaticApproval` and `ManualApproval`, the `InteractionPolicyValue` open enum); a rule reads either pair, and the library sends both (Task 30)
+- [x] `GET /api/v1/interaction_policies/defaults`: `InteractionPolicies.GetDefaultsAsync` (`DefaultInteractionPolicies`) (Task 30)
+- [x] `PATCH /api/v1/interaction_policies/defaults` (each visibility, a null one put back to the server's default): `InteractionPolicies.UpdateDefaultsAsync` (Task 30)
+- [x] `GET /api/v1/interaction_requests` (`status_id`, the three kinds, paged by the `Link` header): `InteractionRequests.GetAsync` with `InteractionRequestParameters` (Task 30)
+- [x] `GET /api/v1/interaction_requests/:id`: `InteractionRequests.GetByIdAsync` (Task 30)
+- [x] `POST /api/v1/interaction_requests/:id/authorize`: `InteractionRequests.AcceptAsync` (Task 30)
+- [x] `POST /api/v1/interaction_requests/:id/reject`: `InteractionRequests.RejectAsync` (Task 30)
+- [x] `InteractionRequest` (`id`, `type`, `created_at`, `account`, `status`, `reply`, `accepted_at`, `rejected_at`): `InteractionRequest`, its `type` the `InteractionRequestType` open enum (Task 30)

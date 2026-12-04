@@ -234,21 +234,37 @@ public enum ServerFeature {
     /// </summary>
     EmojiReactions,
 
-    /// <summary>Pleroma's and Akkoma's chats, not Mastodon's.</summary>
+    /// <summary>
+    /// Pleroma's chats, not Mastodon's (Akkoma removed them in its 2022.08 release):
+    /// <see cref="Extensions.ChatsApi"/>, <see cref="Models.NotificationType.PleromaChatMention"/>
+    /// and <see cref="Extensions.ChatUpdateEvent"/>.
+    /// </summary>
     Chats,
 
-    /// <summary>Akkoma's bubble timeline, not Mastodon's.</summary>
+    /// <summary>
+    /// Akkoma's bubble timeline, not Mastodon's: <see cref="Api.TimelinesApi.GetBubbleAsync"/>.
+    /// </summary>
     BubbleTimeline,
 
     /// <summary>
-    /// Posts that stay on their server (<c>local_only</c> or the <c>local</c> visibility), not Mastodon's.
+    /// Posts that stay on their server, not Mastodon's: glitch-soc's, Hometown's and GoToSocial's
+    /// <c>local_only</c> (<see cref="Api.PostStatusParameters.LocalOnly"/>), and Akkoma's and
+    /// Pleroma's <c>local</c> visibility (<see cref="Models.StatusVisibility.Local"/>); a post's is
+    /// <see cref="Models.Status.LocalOnly"/>.
     /// </summary>
     LocalOnlyPosts,
 
-    /// <summary>Posts that delete themselves after a time (<c>expires_in</c>), not Mastodon's.</summary>
+    /// <summary>
+    /// Posts that delete themselves after a time, Akkoma's and Pleroma's, not Mastodon's:
+    /// <see cref="Api.PostStatusParameters.ExpiresIn"/> and <see cref="Models.Status.ExpiresAt"/>.
+    /// </summary>
     ExpiringPosts,
 
-    /// <summary>GoToSocial's interaction policies, not Mastodon's.</summary>
+    /// <summary>
+    /// GoToSocial's interaction policies, not Mastodon's: <see cref="Models.Status.InteractionPolicy"/>,
+    /// <see cref="Api.PostStatusParameters.InteractionPolicy"/>,
+    /// <see cref="Extensions.InteractionPoliciesApi"/> and <see cref="Extensions.InteractionRequestsApi"/>.
+    /// </summary>
     InteractionPolicies,
 
     /// <summary>

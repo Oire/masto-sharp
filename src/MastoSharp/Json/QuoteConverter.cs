@@ -8,7 +8,8 @@ namespace Oire.MastoSharp.Json;
 /// <summary>
 /// Reads both of Mastodon's quote forms into one <see cref="Quote"/>: the full one
 /// (<c>state</c> and <c>quoted_status</c>) and the shallow one (<c>state</c> and
-/// <c>quoted_status_id</c>), filling <see cref="Quote.QuotedStatusId"/> from whichever came.
+/// <c>quoted_status_id</c>), filling <see cref="Quote.QuotedStatusId"/> from whichever came; and
+/// the quoted status itself, which Akkoma and Fedibird send as <c>quote</c>, as an accepted quote.
 /// Writes <c>state</c>, <c>quoted_status</c> when there is one, and <c>quoted_status_id</c>,
 /// which reads back to the same quote. The quoted status goes through the options' own
 /// <see cref="Status"/> metadata, so no reflection is involved.
@@ -17,38 +18,42 @@ internal sealed class QuoteConverter: JsonConverter<Quote> {
     private const string StateName = "state";
     private const string QuotedStatusName = "quoted_status";
     private const string QuotedStatusIdName = "quoted_status_id";
+    private const string IdName = "id";
 
     public override Quote? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) {
         if (reader.TokenType != JsonTokenType.StartObject) {
             throw new JsonException($"Expected an object for a quote, found {reader.TokenType}.");
         }
 
+        using var document = JsonDocument.ParseValue(ref reader);
+        var root = document.RootElement;
+
+        // Akkoma and Fedibird send the quoted status itself, which only a status they let the user
+        // see is: an accepted quote.
+        if (!root.TryGetProperty(StateName, out _) && !root.TryGetProperty(QuotedStatusName, out _)
+            && !root.TryGetProperty(QuotedStatusIdName, out _) && root.TryGetProperty(IdName, out _)) {
+            var status = root.Deserialize(StatusInfo(options));
+
+            return new Quote { State = QuoteState.Accepted, QuotedStatus = status, QuotedStatusId = status?.Id };
+        }
+
         QuoteState state = default;
         Status? quotedStatus = null;
         string? quotedStatusId = null;
 
-        while (reader.Read() && reader.TokenType != JsonTokenType.EndObject) {
-            var name = reader.GetString();
-            reader.Read();
+        if (root.TryGetProperty(StateName, out var stateElement) && stateElement.ValueKind == JsonValueKind.String) {
+            state = new QuoteState(stateElement.GetString());
+        }
 
-            switch (name) {
-                case StateName:
-                    state = reader.TokenType == JsonTokenType.String
-                        ? new QuoteState(reader.GetString())
-                        : default;
-                    break;
-                case QuotedStatusName:
-                    quotedStatus = reader.TokenType == JsonTokenType.Null
-                        ? null
-                        : JsonSerializer.Deserialize(ref reader, StatusInfo(options));
-                    break;
-                case QuotedStatusIdName:
-                    quotedStatusId = reader.TokenType == JsonTokenType.Null ? null : reader.GetString();
-                    break;
-                default:
-                    reader.Skip();
-                    break;
-            }
+        if (root.TryGetProperty(QuotedStatusName, out var statusElement)
+            && statusElement.ValueKind != JsonValueKind.Null) {
+            quotedStatus = statusElement.Deserialize(StatusInfo(options));
+        }
+
+        if (root.TryGetProperty(QuotedStatusIdName, out var idElement) && idElement.ValueKind != JsonValueKind.Null) {
+            quotedStatusId = idElement.ValueKind == JsonValueKind.String
+                ? idElement.GetString()
+                : idElement.GetRawText();
         }
 
         return new Quote {

@@ -2,6 +2,7 @@ using System.Globalization;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Servers;
 
 namespace Oire.MastoSharp.Api;
 
@@ -71,18 +72,24 @@ public sealed class StatusesApi {
     /// <exception cref="ArgumentException">
     /// <paramref name="parameters"/> has no text, media or poll, or has both media and a poll.
     /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <see cref="PostStatusParameters.ExpiresIn"/> is under a second.
+    /// </exception>
     /// <exception cref="MastodonValidationException">
     /// The server refused the status, such as a text over its character limit, with the details.
     /// </exception>
-    /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<Status> PostAsync(PostStatusParameters parameters, CancellationToken cancellationToken = default) {
+    /// <exception cref="MastodonException">
+    /// The request, or the detection of the server for a quote, failed otherwise.
+    /// </exception>
+    public async Task<Status> PostAsync(PostStatusParameters parameters, CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(parameters);
         parameters.Validate(nameof(parameters));
+        var quoteAsQuoteId = await QuotesAsQuoteIdAsync(parameters, cancellationToken).ConfigureAwait(false);
 
-        return client.Http.SendJsonAsync(
-            HttpMethod.Post, StatusesPath, parameters.ToBody(scheduledAt: null),
+        return await client.Http.SendJsonAsync(
+            HttpMethod.Post, StatusesPath, parameters.ToBody(scheduledAt: null, quoteAsQuoteId),
             InternalJsonContext.Default.PostStatusBody, MastodonJsonContext.Default.Status, cancellationToken,
-            IdempotencyHeaders(parameters));
+            IdempotencyHeaders(parameters)).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -103,19 +110,25 @@ public sealed class StatusesApi {
     /// <exception cref="ArgumentException">
     /// <paramref name="parameters"/> has no text, media or poll, or has both media and a poll.
     /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <see cref="PostStatusParameters.ExpiresIn"/> is under a second.
+    /// </exception>
     /// <exception cref="MastodonValidationException">
     /// The server refused the status or the time, with the details.
     /// </exception>
-    /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<ScheduledStatus> ScheduleAsync(
+    /// <exception cref="MastodonException">
+    /// The request, or the detection of the server for a quote, failed otherwise.
+    /// </exception>
+    public async Task<ScheduledStatus> ScheduleAsync(
         PostStatusParameters parameters, DateTimeOffset at, CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(parameters);
         parameters.Validate(nameof(parameters));
+        var quoteAsQuoteId = await QuotesAsQuoteIdAsync(parameters, cancellationToken).ConfigureAwait(false);
 
-        return client.Http.SendJsonAsync(
-            HttpMethod.Post, StatusesPath, parameters.ToBody(at.ToUniversalTime()),
+        return await client.Http.SendJsonAsync(
+            HttpMethod.Post, StatusesPath, parameters.ToBody(at.ToUniversalTime(), quoteAsQuoteId),
             InternalJsonContext.Default.PostStatusBody, MastodonJsonContext.Default.ScheduledStatus,
-            cancellationToken, IdempotencyHeaders(parameters));
+            cancellationToken, IdempotencyHeaders(parameters)).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -574,6 +587,18 @@ public sealed class StatusesApi {
         ArgumentException.ThrowIfNullOrEmpty(id);
 
         return $"{StatusesPath}/{Uri.EscapeDataString(id)}";
+    }
+
+    // Akkoma and Pleroma take a quote as quote_id. The server is asked only for a quote, so a post
+    // without one never waits for detection.
+    private async Task<bool> QuotesAsQuoteIdAsync(PostStatusParameters parameters, CancellationToken cancellationToken) {
+        if (string.IsNullOrEmpty(parameters.QuotedStatusId)) {
+            return false;
+        }
+
+        var software = (await client.GetServerAsync(cancellationToken).ConfigureAwait(false)).Software;
+
+        return software == ServerSoftware.Akkoma || software == ServerSoftware.Pleroma;
     }
 
     private static Dictionary<string, string> IdempotencyHeaders(PostStatusParameters parameters) =>

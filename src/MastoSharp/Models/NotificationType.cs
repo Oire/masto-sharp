@@ -99,6 +99,14 @@ public readonly record struct NotificationType(string? Value): IOpenEnum<Notific
     public static NotificationType PleromaEmojiReaction { get; } = new("pleroma:emoji_reaction");
 
     /// <summary>
+    /// Someone sent the user a message in one of Pleroma's chats (<c>pleroma:chat_mention</c>);
+    /// the notification carries the <see cref="Notification.ChatMessage"/>. Pleroma sends it only
+    /// when the notifications are asked for it by type
+    /// (<see cref="Servers.ServerFeature.Chats"/>).
+    /// </summary>
+    public static NotificationType PleromaChatMention { get; } = new("pleroma:chat_mention");
+
+    /// <summary>
     /// Someone reacted to one of the user's posts with an emoji, on Fedibird and other Mastodon
     /// forks (<c>emoji_reaction</c>); the notification carries <see cref="Notification.Emoji"/>
     /// and, for a custom emoji, <see cref="Notification.EmojiUrl"/>

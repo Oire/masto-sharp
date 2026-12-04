@@ -27,4 +27,16 @@ internal static class WireNames {
 
     /// <summary>The <c>unfavourite</c> path segment: undoes a favorite.</summary>
     public const string Unfavorite = "unfavourite";
+
+    /// <summary>
+    /// The <c>can_favourite</c> JSON name of GoToSocial's interaction policies: who may favorite a
+    /// post.
+    /// </summary>
+    public const string CanFavorite = "can_favourite";
+
+    /// <summary>
+    /// The type of a favorite waiting for approval in GoToSocial's interaction requests, spelled
+    /// the British way.
+    /// </summary>
+    public const string FavoriteInteraction = "favourite"; // american-english: allow
 }

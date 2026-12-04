@@ -5,6 +5,7 @@ using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Servers;
 using Oire.MastoSharp.Tests.TestSupport;
 
 namespace Oire.MastoSharp.Tests.Api;
@@ -141,8 +142,15 @@ public class StatusesApiTests {
     [Fact]
     public async Task Post_AQuote_SendsTheQuotedStatus_AndThePolicy() {
         handler.On(HttpMethod.Post, StatusesUri).WithFixture("mastodon/status-quote.json");
+        var mastodon = new ServerInfo {
+            Software = ServerSoftware.Mastodon,
+            SoftwareName = "mastodon",
+            ApiBaseUri = new Uri(Base + "/"),
+        };
 
-        await handler.CreateMastodonClient().Statuses.PostAsync(new PostStatusParameters {
+        var client = handler.CreateMastodonClient(options: new MastodonClientOptions { Server = mastodon });
+
+        await client.Statuses.PostAsync(new PostStatusParameters {
             Text = "Worth reading.",
             QuotedStatusId = "113597950000000002",
             QuoteApprovalPolicy = QuoteApprovalPolicy.Followers,

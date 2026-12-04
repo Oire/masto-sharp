@@ -138,6 +138,24 @@ public sealed class TimelinesApi {
     }
 
     /// <summary>
+    /// Gets a page of Akkoma's bubble timeline (<c>GET /api/v1/timelines/bubble</c>): the public
+    /// posts of the server and of the few servers close to it that its administrators chose. Not
+    /// Mastodon's (<see cref="Servers.ServerFeature.BubbleTimeline"/>); a server without it
+    /// answers with a <see cref="MastodonNotFoundException"/>.
+    /// </summary>
+    /// <param name="paging">Which page, or <see langword="null"/> (the default) for the newest.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The page of posts.</returns>
+    /// <exception cref="MastodonUnauthorizedException">
+    /// The client has no token, or the token is no longer valid, and the server shows the bubble
+    /// timeline to signed-in users only.
+    /// </exception>
+    /// <exception cref="MastodonNotFoundException">The server has no bubble timeline.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Page<Status>> GetBubbleAsync(Paging? paging = null, CancellationToken cancellationToken = default) =>
+        GetPageAsync(TimelinesPath + "/bubble", new QueryBuilder(), paging, cancellationToken);
+
+    /// <summary>
     /// Gets a page of the posts the user favorited (likes, in Mastodon 5.0's interface), most
     /// recently favorited first. The pages go by IDs of the server's own, not the posts' IDs: take
     /// the next page from <see cref="Page{T}.Next"/>.

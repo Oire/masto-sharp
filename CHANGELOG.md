@@ -262,5 +262,25 @@ in a major one.
   on Akkoma, Pleroma and Mitra, Fedibird's, and those of Iceshrimp.NET's, Sharkey's and
   Firefish's Mastodon layers. On any other server, Mastodon included, they throw a
   `NotSupportedException` before any request.
+- The other servers' extensions, in `Oire.MastoSharp.Extensions` and on the models: Pleroma's
+  chats (`MastodonClient.Chats`: `Chat`, `ChatMessage`, `ChatMessageParameters`, listing,
+  starting, reading, sending, deleting, marking read and pinning; the
+  `NotificationType.PleromaChatMention` notification with `Notification.ChatMessage`; the
+  `ChatUpdateEvent` stream event and `StreamName.UserPleromaChat`); Akkoma's bubble timeline
+  (`Timelines.GetBubbleAsync`); local-only posts (`PostStatusParameters.LocalOnly` on glitch-soc,
+  Hometown and GoToSocial, `StatusVisibility.Local` on Akkoma and Pleroma, and
+  `Status.LocalOnly`, which reads both); Akkoma's and Pleroma's expiring posts
+  (`PostStatusParameters.ExpiresIn`, `Status.ExpiresAt`); their quotes (posting sends `quote_id`
+  to Akkoma and Pleroma, and `Status.Quote` also reads the quoted status Akkoma and Fedibird
+  send and Pleroma's `pleroma.quote`); GoToSocial's interaction policies
+  (`Status.InteractionPolicy`, `PostStatusParameters.InteractionPolicy`, `InteractionPolicy`,
+  `InteractionPolicyRule`, the `InteractionPolicyValue` open enum,
+  `MastodonClient.InteractionPolicies` for the defaults, and `MastodonClient.InteractionRequests`
+  to read, accept and reject the interactions waiting for approval); and the fields of Akkoma's
+  and Pleroma's `pleroma` objects a client can use: `Status.PlainTextContent`,
+  `PlainTextSpoilerText`, `ConversationId`, `DirectConversationId`, `InReplyToAccountAcct`,
+  `ParentVisible` and `PinnedAt`; `Account.IsAdmin`, `IsModerator`, `BackgroundImage`,
+  `AcceptsChatMessages`, `Favicon`, `UnreadConversationCount` and `UnreadNotificationsCount`;
+  and `Marker.UnreadCount`.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

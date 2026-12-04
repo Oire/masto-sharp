@@ -1,0 +1,102 @@
+{
+  "direct": {
+    "can_favourite": {
+      "automatic_approval": [
+        "author",
+        "mentioned",
+        "me"
+      ],
+      "manual_approval": []
+    },
+    "can_reply": {
+      "automatic_approval": [
+        "author",
+        "mentioned",
+        "me"
+      ],
+      "manual_approval": []
+    },
+    "can_reblog": {
+      "automatic_approval": [
+        "author",
+        "me"
+      ],
+      "manual_approval": []
+    }
+  },
+  "private": {
+    "can_favourite": {
+      "automatic_approval": [
+        "author",
+        "followers",
+        "mentioned",
+        "me"
+      ],
+      "manual_approval": []
+    },
+    "can_reply": {
+      "automatic_approval": [
+        "author",
+        "followers",
+        "mentioned",
+        "me"
+      ],
+      "manual_approval": []
+    },
+    "can_reblog": {
+      "automatic_approval": [
+        "author",
+        "me"
+      ],
+      "manual_approval": []
+    }
+  },
+  "unlisted": {
+    "can_favourite": {
+      "automatic_approval": [
+        "public",
+        "me"
+      ],
+      "manual_approval": []
+    },
+    "can_reply": {
+      "automatic_approval": [
+        "public",
+        "me"
+      ],
+      "manual_approval": []
+    },
+    "can_reblog": {
+      "automatic_approval": [
+        "public",
+        "me"
+      ],
+      "manual_approval": []
+    }
+  },
+  "public": {
+    "can_favourite": {
+      "automatic_approval": [
+        "public",
+        "me"
+      ],
+      "manual_approval": []
+    },
+    "can_reply": {
+      "automatic_approval": [
+        "author",
+        "me"
+      ],
+      "manual_approval": [
+        "public"
+      ]
+    },
+    "can_reblog": {
+      "automatic_approval": [
+        "public",
+        "me"
+      ],
+      "manual_approval": []
+    }
+  }
+}

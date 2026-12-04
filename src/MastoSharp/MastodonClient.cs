@@ -49,6 +49,7 @@ public sealed class MastodonClient {
         Announcements = new AnnouncementsApi(this);
         AnnualReports = new AnnualReportsApi(this);
         Blocks = new BlocksApi(this);
+        Chats = new ChatsApi(this);
         Collections = new CollectionsApi(this);
         Conversations = new ConversationsApi(this);
         Directory = new DirectoryApi(this);
@@ -58,6 +59,8 @@ public sealed class MastodonClient {
         FollowRequests = new FollowRequestsApi(this);
         GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
+        InteractionPolicies = new InteractionPoliciesApi(this);
+        InteractionRequests = new InteractionRequestsApi(this);
         LegacyFilters = new LegacyFiltersApi(this);
         Lists = new ListsApi(this);
         Markers = new MarkersApi(this);
@@ -112,6 +115,12 @@ public sealed class MastodonClient {
     /// <see cref="AccountsApi.BlockAsync"/>.
     /// </summary>
     public BlocksApi Blocks { get; }
+
+    /// <summary>
+    /// Gets Pleroma's chats API: private one-to-one messages with another account, apart from
+    /// posts. Pleroma's, not Mastodon's; Akkoma removed them (<see cref="ServerFeature.Chats"/>).
+    /// </summary>
+    public ChatsApi Chats { get; }
 
     /// <summary>
     /// Gets the collections API: named groups of accounts a user recommends others follow, the
@@ -169,6 +178,21 @@ public sealed class MastodonClient {
     /// moderation, policies, languages and activity.
     /// </summary>
     public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets GoToSocial's interaction policies API: the user's default policy, for each visibility,
+    /// of who may favorite, reply to and reblog a new post. GoToSocial's, not Mastodon's
+    /// (<see cref="ServerFeature.InteractionPolicies"/>); a post's own policy is
+    /// <see cref="Models.Status.InteractionPolicy"/>.
+    /// </summary>
+    public InteractionPoliciesApi InteractionPolicies { get; }
+
+    /// <summary>
+    /// Gets GoToSocial's interaction requests API: the favorites, replies and reblogs of the user's
+    /// posts that their interaction policies hold for the user's approval, and accepting or
+    /// rejecting each. GoToSocial's, not Mastodon's (<see cref="ServerFeature.InteractionPolicies"/>).
+    /// </summary>
+    public InteractionRequestsApi InteractionRequests { get; }
 
     /// <summary>
     /// Gets the v1 filters API: the older filters, one word or phrase each, which the client
