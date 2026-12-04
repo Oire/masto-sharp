@@ -76,6 +76,7 @@ public class GroupedNotificationsApiTests {
         reblogs.GroupKey.Should().Be(ReblogGroupKey);
         reblogs.NotificationsCount.Should().Be(3);
         reblogs.Type.Should().Be(NotificationType.Reblog);
+        // A number in the fixture, as Mastodon 5.0 sends it (the live suite found it), read as a string.
         reblogs.MostRecentNotificationId.Should().Be("9015");
         reblogs.PageMinId.Should().Be("8990");
         reblogs.PageMaxId.Should().Be("9015");

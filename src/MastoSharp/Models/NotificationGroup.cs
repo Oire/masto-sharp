@@ -1,3 +1,6 @@
+using System.Text.Json.Serialization;
+using Oire.MastoSharp.Json;
+
 namespace Oire.MastoSharp.Models;
 
 /// <summary>
@@ -21,7 +24,11 @@ public sealed record NotificationGroup {
     /// <summary>Gets what the group's notifications are about.</summary>
     public NotificationType Type { get; init; }
 
-    /// <summary>Gets the ID of the group's most recent notification.</summary>
+    /// <summary>
+    /// Gets the ID of the group's most recent notification. Mastodon sends it as a number, which
+    /// reads as its digits.
+    /// </summary>
+    [JsonConverter(typeof(StringOrNumberConverter))]
     public string MostRecentNotificationId { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>

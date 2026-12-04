@@ -30,6 +30,8 @@ internal sealed class WebSocketStreamingTransport: IStreamingTransport {
                 socket.Options.AddSubProtocol(subprotocol);
             }
 
+            options.ConfigureWebSocket?.Invoke(socket.Options);
+
             using var timeoutSource =
                 new CancellationTokenSource(clientOptions.RequestTimeout, clientOptions.TimeProvider);
             using var linkedSource =

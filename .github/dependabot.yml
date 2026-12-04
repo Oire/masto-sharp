@@ -46,3 +46,23 @@ updates:
       - "dependencies"
     assignees:
       - "Menelion"
+
+  # The live suite's servers (docker-compose.test.yml): GoToSocial, Mastodon, PostgreSQL, Redis
+  # and Caddy, pinned there and kept current here.
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "06:30"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 5
+    pull-request-branch-name:
+      separator: "-"
+    commit-message:
+      prefix: "Live deps"
+      include: "scope"
+    labels:
+      - "dependencies"
+    assignees:
+      - "Menelion"

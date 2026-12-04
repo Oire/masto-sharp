@@ -422,3 +422,8 @@ FodyWeavers.xsd
 
 # The pack rehearsal (CI and the validation commands), whose output is thrown away.
 artifacts-rehearsal/
+
+# The live suite's secrets and Caddy's root certificate, written by scripts/Start-LiveServers.ps1
+# for one run and removed by scripts/Stop-LiveServers.ps1
+.env.live
+.live/

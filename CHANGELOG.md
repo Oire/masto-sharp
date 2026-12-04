@@ -111,7 +111,8 @@ in a major one.
   ends with a `MastodonUnauthorizedException` when the server refuses the token.
   `InMemoryStreamingTransport` feeds a connection in an application's own tests, and every event
   type has a public constructor. `Streaming.IsHealthyAsync` asks the streaming server's health
-  check.
+  check. `StreamingOptions.ConfigureWebSocket` sets up each socket before it connects, a
+  reconnect included (a proxy, a client certificate, a certificate check for a private root).
 - The usage guide in `README.md`: detecting the server and asking `ServerFeatures`, signing in
   through the loopback listener or an out-of-band code, reading a timeline, its next page and a
   thread, posting with an idempotency key and with media, streaming with gap filling after a

@@ -4104,6 +4104,8 @@ Oire.MastoSharp.Streaming.StreamingOptions
 Oire.MastoSharp.Streaming.StreamingOptions.<Clone>$() -> Oire.MastoSharp.Streaming.StreamingOptions!
 Oire.MastoSharp.Streaming.StreamingOptions.BufferSize.get -> int
 Oire.MastoSharp.Streaming.StreamingOptions.BufferSize.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.ConfigureWebSocket.get -> System.Action<System.Net.WebSockets.ClientWebSocketOptions!>?
+Oire.MastoSharp.Streaming.StreamingOptions.ConfigureWebSocket.init -> void
 Oire.MastoSharp.Streaming.StreamingOptions.Equals(Oire.MastoSharp.Streaming.StreamingOptions? other) -> bool
 Oire.MastoSharp.Streaming.StreamingOptions.Instance.get -> Oire.MastoSharp.Models.Instance?
 Oire.MastoSharp.Streaming.StreamingOptions.Instance.init -> void

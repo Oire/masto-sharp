@@ -63,6 +63,17 @@ public sealed record StreamingOptions {
     /// </summary>
     public IStreamingTransport? Transport { get; init; }
 
+    /// <summary>
+    /// Gets a hook that sets up each <see cref="System.Net.WebSockets.ClientWebSocket"/> before it
+    /// connects, or <see langword="null"/> (the default) for none: a proxy, a client certificate, a
+    /// certificate check for a server with a private root, or a header. It is called on every
+    /// connect, each reconnect included, after the library has set its own options, so what it sets
+    /// wins. It is not called with a <see cref="Transport"/> of the caller's own. REST calls take
+    /// the same settings from the <see cref="System.Net.Http.HttpClient"/> in
+    /// <see cref="MastodonClientOptions.HttpClient"/>.
+    /// </summary>
+    public Action<System.Net.WebSockets.ClientWebSocketOptions>? ConfigureWebSocket { get; init; }
+
     /// <summary>Gets the random source of the reconnect jitter; tests pass a seeded one.</summary>
     internal Random? Random { get; init; }
 
