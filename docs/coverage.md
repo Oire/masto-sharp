@@ -199,9 +199,9 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] Event `conversation`: `ConversationEvent` (Task 11)
 - [x] Event `status.update`: `StatusEditEvent` (Task 11)
 - [x] Event `notifications_merged`: `NotificationsMergedEvent` (Task 11)
-- [ ] Event `announcement`: `AnnouncementEvent` (Task 25)
-- [ ] Event `announcement.reaction`: `AnnouncementReactionEvent` (Task 25)
-- [ ] Event `announcement.delete`: `AnnouncementDeleteEvent` (Task 25)
+- [x] Event `announcement`: `AnnouncementEvent` (Task 25)
+- [x] Event `announcement.reaction`: `AnnouncementReactionEvent`, with `AnnouncementId`, `Name` and `Count` (Task 25)
+- [x] Event `announcement.delete`: `AnnouncementDeleteEvent` (Task 25)
 
 #### Notifications
 
@@ -254,10 +254,10 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v1/trends/statuses`: `Trends.GetStatusesAsync` (Task 22)
 - [x] `GET /api/v1/trends/links`: `Trends.GetLinksAsync` (Task 22)
 - [x] `GET /api/v1/directory`: `Directory.GetAsync`, with `DirectoryParameters` and `DirectoryOrder` (Task 22)
-- [ ] `GET /api/v1/announcements`: `Announcements.GetAllAsync` (Task 25)
-- [ ] `POST /api/v1/announcements/:id/dismiss`: `Announcements.DismissAsync` (Task 25)
-- [ ] `PUT /api/v1/announcements/:id/reactions/:name`: `Announcements.AddReactionAsync` (Task 25)
-- [ ] `DELETE /api/v1/announcements/:id/reactions/:name`: `Announcements.RemoveReactionAsync` (Task 25)
+- [x] `GET /api/v1/announcements`: `Announcements.GetAllAsync`, without a `with_dismissed` parameter, which no Mastodon version reads (Task 25)
+- [x] `POST /api/v1/announcements/:id/dismiss`: `Announcements.DismissAsync` (Task 25)
+- [x] `PUT /api/v1/announcements/:id/reactions/:name`: `Announcements.AddReactionAsync`; the 400 for reactions turned off (5.0) is a `MastodonBadRequestException` (Task 25)
+- [x] `DELETE /api/v1/announcements/:id/reactions/:name`: `Announcements.RemoveReactionAsync` (Task 25)
 - [x] `GET /health`: `Instance.IsHealthyAsync` (Task 6)
 - [x] `GET /api/oembed`: `Instance.GetOEmbedAsync`, returning `OEmbed` (Task 6)
 - [ ] `GET /api/proofs` (removed in 3.5): not planned, identity proofs are gone (Task 33)
@@ -270,11 +270,11 @@ language's `code` and `name`:
 
 #### Annual reports
 
-- [ ] `GET /api/v1/annual_reports`: `AnnualReports.GetAllAsync` (Task 25)
-- [ ] `GET /api/v1/annual_reports/:year`: `AnnualReports.GetAsync` (Task 25)
-- [ ] `GET /api/v1/annual_reports/:year/state`: `AnnualReports.GetStateAsync` (Task 25)
-- [ ] `POST /api/v1/annual_reports/:year/read`: `AnnualReports.MarkReadAsync` (Task 25)
-- [ ] `POST /api/v1/annual_reports/:year/generate`: `AnnualReports.GenerateAsync` (Task 25)
+- [x] `GET /api/v1/annual_reports`: `AnnualReports.GetAllAsync` (Task 25)
+- [x] `GET /api/v1/annual_reports/:year`: `AnnualReports.GetAsync`, returning `AnnualReportsResults` as the documentation's `WrappedAnnualReports` (Task 25)
+- [x] `GET /api/v1/annual_reports/:year/state`: `AnnualReports.GetStateAsync`, returning the `AnnualReportState` open enum (Task 25)
+- [x] `POST /api/v1/annual_reports/:year/read`: `AnnualReports.MarkReadAsync` (Task 25)
+- [x] `POST /api/v1/annual_reports/:year/generate`: `AnnualReports.GenerateAsync`, `true` on 200 and `false` on 202 (Task 25)
 
 #### Collections
 
@@ -368,11 +368,11 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `Admin::Measure`: `AdminMeasure` (Task 28)
 - [ ] `Admin::Report`: `AdminReport` (Task 27)
 - [ ] `Admin::Tag` (on the `Tag` page): `AdminTag` (Task 28)
-- [ ] `Announcement`: `Announcement` (Task 25)
-- [ ] `Announcement::Account`: `AnnouncementAccount` (Task 25)
-- [ ] `Announcement::Status`: `AnnouncementStatus` (Task 25)
-- [ ] `AnnualReport`: `AnnualReport` (Task 25)
-- [ ] `WrappedAnnualReports`: `AnnualReportsResults` (Task 25)
+- [x] `Announcement`: `Announcement` (Task 25)
+- [x] `Announcement::Account`: `AnnouncementAccount` (Task 25)
+- [x] `Announcement::Status`: `AnnouncementStatus` (Task 25)
+- [x] `AnnualReport`: `AnnualReport`, its `data` a `JsonElement` (Task 25)
+- [x] `WrappedAnnualReports`: `AnnualReportsResults` (Task 25)
 - [x] `Application`: `StatusApplication`, the name and website a status carries (Task 4); the whole entity is `ApplicationInfo`, which `apps/verify_credentials` returns (Task 5)
 - [x] `CredentialApplication`: `AppRegistration` (Task 5)
 - [x] `AsyncRefresh`: `AsyncRefresh`, with the `AsyncRefreshStatus` open enum; read from the context's `Mastodon-Async-Refresh` header too (Task 9)
@@ -416,7 +416,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `Profile`: `Profile` (Task 17)
 - [x] `Quote`: `Quote` (Task 4)
 - [x] `QuoteApproval`: `QuoteApproval` (Task 4)
-- [ ] `Reaction`: `AnnouncementReaction` (Task 25)
+- [x] `Reaction`: `AnnouncementReaction` (Task 25)
 - [x] `Relationship`: `Relationship` (Task 16)
 - [x] `RelationshipSeveranceEvent`: `RelationshipSeveranceEvent`, with the `RelationshipSeveranceEventType` open enum (Task 8)
 - [x] `Report`: `Report`, with the `ReportCategory` open enum (Task 8)

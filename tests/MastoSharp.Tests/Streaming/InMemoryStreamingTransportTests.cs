@@ -23,11 +23,14 @@ public class InMemoryStreamingTransportTests {
             new ConversationEvent(new Conversation { Id = "3", Unread = true, LastStatus = status }, ["direct"]),
             new FiltersChangedEvent(user),
             new NotificationsMergedEvent(user),
+            new AnnouncementEvent(new Announcement { Id = "8", Content = "<p>Maintenance tonight</p>" }, user),
+            new AnnouncementReactionEvent("8", "👍", 3, user),
+            new AnnouncementDeleteEvent("8", user),
             new ConnectedEvent(isReconnect: true, DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch, []),
             new DisconnectedEvent(new IOException("reset"), TimeSpan.FromSeconds(2), []),
             new StreamErrorEvent("Unknown stream type", 400, []),
             new EventsDroppedEvent(5),
-            new UnknownStreamEvent("announcement", """{"id":"8"}""", user),
+            new UnknownStreamEvent("encrypted_message", """{"id":"8"}""", user),
         ];
 
         foreach (var streamEvent in events) {
@@ -57,6 +60,40 @@ public class InMemoryStreamingTransportTests {
         var delete = await reader.NextAsync<DeleteEvent>();
         delete.StatusId.Should().Be("113598300000000002");
         delete.Streams.Should().Equal("user");
+    }
+
+    [Fact]
+    public async Task TheAnnouncementMessages_AreParsed() {
+        var transport = new InMemoryStreamingTransport();
+        transport.EnqueueMessage(Fixture.Read("mastodon/stream-announcement.json"));
+        transport.EnqueueMessage(Fixture.Read("mastodon/stream-announcement-reaction.json"));
+        transport.EnqueueMessage(Fixture.Read("mastodon/stream-announcement-delete.json"));
+
+        await using var connection = await ConnectAsync(transport);
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        (await reader.NextAsync<AnnouncementEvent>()).Announcement.Id.Should().Be("9");
+        var reaction = await reader.NextAsync<AnnouncementReactionEvent>();
+        reaction.AnnouncementId.Should().Be("8");
+        reaction.Name.Should().Be("👍");
+        reaction.Count.Should().Be(13);
+        (await reader.NextAsync<AnnouncementDeleteEvent>()).AnnouncementId.Should().Be("8");
+    }
+
+    [Fact]
+    public void TheAnnouncementEvents_RefuseNullArguments() {
+        IReadOnlyList<string> user = ["user"];
+
+        FluentActions.Invoking(() => new AnnouncementEvent(null!, user))
+            .Should().Throw<ArgumentNullException>().WithParameterName("announcement");
+        FluentActions.Invoking(() => new AnnouncementReactionEvent(null!, "👍", 1, user))
+            .Should().Throw<ArgumentNullException>().WithParameterName("announcementId");
+        FluentActions.Invoking(() => new AnnouncementReactionEvent("8", null!, 1, user))
+            .Should().Throw<ArgumentNullException>().WithParameterName("name");
+        FluentActions.Invoking(() => new AnnouncementDeleteEvent(null!, user))
+            .Should().Throw<ArgumentNullException>().WithParameterName("announcementId");
+        new AnnouncementDeleteEvent("8", null!).Streams.Should().BeEmpty();
     }
 
     [Fact]

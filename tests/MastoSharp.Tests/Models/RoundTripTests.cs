@@ -180,6 +180,20 @@ public class RoundTripTests {
             Unwrap("mastodon/collection-item.json", "collection_item"), MastodonJsonContext.Default.CollectionItem);
     }
 
+    [Fact]
+    public void TheAnnouncementsAndAnnualReports_RoundTrip() {
+        AssertRoundTrips("mastodon/announcements.json", MastodonJsonContext.Default.IReadOnlyListAnnouncement);
+        AssertRoundTrips("mastodon/annual-reports.json", MastodonJsonContext.Default.AnnualReportsResults);
+    }
+
+    [Fact]
+    public void TheStreamedAnnouncement_RoundTrips() {
+        using var message = JsonDocument.Parse(Fixture.Read("mastodon/stream-announcement.json"));
+
+        AssertJsonRoundTrips(
+            message.RootElement.GetProperty("payload").GetString()!, MastodonJsonContext.Default.Announcement);
+    }
+
     [Theory]
     [InlineData("mastodon/filters-v1.json")]
     [InlineData("pleroma/filters-v1.json")]

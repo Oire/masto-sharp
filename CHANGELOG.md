@@ -208,5 +208,14 @@ in a major one.
   `Collection` of a collection notification and notification group.
 - A 422 whose error object is nested in an outer `error` (Mastodon's collection methods) now
   gives its message and field details to `MastodonValidationException`.
+- `MastodonClient.Announcements`: the server's announcements (`Announcement`, with
+  `AnnouncementAccount`, `AnnouncementStatus` and `AnnouncementReaction`), dismissing one, and
+  adding and removing emoji reactions; on Mastodon 5.0, `Announcement.ReactionsAllowed`, and a
+  refused reaction is a `MastodonBadRequestException`. The user stream's `announcement`,
+  `announcement.reaction` and `announcement.delete` events are now `AnnouncementEvent`,
+  `AnnouncementReactionEvent` and `AnnouncementDeleteEvent` instead of `UnknownStreamEvent`.
+- `MastodonClient.AnnualReports` (Mastodon 4.3): the user's annual reports (Wrapstodon) as
+  `AnnualReportsResults`, one year's report, its `AnnualReportState` (4.6), generating it (4.6)
+  and marking it read. `AnnualReport.Data` is passed on as a `JsonElement`.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

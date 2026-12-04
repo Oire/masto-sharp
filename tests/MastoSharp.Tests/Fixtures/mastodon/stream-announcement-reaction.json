@@ -1,0 +1,7 @@
+{
+  "stream": [
+    "user"
+  ],
+  "event": "announcement.reaction",
+  "payload": "{\"name\":\"👍\",\"count\":13,\"announcement_id\":\"8\"}"
+}

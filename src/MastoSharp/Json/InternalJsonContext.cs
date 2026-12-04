@@ -3,6 +3,7 @@ using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Servers;
+using Oire.MastoSharp.Streaming;
 
 namespace Oire.MastoSharp.Json;
 
@@ -19,6 +20,7 @@ namespace Oire.MastoSharp.Json;
     Converters = [typeof(FlexibleDateConverter)])]
 [JsonSerializable(typeof(Dictionary<string, string[]>))]
 [JsonSerializable(typeof(AccountNoteBody))]
+[JsonSerializable(typeof(AnnouncementReactionPayload))]
 [JsonSerializable(typeof(CollectionBody))]
 [JsonSerializable(typeof(CollectionItemBody))]
 [JsonSerializable(typeof(DomainBlockBody))]
@@ -52,6 +54,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(UpdateProfileBody))]
 [JsonSerializable(typeof(VoteBody))]
 [JsonSerializable(typeof(WebFingerResult))]
+[JsonSerializable(typeof(WrappedAnnualReportState))]
 [JsonSerializable(typeof(WrappedAsyncRefresh))]
 [JsonSerializable(typeof(WrappedCollection))]
 [JsonSerializable(typeof(WrappedCollectionItem))]

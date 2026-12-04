@@ -1,0 +1,102 @@
+{
+  "annual_reports": [
+    {
+      "year": 2026,
+      "data": {
+        "archetype": "replier",
+        "time_series": [
+          {
+            "month": 1,
+            "statuses": 31,
+            "followers": 4
+          },
+          {
+            "month": 2,
+            "statuses": 18,
+            "followers": 0
+          }
+        ],
+        "top_hashtags": [
+          {
+            "name": "trains",
+            "count": 22
+          }
+        ],
+        "top_statuses": {
+          "by_reblogs": "113598300000000001",
+          "by_replies": null
+        }
+      },
+      "schema_version": 2,
+      "share_url": "https://social.example.com/@alice/wrapstodon/2026/k3y",
+      "account_id": "109302436954721982"
+    },
+    {
+      "year": 2025,
+      "data": {
+        "archetype": "lurker",
+        "time_series": [],
+        "top_hashtags": [],
+        "top_statuses": {
+          "by_reblogs": null,
+          "by_replies": null
+        }
+      },
+      "schema_version": 1,
+      "share_url": null,
+      "account_id": "109302436954721982"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "109302436954721982",
+      "username": "alice",
+      "acct": "alice",
+      "url": "https://social.example.com/@alice",
+      "uri": "https://social.example.com/users/alice",
+      "display_name": "Alice",
+      "note": "<p>Trains, tea and timetables.</p>",
+      "avatar": "https://social.example.com/avatars/original/alice.png",
+      "avatar_static": "https://social.example.com/avatars/original/alice.png",
+      "header": "https://social.example.com/headers/original/missing.png",
+      "header_static": "https://social.example.com/headers/original/missing.png",
+      "locked": false,
+      "fields": [],
+      "emojis": [],
+      "bot": false,
+      "group": false,
+      "discoverable": true,
+      "created_at": "2022-11-07T00:00:00.000Z",
+      "last_status_at": "2026-12-03",
+      "statuses_count": 1204,
+      "followers_count": 312,
+      "following_count": 180
+    }
+  ],
+  "statuses": [
+    {
+      "id": "113598300000000001",
+      "uri": "https://social.example.com/users/alice/statuses/113598300000000001",
+      "url": "https://social.example.com/@alice/113598300000000001",
+      "created_at": "2026-03-14T08:12:00.000Z",
+      "account": {
+        "id": "109302436954721982",
+        "username": "alice",
+        "acct": "alice",
+        "url": "https://social.example.com/@alice",
+        "display_name": "Alice"
+      },
+      "content": "<p>The 7:42 left on time for once.</p>",
+      "visibility": "public",
+      "sensitive": false,
+      "spoiler_text": "",
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "reblogs_count": 48,
+      "replies_count": 6,
+      "language": "en"
+    }
+  ]
+}

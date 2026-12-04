@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
@@ -167,6 +168,16 @@ internal sealed partial class MastodonHttp {
         CancellationToken cancellationToken) =>
         SendCoreAsync(
             method, BuildUri(path, query), content, options.RequestTimeout, (_, _) => true, cancellationToken);
+
+    /// <summary>
+    /// Sends a request without a body whose response body, if any, the caller does not need, and
+    /// returns the success status the server answered with (an annual report's 200 or 202).
+    /// </summary>
+    public Task<HttpStatusCode> SendForStatusAsync(HttpMethod method, string path,
+        CancellationToken cancellationToken) =>
+        SendCoreAsync(
+            method, BuildUri(path), content: null, options.RequestTimeout, (response, _) => response.StatusCode,
+            cancellationToken);
 
     private async Task<TResult> SendCoreAsync<TResult>(
         HttpMethod method, Uri uri, HttpContent? content, TimeSpan timeout,

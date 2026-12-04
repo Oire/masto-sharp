@@ -2,6 +2,6 @@
   "stream": [
     "user"
   ],
-  "event": "announcement.delete",
+  "event": "encrypted_message",
   "payload": "8"
 }

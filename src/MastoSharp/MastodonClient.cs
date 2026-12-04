@@ -43,6 +43,8 @@ public sealed class MastodonClient {
         HasAccessToken = !string.IsNullOrEmpty(accessToken);
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
+        Announcements = new AnnouncementsApi(this);
+        AnnualReports = new AnnualReportsApi(this);
         Blocks = new BlocksApi(this);
         Collections = new CollectionsApi(this);
         Conversations = new ConversationsApi(this);
@@ -78,6 +80,19 @@ public sealed class MastodonClient {
     /// relationships between them.
     /// </summary>
     public AccountsApi Accounts { get; }
+
+    /// <summary>
+    /// Gets the announcements API: what the server's administrators publish to its users, marking
+    /// one read, and reacting to one with an emoji. Mastodon 3.1
+    /// (<see cref="ServerFeature.Announcements"/>).
+    /// </summary>
+    public AnnouncementsApi Announcements { get; }
+
+    /// <summary>
+    /// Gets the annual reports API (Wrapstodon): a summary of the user's year, offered in
+    /// December. Mastodon 4.3 (<see cref="ServerFeature.AnnualReports"/>).
+    /// </summary>
+    public AnnualReportsApi AnnualReports { get; }
 
     /// <summary>
     /// Gets the blocks API: the accounts the user blocks, a page at a time. Blocking one is

@@ -39,7 +39,7 @@ public class StreamingConnectionTests {
         await reader.NextAsync<FiltersChangedEvent>();
         await reader.NextAsync<NotificationsMergedEvent>();
         (await reader.NextAsync<StreamErrorEvent>()).Error.Should().Be("Unknown stream type");
-        (await reader.NextAsync<UnknownStreamEvent>()).EventName.Should().Be("announcement.delete");
+        (await reader.NextAsync<UnknownStreamEvent>()).EventName.Should().Be("encrypted_message");
     }
 
     [Fact]

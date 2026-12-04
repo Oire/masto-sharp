@@ -59,9 +59,16 @@ internal sealed partial class StreamMessageParser {
                     notification => new NotificationEvent(notification, streams)),
                 "conversation" => ParseEntity(eventName, payload, streams, MastodonJsonContext.Default.Conversation,
                     conversation => new ConversationEvent(conversation, streams)),
-                "delete" => ParseDelete(payload, streams),
+                "delete" => ParseId(eventName, payload, streams, id => new DeleteEvent(id, streams)),
                 "filters_changed" => new FiltersChangedEvent(streams),
                 "notifications_merged" => new NotificationsMergedEvent(streams),
+                "announcement" => ParseEntity(eventName, payload, streams, MastodonJsonContext.Default.Announcement,
+                    announcement => new AnnouncementEvent(announcement, streams)),
+                "announcement.reaction" => ParseEntity(eventName, payload, streams,
+                    InternalJsonContext.Default.AnnouncementReactionPayload,
+                    reaction => CreateReactionEvent(eventName, payload, reaction, streams)),
+                "announcement.delete" => ParseId(eventName, payload, streams,
+                    id => new AnnouncementDeleteEvent(id, streams)),
                 _ => new UnknownStreamEvent(eventName, payload, streams),
             };
         }
@@ -127,14 +134,27 @@ internal sealed partial class StreamMessageParser {
         return new UnknownStreamEvent(eventName, payload, streams);
     }
 
-    private StreamEvent ParseDelete(string? payload, IReadOnlyList<string> streams) {
+    // The payload of a deletion is the ID alone, not JSON.
+    private StreamEvent ParseId(
+        string eventName, string? payload, IReadOnlyList<string> streams, Func<string, StreamEvent> create) {
         if (string.IsNullOrWhiteSpace(payload)) {
-            LogUnreadablePayload("delete", null);
+            LogUnreadablePayload(eventName, null);
 
-            return new UnknownStreamEvent("delete", payload, streams);
+            return new UnknownStreamEvent(eventName, payload, streams);
         }
 
-        return new DeleteEvent(payload.Trim(), streams);
+        return create(payload.Trim());
+    }
+
+    private StreamEvent CreateReactionEvent(
+        string eventName, string? payload, AnnouncementReactionPayload reaction, IReadOnlyList<string> streams) {
+        if (string.IsNullOrEmpty(reaction.AnnouncementId) || string.IsNullOrEmpty(reaction.Name)) {
+            LogUnreadablePayload(eventName, null);
+
+            return new UnknownStreamEvent(eventName, payload, streams);
+        }
+
+        return new AnnouncementReactionEvent(reaction.AnnouncementId, reaction.Name, reaction.Count, streams);
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not read a streaming message: it is not a JSON object")]

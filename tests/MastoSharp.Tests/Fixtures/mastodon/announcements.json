@@ -1,0 +1,71 @@
+[
+  {
+    "id": "8",
+    "content": "<p>The server moves to new hardware on Saturday, with <span class=\"h-card\"><a href=\"https://social.example.com/@alice\" class=\"u-url mention\">@<span>alice</span></a></span> at the controls. <a href=\"https://social.example.com/tags/maintenance\" class=\"mention hashtag\" rel=\"tag\">#<span>maintenance</span></a> :teapot:</p>",
+    "starts_at": "2026-12-12T08:00:00.000Z",
+    "ends_at": "2026-12-12T12:00:00.000Z",
+    "all_day": false,
+    "published_at": "2026-12-04T09:00:00.000Z",
+    "updated_at": "2026-12-04T09:15:00.000Z",
+    "read": false,
+    "mentions": [
+      {
+        "id": "109302436954721982",
+        "username": "alice",
+        "url": "https://social.example.com/@alice",
+        "acct": "alice"
+      }
+    ],
+    "statuses": [
+      {
+        "id": "113598300000000001",
+        "url": "https://social.example.com/@alice/113598300000000001"
+      }
+    ],
+    "tags": [
+      {
+        "name": "maintenance",
+        "url": "https://social.example.com/tags/maintenance"
+      }
+    ],
+    "emojis": [
+      {
+        "shortcode": "teapot",
+        "url": "https://files.example.com/custom_emojis/images/teapot/original/teapot.png",
+        "static_url": "https://files.example.com/custom_emojis/images/teapot/static/teapot.png",
+        "visible_in_picker": true
+      }
+    ],
+    "reactions": [
+      {
+        "name": "👍",
+        "count": 12,
+        "me": true
+      },
+      {
+        "name": "train_wave",
+        "count": 3,
+        "me": false,
+        "url": "https://files.example.com/custom_emojis/images/train_wave/original/train_wave.gif",
+        "static_url": "https://files.example.com/custom_emojis/images/train_wave/static/train_wave.png"
+      }
+    ],
+    "reactions_allowed": true
+  },
+  {
+    "id": "7",
+    "content": "<p>Happy holidays from the moderators!</p>",
+    "starts_at": "2026-12-24T00:00:00.000Z",
+    "ends_at": "2026-12-26T00:00:00.000Z",
+    "all_day": true,
+    "published_at": "2026-12-01T10:00:00.000Z",
+    "updated_at": "2026-12-01T10:00:00.000Z",
+    "read": true,
+    "mentions": [],
+    "statuses": [],
+    "tags": [],
+    "emojis": [],
+    "reactions": [],
+    "reactions_allowed": false
+  }
+]

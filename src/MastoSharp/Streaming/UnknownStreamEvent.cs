@@ -18,8 +18,9 @@ public sealed record UnknownStreamEvent: StreamEvent {
     }
 
     /// <summary>
-    /// Gets the event's name (such as <c>announcement</c>), or an empty string for a message that
-    /// names none, or that is not JSON at all.
+    /// Gets the event's name as the server sent it (such as <c>notification</c>, for one whose
+    /// payload could not be read), or an empty string for a message that names none, or that is
+    /// not JSON at all.
     /// </summary>
     public string EventName { get; }
 
