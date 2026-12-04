@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Api;
+using Oire.MastoSharp.Extensions;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Push;
@@ -53,6 +54,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(NotificationPolicyBody))]
 [JsonSerializable(typeof(NotificationRequestIdsBody))]
 [JsonSerializable(typeof(NotificationRequestsMerged))]
+[JsonSerializable(typeof(PleromaStatusExtensions))]
 [JsonSerializable(typeof(PostStatusBody))]
 [JsonSerializable(typeof(PushSubscriptionBody))]
 [JsonSerializable(typeof(PushUpdateBody))]
@@ -73,4 +75,5 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(WrappedCollection))]
 [JsonSerializable(typeof(WrappedCollectionItem))]
 [JsonSerializable(typeof(WrappedCollections))]
+[JsonSerializable(typeof(IReadOnlyList<ReactionAccountEntry>))]
 internal sealed partial class InternalJsonContext: JsonSerializerContext;

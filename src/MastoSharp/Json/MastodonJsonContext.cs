@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Auth;
+using Oire.MastoSharp.Extensions;
 using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Push;
 using Oire.MastoSharp.Servers;
@@ -65,6 +66,8 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(CredentialAccount))]
 [JsonSerializable(typeof(CustomEmoji))]
 [JsonSerializable(typeof(DomainBlock))]
+[JsonSerializable(typeof(EmojiReaction))]
+[JsonSerializable(typeof(EmojiReactionAccounts))]
 [JsonSerializable(typeof(ExtendedDescription))]
 [JsonSerializable(typeof(FamiliarFollowers))]
 [JsonSerializable(typeof(FeatureApproval))]
@@ -187,6 +190,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(IReadOnlyList<Conversation>))]
 [JsonSerializable(typeof(IReadOnlyList<CustomEmoji>))]
 [JsonSerializable(typeof(IReadOnlyList<DomainBlock>))]
+[JsonSerializable(typeof(IReadOnlyList<EmojiReactionAccounts>))]
 [JsonSerializable(typeof(IReadOnlyList<FamiliarFollowers>))]
 [JsonSerializable(typeof(IReadOnlyList<FeaturedTag>))]
 [JsonSerializable(typeof(IReadOnlyList<Filter>))]

@@ -1,0 +1,34 @@
+{
+  "id": "0193a1b2-c3d4-7e5f-8a9b-000000000001",
+  "uri": "https://mitra.example.org/objects/0193a1b2-c3d4-7e5f-8a9b-000000000001",
+  "url": "https://mitra.example.org/post/0193a1b2-c3d4-7e5f-8a9b-000000000001",
+  "created_at": "2026-12-03T21:00:00.000Z",
+  "account": {
+    "id": "0193a1b2-c3d4-7e5f-8a9b-0000000000a1",
+    "username": "bob",
+    "acct": "bob",
+    "url": "https://mitra.example.org/@bob",
+    "display_name": "Bob"
+  },
+  "content": "<p>Release day.</p>",
+  "visibility": "public",
+  "sensitive": false,
+  "spoiler_text": "",
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [],
+  "emojis": [],
+  "reblogs_count": 0,
+  "favourites_count": 0,
+  "replies_count": 0,
+  "pleroma": {
+    "emoji_reactions": [
+      {
+        "name": "🎉",
+        "url": null,
+        "count": 3,
+        "me": false
+      }
+    ]
+  }
+}

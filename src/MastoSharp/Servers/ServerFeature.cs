@@ -227,7 +227,11 @@ public enum ServerFeature {
     /// <summary>The admin retention API. Mastodon 3.5.0.</summary>
     AdminRetention,
 
-    /// <summary>Emoji reactions on posts (Akkoma, Pleroma, Fedibird, glitch-soc and others), not Mastodon's.</summary>
+    /// <summary>
+    /// Emoji reactions on posts (Akkoma, Pleroma, Mitra, Fedibird, Iceshrimp.NET, Sharkey and
+    /// others), not Mastodon's: <see cref="Models.Status.EmojiReactions"/> and
+    /// <see cref="Extensions.ReactionsApi"/>.
+    /// </summary>
     EmojiReactions,
 
     /// <summary>Pleroma's and Akkoma's chats, not Mastodon's.</summary>

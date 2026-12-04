@@ -1,0 +1,38 @@
+[
+  {
+    "name": "☕",
+    "count": 1,
+    "me": true,
+    "accounts": [
+      {
+        "id": "AdXG8aBcDeFgHiJk01",
+        "username": "erin",
+        "acct": "erin",
+        "url": "https://pleroma.example.com/users/erin",
+        "display_name": "Erin"
+      }
+    ]
+  },
+  {
+    "name": "blobcat",
+    "count": 2,
+    "me": false,
+    "url": "https://pleroma.example.com/emoji/blobcat.png",
+    "accounts": [
+      {
+        "id": "AdXH2aBcDeFgHiJk03",
+        "username": "alice",
+        "acct": "alice@example.com",
+        "url": "https://example.com/@alice",
+        "display_name": "Alice"
+      },
+      {
+        "id": "AdXH2aBcDeFgHiJk04",
+        "username": "bob",
+        "acct": "bob@example.org",
+        "url": "https://example.org/@bob",
+        "display_name": "Bob"
+      }
+    ]
+  }
+]

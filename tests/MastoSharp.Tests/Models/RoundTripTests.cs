@@ -25,6 +25,12 @@ public class RoundTripTests {
         "gotosocial/status.json",
         "akkoma/status.json",
         "pleroma/status.json",
+        "akkoma/status-reactions.json",
+        "pleroma/status-reactions-custom.json",
+        "fedibird/status-reactions.json",
+        "iceshrimp/status-reactions.json",
+        "sharkey/status-reactions.json",
+        "mitra/status-reactions.json",
     ];
 
     public static TheoryData<string> AccountFixtures => ["mastodon/account.json"];
@@ -80,6 +86,11 @@ public class RoundTripTests {
     [InlineData("gotosocial/notifications.json")]
     public void ANotificationList_RoundTrips(string fixture) =>
         AssertRoundTrips(fixture, MastodonJsonContext.Default.IReadOnlyListNotification);
+
+    [Theory]
+    [InlineData("pleroma/reactions-by.json")]
+    public void AListOfReactionsWithTheirAccounts_RoundTrips(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.IReadOnlyListEmojiReactionAccounts);
 
     [Theory]
     [InlineData("akkoma/notification-emoji-reaction.json")]

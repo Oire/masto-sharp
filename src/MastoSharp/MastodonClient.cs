@@ -1,5 +1,6 @@
 using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Api;
+using Oire.MastoSharp.Extensions;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Servers;
 using Oire.MastoSharp.Streaming;
@@ -66,6 +67,7 @@ public sealed class MastodonClient {
         Polls = new PollsApi(this);
         Profile = new ProfileApi(this);
         Push = new PushApi(this);
+        Reactions = new ReactionsApi(this);
         Reports = new ReportsApi(this);
         ScheduledStatuses = new ScheduledStatusesApi(this);
         Search = new SearchApi(this);
@@ -229,6 +231,15 @@ public sealed class MastodonClient {
     /// <see cref="Streaming"/> instead.
     /// </summary>
     public PushApi Push { get; }
+
+    /// <summary>
+    /// Gets the emoji reactions API: reacting to a status with an emoji, taking the reaction back,
+    /// and who reacted with what, on the servers that have reactions on posts (Akkoma, Pleroma,
+    /// Mitra, Fedibird, Iceshrimp.NET, Sharkey, Firefish; <see cref="ServerFeature.EmojiReactions"/>),
+    /// through each one's own paths. Not Mastodon's; a status's reactions are
+    /// <see cref="Models.Status.EmojiReactions"/>.
+    /// </summary>
+    public ReactionsApi Reactions { get; }
 
     /// <summary>
     /// Gets the reports API: reporting an account, and some of its posts, to the server's

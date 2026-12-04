@@ -253,5 +253,14 @@ in a major one.
   `AdminServerCheckSeverity` and `AdminServerCheckCategory` open enums).
   `ServerFeature.AdminTrendsReview` answers for allowing and refusing trends (Mastodon 4.2), and
   `Status` is now a plain record, so that `AdminTrendsStatus` can derive from it.
+- Emoji reactions on posts, in `Oire.MastoSharp.Extensions` (`ServerFeature.EmojiReactions`):
+  `Status.EmojiReactions`, one list of `EmojiReaction` on every server, read from whichever field
+  it sends them in (`emoji_reactions` on Fedibird and Akkoma, `reactions` on Iceshrimp.NET and
+  Sharkey, `pleroma.emoji_reactions` on Akkoma, Pleroma and Mitra), each name written the same
+  way; and `MastodonClient.Reactions`: `ReactAsync`, `UnreactAsync` and `GetAsync` (the
+  reactions with their accounts, `EmojiReactionAccounts`), on each server's own paths: Pleroma's
+  on Akkoma, Pleroma and Mitra, Fedibird's, and those of Iceshrimp.NET's, Sharkey's and
+  Firefish's Mastodon layers. On any other server, Mastodon included, they throw a
+  `NotSupportedException` before any request.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

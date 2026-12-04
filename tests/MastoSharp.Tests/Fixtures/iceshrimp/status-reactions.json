@@ -1,0 +1,43 @@
+{
+  "id": "9z8y7x6w5v4u3t2s",
+  "uri": "https://shrimp.example.net/notes/9z8y7x6w5v4u3t2s",
+  "url": "https://shrimp.example.net/notes/9z8y7x6w5v4u3t2s",
+  "created_at": "2026-12-03T19:00:00.000Z",
+  "account": {
+    "id": "9a8b7c6d5e4f3g2h",
+    "username": "bob",
+    "acct": "bob",
+    "url": "https://shrimp.example.net/@bob",
+    "display_name": "Bob"
+  },
+  "content": "<p>New shelf, finally.</p>",
+  "visibility": "public",
+  "sensitive": false,
+  "spoiler_text": "",
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [],
+  "emojis": [],
+  "reblogs_count": 0,
+  "favourites_count": 0,
+  "replies_count": 0,
+  "reactions": [
+    {
+      "count": 2,
+      "me": false,
+      "name": "👍",
+      "url": null,
+      "static_url": null,
+      "account_ids": ["9a8b7c6d5e4f3g01", "9a8b7c6d5e4f3g02"]
+    },
+    {
+      "count": 1,
+      "me": true,
+      "name": "blobcat",
+      "url": "https://shrimp.example.net/files/blobcat.png",
+      "static_url": "https://shrimp.example.net/files/blobcat.png",
+      "account_ids": ["9a8b7c6d5e4f3g2h"]
+    }
+  ],
+  "reactions_count": 3
+}
