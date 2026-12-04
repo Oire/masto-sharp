@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
@@ -90,6 +91,19 @@ public class OpenEnumTests {
         ReportCategory.Legal.Value.Should().Be("legal");
         ReportCategory.Violation.Value.Should().Be("violation");
         ReportCategory.Other.Value.Should().Be("other");
+        AdminAccountAction.None.Value.Should().Be("none");
+        AdminAccountAction.Sensitive.Value.Should().Be("sensitive");
+        AdminAccountAction.Disable.Value.Should().Be("disable");
+        AdminAccountAction.Silence.Value.Should().Be("silence");
+        AdminAccountAction.Suspend.Value.Should().Be("suspend");
+        AdminAccountOrigin.Local.Value.Should().Be("local");
+        AdminAccountOrigin.Remote.Value.Should().Be("remote");
+        AdminAccountStatus.Active.Value.Should().Be("active");
+        AdminAccountStatus.Pending.Value.Should().Be("pending");
+        AdminAccountStatus.Disabled.Value.Should().Be("disabled");
+        AdminAccountStatus.Silenced.Value.Should().Be("silenced");
+        AdminAccountStatus.Suspended.Value.Should().Be("suspended");
+        AdminAccountPermissions.Staff.Value.Should().Be("staff");
         RelationshipSeveranceEventType.DomainBlock.Value.Should().Be("domain_block");
         RelationshipSeveranceEventType.UserDomainBlock.Value.Should().Be("user_domain_block");
         RelationshipSeveranceEventType.AccountSuspension.Value.Should().Be("account_suspension");

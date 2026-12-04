@@ -1,3 +1,4 @@
+using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Servers;
@@ -43,6 +44,7 @@ public sealed class MastodonClient {
         HasAccessToken = !string.IsNullOrEmpty(accessToken);
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
+        Admin = new AdminApi(this);
         Announcements = new AnnouncementsApi(this);
         AnnualReports = new AnnualReportsApi(this);
         Blocks = new BlocksApi(this);
@@ -81,6 +83,14 @@ public sealed class MastodonClient {
     /// relationships between them.
     /// </summary>
     public AccountsApi Accounts { get; }
+
+    /// <summary>
+    /// Gets the moderation (admin) API, for the server's moderators and administrators: its
+    /// accounts and its reports, each group under its own property. Every call needs an
+    /// <c>admin:</c> scope and a role with the permission; a user without it gets a
+    /// <see cref="MastodonForbiddenException"/>.
+    /// </summary>
+    public AdminApi Admin { get; }
 
     /// <summary>
     /// Gets the announcements API: what the server's administrators publish to its users, marking

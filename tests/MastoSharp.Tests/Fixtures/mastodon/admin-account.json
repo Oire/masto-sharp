@@ -1,0 +1,59 @@
+{
+  "id": "109302436954721982",
+  "username": "alice",
+  "domain": null,
+  "created_at": "2022-11-07T10:12:45.000Z",
+  "email": "alice@example.com",
+  "ip": "192.0.2.15",
+  "ips": [
+    {
+      "ip": "192.0.2.15",
+      "used_at": "2026-12-03T18:40:11.000Z"
+    },
+    {
+      "ip": "2001:db8::42",
+      "used_at": "2026-11-20T07:05:00.000Z"
+    }
+  ],
+  "locale": "en",
+  "invite_request": "I write about tea and trains and would like to join.",
+  "role": {
+    "id": "3",
+    "name": "Moderator",
+    "permissions": "1308",
+    "color": "#8c8dff",
+    "highlighted": true
+  },
+  "confirmed": true,
+  "suspended": false,
+  "silenced": false,
+  "sensitized": false,
+  "disabled": false,
+  "approved": true,
+  "account": {
+    "id": "109302436954721982",
+    "username": "alice",
+    "acct": "alice",
+    "url": "https://example.com/@alice",
+    "uri": "https://example.com/users/alice",
+    "display_name": "Alice",
+    "note": "<p>Writes about tea and trains.</p>",
+    "avatar": "https://files.example.com/accounts/avatars/alice/original/a1.png",
+    "avatar_static": "https://files.example.com/accounts/avatars/alice/static/a1.png",
+    "header": "https://files.example.com/accounts/headers/alice/original/h1.jpg",
+    "header_static": "https://files.example.com/accounts/headers/alice/static/h1.jpg",
+    "locked": false,
+    "fields": [],
+    "emojis": [],
+    "bot": false,
+    "group": false,
+    "discoverable": true,
+    "created_at": "2022-11-07T00:00:00.000Z",
+    "last_status_at": "2026-12-03",
+    "statuses_count": 1235,
+    "followers_count": 567,
+    "following_count": 89
+  },
+  "created_by_application_id": "12",
+  "invited_by_account_id": "109302436954721001"
+}

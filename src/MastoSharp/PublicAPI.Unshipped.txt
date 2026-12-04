@@ -1,4 +1,219 @@
 #nullable enable
+Oire.MastoSharp.Admin.AdminAccount
+Oire.MastoSharp.Admin.AdminAccount.<Clone>$() -> Oire.MastoSharp.Admin.AdminAccount!
+Oire.MastoSharp.Admin.AdminAccount.Account.get -> Oire.MastoSharp.Models.Account!
+Oire.MastoSharp.Admin.AdminAccount.Account.init -> void
+Oire.MastoSharp.Admin.AdminAccount.AdminAccount() -> void
+Oire.MastoSharp.Admin.AdminAccount.Approved.get -> bool?
+Oire.MastoSharp.Admin.AdminAccount.Approved.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Confirmed.get -> bool?
+Oire.MastoSharp.Admin.AdminAccount.Confirmed.init -> void
+Oire.MastoSharp.Admin.AdminAccount.CreatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Admin.AdminAccount.CreatedAt.init -> void
+Oire.MastoSharp.Admin.AdminAccount.CreatedByApplicationId.get -> string?
+Oire.MastoSharp.Admin.AdminAccount.CreatedByApplicationId.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Disabled.get -> bool?
+Oire.MastoSharp.Admin.AdminAccount.Disabled.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Domain.get -> string?
+Oire.MastoSharp.Admin.AdminAccount.Domain.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Email.get -> string?
+Oire.MastoSharp.Admin.AdminAccount.Email.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Equals(Oire.MastoSharp.Admin.AdminAccount? other) -> bool
+Oire.MastoSharp.Admin.AdminAccount.Id.get -> string!
+Oire.MastoSharp.Admin.AdminAccount.Id.init -> void
+Oire.MastoSharp.Admin.AdminAccount.InviteRequest.get -> string?
+Oire.MastoSharp.Admin.AdminAccount.InviteRequest.init -> void
+Oire.MastoSharp.Admin.AdminAccount.InvitedByAccountId.get -> string?
+Oire.MastoSharp.Admin.AdminAccount.InvitedByAccountId.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Ip.get -> string?
+Oire.MastoSharp.Admin.AdminAccount.Ip.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Ips.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Admin.AdminIp!>!
+Oire.MastoSharp.Admin.AdminAccount.Ips.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Locale.get -> string?
+Oire.MastoSharp.Admin.AdminAccount.Locale.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Role.get -> Oire.MastoSharp.Models.Role?
+Oire.MastoSharp.Admin.AdminAccount.Role.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Sensitized.get -> bool
+Oire.MastoSharp.Admin.AdminAccount.Sensitized.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Silenced.get -> bool
+Oire.MastoSharp.Admin.AdminAccount.Silenced.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Suspended.get -> bool
+Oire.MastoSharp.Admin.AdminAccount.Suspended.init -> void
+Oire.MastoSharp.Admin.AdminAccount.Username.get -> string!
+Oire.MastoSharp.Admin.AdminAccount.Username.init -> void
+Oire.MastoSharp.Admin.AdminAccountAction
+Oire.MastoSharp.Admin.AdminAccountAction.AdminAccountAction() -> void
+Oire.MastoSharp.Admin.AdminAccountAction.AdminAccountAction(string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountAction.Deconstruct(out string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountAction.Equals(Oire.MastoSharp.Admin.AdminAccountAction other) -> bool
+Oire.MastoSharp.Admin.AdminAccountAction.Value.get -> string?
+Oire.MastoSharp.Admin.AdminAccountAction.Value.init -> void
+Oire.MastoSharp.Admin.AdminAccountActionParameters
+Oire.MastoSharp.Admin.AdminAccountActionParameters.<Clone>$() -> Oire.MastoSharp.Admin.AdminAccountActionParameters!
+Oire.MastoSharp.Admin.AdminAccountActionParameters.AdminAccountActionParameters() -> void
+Oire.MastoSharp.Admin.AdminAccountActionParameters.Equals(Oire.MastoSharp.Admin.AdminAccountActionParameters? other) -> bool
+Oire.MastoSharp.Admin.AdminAccountActionParameters.ReportId.get -> string?
+Oire.MastoSharp.Admin.AdminAccountActionParameters.ReportId.init -> void
+Oire.MastoSharp.Admin.AdminAccountActionParameters.SendEmailNotification.get -> bool?
+Oire.MastoSharp.Admin.AdminAccountActionParameters.SendEmailNotification.init -> void
+Oire.MastoSharp.Admin.AdminAccountActionParameters.Text.get -> string?
+Oire.MastoSharp.Admin.AdminAccountActionParameters.Text.init -> void
+Oire.MastoSharp.Admin.AdminAccountActionParameters.Type.get -> Oire.MastoSharp.Admin.AdminAccountAction
+Oire.MastoSharp.Admin.AdminAccountActionParameters.Type.init -> void
+Oire.MastoSharp.Admin.AdminAccountActionParameters.WarningPresetId.get -> string?
+Oire.MastoSharp.Admin.AdminAccountActionParameters.WarningPresetId.init -> void
+Oire.MastoSharp.Admin.AdminAccountOrigin
+Oire.MastoSharp.Admin.AdminAccountOrigin.AdminAccountOrigin() -> void
+Oire.MastoSharp.Admin.AdminAccountOrigin.AdminAccountOrigin(string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountOrigin.Deconstruct(out string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountOrigin.Equals(Oire.MastoSharp.Admin.AdminAccountOrigin other) -> bool
+Oire.MastoSharp.Admin.AdminAccountOrigin.Value.get -> string?
+Oire.MastoSharp.Admin.AdminAccountOrigin.Value.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters
+Oire.MastoSharp.Admin.AdminAccountParameters.<Clone>$() -> Oire.MastoSharp.Admin.AdminAccountParameters!
+Oire.MastoSharp.Admin.AdminAccountParameters.AdminAccountParameters() -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.ByDomain.get -> string?
+Oire.MastoSharp.Admin.AdminAccountParameters.ByDomain.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.DisplayName.get -> string?
+Oire.MastoSharp.Admin.AdminAccountParameters.DisplayName.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.Email.get -> string?
+Oire.MastoSharp.Admin.AdminAccountParameters.Email.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.Equals(Oire.MastoSharp.Admin.AdminAccountParameters? other) -> bool
+Oire.MastoSharp.Admin.AdminAccountParameters.InvitedBy.get -> string?
+Oire.MastoSharp.Admin.AdminAccountParameters.InvitedBy.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.Ip.get -> string?
+Oire.MastoSharp.Admin.AdminAccountParameters.Ip.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.Origin.get -> Oire.MastoSharp.Admin.AdminAccountOrigin?
+Oire.MastoSharp.Admin.AdminAccountParameters.Origin.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.Permissions.get -> Oire.MastoSharp.Admin.AdminAccountPermissions?
+Oire.MastoSharp.Admin.AdminAccountParameters.Permissions.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.RoleIds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Oire.MastoSharp.Admin.AdminAccountParameters.RoleIds.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.Status.get -> Oire.MastoSharp.Admin.AdminAccountStatus?
+Oire.MastoSharp.Admin.AdminAccountParameters.Status.init -> void
+Oire.MastoSharp.Admin.AdminAccountParameters.Username.get -> string?
+Oire.MastoSharp.Admin.AdminAccountParameters.Username.init -> void
+Oire.MastoSharp.Admin.AdminAccountPermissions
+Oire.MastoSharp.Admin.AdminAccountPermissions.AdminAccountPermissions() -> void
+Oire.MastoSharp.Admin.AdminAccountPermissions.AdminAccountPermissions(string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountPermissions.Deconstruct(out string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountPermissions.Equals(Oire.MastoSharp.Admin.AdminAccountPermissions other) -> bool
+Oire.MastoSharp.Admin.AdminAccountPermissions.Value.get -> string?
+Oire.MastoSharp.Admin.AdminAccountPermissions.Value.init -> void
+Oire.MastoSharp.Admin.AdminAccountStatus
+Oire.MastoSharp.Admin.AdminAccountStatus.AdminAccountStatus() -> void
+Oire.MastoSharp.Admin.AdminAccountStatus.AdminAccountStatus(string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountStatus.Deconstruct(out string? Value) -> void
+Oire.MastoSharp.Admin.AdminAccountStatus.Equals(Oire.MastoSharp.Admin.AdminAccountStatus other) -> bool
+Oire.MastoSharp.Admin.AdminAccountStatus.Value.get -> string?
+Oire.MastoSharp.Admin.AdminAccountStatus.Value.init -> void
+Oire.MastoSharp.Admin.AdminAccountsApi
+Oire.MastoSharp.Admin.AdminAccountsApi.ActAsync(string! id, Oire.MastoSharp.Admin.AdminAccountActionParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Admin.AdminAccountsApi.ApproveAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.EnableAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.GetAsync(Oire.MastoSharp.Admin.AdminAccountParameters? parameters = null, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Admin.AdminAccount!>!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.GetByIdAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.GetLegacyAsync(Oire.MastoSharp.Admin.AdminLegacyAccountParameters? parameters = null, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Admin.AdminAccount!>!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.RejectAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.UnsensitiveAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.UnsilenceAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminAccountsApi.UnsuspendAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminAccount!>!
+Oire.MastoSharp.Admin.AdminApi
+Oire.MastoSharp.Admin.AdminApi.Accounts.get -> Oire.MastoSharp.Admin.AdminAccountsApi!
+Oire.MastoSharp.Admin.AdminApi.Reports.get -> Oire.MastoSharp.Admin.AdminReportsApi!
+Oire.MastoSharp.Admin.AdminIp
+Oire.MastoSharp.Admin.AdminIp.<Clone>$() -> Oire.MastoSharp.Admin.AdminIp!
+Oire.MastoSharp.Admin.AdminIp.AdminIp() -> void
+Oire.MastoSharp.Admin.AdminIp.Equals(Oire.MastoSharp.Admin.AdminIp? other) -> bool
+Oire.MastoSharp.Admin.AdminIp.Ip.get -> string!
+Oire.MastoSharp.Admin.AdminIp.Ip.init -> void
+Oire.MastoSharp.Admin.AdminIp.UsedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Admin.AdminIp.UsedAt.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.<Clone>$() -> Oire.MastoSharp.Admin.AdminLegacyAccountParameters!
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Active.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Active.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.AdminLegacyAccountParameters() -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.ByDomain.get -> string?
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.ByDomain.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Disabled.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Disabled.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.DisplayName.get -> string?
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.DisplayName.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Email.get -> string?
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Email.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Equals(Oire.MastoSharp.Admin.AdminLegacyAccountParameters? other) -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Ip.get -> string?
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Ip.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Local.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Local.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Pending.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Pending.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Remote.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Remote.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Sensitized.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Sensitized.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Silenced.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Silenced.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Staff.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Staff.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Suspended.get -> bool
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Suspended.init -> void
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Username.get -> string?
+Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Username.init -> void
+Oire.MastoSharp.Admin.AdminReport
+Oire.MastoSharp.Admin.AdminReport.<Clone>$() -> Oire.MastoSharp.Admin.AdminReport!
+Oire.MastoSharp.Admin.AdminReport.Account.get -> Oire.MastoSharp.Admin.AdminAccount!
+Oire.MastoSharp.Admin.AdminReport.Account.init -> void
+Oire.MastoSharp.Admin.AdminReport.ActionTaken.get -> bool
+Oire.MastoSharp.Admin.AdminReport.ActionTaken.init -> void
+Oire.MastoSharp.Admin.AdminReport.ActionTakenAt.get -> System.DateTimeOffset?
+Oire.MastoSharp.Admin.AdminReport.ActionTakenAt.init -> void
+Oire.MastoSharp.Admin.AdminReport.ActionTakenByAccount.get -> Oire.MastoSharp.Admin.AdminAccount?
+Oire.MastoSharp.Admin.AdminReport.ActionTakenByAccount.init -> void
+Oire.MastoSharp.Admin.AdminReport.AdminReport() -> void
+Oire.MastoSharp.Admin.AdminReport.AssignedAccount.get -> Oire.MastoSharp.Admin.AdminAccount?
+Oire.MastoSharp.Admin.AdminReport.AssignedAccount.init -> void
+Oire.MastoSharp.Admin.AdminReport.Category.get -> Oire.MastoSharp.Models.ReportCategory
+Oire.MastoSharp.Admin.AdminReport.Category.init -> void
+Oire.MastoSharp.Admin.AdminReport.Comment.get -> string!
+Oire.MastoSharp.Admin.AdminReport.Comment.init -> void
+Oire.MastoSharp.Admin.AdminReport.CreatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Admin.AdminReport.CreatedAt.init -> void
+Oire.MastoSharp.Admin.AdminReport.Equals(Oire.MastoSharp.Admin.AdminReport? other) -> bool
+Oire.MastoSharp.Admin.AdminReport.Forwarded.get -> bool
+Oire.MastoSharp.Admin.AdminReport.Forwarded.init -> void
+Oire.MastoSharp.Admin.AdminReport.Id.get -> string!
+Oire.MastoSharp.Admin.AdminReport.Id.init -> void
+Oire.MastoSharp.Admin.AdminReport.Rules.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.InstanceRule!>!
+Oire.MastoSharp.Admin.AdminReport.Rules.init -> void
+Oire.MastoSharp.Admin.AdminReport.Statuses.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Status!>!
+Oire.MastoSharp.Admin.AdminReport.Statuses.init -> void
+Oire.MastoSharp.Admin.AdminReport.TargetAccount.get -> Oire.MastoSharp.Admin.AdminAccount!
+Oire.MastoSharp.Admin.AdminReport.TargetAccount.init -> void
+Oire.MastoSharp.Admin.AdminReport.UpdatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Admin.AdminReport.UpdatedAt.init -> void
+Oire.MastoSharp.Admin.AdminReportParameters
+Oire.MastoSharp.Admin.AdminReportParameters.<Clone>$() -> Oire.MastoSharp.Admin.AdminReportParameters!
+Oire.MastoSharp.Admin.AdminReportParameters.AccountId.get -> string?
+Oire.MastoSharp.Admin.AdminReportParameters.AccountId.init -> void
+Oire.MastoSharp.Admin.AdminReportParameters.AdminReportParameters() -> void
+Oire.MastoSharp.Admin.AdminReportParameters.Equals(Oire.MastoSharp.Admin.AdminReportParameters? other) -> bool
+Oire.MastoSharp.Admin.AdminReportParameters.Resolved.get -> bool
+Oire.MastoSharp.Admin.AdminReportParameters.Resolved.init -> void
+Oire.MastoSharp.Admin.AdminReportParameters.TargetAccountId.get -> string?
+Oire.MastoSharp.Admin.AdminReportParameters.TargetAccountId.init -> void
+Oire.MastoSharp.Admin.AdminReportParameters.Unresolved.get -> bool
+Oire.MastoSharp.Admin.AdminReportParameters.Unresolved.init -> void
+Oire.MastoSharp.Admin.AdminReportsApi
+Oire.MastoSharp.Admin.AdminReportsApi.AssignToSelfAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminReport!>!
+Oire.MastoSharp.Admin.AdminReportsApi.GetAsync(Oire.MastoSharp.Admin.AdminReportParameters? parameters = null, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Admin.AdminReport!>!>!
+Oire.MastoSharp.Admin.AdminReportsApi.GetByIdAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminReport!>!
+Oire.MastoSharp.Admin.AdminReportsApi.ReopenAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminReport!>!
+Oire.MastoSharp.Admin.AdminReportsApi.ResolveAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminReport!>!
+Oire.MastoSharp.Admin.AdminReportsApi.UnassignAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminReport!>!
+Oire.MastoSharp.Admin.AdminReportsApi.UpdateAsync(string! id, Oire.MastoSharp.Models.ReportCategory? category = null, System.Collections.Generic.IReadOnlyList<string!>? ruleIds = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Admin.AdminReport!>!
 Oire.MastoSharp.Api.AccountSearchParameters
 Oire.MastoSharp.Api.AccountSearchParameters.<Clone>$() -> Oire.MastoSharp.Api.AccountSearchParameters!
 Oire.MastoSharp.Api.AccountSearchParameters.AccountSearchParameters() -> void
@@ -903,6 +1118,7 @@ Oire.MastoSharp.MastodonBadRequestException
 Oire.MastoSharp.MastodonBadRequestException.MastodonBadRequestException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
 Oire.MastoSharp.MastodonClient
 Oire.MastoSharp.MastodonClient.Accounts.get -> Oire.MastoSharp.Api.AccountsApi!
+Oire.MastoSharp.MastodonClient.Admin.get -> Oire.MastoSharp.Admin.AdminApi!
 Oire.MastoSharp.MastodonClient.Announcements.get -> Oire.MastoSharp.Api.AnnouncementsApi!
 Oire.MastoSharp.MastodonClient.AnnualReports.get -> Oire.MastoSharp.Api.AnnualReportsApi!
 Oire.MastoSharp.MastodonClient.BaseUri.get -> System.Uri!
@@ -3043,6 +3259,7 @@ Oire.MastoSharp.Servers.ServerFeature.AccountLookup = 12 -> Oire.MastoSharp.Serv
 Oire.MastoSharp.Servers.ServerFeature.AccountNotes = 8 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AccountState = 46 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminAccounts = 53 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminAccountsV2 = 72 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminCanonicalEmailBlocks = 59 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminDomainAllows = 56 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminDomainBlocks = 55 -> Oire.MastoSharp.Servers.ServerFeature
@@ -3050,6 +3267,7 @@ Oire.MastoSharp.Servers.ServerFeature.AdminEmailDomainBlocks = 57 -> Oire.MastoS
 Oire.MastoSharp.Servers.ServerFeature.AdminIpBlocks = 58 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminMetrics = 62 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminReports = 54 -> Oire.MastoSharp.Servers.ServerFeature
+Oire.MastoSharp.Servers.ServerFeature.AdminReportsUnresolvedFilter = 73 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminRetention = 63 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminServerChecks = 48 -> Oire.MastoSharp.Servers.ServerFeature
 Oire.MastoSharp.Servers.ServerFeature.AdminTags = 61 -> Oire.MastoSharp.Servers.ServerFeature
@@ -3343,6 +3561,35 @@ const Oire.MastoSharp.Auth.OAuthScopes.WriteMutes = "write:mutes" -> string!
 const Oire.MastoSharp.Auth.OAuthScopes.WriteNotifications = "write:notifications" -> string!
 const Oire.MastoSharp.Auth.OAuthScopes.WriteReports = "write:reports" -> string!
 const Oire.MastoSharp.Auth.OAuthScopes.WriteStatuses = "write:statuses" -> string!
+override Oire.MastoSharp.Admin.AdminAccount.Equals(object? obj) -> bool
+override Oire.MastoSharp.Admin.AdminAccount.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminAccount.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminAccountAction.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminAccountAction.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminAccountActionParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Admin.AdminAccountActionParameters.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminAccountActionParameters.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminAccountOrigin.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminAccountOrigin.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminAccountParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Admin.AdminAccountParameters.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminAccountParameters.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminAccountPermissions.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminAccountPermissions.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminAccountStatus.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminAccountStatus.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminIp.Equals(object? obj) -> bool
+override Oire.MastoSharp.Admin.AdminIp.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminIp.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminLegacyAccountParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Admin.AdminLegacyAccountParameters.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminLegacyAccountParameters.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminReport.Equals(object? obj) -> bool
+override Oire.MastoSharp.Admin.AdminReport.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminReport.ToString() -> string!
+override Oire.MastoSharp.Admin.AdminReportParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Admin.AdminReportParameters.GetHashCode() -> int
+override Oire.MastoSharp.Admin.AdminReportParameters.ToString() -> string!
 override Oire.MastoSharp.Api.AccountSearchParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.AccountSearchParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.AccountSearchParameters.ToString() -> string!
@@ -3990,6 +4237,41 @@ override sealed Oire.MastoSharp.Streaming.StatusEditEvent.Equals(Oire.MastoSharp
 override sealed Oire.MastoSharp.Streaming.StatusEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
 override sealed Oire.MastoSharp.Streaming.StreamErrorEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
 override sealed Oire.MastoSharp.Streaming.UnknownStreamEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+static Oire.MastoSharp.Admin.AdminAccount.operator !=(Oire.MastoSharp.Admin.AdminAccount? left, Oire.MastoSharp.Admin.AdminAccount? right) -> bool
+static Oire.MastoSharp.Admin.AdminAccount.operator ==(Oire.MastoSharp.Admin.AdminAccount? left, Oire.MastoSharp.Admin.AdminAccount? right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountAction.Disable.get -> Oire.MastoSharp.Admin.AdminAccountAction
+static Oire.MastoSharp.Admin.AdminAccountAction.None.get -> Oire.MastoSharp.Admin.AdminAccountAction
+static Oire.MastoSharp.Admin.AdminAccountAction.Sensitive.get -> Oire.MastoSharp.Admin.AdminAccountAction
+static Oire.MastoSharp.Admin.AdminAccountAction.Silence.get -> Oire.MastoSharp.Admin.AdminAccountAction
+static Oire.MastoSharp.Admin.AdminAccountAction.Suspend.get -> Oire.MastoSharp.Admin.AdminAccountAction
+static Oire.MastoSharp.Admin.AdminAccountAction.operator !=(Oire.MastoSharp.Admin.AdminAccountAction left, Oire.MastoSharp.Admin.AdminAccountAction right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountAction.operator ==(Oire.MastoSharp.Admin.AdminAccountAction left, Oire.MastoSharp.Admin.AdminAccountAction right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountActionParameters.operator !=(Oire.MastoSharp.Admin.AdminAccountActionParameters? left, Oire.MastoSharp.Admin.AdminAccountActionParameters? right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountActionParameters.operator ==(Oire.MastoSharp.Admin.AdminAccountActionParameters? left, Oire.MastoSharp.Admin.AdminAccountActionParameters? right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountOrigin.Local.get -> Oire.MastoSharp.Admin.AdminAccountOrigin
+static Oire.MastoSharp.Admin.AdminAccountOrigin.Remote.get -> Oire.MastoSharp.Admin.AdminAccountOrigin
+static Oire.MastoSharp.Admin.AdminAccountOrigin.operator !=(Oire.MastoSharp.Admin.AdminAccountOrigin left, Oire.MastoSharp.Admin.AdminAccountOrigin right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountOrigin.operator ==(Oire.MastoSharp.Admin.AdminAccountOrigin left, Oire.MastoSharp.Admin.AdminAccountOrigin right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountParameters.operator !=(Oire.MastoSharp.Admin.AdminAccountParameters? left, Oire.MastoSharp.Admin.AdminAccountParameters? right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountParameters.operator ==(Oire.MastoSharp.Admin.AdminAccountParameters? left, Oire.MastoSharp.Admin.AdminAccountParameters? right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountPermissions.Staff.get -> Oire.MastoSharp.Admin.AdminAccountPermissions
+static Oire.MastoSharp.Admin.AdminAccountPermissions.operator !=(Oire.MastoSharp.Admin.AdminAccountPermissions left, Oire.MastoSharp.Admin.AdminAccountPermissions right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountPermissions.operator ==(Oire.MastoSharp.Admin.AdminAccountPermissions left, Oire.MastoSharp.Admin.AdminAccountPermissions right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountStatus.Active.get -> Oire.MastoSharp.Admin.AdminAccountStatus
+static Oire.MastoSharp.Admin.AdminAccountStatus.Disabled.get -> Oire.MastoSharp.Admin.AdminAccountStatus
+static Oire.MastoSharp.Admin.AdminAccountStatus.Pending.get -> Oire.MastoSharp.Admin.AdminAccountStatus
+static Oire.MastoSharp.Admin.AdminAccountStatus.Silenced.get -> Oire.MastoSharp.Admin.AdminAccountStatus
+static Oire.MastoSharp.Admin.AdminAccountStatus.Suspended.get -> Oire.MastoSharp.Admin.AdminAccountStatus
+static Oire.MastoSharp.Admin.AdminAccountStatus.operator !=(Oire.MastoSharp.Admin.AdminAccountStatus left, Oire.MastoSharp.Admin.AdminAccountStatus right) -> bool
+static Oire.MastoSharp.Admin.AdminAccountStatus.operator ==(Oire.MastoSharp.Admin.AdminAccountStatus left, Oire.MastoSharp.Admin.AdminAccountStatus right) -> bool
+static Oire.MastoSharp.Admin.AdminIp.operator !=(Oire.MastoSharp.Admin.AdminIp? left, Oire.MastoSharp.Admin.AdminIp? right) -> bool
+static Oire.MastoSharp.Admin.AdminIp.operator ==(Oire.MastoSharp.Admin.AdminIp? left, Oire.MastoSharp.Admin.AdminIp? right) -> bool
+static Oire.MastoSharp.Admin.AdminLegacyAccountParameters.operator !=(Oire.MastoSharp.Admin.AdminLegacyAccountParameters? left, Oire.MastoSharp.Admin.AdminLegacyAccountParameters? right) -> bool
+static Oire.MastoSharp.Admin.AdminLegacyAccountParameters.operator ==(Oire.MastoSharp.Admin.AdminLegacyAccountParameters? left, Oire.MastoSharp.Admin.AdminLegacyAccountParameters? right) -> bool
+static Oire.MastoSharp.Admin.AdminReport.operator !=(Oire.MastoSharp.Admin.AdminReport? left, Oire.MastoSharp.Admin.AdminReport? right) -> bool
+static Oire.MastoSharp.Admin.AdminReport.operator ==(Oire.MastoSharp.Admin.AdminReport? left, Oire.MastoSharp.Admin.AdminReport? right) -> bool
+static Oire.MastoSharp.Admin.AdminReportParameters.operator !=(Oire.MastoSharp.Admin.AdminReportParameters? left, Oire.MastoSharp.Admin.AdminReportParameters? right) -> bool
+static Oire.MastoSharp.Admin.AdminReportParameters.operator ==(Oire.MastoSharp.Admin.AdminReportParameters? left, Oire.MastoSharp.Admin.AdminReportParameters? right) -> bool
 static Oire.MastoSharp.Api.AccountSearchParameters.operator !=(Oire.MastoSharp.Api.AccountSearchParameters? left, Oire.MastoSharp.Api.AccountSearchParameters? right) -> bool
 static Oire.MastoSharp.Api.AccountSearchParameters.operator ==(Oire.MastoSharp.Api.AccountSearchParameters? left, Oire.MastoSharp.Api.AccountSearchParameters? right) -> bool
 static Oire.MastoSharp.Api.AccountStatusesParameters.operator !=(Oire.MastoSharp.Api.AccountStatusesParameters? left, Oire.MastoSharp.Api.AccountStatusesParameters? right) -> bool
@@ -4614,6 +4896,9 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.AccountSuggestionSource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.AccountSuggestionSource>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AccountWarning.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.AccountWarning>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AccountWarningAction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.AccountWarningAction>
+~Oire.MastoSharp.Json.MastodonJsonContext.AdminAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Admin.AdminAccount>
+~Oire.MastoSharp.Json.MastodonJsonContext.AdminIp.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Admin.AdminIp>
+~Oire.MastoSharp.Json.MastodonJsonContext.AdminReport.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Admin.AdminReport>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Announcement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Announcement>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AnnouncementAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.AnnouncementAccount>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AnnouncementReaction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.AnnouncementReaction>
@@ -4661,6 +4946,9 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAccountRole.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AccountRole>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAccountSuggestion.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AccountSuggestion>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAccountSuggestionSource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AccountSuggestionSource>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAdminAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Admin.AdminAccount>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAdminIp.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Admin.AdminIp>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAdminReport.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Admin.AdminReport>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAnnouncement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Announcement>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAnnouncementAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AnnouncementAccount>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAnnouncementReaction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AnnouncementReaction>>
@@ -4829,6 +5117,10 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.UserPreferences.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.UserPreferences>
 ~Oire.MastoSharp.Json.MastodonJsonContext.ValidationErrorDetail.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.ValidationErrorDetail>
 ~Oire.MastoSharp.Json.MastodonJsonContext.WebPushSubscription.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.WebPushSubscription>
+~override Oire.MastoSharp.Admin.AdminAccountAction.Equals(object obj) -> bool
+~override Oire.MastoSharp.Admin.AdminAccountOrigin.Equals(object obj) -> bool
+~override Oire.MastoSharp.Admin.AdminAccountPermissions.Equals(object obj) -> bool
+~override Oire.MastoSharp.Admin.AdminAccountStatus.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Auth.OAuthPrompt.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.AccountStateErrorCode.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.AccountSuggestionSource.Equals(object obj) -> bool

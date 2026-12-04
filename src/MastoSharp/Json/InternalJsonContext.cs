@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Models;
@@ -21,6 +22,8 @@ namespace Oire.MastoSharp.Json;
     Converters = [typeof(FlexibleDateConverter)])]
 [JsonSerializable(typeof(Dictionary<string, string[]>))]
 [JsonSerializable(typeof(AccountNoteBody))]
+[JsonSerializable(typeof(AdminAccountActionBody))]
+[JsonSerializable(typeof(AdminReportUpdateBody))]
 [JsonSerializable(typeof(AnnouncementReactionPayload))]
 [JsonSerializable(typeof(CollectionBody))]
 [JsonSerializable(typeof(CollectionItemBody))]

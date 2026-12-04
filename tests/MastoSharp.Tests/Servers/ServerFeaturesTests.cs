@@ -37,6 +37,21 @@ public class ServerFeaturesTests {
     public void ImageDescriptions_AreGatedAt461(string version, FeatureSupport expected) =>
         ServerFeatures.Get(Mastodon(version), ServerFeature.ImageDescriptions).Should().Be(expected);
 
+    [Theory]
+    [InlineData("3.4.10", FeatureSupport.Unsupported)]
+    [InlineData("3.5.0", FeatureSupport.Supported)]
+    public void TheAdminAccountListV2_IsGatedAt350(string version, FeatureSupport expected) {
+        ServerFeatures.Get(Mastodon(version), ServerFeature.AdminAccountsV2).Should().Be(expected);
+        ServerFeatures.Get(Mastodon(version), ServerFeature.AdminAccounts).Should().Be(FeatureSupport.Supported);
+    }
+
+    [Theory]
+    [InlineData(9, FeatureSupport.Unsupported)]
+    [InlineData(10, FeatureSupport.Supported)]
+    public void TheUnresolvedReportsFilter_IsGatedAtApiVersion10(int apiVersion, FeatureSupport expected) =>
+        ServerFeatures.Get(Mastodon("4.6.0", apiVersion), ServerFeature.AdminReportsUnresolvedFilter)
+            .Should().Be(expected);
+
     [Fact]
     public void FiltersV1_AreOnEveryMastodon() =>
         ServerFeatures.Get(Mastodon("2.0.0"), ServerFeature.FiltersV1).Should().Be(FeatureSupport.Supported);

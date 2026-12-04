@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Auth;
 using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Push;
@@ -29,6 +30,9 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(AccountState))]
 [JsonSerializable(typeof(AccountSuggestion))]
 [JsonSerializable(typeof(AccountWarning))]
+[JsonSerializable(typeof(AdminAccount))]
+[JsonSerializable(typeof(AdminIp))]
+[JsonSerializable(typeof(AdminReport))]
 [JsonSerializable(typeof(Announcement))]
 [JsonSerializable(typeof(AnnouncementAccount))]
 [JsonSerializable(typeof(AnnouncementReaction))]
@@ -150,6 +154,8 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(WebPushSubscription))]
 [JsonSerializable(typeof(IReadOnlyList<Account>))]
 [JsonSerializable(typeof(IReadOnlyList<AccountSuggestion>))]
+[JsonSerializable(typeof(IReadOnlyList<AdminAccount>))]
+[JsonSerializable(typeof(IReadOnlyList<AdminReport>))]
 [JsonSerializable(typeof(IReadOnlyList<Announcement>))]
 [JsonSerializable(typeof(IReadOnlyList<Collection>))]
 [JsonSerializable(typeof(IReadOnlyList<Conversation>))]

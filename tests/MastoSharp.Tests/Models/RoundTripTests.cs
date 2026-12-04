@@ -187,6 +187,14 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void TheAdminAccountsAndReports_RoundTrip() {
+        AssertRoundTrips("mastodon/admin-account.json", MastodonJsonContext.Default.AdminAccount);
+        AssertRoundTrips("mastodon/admin-accounts.json", MastodonJsonContext.Default.IReadOnlyListAdminAccount);
+        AssertRoundTrips("mastodon/admin-report.json", MastodonJsonContext.Default.AdminReport);
+        AssertRoundTrips("mastodon/admin-reports.json", MastodonJsonContext.Default.IReadOnlyListAdminReport);
+    }
+
+    [Fact]
     public void APushSubscription_RoundTrips() =>
         AssertRoundTrips("mastodon/push-subscription.json", MastodonJsonContext.Default.WebPushSubscription);
 

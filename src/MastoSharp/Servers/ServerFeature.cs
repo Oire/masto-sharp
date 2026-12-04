@@ -255,4 +255,16 @@ public enum ServerFeature {
     /// <c>subscription[standard]</c>; older servers use the draft's <c>aesgcm</c>. Mastodon 4.4.0.
     /// </summary>
     StandardWebPush,
+
+    /// <summary>
+    /// The admin account list v2 (<c>GET /api/v2/admin/accounts</c>), with its <c>origin</c>,
+    /// <c>status</c> and <c>permissions</c> filters. Mastodon 3.5.0.
+    /// </summary>
+    AdminAccountsV2,
+
+    /// <summary>
+    /// The <c>unresolved</c> filter of the admin report list, which with <c>resolved</c> reads every
+    /// report. Mastodon 4.6.0 (API version 10).
+    /// </summary>
+    AdminReportsUnresolvedFilter,
 }

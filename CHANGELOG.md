@@ -223,5 +223,17 @@ in a major one.
   makes, exports and imports the receiver's keys, and `WebPushDecryptor` decrypts a push in
   either encoding (`aes128gcm` and the older `aesgcm`) into a `PushNotification`, failing with
   `WebPushDecryptionException`. `ServerFeature.StandardWebPush` answers for the RFC 8291 encoding.
+- `MastodonClient.Admin`, the moderation API, in `Oire.MastoSharp.Admin`: `Admin.Accounts` reads
+  the server's accounts as `AdminAccount` (with `AdminIp`, and the user's `Role`), a page at a
+  time through the v2 list (`AdminAccountParameters`, with the `AdminAccountOrigin`,
+  `AdminAccountStatus` and `AdminAccountPermissions` open enums) or, on servers before
+  Mastodon 3.5, the v1 list (`GetLegacyAsync`, `AdminLegacyAccountParameters`), and one by its ID;
+  approves and rejects sign-ups, deletes a suspended account's data, acts against an account
+  (`ActAsync`, `AdminAccountActionParameters` with the `AdminAccountAction` open enum), and
+  enables, unsilences, unsuspends and unmarks it as sensitive. `Admin.Reports` reads the reports
+  as `AdminReport`, a page at a time (`AdminReportParameters`, the `unresolved` filter of
+  Mastodon 4.6 included) and one by its ID, changes a report's category and rules, assigns it to
+  the user or to no one, and resolves and reopens it. `ServerFeature.AdminAccountsV2` and
+  `ServerFeature.AdminReportsUnresolvedFilter` answer for the v2 account list and the new filter.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

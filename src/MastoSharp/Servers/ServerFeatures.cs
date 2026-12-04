@@ -80,6 +80,8 @@ public static class ServerFeatures {
             [ServerFeature.FiltersV1] = (0, 0, 0, null),
             [ServerFeature.AdminAccounts] = (2, 9, 1, null),
             [ServerFeature.AdminReports] = (2, 9, 1, null),
+            [ServerFeature.AdminAccountsV2] = (3, 5, 0, null),
+            [ServerFeature.AdminReportsUnresolvedFilter] = (4, 6, 0, 10),
             [ServerFeature.AdminDomainBlocks] = (4, 0, 0, null),
             [ServerFeature.AdminDomainAllows] = (4, 0, 0, null),
             [ServerFeature.AdminEmailDomainBlocks] = (4, 0, 0, null),
