@@ -7,15 +7,16 @@ namespace Oire.MastoSharp.Api;
 /// <summary>
 /// Grouped notifications (<c>/api/v2/notifications</c>): similar notifications (several people
 /// favoriting one post, say) come as one group, grouped by the server, so that every client shows
-/// the same groups. Mastodon 4.3 (<see cref="Servers.ServerFeature.GroupedNotifications"/>).
-/// Reached through <see cref="MastodonClient.GroupedNotifications"/>.
+/// the same groups. Mastodon 4.3, Pleroma 2.11
+/// (<see cref="Servers.ServerFeature.GroupedNotifications"/>). Reached through
+/// <see cref="MastodonClient.GroupedNotifications"/>.
 /// </summary>
 /// <remarks>
-/// GoToSocial, Akkoma, Pleroma and the other servers have only the plain list,
+/// GoToSocial, Akkoma, Pleroma before 2.11 and the other servers have only the plain list,
 /// <see cref="MastodonClient.Notifications"/>, and answer these methods with a 404, a
-/// <see cref="MastodonNotFoundException"/>. On Mastodon 4.3 and later, a client reads its
-/// notifications view here, and the plain list where it wants single notifications (a mentions
-/// view).
+/// <see cref="MastodonNotFoundException"/>. On Mastodon 4.3 and Pleroma 2.11 and later, a client
+/// reads its notifications view here, and the plain list where it wants single notifications (a
+/// mentions view).
 /// </remarks>
 public sealed class GroupedNotificationsApi {
     private const string NotificationsPath = "/api/v2/notifications";

@@ -1,0 +1,56 @@
+{
+  "uri": "shark.example.org",
+  "title": "Example Sharkey",
+  "description": "Sharks, rays and their friends.",
+  "email": "admin@example.org",
+  "version": "3.0.0 (compatible; Sharkey 2025.4.8; like Akkoma)",
+  "urls": {
+    "streaming_api": "wss://shark.example.org"
+  },
+  "stats": {
+    "user_count": 64,
+    "status_count": 18300,
+    "domain_count": 2410
+  },
+  "thumbnail": "https://shark.example.org/static-assets/transparent.png",
+  "languages": [
+    "en"
+  ],
+  "registrations": true,
+  "approval_required": true,
+  "invites_enabled": true,
+  "configuration": {
+    "accounts": {
+      "max_featured_tags": 20,
+      "max_pinned_statuses": 5
+    },
+    "statuses": {
+      "max_characters": 3000,
+      "max_media_attachments": 16,
+      "characters_reserved_per_url": 17
+    },
+    "media_attachments": {
+      "supported_mime_types": [
+        "image/png",
+        "image/jpeg",
+        "video/mp4"
+      ],
+      "image_size_limit": 10485760,
+      "image_matrix_limit": 16777216,
+      "video_size_limit": 41943040,
+      "video_frame_limit": 60,
+      "video_matrix_limit": 2304000
+    },
+    "polls": {
+      "max_options": 10,
+      "max_characters_per_option": 150,
+      "min_expiration": 50,
+      "max_expiration": 2629746
+    },
+    "reactions": {
+      "max_reactions": 1
+    }
+  },
+  "contact_account": null,
+  "rules": []
+}

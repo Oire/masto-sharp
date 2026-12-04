@@ -235,11 +235,12 @@ public record Status {
 
     /// <summary>
     /// Gets when the status deletes itself, or <see langword="null"/> when it does not or the server
-    /// did not say. Akkoma and Pleroma tell only the author (<c>pleroma.expires_at</c>,
-    /// <see cref="Servers.ServerFeature.ExpiringPosts"/>); not Mastodon's.
+    /// did not say. Akkoma and Pleroma tell only the author (<c>pleroma.expires_at</c>), Fedibird
+    /// everyone (the top-level <c>expires_at</c>, a time already past for a status that has
+    /// expired) (<see cref="Servers.ServerFeature.ExpiringPosts"/>); not Mastodon's.
     /// </summary>
     [JsonIgnore]
-    public DateTimeOffset? ExpiresAt => PleromaStatusExtensions.ParseTime(Pleroma?.ExpiresAt);
+    public DateTimeOffset? ExpiresAt => WireExpiresAt ?? PleromaStatusExtensions.ParseTime(Pleroma?.ExpiresAt);
 
     /// <summary>
     /// Gets the status's text as plain text, without HTML, or <see langword="null"/> when the
@@ -304,6 +305,15 @@ public record Status {
     [JsonPropertyName("local_only")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     internal bool? WireLocalOnly { get; init; }
+
+    /// <summary>
+    /// Gets the top-level <c>expires_at</c> (Fedibird), as the wire has it, for
+    /// <see cref="ExpiresAt"/>; <see langword="null"/> when the server sent none.
+    /// </summary>
+    [JsonInclude]
+    [JsonPropertyName("expires_at")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    internal DateTimeOffset? WireExpiresAt { get; init; }
 
     /// <summary>
     /// Gets the top-level <c>quote_id</c> (Akkoma, Fedibird), as the wire has it, for

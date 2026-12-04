@@ -4,6 +4,7 @@ using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Servers;
 using Oire.MastoSharp.Tests.TestSupport;
 
 namespace Oire.MastoSharp.Tests.Api;
@@ -205,7 +206,7 @@ public class NotificationsApiTests {
         const string uri = NotificationsUri + "/9004";
         handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 13));
 
-        var notification = await handler.CreateMastodonClient().Notifications.GetByIdAsync(
+        var notification = await CreateClientFor(ServerSoftware.Mastodon).Notifications.GetByIdAsync(
             "9004", [NotificationType.Mention, NotificationType.Reblog]);
 
         handler.Requests.Single().Uri.AbsoluteUri.Should().Be(
@@ -219,7 +220,7 @@ public class NotificationsApiTests {
         const string uri = NotificationsUri + "/9017";
         handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 0));
 
-        var notification = await handler.CreateMastodonClient().Notifications.GetByIdAsync("9017");
+        var notification = await CreateClientFor(ServerSoftware.Mastodon).Notifications.GetByIdAsync("9017");
 
         handler.Requests.Single().Uri.AbsoluteUri.Should().Be(uri);
         notification.Type.Should().Be(NotificationType.Mention);
@@ -227,7 +228,7 @@ public class NotificationsApiTests {
 
     [Fact]
     public async Task GetById_ForAMissingNotification_IsNotFound() {
-        var act = () => handler.CreateMastodonClient().Notifications.GetByIdAsync("404");
+        var act = () => CreateClientFor(ServerSoftware.Mastodon).Notifications.GetByIdAsync("404");
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
     }
@@ -245,12 +246,45 @@ public class NotificationsApiTests {
         const string uri = NotificationsUri + "/9017/dismiss";
         handler.On(HttpMethod.Post, uri).WithBody("{}");
 
-        await handler.CreateMastodonClient().Notifications.DismissAsync("9017");
+        await CreateClientFor(ServerSoftware.Mastodon).Notifications.DismissAsync("9017");
 
         var request = handler.Requests.Single();
         request.Method.Should().Be(HttpMethod.Post);
         request.Uri.AbsoluteUri.Should().Be(uri);
         request.Body.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetById_OnSharkey_UsesItsSingularPath() {
+        const string uri = Base + "/api/v1/notification/9017";
+        handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 0));
+
+        var notification = await CreateClientFor(ServerSoftware.Sharkey).Notifications.GetByIdAsync("9017");
+
+        handler.Requests.Single().Uri.AbsoluteUri.Should().Be(uri);
+        notification.Type.Should().Be(NotificationType.Mention);
+    }
+
+    [Fact]
+    public async Task Dismiss_OnSharkey_UsesItsSingularPath() {
+        const string uri = Base + "/api/v1/notification/9017/dismiss";
+        handler.On(HttpMethod.Post, uri).WithBody("{}");
+
+        await CreateClientFor(ServerSoftware.Sharkey).Notifications.DismissAsync("9017");
+
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Post);
+        request.Uri.AbsoluteUri.Should().Be(uri);
+    }
+
+    [Fact]
+    public async Task GetById_OnAnotherServer_UsesThePluralPath() {
+        const string uri = NotificationsUri + "/9017";
+        handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 0));
+
+        await CreateClientFor(ServerSoftware.Akkoma).Notifications.GetByIdAsync("9017");
+
+        handler.Requests.Single().Uri.AbsoluteUri.Should().Be(uri);
     }
 
     [Fact]
@@ -389,6 +423,15 @@ public class NotificationsApiTests {
         notification.Emoji.Should().Be("❄");
         notification.EmojiUrl.Should().Be("https://example.com/e.png");
     }
+
+    private MastodonClient CreateClientFor(ServerSoftware software) =>
+        handler.CreateMastodonClient(options: new MastodonClientOptions {
+            Server = new ServerInfo {
+                Software = software,
+                SoftwareName = software.Value,
+                ApiBaseUri = new Uri(Base + "/"),
+            },
+        });
 
     private static Notification ReadFixture(string fixture) =>
         JsonSerializer.Deserialize(Fixture.Read(fixture), MastodonJsonContext.Default.Notification)!;

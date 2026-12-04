@@ -1,6 +1,7 @@
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Servers;
 
 namespace Oire.MastoSharp.Api;
 
@@ -10,7 +11,7 @@ namespace Oire.MastoSharp.Api;
 /// </summary>
 /// <remarks>
 /// <para>
-/// On Mastodon 4.3 and later (<see cref="Servers.ServerFeature.GroupedNotifications"/>), a
+/// On Mastodon 4.3 and Pleroma 2.11 and later (<see cref="ServerFeature.GroupedNotifications"/>), a
 /// notifications view reads <see cref="MastodonClient.GroupedNotifications"/> instead, and this
 /// API serves where single notifications are wanted, such as a mentions view
 /// (<see cref="NotificationParameters.Types"/> with <see cref="NotificationType.Mention"/>). Other
@@ -26,6 +27,7 @@ public sealed class NotificationsApi {
     private const string NotificationsPath = "/api/v1/notifications";
     private const string PolicyPath = "/api/v2/notifications/policy";
     private const string RequestsPath = NotificationsPath + "/requests";
+    private const string SharkeyNotificationPath = "/api/v1/notification";
 
     private readonly MastodonClient client;
 
@@ -54,6 +56,11 @@ public sealed class NotificationsApi {
     }
 
     /// <summary>Gets one notification (<c>GET /api/v1/notifications/:id</c>).</summary>
+    /// <remarks>
+    /// Sharkey serves it at <c>/api/v1/notification/:id</c> (singular), which the client uses
+    /// there, from the server it talks to (<see cref="MastodonClient.GetServerAsync"/>, which
+    /// detects it on the first call when <see cref="MastodonClientOptions.Server"/> was not given).
+    /// </remarks>
     /// <param name="id">The notification's ID.</param>
     /// <param name="supportedTypes">
     /// The types the client can show (<c>supported_types[]</c>): a notification of another type
@@ -65,35 +72,44 @@ public sealed class NotificationsApi {
     /// <returns>The notification.</returns>
     /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
     /// <exception cref="MastodonNotFoundException">The user has no notification with that ID.</exception>
-    /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<Notification> GetByIdAsync(
+    /// <exception cref="MastodonException">
+    /// The request, or the detection of the server, failed otherwise.
+    /// </exception>
+    public async Task<Notification> GetByIdAsync(
         string id, IReadOnlyList<NotificationType>? supportedTypes = null,
         CancellationToken cancellationToken = default) {
         ArgumentException.ThrowIfNullOrEmpty(id);
 
         var query = new QueryBuilder().AddArray(nameof(supportedTypes), supportedTypes);
+        var path = await NotificationPathAsync(id, cancellationToken).ConfigureAwait(false);
 
-        return client.Http.GetAsync(
-            $"{NotificationsPath}/{Uri.EscapeDataString(id)}", query, MastodonJsonContext.Default.Notification,
-            cancellationToken);
+        return await client.Http.GetAsync(path, query, MastodonJsonContext.Default.Notification, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <summary>
     /// Dismisses one notification (<c>POST /api/v1/notifications/:id/dismiss</c>), removing it from
     /// the user's notifications.
     /// </summary>
+    /// <remarks>
+    /// Sharkey serves it at <c>/api/v1/notification/:id/dismiss</c> (singular), which the client
+    /// uses there, from the server it talks to, as <see cref="GetByIdAsync"/> does.
+    /// </remarks>
     /// <param name="id">The notification's ID.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A task that completes when the server has dismissed it.</returns>
     /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
     /// <exception cref="MastodonNotFoundException">The user has no notification with that ID.</exception>
-    /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task DismissAsync(string id, CancellationToken cancellationToken = default) {
+    /// <exception cref="MastodonException">
+    /// The request, or the detection of the server, failed otherwise.
+    /// </exception>
+    public async Task DismissAsync(string id, CancellationToken cancellationToken = default) {
         ArgumentException.ThrowIfNullOrEmpty(id);
 
-        return client.Http.SendAsync(
-            HttpMethod.Post, $"{NotificationsPath}/{Uri.EscapeDataString(id)}/dismiss", query: null, content: null,
-            cancellationToken);
+        var path = await NotificationPathAsync(id, cancellationToken).ConfigureAwait(false);
+
+        await client.Http.SendAsync(HttpMethod.Post, path + "/dismiss", query: null, content: null, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <summary>
@@ -315,6 +331,15 @@ public sealed class NotificationsApi {
             new NotificationRequestIdsBody { Id = ids }, InternalJsonContext.Default.NotificationRequestIdsBody);
 
         return client.Http.SendAsync(HttpMethod.Post, path, query: null, content, cancellationToken);
+    }
+
+    // Sharkey's Mastodon layer has the single notification at /api/v1/notification/:id, singular,
+    // in every release (its endpoints/notifications.ts), while its list stays plural.
+    private async Task<string> NotificationPathAsync(string id, CancellationToken cancellationToken) {
+        var server = await client.GetServerAsync(cancellationToken).ConfigureAwait(false);
+        var path = server.Software == ServerSoftware.Sharkey ? SharkeyNotificationPath : NotificationsPath;
+
+        return $"{path}/{Uri.EscapeDataString(id)}";
     }
 
     // Every method's ID parameter is named id, so the exception names the caller's parameter.

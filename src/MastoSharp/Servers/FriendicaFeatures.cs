@@ -108,6 +108,8 @@ internal static class FriendicaFeatures {
             // read only: voting is Unimplemented and posting ignores poll), Edit (2022.06, no
             // history); only on 2026.08-rc or develop after 2026.05, MultipleAccountsAndStatuses,
             // AuthorizationServerMetadata, DeleteMedia, AdminAccounts, AdminReports,
-            // AdminReportsUnresolvedFilter and EmojiReactions (Pleroma's and Fedibird's paths).
+            // AdminReportsUnresolvedFilter and EmojiReactions (on develop only: Pleroma's paths and
+            // the react and unreact of Iceshrimp.NET and Sharkey, which ReactionsApi does not send to
+            // Friendica until a release has them).
         };
 }

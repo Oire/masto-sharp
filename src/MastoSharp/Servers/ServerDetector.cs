@@ -38,8 +38,9 @@ namespace Oire.MastoSharp.Servers;
 /// host that answers is <see cref="ServerInfo.ApiBaseUri"/>.
 /// </description></item>
 /// <item><description>
-/// Name the software: from NodeInfo; without it, from the instance document (Akkoma's and
-/// Pleroma's <c>compatible;</c> version, a <c>source_url</c> naming GoToSocial's or Mastodon's
+/// Name the software: from NodeInfo; without it, from the instance document (the
+/// <c>compatible;</c> version of Akkoma, Pleroma, Mitra and Sharkey, which names the software and
+/// its own version, a <c>source_url</c> naming GoToSocial's or Mastodon's
 /// repository, or a version that can only be Mastodon's), else
 /// <see cref="ServerSoftware.Unidentified"/>.
 /// </description></item>
@@ -198,9 +199,11 @@ public sealed partial class ServerDetector {
         };
     }
 
-    // Without NodeInfo: Akkoma's and Pleroma's "2.7.2 (compatible; Akkoma 3.15.2)", a source_url
-    // naming GoToSocial's or Mastodon's repository, or a version that can only be Mastodon's. A
-    // version below 1.0 with neither (GoToSocial's 0.20.1) is never taken for Mastodon's.
+    // Without NodeInfo: Akkoma's and Pleroma's "2.7.2 (compatible; Akkoma 3.15.2)" (and Sharkey's
+    // "3.0.0 (compatible; Sharkey 2025.4.8; like Akkoma)", named by the name after "compatible;",
+    // never by the note), a source_url naming GoToSocial's or Mastodon's repository, or a version
+    // that can only be Mastodon's. A version below 1.0 with neither (GoToSocial's 0.20.1) is never
+    // taken for Mastodon's.
     private static ServerSoftware NameFromInstance(Instance instance, out string? reportedName) {
         reportedName = null;
         var compatible = CompatiblePattern().Match(instance.Version);
@@ -348,7 +351,7 @@ public sealed partial class ServerDetector {
                 : null;
     }
 
-    [GeneratedRegex(@"\(compatible;\s*(?<name>[^\s)]+)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\(compatible;\s*(?<name>[^\s;)]+)", RegexOptions.CultureInvariant)]
     private static partial Regex CompatiblePattern();
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Detecting the server at {Host}")]

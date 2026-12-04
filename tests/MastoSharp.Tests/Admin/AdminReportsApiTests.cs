@@ -83,7 +83,9 @@ public class AdminReportsApiTests {
         report.TargetAccount.Account.Acct.Should().Be("frank@spam.example.net");
         report.AssignedAccount.Should().BeNull();
         report.ActionTakenByAccount.Should().BeNull();
-        report.Statuses.Should().ContainSingle().Which.Id.Should().Be("113571247890112233");
+        var status = report.Statuses.Should().ContainSingle().Which;
+        status.Id.Should().Be("113571247890112233");
+        status.FavoritesCount.Should().Be(2);
         report.Rules.Select(rule => rule.Id).Should().Equal("2", "5");
         report.Rules[0].Text.Should().Be("No spam.");
     }

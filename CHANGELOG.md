@@ -288,5 +288,12 @@ in a major one.
   says where the server lacks it, and leaves it `Unknown` where no source settles it or the
   server has it only in part; glitch-soc and Hometown, known by their build label, are answered
   for the features Mastodon lacks (local-only posts and the rest).
+- What those tables' sources showed about the other servers: posting a quote sends `quote_id`
+  to Mitra, Fedibird, Friendica and Sharkey too, and Mastodon's `quoted_status_id` to Pleroma
+  2.10.0 and Akkoma 3.18.0 and later, which keep `quote_id` only as a deprecated alias;
+  Fedibird's expiring posts (`Status.ExpiresAt` reads its top-level `expires_at`);
+  `Notifications.GetByIdAsync` and `DismissAsync` use Sharkey's singular
+  `/api/v1/notification/:id`; and an instance document's
+  `3.0.0 (compatible; Sharkey 2025.4.8; like Akkoma)` is read as Sharkey 2025.4.8.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

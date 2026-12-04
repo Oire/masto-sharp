@@ -284,10 +284,11 @@ if (client.LastRateLimit is { } rateLimit) {
 ### Notifications, plain and grouped
 
 The library covers both of Mastodon's notification APIs. Grouped notifications
-(`client.GroupedNotifications`) exist only on Mastodon 4.3 and later; GoToSocial, Akkoma,
-Pleroma and the other servers have only the plain list (`client.Notifications`). On Mastodon
-4.3 and later, read your notifications view grouped, and use the plain list where you want
-single notifications, such as a mentions view; on other servers, use the plain list throughout.
+(`client.GroupedNotifications`) exist only on Mastodon 4.3 and later and on Pleroma 2.11 and
+later; GoToSocial, Akkoma, older Pleroma and the other servers have only the plain list
+(`client.Notifications`). Where grouped notifications exist, read your notifications view
+grouped, and use the plain list where you want single notifications, such as a mentions view;
+on other servers, use the plain list throughout.
 `ServerFeatures.Get(server, ServerFeature.GroupedNotifications)` tells you which applies.
 Streaming delivers plain notifications on every server.
 

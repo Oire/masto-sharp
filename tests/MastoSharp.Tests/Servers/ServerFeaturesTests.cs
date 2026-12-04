@@ -293,7 +293,10 @@ public class ServerFeaturesTests {
         ServerFeatures.Get(server, ServerFeature.Polls).Should().Be(FeatureSupport.Supported);
         ServerFeatures.Get(server, ServerFeature.GroupedNotifications).Should().Be(FeatureSupport.Unsupported);
         ServerFeatures.Get(server, ServerFeature.QuotesWrite).Should().Be(FeatureSupport.Unsupported);
-        ServerFeatures.Get(server, ServerFeature.ExpiringPosts).Should().Be(FeatureSupport.Unknown);
+        ServerFeatures.Get(server, ServerFeature.ExpiringPosts).Should().Be(FeatureSupport.Supported);
+        // Every feature of its table is settled; only the post formats, without an instance
+        // document, are unknown.
+        ServerFeatures.Get(server, ServerFeature.PostFormats).Should().Be(FeatureSupport.Unknown);
     }
 
     [Fact]

@@ -36,11 +36,14 @@ public class AnnualReportsApiTests {
         data.GetProperty("time_series").GetArrayLength().Should().Be(2);
         data.GetProperty("top_hashtags")[0].GetProperty("name").GetString().Should().Be("trains");
         data.GetProperty("top_statuses").GetProperty("by_reblogs").GetString().Should().Be("113598300000000001");
+        data.GetProperty("top_statuses").GetProperty("by_favourites").GetString().Should().Be("113598300000000001");
 
         results.Reports[1].ShareUrl.Should().BeNull();
         results.Reports[1].SchemaVersion.Should().Be(1);
         results.Accounts.Should().ContainSingle().Which.Username.Should().Be("alice");
-        results.Statuses.Should().ContainSingle().Which.ReblogsCount.Should().Be(48);
+        var status = results.Statuses.Should().ContainSingle().Which;
+        status.ReblogsCount.Should().Be(48);
+        status.FavoritesCount.Should().Be(131);
     }
 
     [Fact]

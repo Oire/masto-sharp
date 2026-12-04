@@ -112,8 +112,10 @@ internal static class FedibirdFeatures {
             [ServerFeature.BubbleTimeline] = FeatureGate.Never,
             [ServerFeature.InteractionPolicies] = FeatureGate.Never,
 
-            // ExpiringPosts is left unknown: posting takes expires_in, but a status sends its
-            // expires_at at the top level, which Status.ExpiresAt (read from pleroma.expires_at)
-            // does not read.
+            // Api::V1::StatusesController takes expires_in in seconds (and expires_at and
+            // expires_action, which the library does not send), PostStatusService refuses 40
+            // seconds or less, and REST::StatusSerializer sends expires_at at the top level, which
+            // Status.ExpiresAt reads.
+            [ServerFeature.ExpiringPosts] = FeatureGate.Always,
         };
 }

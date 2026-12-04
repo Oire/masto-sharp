@@ -12,7 +12,9 @@ namespace Oire.MastoSharp.Servers;
 /// (<c>5.0.0-rc.3</c>) or build metadata (<c>5.0.0+glitch</c>), a git-describe build
 /// (<c>3.15.2-12-gabc1234-develop</c>), build metadata after a space (<c>0.20.1 git-abc1234</c>),
 /// two numbers alone (<c>2024.12</c>), and Akkoma's and Pleroma's
-/// <c>2.7.2 (compatible; Akkoma 3.15.2)</c>, whose part after <c>compatible;</c> is the version.
+/// <c>2.7.2 (compatible; Akkoma 3.15.2)</c> (and Sharkey's
+/// <c>3.0.0 (compatible; Sharkey 2025.4.8; like Akkoma)</c>), whose part after the name that
+/// follows <c>compatible;</c> is the version.
 /// </summary>
 /// <remarks>
 /// Versions sort as SemVer sorts them: a prerelease below its release, build metadata ignored. A
@@ -247,7 +249,7 @@ public sealed partial record ServerVersion(int Major, int Minor, int Patch): ICo
     private static bool TryParseNumber(string text, out long number) =>
         long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out number);
 
-    [GeneratedRegex(@"\(compatible;\s*\S+\s+(?<version>[^)\s]+)[^)]*\)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\(compatible;\s*\S+\s+(?<version>[^)\s;]+)[^)]*\)", RegexOptions.CultureInvariant)]
     private static partial Regex CompatiblePattern();
 
     [GeneratedRegex(@"^(?<commits>\d+)-(?<build>g[0-9a-fA-F]{4,40}(?:-.+)?)$", RegexOptions.CultureInvariant)]

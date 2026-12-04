@@ -17,18 +17,37 @@ namespace Oire.MastoSharp.Tests.Extensions;
 public class PostingExtensionsTests {
     private const string Base = "https://social.example.com";
     private const string StatusesUri = Base + "/api/v1/statuses";
+    private const string QuoteIdBody = """{"status":"Look at this","quote_id":"Q1"}""";
+    private const string QuotedStatusIdBody = """{"status":"Look at this","quoted_status_id":"Q1"}""";
 
     private readonly FakeHttpHandler handler = new();
 
     [Theory]
-    [InlineData("akkoma", """{"status":"Look at this","quote_id":"Q1"}""")]
-    [InlineData("pleroma", """{"status":"Look at this","quote_id":"Q1"}""")]
-    [InlineData("mastodon", """{"status":"Look at this","quoted_status_id":"Q1"}""")]
-    [InlineData("gotosocial", """{"status":"Look at this","quoted_status_id":"Q1"}""")]
-    public async Task Post_AQuote_SendsTheNameTheServerTakes(string software, string body) {
+    // Pleroma before 2.10.0 and Akkoma before 3.18.0, or with no version known: quote_id alone.
+    [InlineData("akkoma", null, QuoteIdBody)]
+    [InlineData("akkoma", "3.17.0", QuoteIdBody)]
+    [InlineData("akkoma", "3.17.0-41-gabc1234-develop", QuoteIdBody)]
+    [InlineData("pleroma", null, QuoteIdBody)]
+    [InlineData("pleroma", "2.9.1", QuoteIdBody)]
+    // From those versions on, Mastodon's name, which made quote_id a deprecated alias.
+    [InlineData("akkoma", "3.18.0", QuotedStatusIdBody)]
+    [InlineData("akkoma", "3.18.0-3-gabc1234-develop", QuotedStatusIdBody)]
+    [InlineData("pleroma", "2.10.0", QuotedStatusIdBody)]
+    [InlineData("pleroma", "2.12.0", QuotedStatusIdBody)]
+    // The servers that take only quote_id, whatever their version.
+    [InlineData("mitra", "4.12.0", QuoteIdBody)]
+    [InlineData("fedibird", "0.1", QuoteIdBody)]
+    [InlineData("friendica", "2026.05", QuoteIdBody)]
+    [InlineData("sharkey", "2025.4.8", QuoteIdBody)]
+    // Mastodon and every server not named above.
+    [InlineData("mastodon", "4.5.0", QuotedStatusIdBody)]
+    [InlineData("gotosocial", "0.22.3", QuotedStatusIdBody)]
+    [InlineData("Iceshrimp.NET", "2026.1.4-beta", QuotedStatusIdBody)]
+    [InlineData("hollo", null, QuotedStatusIdBody)]
+    public async Task Post_AQuote_SendsTheNameTheServerTakes(string software, string? version, string body) {
         handler.On(HttpMethod.Post, StatusesUri).WithFixture("mastodon/status-posted.json");
 
-        await CreateClientFor(software).Statuses.PostAsync(
+        await CreateClientFor(software, version).Statuses.PostAsync(
             new PostStatusParameters { Text = "Look at this", QuotedStatusId = "Q1" });
 
         AssertJson(handler.Requests.Single().Body, body);
@@ -102,6 +121,26 @@ public class PostingExtensionsTests {
 
         AssertJson(handler.Requests.Single().Body, """{"status":"Gone in a week","expires_in":604800}""");
         status.ExpiresAt.Should().Be(new DateTimeOffset(2026, 12, 11, 14, 22, 5, TimeSpan.Zero));
+    }
+
+    [Fact]
+    public async Task Post_ThatExpires_OnFedibird_SendsExpiresIn_AndReadsTheTopLevelExpiresAt() {
+        handler.On(HttpMethod.Post, StatusesUri).WithFixture("fedibird/status-expiring.json");
+
+        var status = await CreateClientFor("fedibird", "0.1").Statuses.PostAsync(
+            new PostStatusParameters { Text = "Gone at noon", ExpiresIn = TimeSpan.FromHours(3) });
+
+        AssertJson(handler.Requests.Single().Body, """{"status":"Gone at noon","expires_in":10800}""");
+        status.ExpiresAt.Should().Be(new DateTimeOffset(2026, 12, 4, 12, 0, 0, TimeSpan.Zero));
+    }
+
+    [Fact]
+    public void ExpiresAt_PrefersTheTopLevelValue_ToThePleromaOne() {
+        var json = JsonNode.Parse(Fixture.Read("pleroma/status-extensions.json"))!;
+        json["expires_at"] = "2026-12-24T18:00:00.000Z";
+
+        ReadStatus(json.ToJsonString(), isFixture: false).ExpiresAt
+            .Should().Be(new DateTimeOffset(2026, 12, 24, 18, 0, 0, TimeSpan.Zero));
     }
 
     [Fact]
@@ -309,11 +348,13 @@ public class PostingExtensionsTests {
         markers.Notifications!.UnreadCount.Should().BeNull();
     }
 
-    private MastodonClient CreateClientFor(string software) =>
+    private MastodonClient CreateClientFor(string software, string? version = null) =>
         handler.CreateMastodonClient(options: new MastodonClientOptions {
             Server = new ServerInfo {
                 Software = ServerSoftware.FromName(software),
                 SoftwareName = software,
+                Version = ServerVersion.TryParse(version, out var parsed) ? parsed : null,
+                RawVersion = version ?? string.Empty,
                 ApiBaseUri = new Uri(Base + "/"),
             },
         });

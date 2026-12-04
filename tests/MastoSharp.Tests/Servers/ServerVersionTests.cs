@@ -27,6 +27,10 @@ public class ServerVersionTests {
     // Akkoma's and Pleroma's instance document: the version after "compatible;".
     [InlineData("2.7.2 (compatible; Akkoma 3.15.2)", 3, 15, 2, null, null, null)]
     [InlineData("2.7.2 (compatible; Pleroma 2.7.0-123-gabc1234-develop)", 2, 7, 0, null, 123, "gabc1234-develop")]
+    // Sharkey's and Mitra's, the first with a note after its version.
+    [InlineData("3.0.0 (compatible; Sharkey 2025.4.8; like Akkoma)", 2025, 4, 8, null, null, null)]
+    [InlineData("3.0.0 (compatible; Sharkey 2024.11.1)", 2024, 11, 1, null, null, null)]
+    [InlineData("4.0.0 (compatible; Mitra 2.0.0)", 2, 0, 0, null, null, null)]
     // The other servers' fixtures: calendar versions, two numbers, a prerelease without a dot.
     [InlineData("2024.12", 2024, 12, 0, null, null, null)]
     [InlineData("4.12.0", 4, 12, 0, null, null, null)]

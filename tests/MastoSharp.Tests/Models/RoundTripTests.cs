@@ -28,6 +28,7 @@ public class RoundTripTests {
         "akkoma/status-reactions.json",
         "pleroma/status-reactions-custom.json",
         "fedibird/status-reactions.json",
+        "fedibird/status-expiring.json",
         "iceshrimp/status-reactions.json",
         "sharkey/status-reactions.json",
         "mitra/status-reactions.json",

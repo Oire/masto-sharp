@@ -24,6 +24,7 @@
         ],
         "top_statuses": {
           "by_reblogs": "113598300000000001",
+          "by_favourites": "113598300000000001",
           "by_replies": null
         }
       },
@@ -39,6 +40,7 @@
         "top_hashtags": [],
         "top_statuses": {
           "by_reblogs": null,
+          "by_favourites": null,
           "by_replies": null
         }
       },
@@ -95,6 +97,7 @@
       "tags": [],
       "emojis": [],
       "reblogs_count": 48,
+      "favourites_count": 131,
       "replies_count": 6,
       "language": "en"
     }

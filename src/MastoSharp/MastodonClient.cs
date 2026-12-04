@@ -169,7 +169,7 @@ public sealed class MastodonClient {
 
     /// <summary>
     /// Gets the grouped notifications API: the user's notifications grouped by the server, on
-    /// Mastodon 4.3 and later (<see cref="ServerFeature.GroupedNotifications"/>).
+    /// Mastodon 4.3 and Pleroma 2.11 and later (<see cref="ServerFeature.GroupedNotifications"/>).
     /// </summary>
     public GroupedNotificationsApi GroupedNotifications { get; }
 

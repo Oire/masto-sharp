@@ -79,7 +79,9 @@ public enum ServerFeature {
     /// <summary>Exclusive lists, whose members leave the home timeline. Mastodon 4.2.0.</summary>
     ExclusiveLists,
 
-    /// <summary>Grouped notifications (<c>/api/v2/notifications</c>). Mastodon 4.3.0.</summary>
+    /// <summary>
+    /// Grouped notifications (<c>/api/v2/notifications</c>). Mastodon 4.3.0, Pleroma 2.11.0.
+    /// </summary>
     GroupedNotifications,
 
     /// <summary>The notification policy and filtered notification requests. Mastodon 4.3.0.</summary>
@@ -255,7 +257,7 @@ public enum ServerFeature {
     LocalOnlyPosts,
 
     /// <summary>
-    /// Posts that delete themselves after a time, Akkoma's and Pleroma's, not Mastodon's:
+    /// Posts that delete themselves after a time, Akkoma's, Pleroma's and Fedibird's, not Mastodon's:
     /// <see cref="Api.PostStatusParameters.ExpiresIn"/> and <see cref="Models.Status.ExpiresAt"/>.
     /// </summary>
     ExpiringPosts,

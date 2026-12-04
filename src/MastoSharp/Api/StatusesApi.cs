@@ -589,16 +589,33 @@ public sealed class StatusesApi {
         return $"{StatusesPath}/{Uri.EscapeDataString(id)}";
     }
 
-    // Akkoma and Pleroma take a quote as quote_id. The server is asked only for a quote, so a post
-    // without one never waits for detection.
+    // The server is asked only for a quote, so a post without one never waits for detection.
     private async Task<bool> QuotesAsQuoteIdAsync(PostStatusParameters parameters, CancellationToken cancellationToken) {
         if (string.IsNullOrEmpty(parameters.QuotedStatusId)) {
             return false;
         }
 
-        var software = (await client.GetServerAsync(cancellationToken).ConfigureAwait(false)).Software;
+        return TakesQuoteId(await client.GetServerAsync(cancellationToken).ConfigureAwait(false));
+    }
 
-        return software == ServerSoftware.Akkoma || software == ServerSoftware.Pleroma;
+    // Mitra, Fedibird, Friendica and Sharkey take a quote only as quote_id (their status
+    // controllers). Pleroma 2.10.0 and Akkoma 3.18.0 added Mastodon's quoted_status_id and kept
+    // quote_id as a deprecated alias (their StatusOperation), so they get quoted_status_id from
+    // those versions on, and quote_id before them or when the version is unknown, which every
+    // Pleroma and Akkoma with quotes takes. Every other server gets quoted_status_id.
+    private static bool TakesQuoteId(ServerInfo server) {
+        var software = server.Software;
+
+        if (software == ServerSoftware.Pleroma) {
+            return server.Version?.IsAtLeast(2, 10, 0) != true;
+        }
+
+        if (software == ServerSoftware.Akkoma) {
+            return server.Version?.IsAtLeast(3, 18, 0) != true;
+        }
+
+        return software == ServerSoftware.Mitra || software == ServerSoftware.Fedibird
+            || software == ServerSoftware.Friendica || software == ServerSoftware.Sharkey;
     }
 
     private static Dictionary<string, string> IdempotencyHeaders(PostStatusParameters parameters) =>

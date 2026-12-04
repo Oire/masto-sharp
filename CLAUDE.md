@@ -101,11 +101,11 @@ The solution file is **`Oire.MastoSharp.slnx`** (XML format), not a `.sln`.
   added it.
 - **Notifications: both APIs are covered.** Grouped notifications
   (`MastodonClient.GroupedNotifications`, `/api/v2/notifications`) exist only on Mastodon 4.3
-  and later (`ServerFeature.GroupedNotifications`); GoToSocial, Akkoma, Pleroma and the others
-  have only the plain list (`MastodonClient.Notifications`). A client on Mastodon 4.3+ reads its
-  notifications view grouped, and the plain list where it wants single notifications (a
-  mentions view, `Types = [NotificationType.Mention]`); on other servers it uses the plain list
-  throughout. Streaming delivers plain notifications on every server.
+  and later and Pleroma 2.11 and later (`ServerFeature.GroupedNotifications`); GoToSocial,
+  Akkoma, older Pleroma and the others have only the plain list (`MastodonClient.Notifications`).
+  A client on those servers reads its notifications view grouped, and the plain list where it
+  wants single notifications (a mentions view, `Types = [NotificationType.Mention]`); on other
+  servers it uses the plain list throughout. Streaming delivers plain notifications on every server.
 - Every change visible to a caller gets its line in `CHANGELOG.md` under `[Unreleased]`.
 
 ## Versioning

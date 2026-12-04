@@ -63,10 +63,11 @@ public sealed record PostStatusParameters {
     /// <summary>
     /// Gets the ID of the status to quote (<c>quoted_status_id</c>), or <see langword="null"/>
     /// (the default) for none. The server refuses a quote that the quoted status's policy does not
-    /// allow. Mastodon 4.5 (<see cref="Servers.ServerFeature.QuotesWrite"/>). On Akkoma and
-    /// Pleroma, which take <c>quote_id</c> instead, the client sends that, from the server it talks
-    /// to (<see cref="MastodonClient.GetServerAsync"/>, which detects it on the first quote when
-    /// <see cref="MastodonClientOptions.Server"/> was not given).
+    /// allow. Mastodon 4.5 (<see cref="Servers.ServerFeature.QuotesWrite"/>). On the servers that
+    /// take <c>quote_id</c> instead (Mitra, Fedibird, Friendica, Sharkey, and Pleroma before 2.10.0
+    /// and Akkoma before 3.18.0, or either when its version is unknown), the client sends that,
+    /// from the server it talks to (<see cref="MastodonClient.GetServerAsync"/>, which detects it
+    /// on the first quote when <see cref="MastodonClientOptions.Server"/> was not given).
     /// </summary>
     public string? QuotedStatusId { get; init; }
 
@@ -97,9 +98,9 @@ public sealed record PostStatusParameters {
 
     /// <summary>
     /// Gets how long after posting the status deletes itself (<c>expires_in</c>, sent in whole
-    /// seconds), or <see langword="null"/> (the default) for a status that stays. Akkoma's and
-    /// Pleroma's, not Mastodon's (<see cref="Servers.ServerFeature.ExpiringPosts"/>); both refuse
-    /// an hour or less.
+    /// seconds), or <see langword="null"/> (the default) for a status that stays. Akkoma's,
+    /// Pleroma's and Fedibird's, not Mastodon's (<see cref="Servers.ServerFeature.ExpiringPosts"/>);
+    /// Akkoma and Pleroma refuse an hour or less, Fedibird 40 seconds or less.
     /// </summary>
     public TimeSpan? ExpiresIn { get; init; }
 
@@ -143,7 +144,8 @@ public sealed record PostStatusParameters {
         }
     }
 
-    // Akkoma and Pleroma take the quoted status as quote_id, every other server as quoted_status_id.
+    // The servers StatusesApi names take the quoted status as quote_id, the others as
+    // quoted_status_id.
     internal PostStatusBody ToBody(DateTimeOffset? scheduledAt, bool quoteAsQuoteId = false) => new() {
         Status = Text,
         MediaIds = MediaIds.Count > 0 ? MediaIds : null,

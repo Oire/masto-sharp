@@ -219,6 +219,18 @@ public class ServerDetectorTests {
     }
 
     [Fact]
+    public async Task WithoutNodeInfo_SharkeysCompatibleVersion_NamesSharkey_WithItsOwnVersion() {
+        handler.WithInstanceV1(Host, "sharkey/instance-v1.json");
+
+        var info = await Detect(Host);
+
+        info.Software.Should().Be(ServerSoftware.Sharkey);
+        info.SoftwareName.Should().Be("Sharkey");
+        info.RawVersion.Should().Be("3.0.0 (compatible; Sharkey 2025.4.8; like Akkoma)");
+        info.Version.Should().Be(new ServerVersion(2025, 4, 8));
+    }
+
+    [Fact]
     public async Task WithoutNodeInfo_GoToSocial_IsNamedByItsSourceUrl() {
         handler.WithInstanceV2(Host, "gotosocial/instance-v2.json");
 
