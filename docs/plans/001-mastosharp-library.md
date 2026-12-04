@@ -128,7 +128,7 @@ The live suite is not a validation command: it runs only with `MASTOSHARP_LIVE_S
   4. commits them on `master` ("Add the first plan and the icon");
   5. creates the public repository and pushes: `gh repo create Oire/masto-sharp --public --source . --push --description "A Mastodon API client for .NET: OAuth, every timeline, notifications, posting, media, streaming, admin, and server detection for Mastodon, GoToSocial, Akkoma, Pleroma, Friendica and other Mastodon-compatible servers."`;
   6. in the repository the plan was written in, removes the plan's file there and points that repository's plan index at `https://github.com/Oire/masto-sharp/blob/master/docs/plans/001-mastosharp-library.md`, in one commit on its `master`, pushed.
-- [ ] plan-exec stops briefly: the maintainer opens a new session in `C:/repos/Oire/masto-sharp` and starts plan-exec there on `docs/plans/001-mastosharp-library.md`, from Task 2, so the new repository's own `CLAUDE.md` (written at Task 2) governs the rest.
+- [x] plan-exec stops briefly: the maintainer opens a new session in `C:/repos/Oire/masto-sharp` and starts plan-exec there on `docs/plans/001-mastosharp-library.md`, from Task 2, so the new repository's own `CLAUDE.md` (written at Task 2) governs the rest.
 
 ### Task 2: The repository skeleton
 
