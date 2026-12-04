@@ -97,5 +97,20 @@ in a major one.
   disposed. `MastodonClientOptions.RequireMediaDescriptions` refuses an upload without a
   description, or clearing one, before anything is sent.
 - `OAuthScopes.ReadFavorites` and `OAuthScopes.WriteFavorites`.
+- Streaming in `Oire.MastoSharp.Streaming`: `MastodonClient.Streaming.ConnectAsync` opens a
+  `StreamingConnection` that subscribes to the user's, the public, a hashtag's, a list's and the
+  direct streams (`StreamName`), on one socket where the server allows it and one per stream
+  where it does not (`MultiplexMode`), with the token in the WebSocket subprotocol or, with
+  `StreamingOptions.TokenInQuery`, in the query. `ReadEventsAsync` yields `StatusEvent`,
+  `StatusEditEvent`, `DeleteEvent`, `NotificationEvent`, `ConversationEvent` (with the new
+  `Conversation` model), `FiltersChangedEvent`, `NotificationsMergedEvent`, `StreamErrorEvent`
+  and, for anything else, `UnknownStreamEvent`. The connection reconnects with a growing,
+  jittered delay, telling the reader in order with the other events (`DisconnectedEvent`, then
+  `ConnectedEvent` with `IsReconnect`), detects a dead socket through WebSocket keep-alive, drops
+  the oldest events when the reader falls behind and says how many (`EventsDroppedEvent`), and
+  ends with a `MastodonUnauthorizedException` when the server refuses the token.
+  `InMemoryStreamingTransport` feeds a connection in an application's own tests, and every event
+  type has a public constructor. `Streaming.IsHealthyAsync` asks the streaming server's health
+  check.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

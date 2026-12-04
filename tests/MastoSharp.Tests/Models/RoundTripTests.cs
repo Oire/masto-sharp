@@ -151,6 +151,10 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void AConversation_RoundTrips() =>
+        AssertRoundTrips("mastodon/conversation.json", MastodonJsonContext.Default.Conversation);
+
+    [Fact]
     public void TheSerializedForm_UsesTheWireNames() {
         var status = JsonSerializer.Deserialize(Fixture.Read("mastodon/status.json"), MastodonJsonContext.Default.Status)!;
 

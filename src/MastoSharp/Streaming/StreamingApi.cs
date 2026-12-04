@@ -1,0 +1,142 @@
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Servers;
+
+namespace Oire.MastoSharp.Streaming;
+
+/// <summary>
+/// Streaming: new posts, notifications, deletions and edits as they happen, over a WebSocket.
+/// Reached through <see cref="MastodonClient.Streaming"/>.
+/// </summary>
+public sealed partial class StreamingApi {
+    private const string StreamingPath = "/api/v1/streaming";
+    private const string HealthPath = StreamingPath + "/health";
+
+    private static readonly StreamingOptions DefaultOptions = new();
+
+    private readonly MastodonClient client;
+    private readonly ILogger logger;
+
+    internal StreamingApi(MastodonClient client) {
+        this.client = client;
+        logger = client.Options.LoggerFactory?.CreateLogger<StreamingApi>() ?? NullLogger<StreamingApi>.Instance;
+    }
+
+    /// <summary>
+    /// Opens a streaming connection (<c>/api/v1/streaming</c>) for the client's account, then
+    /// subscribed to streams with <see cref="StreamingConnection.SubscribeAsync"/> and read with
+    /// <see cref="StreamingConnection.ReadEventsAsync"/>. One connection per account is enough: one
+    /// socket carries every subscription where the server allows it.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The connection opens its sockets in the background and reports them as events: a
+    /// <see cref="ConnectedEvent"/> once one is open, a <see cref="DisconnectedEvent"/> when one
+    /// drops or cannot be opened, after which it tries again. A handshake the server answers with
+    /// 401 ends the reader's enumeration with a <see cref="MastodonUnauthorizedException"/>.
+    /// </para>
+    /// <para>
+    /// The address is the instance's streaming address (<see cref="StreamingOptions.Instance"/>) when
+    /// given, otherwise the client's <see cref="MastodonClient.BaseUri"/>, over <c>wss</c> (or
+    /// <c>ws</c> for an <c>http</c> server). The access token goes in the
+    /// <c>Sec-WebSocket-Protocol</c> header, or in the query with
+    /// <see cref="StreamingOptions.TokenInQuery"/>. With <see cref="MultiplexMode.Auto"/>, the
+    /// client's server decides (<see cref="MastodonClient.GetServerAsync"/>, which detects it once
+    /// when it is not known yet).
+    /// </para>
+    /// </remarks>
+    /// <param name="options">The streaming options, or <see langword="null"/> for the defaults.</param>
+    /// <param name="cancellationToken">Cancels detecting the server, where that is needed.</param>
+    /// <returns>The connection, which the caller disposes.</returns>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="options"/> has a buffer size below 1, or a delay or timeout that is not
+    /// positive.
+    /// </exception>
+    public async Task<StreamingConnection> ConnectAsync(
+        StreamingOptions? options = null, CancellationToken cancellationToken = default) {
+        options ??= DefaultOptions;
+        options.Validate(nameof(options));
+
+        var mode = options.Multiplex == MultiplexMode.Auto
+            ? await ChooseModeAsync(cancellationToken).ConfigureAwait(false)
+            : options.Multiplex;
+
+        var connection = new StreamingConnection(
+            GetStreamingUri(client.BaseUri, options.Instance), client.Http.AccessToken, mode, options,
+            client.Options);
+        connection.Start();
+
+        return connection;
+    }
+
+    /// <summary>
+    /// Gets whether the streaming server is up (<c>GET /api/v1/streaming/health</c>), on the
+    /// instance's streaming host when <see cref="StreamingOptions.Instance"/> names one.
+    /// </summary>
+    /// <param name="options">
+    /// The streaming options, for their <see cref="StreamingOptions.Instance"/>, or
+    /// <see langword="null"/> to ask the client's <see cref="MastodonClient.BaseUri"/>.
+    /// </param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>
+    /// <see langword="true"/> when the streaming server answers with success,
+    /// <see langword="false"/> when it answers with an error status.
+    /// </returns>
+    /// <exception cref="MastodonConnectionException">Nothing answered.</exception>
+    public async Task<bool> IsHealthyAsync(
+        StreamingOptions? options = null, CancellationToken cancellationToken = default) {
+        var streaming = GetStreamingUri(client.BaseUri, options?.Instance);
+        var uri = new UriBuilder(streaming) {
+            Scheme = streaming.Scheme == "wss" ? Uri.UriSchemeHttps : Uri.UriSchemeHttp,
+            Path = HealthPath,
+        }.Uri;
+
+        try {
+            await client.Http.GetTextAsync(uri, "text/plain", cancellationToken).ConfigureAwait(false);
+
+            return true;
+        } catch (MastodonApiException) {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Gets the streaming address: the instance's streaming address when it names an absolute
+    /// one, otherwise the base URI's host, with <c>ws</c> or <c>wss</c> and <c>/api/v1/streaming</c>.
+    /// </summary>
+    internal static Uri GetStreamingUri(Uri baseUri, Instance? instance) {
+        var source = baseUri;
+
+        if (instance?.Configuration.Urls.Streaming is { Length: > 0 } configured
+            && Uri.TryCreate(configured, UriKind.Absolute, out var configuredUri)
+            && configuredUri.Scheme is "wss" or "ws" or "https" or "http") {
+            source = configuredUri;
+        }
+
+        var scheme = source.Scheme is "wss" or "https" ? "wss" : "ws";
+
+        return new UriBuilder(scheme, source.Host, source.IsDefaultPort ? -1 : source.Port, StreamingPath).Uri;
+    }
+
+    private async Task<MultiplexMode> ChooseModeAsync(CancellationToken cancellationToken) {
+        try {
+            var server = await client.GetServerAsync(cancellationToken).ConfigureAwait(false);
+
+            return ServerFeatures.Get(server, ServerFeature.StreamingMultiplex) == FeatureSupport.Unsupported
+                ? MultiplexMode.PerStream
+                : MultiplexMode.Multiplexed;
+        } catch (MastodonException exception) {
+            // Streaming reports its own connection failures; a server it cannot name is multiplexed,
+            // as an unknown one would be.
+            LogDetectionFailed(exception);
+
+            return MultiplexMode.Multiplexed;
+        }
+    }
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "Could not detect the server to choose how to stream; using one socket for every stream")]
+    private partial void LogDetectionFailed(Exception exception);
+}

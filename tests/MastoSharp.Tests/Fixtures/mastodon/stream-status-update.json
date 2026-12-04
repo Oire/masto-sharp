@@ -1,0 +1,8 @@
+{
+  "stream": [
+    "hashtag",
+    "trains"
+  ],
+  "event": "status.update",
+  "payload": "{\"id\":\"113598300000000001\",\"uri\":\"https://example.com/users/alice/statuses/113598300000000001\",\"url\":\"https://example.com/@alice/113598300000000001\",\"created_at\":\"2026-12-04T11:00:00.000Z\",\"edited_at\":\"2026-12-04T11:05:00.000Z\",\"account\":{\"id\":\"109302436954721982\",\"username\":\"alice\",\"acct\":\"alice\",\"url\":\"https://example.com/@alice\",\"uri\":\"https://example.com/users/alice\",\"display_name\":\"Alice\",\"note\":\"<p>Writes about tea and trains.</p>\",\"avatar\":\"https://files.example.com/accounts/avatars/alice/original/a1.png\",\"avatar_static\":\"https://files.example.com/accounts/avatars/alice/static/a1.png\",\"header\":\"\",\"header_static\":\"\",\"locked\":false,\"fields\":[],\"emojis\":[],\"bot\":false,\"group\":false,\"discoverable\":true,\"created_at\":\"2022-11-07T00:00:00.000Z\",\"last_status_at\":\"2026-12-04\",\"statuses_count\":1237,\"followers_count\":567,\"following_count\":89},\"content\":\"<p>The 7:42 left on time for once. Edited: almost.</p>\",\"visibility\":\"public\",\"sensitive\":false,\"spoiler_text\":\"\",\"language\":\"en\",\"media_attachments\":[],\"mentions\":[],\"tags\":[],\"emojis\":[],\"in_reply_to_id\":null,\"in_reply_to_account_id\":null,\"reblog\":null,\"poll\":null,\"card\":null,\"replies_count\":0,\"reblogs_count\":0}"
+}

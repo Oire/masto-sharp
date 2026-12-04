@@ -1,6 +1,7 @@
 using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Servers;
+using Oire.MastoSharp.Streaming;
 
 namespace Oire.MastoSharp;
 
@@ -47,6 +48,7 @@ public sealed class MastodonClient {
         Media = new MediaApi(this);
         Notifications = new NotificationsApi(this);
         Statuses = new StatusesApi(this);
+        Streaming = new StreamingApi(this);
         Timelines = new TimelinesApi(this);
         server = Options.Server;
     }
@@ -87,6 +89,12 @@ public sealed class MastodonClient {
     /// favoriting and bookmarking them, who reblogged or favorited one, and a status's thread.
     /// </summary>
     public StatusesApi Statuses { get; }
+
+    /// <summary>
+    /// Gets the streaming API: a connection that delivers new posts, notifications, deletions and
+    /// edits as they happen, over a WebSocket, and keeps itself connected.
+    /// </summary>
+    public StreamingApi Streaming { get; }
 
     /// <summary>
     /// Gets the timelines API: the home, public, hashtag, list and link timelines, and the user's

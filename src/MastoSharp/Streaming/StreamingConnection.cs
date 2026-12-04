@@ -1,0 +1,439 @@
+using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
+using System.Threading.Channels;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Oire.MastoSharp.Streaming;
+
+/// <summary>
+/// A streaming connection for one account (<see cref="StreamingApi.ConnectAsync"/>): the streams it
+/// subscribes to, and the events they deliver, read with <see cref="ReadEventsAsync"/>. It keeps
+/// itself connected: a socket that drops (an error, a close, or no answer to a keep-alive ping) is
+/// opened again after a growing delay, and every subscription sent again.
+/// </summary>
+/// <remarks>
+/// <para>
+/// The reader sees the connection's own events in order with the server's: a
+/// <see cref="ConnectedEvent"/> once a socket is open and subscribed, a
+/// <see cref="DisconnectedEvent"/> when it drops, with the delay before the next attempt, then a
+/// <see cref="ConnectedEvent"/> with <see cref="ConnectedEvent.IsReconnect"/> once it is back.
+/// </para>
+/// <para>
+/// Filling the gap is the caller's, which knows its views: on a <see cref="ConnectedEvent"/> with
+/// <see cref="ConnectedEvent.IsReconnect"/>, or an <see cref="EventsDroppedEvent"/>, it fetches what
+/// it missed for each view with <see cref="Pagination.FetchNewerAsync"/>, from the newest item it
+/// has, and merges by ID with what the stream delivers from then on.
+/// </para>
+/// <para>
+/// Events wait in a buffer of <see cref="StreamingOptions.BufferSize"/>; when the reader falls
+/// behind, the oldest are dropped, and the reader receives one <see cref="EventsDroppedEvent"/>
+/// with their number before the next event. A handshake the server answers with 401 ends the
+/// connection: the reader's enumeration throws a <see cref="MastodonUnauthorizedException"/>.
+/// </para>
+/// <para>
+/// Subscribing and unsubscribing are safe from several threads at once; one reader at a time.
+/// </para>
+/// </remarks>
+public sealed partial class StreamingConnection: IAsyncDisposable {
+    private const string Subscribe = "subscribe";
+    private const string Unsubscribe = "unsubscribe";
+
+    private readonly Uri streamingUri;
+    private readonly string? accessToken;
+    private readonly StreamingOptions options;
+    private readonly IStreamingTransport transport;
+    private readonly TimeProvider timeProvider;
+    private readonly Random random;
+    private readonly ILogger logger;
+    private readonly StreamMessageParser parser;
+    private readonly Channel<StreamEvent> channel;
+    private readonly CancellationTokenSource stopSource = new();
+    private readonly SemaphoreSlim sendGate = new(1, 1);
+    private readonly Lock gate = new();
+    private readonly List<StreamName> subscriptions = [];
+    private readonly Dictionary<StreamName, (CancellationTokenSource Stop, Task Loop)> streamLoops = [];
+    private Task? multiplexedLoop;
+    private IStreamingSession? currentSession;
+    private Exception? terminalException;
+    private int droppedCount;
+    private int reading;
+    private bool disposed;
+
+    internal StreamingConnection(
+        Uri streamingUri, string? accessToken, MultiplexMode mode, StreamingOptions options,
+        MastodonClientOptions clientOptions) {
+        this.streamingUri = streamingUri;
+        this.accessToken = accessToken;
+        this.options = options;
+        Mode = mode;
+        transport = options.Transport ?? new WebSocketStreamingTransport(options, clientOptions);
+        timeProvider = clientOptions.TimeProvider;
+        random = options.Random ?? Random.Shared;
+        logger = clientOptions.LoggerFactory?.CreateLogger<StreamingConnection>()
+            ?? NullLogger<StreamingConnection>.Instance;
+        parser = new StreamMessageParser(logger);
+        channel = Channel.CreateBounded<StreamEvent>(
+            new BoundedChannelOptions(options.BufferSize) {
+                FullMode = BoundedChannelFullMode.DropOldest,
+                SingleReader = true,
+            },
+            _ => Interlocked.Increment(ref droppedCount));
+    }
+
+    /// <summary>
+    /// Gets whether the connection carries every subscription on one socket
+    /// (<see cref="MultiplexMode.Multiplexed"/>) or opens one per stream
+    /// (<see cref="MultiplexMode.PerStream"/>): the mode asked for, or what
+    /// <see cref="MultiplexMode.Auto"/> chose.
+    /// </summary>
+    public MultiplexMode Mode { get; }
+
+    /// <summary>Gets the streams the connection is subscribed to, in the order they were subscribed.</summary>
+    public IReadOnlyList<StreamName> Subscriptions {
+        get {
+            lock (gate) {
+                return [.. subscriptions];
+            }
+        }
+    }
+
+    /// <summary>Gets how many events the buffer has dropped and the reader has not been told of yet.</summary>
+    internal int PendingDropCount => Volatile.Read(ref droppedCount);
+
+    /// <summary>
+    /// Subscribes to a stream. On a socket that carries every subscription, it sends the subscribe
+    /// message now when the socket is open, and with the others whenever a socket opens; with a
+    /// socket per stream, it opens the stream's socket. Subscribing to a stream twice does nothing.
+    /// </summary>
+    /// <param name="stream">The stream.</param>
+    /// <param name="cancellationToken">Cancels sending the subscribe message.</param>
+    /// <returns>A task that completes once the subscription is sent, or will be when a socket opens.</returns>
+    /// <exception cref="ObjectDisposedException">The connection was disposed.</exception>
+    public async Task SubscribeAsync(StreamName stream, CancellationToken cancellationToken = default) {
+        ArgumentNullException.ThrowIfNull(stream);
+        IStreamingSession? session;
+
+        lock (gate) {
+            ObjectDisposedException.ThrowIf(disposed, this);
+
+            if (subscriptions.Contains(stream)) {
+                return;
+            }
+
+            subscriptions.Add(stream);
+
+            if (Mode == MultiplexMode.PerStream) {
+                var stop = CancellationTokenSource.CreateLinkedTokenSource(stopSource.Token);
+                streamLoops[stream] = (stop, Task.Run(() => RunAsync(stream, stop.Token), CancellationToken.None));
+
+                return;
+            }
+
+            session = currentSession;
+        }
+
+        if (session is not null) {
+            await SendAsync(session, stream.ToMessage(Subscribe), cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Unsubscribes from a stream: sends the unsubscribe message on a socket that carries every
+    /// subscription, or closes the stream's own socket. Unsubscribing from a stream the connection
+    /// is not subscribed to does nothing.
+    /// </summary>
+    /// <param name="stream">The stream.</param>
+    /// <param name="cancellationToken">Cancels sending the unsubscribe message.</param>
+    /// <returns>A task that completes once the subscription has ended.</returns>
+    /// <exception cref="ObjectDisposedException">The connection was disposed.</exception>
+    public async Task UnsubscribeAsync(StreamName stream, CancellationToken cancellationToken = default) {
+        ArgumentNullException.ThrowIfNull(stream);
+        IStreamingSession? session = null;
+        (CancellationTokenSource Stop, Task Loop)? loop = null;
+
+        lock (gate) {
+            ObjectDisposedException.ThrowIf(disposed, this);
+
+            if (!subscriptions.Remove(stream)) {
+                return;
+            }
+
+            if (Mode == MultiplexMode.PerStream) {
+                loop = streamLoops.Remove(stream, out var streamLoop) ? streamLoop : null;
+            } else {
+                session = currentSession;
+            }
+        }
+
+        if (loop is var (stop, task)) {
+            await StopLoopAsync(stop, task).ConfigureAwait(false);
+        } else if (session is not null) {
+            await SendAsync(session, stream.ToMessage(Unsubscribe), cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Reads the connection's events as they come, in order: the server's events and the
+    /// connection's own (<see cref="ConnectedEvent"/>, <see cref="DisconnectedEvent"/>,
+    /// <see cref="EventsDroppedEvent"/>). One reader at a time.
+    /// </summary>
+    /// <param name="cancellationToken">Stops reading; the connection stays open.</param>
+    /// <returns>
+    /// The events. The enumeration ends when the connection is disposed, and throws a
+    /// <see cref="MastodonUnauthorizedException"/> when the server refused the access token.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">Another reader is reading.</exception>
+    /// <exception cref="MastodonUnauthorizedException">
+    /// The server answered a handshake with 401: the token is missing, expired or revoked.
+    /// </exception>
+    public async IAsyncEnumerable<StreamEvent> ReadEventsAsync(
+        [EnumeratorCancellation] CancellationToken cancellationToken = default) {
+        if (Interlocked.CompareExchange(ref reading, 1, 0) != 0) {
+            throw new InvalidOperationException("Another reader is already reading this connection's events.");
+        }
+
+        try {
+            var reader = channel.Reader;
+
+            while (await reader.WaitToReadAsync(cancellationToken).ConfigureAwait(false)) {
+                while (reader.TryRead(out var streamEvent)) {
+                    if (TakeDropped() is { } dropped) {
+                        yield return dropped;
+                    }
+
+                    yield return streamEvent;
+                }
+            }
+
+            if (TakeDropped() is { } lastDropped) {
+                yield return lastDropped;
+            }
+
+            if (Volatile.Read(ref terminalException) is { } terminal) {
+                ExceptionDispatchInfo.Throw(terminal);
+            }
+        } finally {
+            Volatile.Write(ref reading, 0);
+        }
+    }
+
+    /// <summary>
+    /// Closes every socket; the reader receives the events already buffered, and then its
+    /// enumeration ends.
+    /// </summary>
+    /// <returns>A task that completes once every socket is closed.</returns>
+    public async ValueTask DisposeAsync() {
+        List<Task> loops;
+
+        lock (gate) {
+            if (disposed) {
+                return;
+            }
+
+            disposed = true;
+            loops = [.. streamLoops.Values.Select(loop => loop.Loop)];
+
+            if (multiplexedLoop is not null) {
+                loops.Add(multiplexedLoop);
+            }
+        }
+
+        await stopSource.CancelAsync().ConfigureAwait(false);
+        await Task.WhenAll(loops).ConfigureAwait(false);
+        channel.Writer.TryComplete();
+
+        lock (gate) {
+            foreach (var (stop, _) in streamLoops.Values) {
+                stop.Dispose();
+            }
+
+            streamLoops.Clear();
+        }
+
+        stopSource.Dispose();
+        sendGate.Dispose();
+    }
+
+    /// <summary>Opens the socket that carries every subscription, when there is one.</summary>
+    internal void Start() {
+        if (Mode != MultiplexMode.PerStream) {
+            lock (gate) {
+                multiplexedLoop = Task.Run(() => RunAsync(stream: null, stopSource.Token), CancellationToken.None);
+            }
+        }
+    }
+
+    private EventsDroppedEvent? TakeDropped() {
+        var dropped = Interlocked.Exchange(ref droppedCount, 0);
+
+        return dropped > 0 ? new EventsDroppedEvent(dropped) : null;
+    }
+
+    private static async Task StopLoopAsync(CancellationTokenSource stop, Task loop) {
+        await stop.CancelAsync().ConfigureAwait(false);
+        await loop.ConfigureAwait(false);
+        stop.Dispose();
+    }
+
+    // Keeps one socket open, for one stream or (stream null) for every subscription, until the
+    // token is canceled or the server refuses the token. Never throws. It runs on the thread pool
+    // (Task.Run), never on a caller's synchronization context.
+    private async Task RunAsync(StreamName? stream, CancellationToken stopToken) {
+        var backoff = new ReconnectBackoff(options.MaxReconnectDelay, random);
+        IReadOnlyList<string> socketStreams = stream?.ToWireNames() ?? [];
+        var url = BuildUrl(stream);
+        IReadOnlyList<string> subprotocols =
+            accessToken is not null && !options.TokenInQuery ? [accessToken] : [];
+        var hasConnected = false;
+        DateTimeOffset? disconnectedAt = null;
+        DateTimeOffset? lastEventAt = null;
+
+        while (!stopToken.IsCancellationRequested) {
+            Exception? failure = null;
+            DateTimeOffset? connectedAt = null;
+
+            try {
+                LogConnecting(streamingUri.Host);
+                var session = await transport.ConnectAsync(url, subprotocols, stopToken).ConfigureAwait(false);
+
+                await using (session.ConfigureAwait(false)) {
+                    try {
+                        if (stream is null) {
+                            await OpenMultiplexedAsync(session, stopToken).ConfigureAwait(false);
+                        }
+
+                        // Every time is taken before the reader can see the event, so a test that moves the
+                        // clock on an event never races the time read for it.
+                        connectedAt = timeProvider.GetUtcNow();
+                        LogConnected(streamingUri.Host);
+                        Write(new ConnectedEvent(hasConnected, disconnectedAt, lastEventAt, socketStreams));
+                        hasConnected = true;
+
+                        while (await session.ReceiveAsync(stopToken).ConfigureAwait(false) is { } frame) {
+                            lastEventAt = timeProvider.GetUtcNow();
+                            Write(frame.Event ?? parser.Parse(frame.Text ?? string.Empty));
+                        }
+                    } finally {
+                        if (stream is null) {
+                            lock (gate) {
+                                if (currentSession == session) {
+                                    currentSession = null;
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (OperationCanceledException) when (stopToken.IsCancellationRequested) {
+                return;
+            } catch (StreamingConnectException exception) when (exception.StatusCode == 401) {
+                LogUnauthorized(streamingUri.Host);
+                Fail(new MastodonUnauthorizedException(
+                    error: null, "The streaming server refused the access token.", rateLimit: null));
+
+                return;
+            } catch (Exception exception) {
+                failure = exception;
+            }
+
+            if (stopToken.IsCancellationRequested) {
+                return;
+            }
+
+            var now = timeProvider.GetUtcNow();
+
+            if (connectedAt is { } since) {
+                disconnectedAt = now;
+
+                if (now - since >= ReconnectBackoff.ResetAfter) {
+                    backoff.Reset();
+                }
+            }
+
+            var delay = backoff.Next();
+            // The wait starts before the reader hears of it, so a test that moves the clock on the
+            // DisconnectedEvent moves this wait too.
+            var wait = Task.Delay(delay, timeProvider, stopToken);
+            LogDisconnected(streamingUri.Host, delay, failure);
+            Write(new DisconnectedEvent(failure, delay, socketStreams));
+
+            try {
+                await wait.ConfigureAwait(false);
+            } catch (OperationCanceledException) {
+                return;
+            }
+        }
+    }
+
+    // Publishes the session for SubscribeAsync and sends it every subscription. The send gate is
+    // taken first, so a subscribe or unsubscribe that sees the new session sends after these.
+    private async Task OpenMultiplexedAsync(IStreamingSession session, CancellationToken stopToken) {
+        await sendGate.WaitAsync(stopToken).ConfigureAwait(false);
+
+        try {
+            List<StreamName> streams;
+
+            lock (gate) {
+                currentSession = session;
+                streams = [.. subscriptions];
+            }
+
+            foreach (var stream in streams) {
+                await session.SendTextAsync(stream.ToMessage(Subscribe), stopToken).ConfigureAwait(false);
+            }
+        } finally {
+            sendGate.Release();
+        }
+    }
+
+    private async Task SendAsync(IStreamingSession session, string message, CancellationToken cancellationToken) {
+        await sendGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+        try {
+            await session.SendTextAsync(message, cancellationToken).ConfigureAwait(false);
+        } catch (Exception exception) when (exception is not OperationCanceledException
+            || !cancellationToken.IsCancellationRequested) {
+            // The socket is dropping: its loop reconnects and sends every subscription again.
+            LogSendFailed(exception);
+        } finally {
+            sendGate.Release();
+        }
+    }
+
+    private void Write(StreamEvent streamEvent) => channel.Writer.TryWrite(streamEvent);
+
+    private void Fail(Exception exception) {
+        Interlocked.CompareExchange(ref terminalException, exception, null);
+        stopSource.Cancel();
+        channel.Writer.TryComplete();
+    }
+
+    private Uri BuildUrl(StreamName? stream) {
+        var query = stream?.ToQuery();
+
+        if (accessToken is not null && options.TokenInQuery) {
+            var token = "access_token=" + Uri.EscapeDataString(accessToken);
+            query = query is null ? token : query + "&" + token;
+        }
+
+        return query is null ? streamingUri : new UriBuilder(streamingUri) { Query = query }.Uri;
+    }
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Opening a streaming socket on {Host}")]
+    private partial void LogConnecting(string host);
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Opened a streaming socket on {Host}")]
+    private partial void LogConnected(string host);
+
+    [LoggerMessage(
+        Level = LogLevel.Information,
+        Message = "The streaming socket on {Host} dropped or could not be opened; trying again in {Delay}")]
+    private partial void LogDisconnected(string host, TimeSpan delay, Exception? exception);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "The streaming server on {Host} refused the access token")]
+    private partial void LogUnauthorized(string host);
+
+    [LoggerMessage(
+        Level = LogLevel.Debug, Message = "Could not send a streaming subscription; it is sent again on reconnect")]
+    private partial void LogSendFailed(Exception exception);
+}

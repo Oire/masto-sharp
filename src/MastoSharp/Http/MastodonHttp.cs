@@ -37,6 +37,9 @@ internal sealed partial class MastodonHttp {
         logger = options.LoggerFactory?.CreateLogger<MastodonClient>() ?? NullLogger<MastodonClient>.Instance;
     }
 
+    /// <summary>Gets the access token, for the streaming handshake; never logged.</summary>
+    public string? AccessToken => accessToken;
+
     /// <summary>Gets the latest response's rate-limit status.</summary>
     public RateLimitStatus? LastRateLimit => Volatile.Read(ref lastRateLimit);
 

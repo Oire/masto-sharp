@@ -33,6 +33,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(AsyncRefresh))]
 [JsonSerializable(typeof(AuthorizationRequest))]
 [JsonSerializable(typeof(AuthorizationServerMetadata))]
+[JsonSerializable(typeof(Conversation))]
 [JsonSerializable(typeof(CredentialAccount))]
 [JsonSerializable(typeof(CustomEmoji))]
 [JsonSerializable(typeof(DomainBlock))]

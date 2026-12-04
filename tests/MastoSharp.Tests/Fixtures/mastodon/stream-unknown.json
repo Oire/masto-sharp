@@ -1,0 +1,7 @@
+{
+  "stream": [
+    "user"
+  ],
+  "event": "announcement.delete",
+  "payload": "8"
+}

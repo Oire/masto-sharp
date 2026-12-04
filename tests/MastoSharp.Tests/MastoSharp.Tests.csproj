@@ -52,6 +52,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Kestrel, for LoopbackWebSocketServer: a real WebSocket server on 127.0.0.1 for the
+         streaming handshake and keep-alive tests. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../../src/MastoSharp/MastoSharp.csproj" />
   </ItemGroup>
 

@@ -457,6 +457,7 @@ Oire.MastoSharp.MastodonClient.Media.get -> Oire.MastoSharp.Api.MediaApi!
 Oire.MastoSharp.MastodonClient.Notifications.get -> Oire.MastoSharp.Api.NotificationsApi!
 Oire.MastoSharp.MastodonClient.Server.get -> Oire.MastoSharp.Servers.ServerInfo?
 Oire.MastoSharp.MastodonClient.Statuses.get -> Oire.MastoSharp.Api.StatusesApi!
+Oire.MastoSharp.MastodonClient.Streaming.get -> Oire.MastoSharp.Streaming.StreamingApi!
 Oire.MastoSharp.MastodonClient.Timelines.get -> Oire.MastoSharp.Api.TimelinesApi!
 Oire.MastoSharp.MastodonClientOptions
 Oire.MastoSharp.MastodonClientOptions.<Clone>$() -> Oire.MastoSharp.MastodonClientOptions!
@@ -727,6 +728,18 @@ Oire.MastoSharp.Models.AsyncRefreshStatus.Deconstruct(out string? Value) -> void
 Oire.MastoSharp.Models.AsyncRefreshStatus.Equals(Oire.MastoSharp.Models.AsyncRefreshStatus other) -> bool
 Oire.MastoSharp.Models.AsyncRefreshStatus.Value.get -> string?
 Oire.MastoSharp.Models.AsyncRefreshStatus.Value.init -> void
+Oire.MastoSharp.Models.Conversation
+Oire.MastoSharp.Models.Conversation.<Clone>$() -> Oire.MastoSharp.Models.Conversation!
+Oire.MastoSharp.Models.Conversation.Accounts.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Account!>!
+Oire.MastoSharp.Models.Conversation.Accounts.init -> void
+Oire.MastoSharp.Models.Conversation.Conversation() -> void
+Oire.MastoSharp.Models.Conversation.Equals(Oire.MastoSharp.Models.Conversation? other) -> bool
+Oire.MastoSharp.Models.Conversation.Id.get -> string!
+Oire.MastoSharp.Models.Conversation.Id.init -> void
+Oire.MastoSharp.Models.Conversation.LastStatus.get -> Oire.MastoSharp.Models.Status?
+Oire.MastoSharp.Models.Conversation.LastStatus.init -> void
+Oire.MastoSharp.Models.Conversation.Unread.get -> bool
+Oire.MastoSharp.Models.Conversation.Unread.init -> void
 Oire.MastoSharp.Models.CredentialAccount
 Oire.MastoSharp.Models.CredentialAccount.CredentialAccount() -> void
 Oire.MastoSharp.Models.CredentialAccount.Equals(Oire.MastoSharp.Models.CredentialAccount? other) -> bool
@@ -2032,6 +2045,121 @@ Oire.MastoSharp.Servers.ServerVersion.Patch.init -> void
 Oire.MastoSharp.Servers.ServerVersion.Prerelease.get -> string?
 Oire.MastoSharp.Servers.ServerVersion.Prerelease.init -> void
 Oire.MastoSharp.Servers.ServerVersion.ServerVersion(int Major, int Minor, int Patch) -> void
+Oire.MastoSharp.Streaming.ConnectedEvent
+Oire.MastoSharp.Streaming.ConnectedEvent.ConnectedEvent(bool isReconnect, System.DateTimeOffset? disconnectedAt, System.DateTimeOffset? lastEventAt, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.ConnectedEvent.DisconnectedAt.get -> System.DateTimeOffset?
+Oire.MastoSharp.Streaming.ConnectedEvent.Equals(Oire.MastoSharp.Streaming.ConnectedEvent? other) -> bool
+Oire.MastoSharp.Streaming.ConnectedEvent.IsReconnect.get -> bool
+Oire.MastoSharp.Streaming.ConnectedEvent.LastEventAt.get -> System.DateTimeOffset?
+Oire.MastoSharp.Streaming.ConversationEvent
+Oire.MastoSharp.Streaming.ConversationEvent.Conversation.get -> Oire.MastoSharp.Models.Conversation!
+Oire.MastoSharp.Streaming.ConversationEvent.ConversationEvent(Oire.MastoSharp.Models.Conversation! conversation, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.ConversationEvent.Equals(Oire.MastoSharp.Streaming.ConversationEvent? other) -> bool
+Oire.MastoSharp.Streaming.DeleteEvent
+Oire.MastoSharp.Streaming.DeleteEvent.DeleteEvent(string! statusId, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.DeleteEvent.Equals(Oire.MastoSharp.Streaming.DeleteEvent? other) -> bool
+Oire.MastoSharp.Streaming.DeleteEvent.StatusId.get -> string!
+Oire.MastoSharp.Streaming.DisconnectedEvent
+Oire.MastoSharp.Streaming.DisconnectedEvent.DisconnectedEvent(System.Exception? exception, System.TimeSpan retryIn, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.DisconnectedEvent.Equals(Oire.MastoSharp.Streaming.DisconnectedEvent? other) -> bool
+Oire.MastoSharp.Streaming.DisconnectedEvent.Exception.get -> System.Exception?
+Oire.MastoSharp.Streaming.DisconnectedEvent.RetryIn.get -> System.TimeSpan
+Oire.MastoSharp.Streaming.EventsDroppedEvent
+Oire.MastoSharp.Streaming.EventsDroppedEvent.Count.get -> int
+Oire.MastoSharp.Streaming.EventsDroppedEvent.Equals(Oire.MastoSharp.Streaming.EventsDroppedEvent? other) -> bool
+Oire.MastoSharp.Streaming.EventsDroppedEvent.EventsDroppedEvent(int count) -> void
+Oire.MastoSharp.Streaming.FiltersChangedEvent
+Oire.MastoSharp.Streaming.FiltersChangedEvent.Equals(Oire.MastoSharp.Streaming.FiltersChangedEvent? other) -> bool
+Oire.MastoSharp.Streaming.FiltersChangedEvent.FiltersChangedEvent(System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.IStreamingSession
+Oire.MastoSharp.Streaming.IStreamingSession.ReceiveAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Oire.MastoSharp.Streaming.StreamingFrame?>!
+Oire.MastoSharp.Streaming.IStreamingSession.SendTextAsync(string! text, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Streaming.IStreamingTransport
+Oire.MastoSharp.Streaming.IStreamingTransport.ConnectAsync(System.Uri! url, System.Collections.Generic.IReadOnlyList<string!>! subprotocols, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Oire.MastoSharp.Streaming.IStreamingSession!>!
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.ConnectAsync(System.Uri! url, System.Collections.Generic.IReadOnlyList<string!>! subprotocols, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Oire.MastoSharp.Streaming.IStreamingSession!>!
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.Connections.get -> System.Collections.Generic.IReadOnlyList<System.Uri!>!
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.Disconnect(System.Exception? exception = null) -> void
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.Enqueue(Oire.MastoSharp.Streaming.StreamEvent! streamEvent) -> void
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.EnqueueMessage(string! json) -> void
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.FailNextConnect(int statusCode) -> void
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.InMemoryStreamingTransport() -> void
+Oire.MastoSharp.Streaming.InMemoryStreamingTransport.SentMessages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Oire.MastoSharp.Streaming.MultiplexMode
+Oire.MastoSharp.Streaming.MultiplexMode.Auto = 0 -> Oire.MastoSharp.Streaming.MultiplexMode
+Oire.MastoSharp.Streaming.MultiplexMode.Multiplexed = 1 -> Oire.MastoSharp.Streaming.MultiplexMode
+Oire.MastoSharp.Streaming.MultiplexMode.PerStream = 2 -> Oire.MastoSharp.Streaming.MultiplexMode
+Oire.MastoSharp.Streaming.NotificationEvent
+Oire.MastoSharp.Streaming.NotificationEvent.Equals(Oire.MastoSharp.Streaming.NotificationEvent? other) -> bool
+Oire.MastoSharp.Streaming.NotificationEvent.Notification.get -> Oire.MastoSharp.Models.Notification!
+Oire.MastoSharp.Streaming.NotificationEvent.NotificationEvent(Oire.MastoSharp.Models.Notification! notification, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.NotificationsMergedEvent
+Oire.MastoSharp.Streaming.NotificationsMergedEvent.Equals(Oire.MastoSharp.Streaming.NotificationsMergedEvent? other) -> bool
+Oire.MastoSharp.Streaming.NotificationsMergedEvent.NotificationsMergedEvent(System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.StatusEditEvent
+Oire.MastoSharp.Streaming.StatusEditEvent.Equals(Oire.MastoSharp.Streaming.StatusEditEvent? other) -> bool
+Oire.MastoSharp.Streaming.StatusEditEvent.Status.get -> Oire.MastoSharp.Models.Status!
+Oire.MastoSharp.Streaming.StatusEditEvent.StatusEditEvent(Oire.MastoSharp.Models.Status! status, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.StatusEvent
+Oire.MastoSharp.Streaming.StatusEvent.Equals(Oire.MastoSharp.Streaming.StatusEvent? other) -> bool
+Oire.MastoSharp.Streaming.StatusEvent.Status.get -> Oire.MastoSharp.Models.Status!
+Oire.MastoSharp.Streaming.StatusEvent.StatusEvent(Oire.MastoSharp.Models.Status! status, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.StreamErrorEvent
+Oire.MastoSharp.Streaming.StreamErrorEvent.Equals(Oire.MastoSharp.Streaming.StreamErrorEvent? other) -> bool
+Oire.MastoSharp.Streaming.StreamErrorEvent.Error.get -> string!
+Oire.MastoSharp.Streaming.StreamErrorEvent.StatusCode.get -> int?
+Oire.MastoSharp.Streaming.StreamErrorEvent.StreamErrorEvent(string! error, int? statusCode, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.StreamEvent
+Oire.MastoSharp.Streaming.StreamEvent.StreamEvent(Oire.MastoSharp.Streaming.StreamEvent! original) -> void
+Oire.MastoSharp.Streaming.StreamEvent.StreamEvent(System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
+Oire.MastoSharp.Streaming.StreamEvent.Streams.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Oire.MastoSharp.Streaming.StreamName
+Oire.MastoSharp.Streaming.StreamName.<Clone>$() -> Oire.MastoSharp.Streaming.StreamName!
+Oire.MastoSharp.Streaming.StreamName.Equals(Oire.MastoSharp.Streaming.StreamName? other) -> bool
+Oire.MastoSharp.Streaming.StreamName.ListId.get -> string?
+Oire.MastoSharp.Streaming.StreamName.Name.get -> string!
+Oire.MastoSharp.Streaming.StreamName.Tag.get -> string?
+Oire.MastoSharp.Streaming.StreamingApi
+Oire.MastoSharp.Streaming.StreamingApi.ConnectAsync(Oire.MastoSharp.Streaming.StreamingOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Streaming.StreamingConnection!>!
+Oire.MastoSharp.Streaming.StreamingApi.IsHealthyAsync(Oire.MastoSharp.Streaming.StreamingOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+Oire.MastoSharp.Streaming.StreamingConnectException
+Oire.MastoSharp.Streaming.StreamingConnectException.StatusCode.get -> int?
+Oire.MastoSharp.Streaming.StreamingConnectException.StreamingConnectException(int? statusCode, System.Exception? innerException) -> void
+Oire.MastoSharp.Streaming.StreamingConnection
+Oire.MastoSharp.Streaming.StreamingConnection.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Oire.MastoSharp.Streaming.StreamingConnection.Mode.get -> Oire.MastoSharp.Streaming.MultiplexMode
+Oire.MastoSharp.Streaming.StreamingConnection.ReadEventsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Oire.MastoSharp.Streaming.StreamEvent!>!
+Oire.MastoSharp.Streaming.StreamingConnection.SubscribeAsync(Oire.MastoSharp.Streaming.StreamName! stream, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Streaming.StreamingConnection.Subscriptions.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Streaming.StreamName!>!
+Oire.MastoSharp.Streaming.StreamingConnection.UnsubscribeAsync(Oire.MastoSharp.Streaming.StreamName! stream, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Streaming.StreamingFrame
+Oire.MastoSharp.Streaming.StreamingFrame.Event.get -> Oire.MastoSharp.Streaming.StreamEvent?
+Oire.MastoSharp.Streaming.StreamingFrame.Text.get -> string?
+Oire.MastoSharp.Streaming.StreamingOptions
+Oire.MastoSharp.Streaming.StreamingOptions.<Clone>$() -> Oire.MastoSharp.Streaming.StreamingOptions!
+Oire.MastoSharp.Streaming.StreamingOptions.BufferSize.get -> int
+Oire.MastoSharp.Streaming.StreamingOptions.BufferSize.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.Equals(Oire.MastoSharp.Streaming.StreamingOptions? other) -> bool
+Oire.MastoSharp.Streaming.StreamingOptions.Instance.get -> Oire.MastoSharp.Models.Instance?
+Oire.MastoSharp.Streaming.StreamingOptions.Instance.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.KeepAliveInterval.get -> System.TimeSpan
+Oire.MastoSharp.Streaming.StreamingOptions.KeepAliveInterval.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.KeepAliveTimeout.get -> System.TimeSpan
+Oire.MastoSharp.Streaming.StreamingOptions.KeepAliveTimeout.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.MaxReconnectDelay.get -> System.TimeSpan
+Oire.MastoSharp.Streaming.StreamingOptions.MaxReconnectDelay.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.Multiplex.get -> Oire.MastoSharp.Streaming.MultiplexMode
+Oire.MastoSharp.Streaming.StreamingOptions.Multiplex.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.StreamingOptions() -> void
+Oire.MastoSharp.Streaming.StreamingOptions.TokenInQuery.get -> bool
+Oire.MastoSharp.Streaming.StreamingOptions.TokenInQuery.init -> void
+Oire.MastoSharp.Streaming.StreamingOptions.Transport.get -> Oire.MastoSharp.Streaming.IStreamingTransport?
+Oire.MastoSharp.Streaming.StreamingOptions.Transport.init -> void
+Oire.MastoSharp.Streaming.UnknownStreamEvent
+Oire.MastoSharp.Streaming.UnknownStreamEvent.Equals(Oire.MastoSharp.Streaming.UnknownStreamEvent? other) -> bool
+Oire.MastoSharp.Streaming.UnknownStreamEvent.EventName.get -> string!
+Oire.MastoSharp.Streaming.UnknownStreamEvent.Payload.get -> string?
+Oire.MastoSharp.Streaming.UnknownStreamEvent.UnknownStreamEvent(string! eventName, string? payload, System.Collections.Generic.IReadOnlyList<string!>! streams) -> void
 Oire.MastoSharp.ValidationErrorDetail
 Oire.MastoSharp.ValidationErrorDetail.<Clone>$() -> Oire.MastoSharp.ValidationErrorDetail!
 Oire.MastoSharp.ValidationErrorDetail.Description.get -> string?
@@ -2040,6 +2168,7 @@ Oire.MastoSharp.ValidationErrorDetail.Equals(Oire.MastoSharp.ValidationErrorDeta
 Oire.MastoSharp.ValidationErrorDetail.Error.get -> string?
 Oire.MastoSharp.ValidationErrorDetail.Error.init -> void
 Oire.MastoSharp.ValidationErrorDetail.ValidationErrorDetail() -> void
+abstract Oire.MastoSharp.Streaming.StreamEvent.<Clone>$() -> Oire.MastoSharp.Streaming.StreamEvent!
 const Oire.MastoSharp.Auth.OAuthScopes.AdminRead = "admin:read" -> string!
 const Oire.MastoSharp.Auth.OAuthScopes.AdminReadAccounts = "admin:read:accounts" -> string!
 const Oire.MastoSharp.Auth.OAuthScopes.AdminReadCanonicalEmailBlocks = "admin:read:canonical_email_blocks" -> string!
@@ -2201,6 +2330,9 @@ override Oire.MastoSharp.Models.AsyncRefresh.GetHashCode() -> int
 override Oire.MastoSharp.Models.AsyncRefresh.ToString() -> string!
 override Oire.MastoSharp.Models.AsyncRefreshStatus.GetHashCode() -> int
 override Oire.MastoSharp.Models.AsyncRefreshStatus.ToString() -> string!
+override Oire.MastoSharp.Models.Conversation.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.Conversation.GetHashCode() -> int
+override Oire.MastoSharp.Models.Conversation.ToString() -> string!
 override Oire.MastoSharp.Models.CredentialAccount.<Clone>$() -> Oire.MastoSharp.Models.CredentialAccount!
 override Oire.MastoSharp.Models.CredentialAccount.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.CredentialAccount.GetHashCode() -> int
@@ -2455,10 +2587,80 @@ override Oire.MastoSharp.Servers.ServerSoftware.ToString() -> string!
 override Oire.MastoSharp.Servers.ServerVersion.Equals(object? obj) -> bool
 override Oire.MastoSharp.Servers.ServerVersion.GetHashCode() -> int
 override Oire.MastoSharp.Servers.ServerVersion.ToString() -> string!
+override Oire.MastoSharp.Streaming.ConnectedEvent.<Clone>$() -> Oire.MastoSharp.Streaming.ConnectedEvent!
+override Oire.MastoSharp.Streaming.ConnectedEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.ConnectedEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.ConnectedEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.ConversationEvent.<Clone>$() -> Oire.MastoSharp.Streaming.ConversationEvent!
+override Oire.MastoSharp.Streaming.ConversationEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.ConversationEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.ConversationEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.DeleteEvent.<Clone>$() -> Oire.MastoSharp.Streaming.DeleteEvent!
+override Oire.MastoSharp.Streaming.DeleteEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.DeleteEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.DeleteEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.DisconnectedEvent.<Clone>$() -> Oire.MastoSharp.Streaming.DisconnectedEvent!
+override Oire.MastoSharp.Streaming.DisconnectedEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.DisconnectedEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.DisconnectedEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.EventsDroppedEvent.<Clone>$() -> Oire.MastoSharp.Streaming.EventsDroppedEvent!
+override Oire.MastoSharp.Streaming.EventsDroppedEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.EventsDroppedEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.EventsDroppedEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.FiltersChangedEvent.<Clone>$() -> Oire.MastoSharp.Streaming.FiltersChangedEvent!
+override Oire.MastoSharp.Streaming.FiltersChangedEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.FiltersChangedEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.FiltersChangedEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.NotificationEvent.<Clone>$() -> Oire.MastoSharp.Streaming.NotificationEvent!
+override Oire.MastoSharp.Streaming.NotificationEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.NotificationEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.NotificationEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.NotificationsMergedEvent.<Clone>$() -> Oire.MastoSharp.Streaming.NotificationsMergedEvent!
+override Oire.MastoSharp.Streaming.NotificationsMergedEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.NotificationsMergedEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.NotificationsMergedEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.StatusEditEvent.<Clone>$() -> Oire.MastoSharp.Streaming.StatusEditEvent!
+override Oire.MastoSharp.Streaming.StatusEditEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.StatusEditEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.StatusEditEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.StatusEvent.<Clone>$() -> Oire.MastoSharp.Streaming.StatusEvent!
+override Oire.MastoSharp.Streaming.StatusEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.StatusEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.StatusEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.StreamErrorEvent.<Clone>$() -> Oire.MastoSharp.Streaming.StreamErrorEvent!
+override Oire.MastoSharp.Streaming.StreamErrorEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.StreamErrorEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.StreamErrorEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.StreamEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.StreamEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.StreamEvent.ToString() -> string!
+override Oire.MastoSharp.Streaming.StreamName.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.StreamName.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.StreamName.ToString() -> string!
+override Oire.MastoSharp.Streaming.StreamingConnectException.IsTransient.get -> bool
+override Oire.MastoSharp.Streaming.StreamingOptions.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.StreamingOptions.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.StreamingOptions.ToString() -> string!
+override Oire.MastoSharp.Streaming.UnknownStreamEvent.<Clone>$() -> Oire.MastoSharp.Streaming.UnknownStreamEvent!
+override Oire.MastoSharp.Streaming.UnknownStreamEvent.Equals(object? obj) -> bool
+override Oire.MastoSharp.Streaming.UnknownStreamEvent.GetHashCode() -> int
+override Oire.MastoSharp.Streaming.UnknownStreamEvent.ToString() -> string!
 override Oire.MastoSharp.ValidationErrorDetail.Equals(object? obj) -> bool
 override Oire.MastoSharp.ValidationErrorDetail.GetHashCode() -> int
 override Oire.MastoSharp.ValidationErrorDetail.ToString() -> string!
 override sealed Oire.MastoSharp.Models.CredentialAccount.Equals(Oire.MastoSharp.Models.Account? other) -> bool
+override sealed Oire.MastoSharp.Streaming.ConnectedEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.ConversationEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.DeleteEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.DisconnectedEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.EventsDroppedEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.FiltersChangedEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.NotificationEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.NotificationsMergedEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.StatusEditEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.StatusEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.StreamErrorEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+override sealed Oire.MastoSharp.Streaming.UnknownStreamEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
 static Oire.MastoSharp.Api.AccountStatusesParameters.operator !=(Oire.MastoSharp.Api.AccountStatusesParameters? left, Oire.MastoSharp.Api.AccountStatusesParameters? right) -> bool
 static Oire.MastoSharp.Api.AccountStatusesParameters.operator ==(Oire.MastoSharp.Api.AccountStatusesParameters? left, Oire.MastoSharp.Api.AccountStatusesParameters? right) -> bool
 static Oire.MastoSharp.Api.FileUpload.operator !=(Oire.MastoSharp.Api.FileUpload? left, Oire.MastoSharp.Api.FileUpload? right) -> bool
@@ -2574,6 +2776,8 @@ static Oire.MastoSharp.Models.AsyncRefreshStatus.Finished.get -> Oire.MastoSharp
 static Oire.MastoSharp.Models.AsyncRefreshStatus.Running.get -> Oire.MastoSharp.Models.AsyncRefreshStatus
 static Oire.MastoSharp.Models.AsyncRefreshStatus.operator !=(Oire.MastoSharp.Models.AsyncRefreshStatus left, Oire.MastoSharp.Models.AsyncRefreshStatus right) -> bool
 static Oire.MastoSharp.Models.AsyncRefreshStatus.operator ==(Oire.MastoSharp.Models.AsyncRefreshStatus left, Oire.MastoSharp.Models.AsyncRefreshStatus right) -> bool
+static Oire.MastoSharp.Models.Conversation.operator !=(Oire.MastoSharp.Models.Conversation? left, Oire.MastoSharp.Models.Conversation? right) -> bool
+static Oire.MastoSharp.Models.Conversation.operator ==(Oire.MastoSharp.Models.Conversation? left, Oire.MastoSharp.Models.Conversation? right) -> bool
 static Oire.MastoSharp.Models.CredentialAccount.operator !=(Oire.MastoSharp.Models.CredentialAccount? left, Oire.MastoSharp.Models.CredentialAccount? right) -> bool
 static Oire.MastoSharp.Models.CredentialAccount.operator ==(Oire.MastoSharp.Models.CredentialAccount? left, Oire.MastoSharp.Models.CredentialAccount? right) -> bool
 static Oire.MastoSharp.Models.CustomEmoji.operator !=(Oire.MastoSharp.Models.CustomEmoji? left, Oire.MastoSharp.Models.CustomEmoji? right) -> bool
@@ -2849,6 +3053,50 @@ static Oire.MastoSharp.Servers.ServerVersion.operator <=(Oire.MastoSharp.Servers
 static Oire.MastoSharp.Servers.ServerVersion.operator ==(Oire.MastoSharp.Servers.ServerVersion? left, Oire.MastoSharp.Servers.ServerVersion? right) -> bool
 static Oire.MastoSharp.Servers.ServerVersion.operator >(Oire.MastoSharp.Servers.ServerVersion? left, Oire.MastoSharp.Servers.ServerVersion? right) -> bool
 static Oire.MastoSharp.Servers.ServerVersion.operator >=(Oire.MastoSharp.Servers.ServerVersion? left, Oire.MastoSharp.Servers.ServerVersion? right) -> bool
+static Oire.MastoSharp.Streaming.ConnectedEvent.operator !=(Oire.MastoSharp.Streaming.ConnectedEvent? left, Oire.MastoSharp.Streaming.ConnectedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.ConnectedEvent.operator ==(Oire.MastoSharp.Streaming.ConnectedEvent? left, Oire.MastoSharp.Streaming.ConnectedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.ConversationEvent.operator !=(Oire.MastoSharp.Streaming.ConversationEvent? left, Oire.MastoSharp.Streaming.ConversationEvent? right) -> bool
+static Oire.MastoSharp.Streaming.ConversationEvent.operator ==(Oire.MastoSharp.Streaming.ConversationEvent? left, Oire.MastoSharp.Streaming.ConversationEvent? right) -> bool
+static Oire.MastoSharp.Streaming.DeleteEvent.operator !=(Oire.MastoSharp.Streaming.DeleteEvent? left, Oire.MastoSharp.Streaming.DeleteEvent? right) -> bool
+static Oire.MastoSharp.Streaming.DeleteEvent.operator ==(Oire.MastoSharp.Streaming.DeleteEvent? left, Oire.MastoSharp.Streaming.DeleteEvent? right) -> bool
+static Oire.MastoSharp.Streaming.DisconnectedEvent.operator !=(Oire.MastoSharp.Streaming.DisconnectedEvent? left, Oire.MastoSharp.Streaming.DisconnectedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.DisconnectedEvent.operator ==(Oire.MastoSharp.Streaming.DisconnectedEvent? left, Oire.MastoSharp.Streaming.DisconnectedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.EventsDroppedEvent.operator !=(Oire.MastoSharp.Streaming.EventsDroppedEvent? left, Oire.MastoSharp.Streaming.EventsDroppedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.EventsDroppedEvent.operator ==(Oire.MastoSharp.Streaming.EventsDroppedEvent? left, Oire.MastoSharp.Streaming.EventsDroppedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.FiltersChangedEvent.operator !=(Oire.MastoSharp.Streaming.FiltersChangedEvent? left, Oire.MastoSharp.Streaming.FiltersChangedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.FiltersChangedEvent.operator ==(Oire.MastoSharp.Streaming.FiltersChangedEvent? left, Oire.MastoSharp.Streaming.FiltersChangedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.NotificationEvent.operator !=(Oire.MastoSharp.Streaming.NotificationEvent? left, Oire.MastoSharp.Streaming.NotificationEvent? right) -> bool
+static Oire.MastoSharp.Streaming.NotificationEvent.operator ==(Oire.MastoSharp.Streaming.NotificationEvent? left, Oire.MastoSharp.Streaming.NotificationEvent? right) -> bool
+static Oire.MastoSharp.Streaming.NotificationsMergedEvent.operator !=(Oire.MastoSharp.Streaming.NotificationsMergedEvent? left, Oire.MastoSharp.Streaming.NotificationsMergedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.NotificationsMergedEvent.operator ==(Oire.MastoSharp.Streaming.NotificationsMergedEvent? left, Oire.MastoSharp.Streaming.NotificationsMergedEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StatusEditEvent.operator !=(Oire.MastoSharp.Streaming.StatusEditEvent? left, Oire.MastoSharp.Streaming.StatusEditEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StatusEditEvent.operator ==(Oire.MastoSharp.Streaming.StatusEditEvent? left, Oire.MastoSharp.Streaming.StatusEditEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StatusEvent.operator !=(Oire.MastoSharp.Streaming.StatusEvent? left, Oire.MastoSharp.Streaming.StatusEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StatusEvent.operator ==(Oire.MastoSharp.Streaming.StatusEvent? left, Oire.MastoSharp.Streaming.StatusEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StreamErrorEvent.operator !=(Oire.MastoSharp.Streaming.StreamErrorEvent? left, Oire.MastoSharp.Streaming.StreamErrorEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StreamErrorEvent.operator ==(Oire.MastoSharp.Streaming.StreamErrorEvent? left, Oire.MastoSharp.Streaming.StreamErrorEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StreamEvent.operator !=(Oire.MastoSharp.Streaming.StreamEvent? left, Oire.MastoSharp.Streaming.StreamEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StreamEvent.operator ==(Oire.MastoSharp.Streaming.StreamEvent? left, Oire.MastoSharp.Streaming.StreamEvent? right) -> bool
+static Oire.MastoSharp.Streaming.StreamName.Direct.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.Hashtag(string! tag) -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.HashtagLocal(string! tag) -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.List(string! listId) -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.Public.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.PublicLocal.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.PublicLocalMedia.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.PublicMedia.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.PublicRemote.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.PublicRemoteMedia.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.User.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.UserNotification.get -> Oire.MastoSharp.Streaming.StreamName!
+static Oire.MastoSharp.Streaming.StreamName.operator !=(Oire.MastoSharp.Streaming.StreamName? left, Oire.MastoSharp.Streaming.StreamName? right) -> bool
+static Oire.MastoSharp.Streaming.StreamName.operator ==(Oire.MastoSharp.Streaming.StreamName? left, Oire.MastoSharp.Streaming.StreamName? right) -> bool
+static Oire.MastoSharp.Streaming.StreamingFrame.FromEvent(Oire.MastoSharp.Streaming.StreamEvent! streamEvent) -> Oire.MastoSharp.Streaming.StreamingFrame!
+static Oire.MastoSharp.Streaming.StreamingFrame.FromText(string! text) -> Oire.MastoSharp.Streaming.StreamingFrame!
+static Oire.MastoSharp.Streaming.StreamingOptions.operator !=(Oire.MastoSharp.Streaming.StreamingOptions? left, Oire.MastoSharp.Streaming.StreamingOptions? right) -> bool
+static Oire.MastoSharp.Streaming.StreamingOptions.operator ==(Oire.MastoSharp.Streaming.StreamingOptions? left, Oire.MastoSharp.Streaming.StreamingOptions? right) -> bool
+static Oire.MastoSharp.Streaming.UnknownStreamEvent.operator !=(Oire.MastoSharp.Streaming.UnknownStreamEvent? left, Oire.MastoSharp.Streaming.UnknownStreamEvent? right) -> bool
+static Oire.MastoSharp.Streaming.UnknownStreamEvent.operator ==(Oire.MastoSharp.Streaming.UnknownStreamEvent? left, Oire.MastoSharp.Streaming.UnknownStreamEvent? right) -> bool
 static Oire.MastoSharp.ValidationErrorDetail.operator !=(Oire.MastoSharp.ValidationErrorDetail? left, Oire.MastoSharp.ValidationErrorDetail? right) -> bool
 static Oire.MastoSharp.ValidationErrorDetail.operator ==(Oire.MastoSharp.ValidationErrorDetail? left, Oire.MastoSharp.ValidationErrorDetail? right) -> bool
 virtual Oire.MastoSharp.MastodonException.IsTransient.get -> bool
@@ -2856,6 +3104,9 @@ virtual Oire.MastoSharp.Models.Account.<Clone>$() -> Oire.MastoSharp.Models.Acco
 virtual Oire.MastoSharp.Models.Account.EqualityContract.get -> System.Type!
 virtual Oire.MastoSharp.Models.Account.Equals(Oire.MastoSharp.Models.Account? other) -> bool
 virtual Oire.MastoSharp.Models.Account.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Oire.MastoSharp.Streaming.StreamEvent.EqualityContract.get -> System.Type!
+virtual Oire.MastoSharp.Streaming.StreamEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
+virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBuilder! builder) -> bool
 ~Oire.MastoSharp.Json.MastodonJsonContext.Account.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Account>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AccountField.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.AccountField>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AccountRole.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.AccountRole>
@@ -2875,6 +3126,7 @@ virtual Oire.MastoSharp.Models.Account.PrintMembers(System.Text.StringBuilder! b
 ~Oire.MastoSharp.Json.MastodonJsonContext.AuthorizationRequest.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Auth.AuthorizationRequest>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AuthorizationServerMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Auth.AuthorizationServerMetadata>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Oire.MastoSharp.Json.MastodonJsonContext.Conversation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Conversation>
 ~Oire.MastoSharp.Json.MastodonJsonContext.CredentialAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.CredentialAccount>
 ~Oire.MastoSharp.Json.MastodonJsonContext.CustomEmoji.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.CustomEmoji>
 ~Oire.MastoSharp.Json.MastodonJsonContext.DateOnly.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateOnly>
