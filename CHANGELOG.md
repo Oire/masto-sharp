@@ -179,5 +179,11 @@ in a major one.
 - `MastodonClient.Reports`: reporting an account to the moderators (`ReportParameters`: its
   posts, and on Mastodon 4.6 its collections, a comment, forwarding to its server, the
   `ReportCategory` and the rules it broke), returning the `Report`.
+- `MastodonClient.Tags`: a hashtag by its name (`Tag`, with whether the user follows and
+  features it), following and unfollowing it (Mastodon 4.0), the hashtags the user follows, a
+  page at a time, and featuring or unfeaturing one by its name (Mastodon 4.4).
+- `MastodonClient.FeaturedTags`: the hashtags the user features on their profile
+  (`FeaturedTag`), featuring one, removing one by its ID, and the hashtags the server suggests
+  featuring.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

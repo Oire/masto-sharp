@@ -46,6 +46,7 @@ public sealed class MastodonClient {
         Blocks = new BlocksApi(this);
         Conversations = new ConversationsApi(this);
         DomainBlocks = new DomainBlocksApi(this);
+        FeaturedTags = new FeaturedTagsApi(this);
         Filters = new FiltersApi(this);
         FollowRequests = new FollowRequestsApi(this);
         GroupedNotifications = new GroupedNotificationsApi(this);
@@ -62,6 +63,7 @@ public sealed class MastodonClient {
         ScheduledStatuses = new ScheduledStatusesApi(this);
         Statuses = new StatusesApi(this);
         Streaming = new StreamingApi(this);
+        Tags = new TagsApi(this);
         Timelines = new TimelinesApi(this);
         server = Options.Server;
     }
@@ -88,6 +90,13 @@ public sealed class MastodonClient {
     /// Gets the domain blocks API: the servers the user blocks, blocking one and unblocking one.
     /// </summary>
     public DomainBlocksApi DomainBlocks { get; }
+
+    /// <summary>
+    /// Gets the featured tags API: the hashtags the user features on their profile, featuring one
+    /// and removing one, and the server's suggestions. Mastodon 3.0
+    /// (<see cref="ServerFeature.FeaturedTags"/>).
+    /// </summary>
+    public FeaturedTagsApi FeaturedTags { get; }
 
     /// <summary>
     /// Gets the filters API (filters v2): the user's filters, their keywords and the statuses they
@@ -194,6 +203,13 @@ public sealed class MastodonClient {
     /// edits as they happen, over a WebSocket, and keeps itself connected.
     /// </summary>
     public StreamingApi Streaming { get; }
+
+    /// <summary>
+    /// Gets the tags API: reading a hashtag, following and unfollowing it (Mastodon 4.0,
+    /// <see cref="ServerFeature.FollowedTags"/>), the hashtags the user follows, and featuring one
+    /// by its name (Mastodon 4.4, <see cref="ServerFeature.FeatureTagsByName"/>).
+    /// </summary>
+    public TagsApi Tags { get; }
 
     /// <summary>
     /// Gets the timelines API: the home, public, hashtag, list and link timelines, and the user's

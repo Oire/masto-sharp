@@ -74,11 +74,11 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `POST /api/v1/follow_requests/:account_id/authorize`: `FollowRequests.AuthorizeAsync` (Task 20)
 - [x] `POST /api/v1/follow_requests/:account_id/reject`: `FollowRequests.RejectAsync` (Task 20)
 - [x] `GET /api/v1/endorsements`: `Accounts.GetMyEndorsementsAsync` (Task 16)
-- [ ] `GET /api/v1/featured_tags`: `FeaturedTags.GetAsync` (Task 21)
-- [ ] `POST /api/v1/featured_tags`: `FeaturedTags.CreateAsync` (Task 21)
-- [ ] `DELETE /api/v1/featured_tags/:id`: `FeaturedTags.DeleteAsync` (Task 21)
-- [ ] `GET /api/v1/featured_tags/suggestions`: `FeaturedTags.GetSuggestionsAsync` (Task 21)
-- [ ] `GET /api/v1/followed_tags`: `Tags.GetFollowedAsync` (Task 21)
+- [x] `GET /api/v1/featured_tags`: `FeaturedTags.GetAsync` (Task 21)
+- [x] `POST /api/v1/featured_tags`: `FeaturedTags.CreateAsync` (Task 21)
+- [x] `DELETE /api/v1/featured_tags/:id`: `FeaturedTags.DeleteAsync` (Task 21)
+- [x] `GET /api/v1/featured_tags/suggestions`: `FeaturedTags.GetSuggestionsAsync` (Task 21)
+- [x] `GET /api/v1/followed_tags`: `Tags.GetFollowedAsync` (Task 21)
 - [x] `GET /api/v1/preferences`: `Accounts.GetPreferencesAsync` (Task 17)
 - [x] `GET /api/v1/profile`: `Profile.GetAsync` (Task 17)
 - [x] `PATCH /api/v1/profile`: `Profile.UpdateAsync`, with `UpdateProfileParameters` (Task 17)
@@ -87,11 +87,11 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [ ] `GET /api/v2/suggestions`: `Suggestions.GetAsync` (Task 22)
 - [ ] `DELETE /api/v1/suggestions/:account_id`: `Suggestions.RemoveAsync` (Task 22)
 - [ ] `GET /api/v1/suggestions` (deprecated, v1): Task 22 decides
-- [ ] `GET /api/v1/tags/:name`: `Tags.GetAsync` (Task 21)
-- [ ] `POST /api/v1/tags/:name/follow`: `Tags.FollowAsync` (Task 21)
-- [ ] `POST /api/v1/tags/:name/unfollow`: `Tags.UnfollowAsync` (Task 21)
-- [ ] `POST /api/v1/tags/:id/feature`: `Tags.FeatureAsync` (Task 21)
-- [ ] `POST /api/v1/tags/:id/unfeature`: `Tags.UnfeatureAsync` (Task 21)
+- [x] `GET /api/v1/tags/:name`: `Tags.GetAsync` (Task 21)
+- [x] `POST /api/v1/tags/:name/follow`: `Tags.FollowAsync` (Task 21)
+- [x] `POST /api/v1/tags/:name/unfollow`: `Tags.UnfollowAsync` (Task 21)
+- [x] `POST /api/v1/tags/:id/feature`: `Tags.FeatureAsync` (Task 21)
+- [x] `POST /api/v1/tags/:id/unfeature`: `Tags.UnfeatureAsync` (Task 21)
 
 #### Filters
 

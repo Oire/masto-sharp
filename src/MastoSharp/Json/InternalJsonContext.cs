@@ -23,6 +23,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(EditStatusBody))]
 [JsonSerializable(typeof(EmailConfirmationBody))]
 [JsonSerializable(typeof(ErrorResponse))]
+[JsonSerializable(typeof(FeaturedTagBody))]
 [JsonSerializable(typeof(FilterBody))]
 [JsonSerializable(typeof(FilterKeywordBody))]
 [JsonSerializable(typeof(FilterStatusBody))]

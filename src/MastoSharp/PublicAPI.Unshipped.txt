@@ -91,6 +91,11 @@ Oire.MastoSharp.Api.EditStatusParameters.Text.init -> void
 Oire.MastoSharp.Api.ExpandAccounts
 Oire.MastoSharp.Api.ExpandAccounts.Full = 0 -> Oire.MastoSharp.Api.ExpandAccounts
 Oire.MastoSharp.Api.ExpandAccounts.PartialAvatars = 1 -> Oire.MastoSharp.Api.ExpandAccounts
+Oire.MastoSharp.Api.FeaturedTagsApi
+Oire.MastoSharp.Api.FeaturedTagsApi.CreateAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.FeaturedTag!>!
+Oire.MastoSharp.Api.FeaturedTagsApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.FeaturedTagsApi.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FeaturedTag!>!>!
+Oire.MastoSharp.Api.FeaturedTagsApi.GetSuggestionsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Tag!>!>!
 Oire.MastoSharp.Api.FileUpload
 Oire.MastoSharp.Api.FileUpload.<Clone>$() -> Oire.MastoSharp.Api.FileUpload!
 Oire.MastoSharp.Api.FileUpload.Content.get -> System.IO.Stream!
@@ -482,6 +487,13 @@ Oire.MastoSharp.Api.StatusesApi.UnfavoriteAsync(string! id, System.Threading.Can
 Oire.MastoSharp.Api.StatusesApi.UnmuteConversationAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Status!>!
 Oire.MastoSharp.Api.StatusesApi.UnpinAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Status!>!
 Oire.MastoSharp.Api.StatusesApi.UnreblogAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Status!>!
+Oire.MastoSharp.Api.TagsApi
+Oire.MastoSharp.Api.TagsApi.FeatureAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Tag!>!
+Oire.MastoSharp.Api.TagsApi.FollowAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Tag!>!
+Oire.MastoSharp.Api.TagsApi.GetAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Tag!>!
+Oire.MastoSharp.Api.TagsApi.GetFollowedAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Tag!>!>!
+Oire.MastoSharp.Api.TagsApi.UnfeatureAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Tag!>!
+Oire.MastoSharp.Api.TagsApi.UnfollowAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Tag!>!
 Oire.MastoSharp.Api.TimelinesApi
 Oire.MastoSharp.Api.TimelinesApi.GetBookmarksAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Status!>!>!
 Oire.MastoSharp.Api.TimelinesApi.GetFavoritesAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Status!>!>!
@@ -775,6 +787,7 @@ Oire.MastoSharp.MastodonClient.BaseUri.get -> System.Uri!
 Oire.MastoSharp.MastodonClient.Blocks.get -> Oire.MastoSharp.Api.BlocksApi!
 Oire.MastoSharp.MastodonClient.Conversations.get -> Oire.MastoSharp.Api.ConversationsApi!
 Oire.MastoSharp.MastodonClient.DomainBlocks.get -> Oire.MastoSharp.Api.DomainBlocksApi!
+Oire.MastoSharp.MastodonClient.FeaturedTags.get -> Oire.MastoSharp.Api.FeaturedTagsApi!
 Oire.MastoSharp.MastodonClient.Filters.get -> Oire.MastoSharp.Api.FiltersApi!
 Oire.MastoSharp.MastodonClient.FollowRequests.get -> Oire.MastoSharp.Api.FollowRequestsApi!
 Oire.MastoSharp.MastodonClient.GetServerAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Servers.ServerInfo!>!
@@ -796,6 +809,7 @@ Oire.MastoSharp.MastodonClient.ScheduledStatuses.get -> Oire.MastoSharp.Api.Sche
 Oire.MastoSharp.MastodonClient.Server.get -> Oire.MastoSharp.Servers.ServerInfo?
 Oire.MastoSharp.MastodonClient.Statuses.get -> Oire.MastoSharp.Api.StatusesApi!
 Oire.MastoSharp.MastodonClient.Streaming.get -> Oire.MastoSharp.Streaming.StreamingApi!
+Oire.MastoSharp.MastodonClient.Tags.get -> Oire.MastoSharp.Api.TagsApi!
 Oire.MastoSharp.MastodonClient.Timelines.get -> Oire.MastoSharp.Api.TimelinesApi!
 Oire.MastoSharp.MastodonClientOptions
 Oire.MastoSharp.MastodonClientOptions.<Clone>$() -> Oire.MastoSharp.MastodonClientOptions!

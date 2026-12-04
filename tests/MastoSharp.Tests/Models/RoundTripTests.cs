@@ -145,6 +145,12 @@ public class RoundTripTests {
         AssertRoundTrips("mastodon/report.json", MastodonJsonContext.Default.Report);
     }
 
+    [Fact]
+    public void TheTags_RoundTrip() {
+        AssertRoundTrips("mastodon/tag.json", MastodonJsonContext.Default.Tag);
+        AssertRoundTrips("mastodon/followed-tags.json", MastodonJsonContext.Default.IReadOnlyListTag);
+    }
+
     [Theory]
     [InlineData("mastodon/filters-v1.json")]
     [InlineData("pleroma/filters-v1.json")]

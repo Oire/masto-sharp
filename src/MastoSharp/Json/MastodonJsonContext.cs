@@ -148,5 +148,6 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(IReadOnlyList<Status>))]
 [JsonSerializable(typeof(IReadOnlyList<StatusEdit>))]
 [JsonSerializable(typeof(IReadOnlyList<string>))]
+[JsonSerializable(typeof(IReadOnlyList<Tag>))]
 [JsonSerializable(typeof(IReadOnlyList<TranslationLanguage>))]
 public sealed partial class MastodonJsonContext: JsonSerializerContext;
