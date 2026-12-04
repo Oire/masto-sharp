@@ -291,6 +291,14 @@ single notifications, such as a mentions view; on other servers, use the plain l
 `ServerFeatures.Get(server, ServerFeature.GroupedNotifications)` tells you which applies.
 Streaming delivers plain notifications on every server.
 
+### Blocks and mutes
+
+`client.Blocks`, `client.Mutes` and `client.DomainBlocks` list the accounts and servers the user
+blocks or mutes, a page at a time; blocking or muting one account is `client.Accounts.BlockAsync`
+or `MuteAsync`. Nothing lists who blocks or mutes the user, because no server exposes it: ask
+about one account at a time with `client.Accounts.GetRelationshipsAsync`, whose
+`Relationship.BlockedBy` says whether that account blocks the user.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

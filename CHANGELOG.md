@@ -170,5 +170,14 @@ in a major one.
   `FilterKeywordParameters`), deleting one, and a filter's keywords and statuses one by one.
 - `MastodonClient.LegacyFilters` (filters v1, for servers without v2): the user's `LegacyFilter`
   list, creating, changing (`LegacyFilterParameters`) and deleting one.
+- `MastodonClient.FollowRequests`: the accounts asking to follow the user, a page at a time,
+  and accepting or rejecting each.
+- `MastodonClient.Blocks` and `MastodonClient.Mutes`: the accounts the user blocks or mutes, a
+  page at a time; a muted account is a `MutedAccount`, with when its mute ends.
+- `MastodonClient.DomainBlocks`: the servers the user blocks, a page at a time, and blocking or
+  unblocking one.
+- `MastodonClient.Reports`: reporting an account to the moderators (`ReportParameters`: its
+  posts, and on Mastodon 4.6 its collections, a comment, forwarding to its server, the
+  `ReportCategory` and the rules it broke), returning the `Report`.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

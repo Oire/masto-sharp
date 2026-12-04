@@ -43,17 +43,22 @@ public sealed class MastodonClient {
         HasAccessToken = !string.IsNullOrEmpty(accessToken);
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
+        Blocks = new BlocksApi(this);
         Conversations = new ConversationsApi(this);
+        DomainBlocks = new DomainBlocksApi(this);
         Filters = new FiltersApi(this);
+        FollowRequests = new FollowRequestsApi(this);
         GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
         LegacyFilters = new LegacyFiltersApi(this);
         Lists = new ListsApi(this);
         Markers = new MarkersApi(this);
         Media = new MediaApi(this);
+        Mutes = new MutesApi(this);
         Notifications = new NotificationsApi(this);
         Polls = new PollsApi(this);
         Profile = new ProfileApi(this);
+        Reports = new ReportsApi(this);
         ScheduledStatuses = new ScheduledStatusesApi(this);
         Statuses = new StatusesApi(this);
         Streaming = new StreamingApi(this);
@@ -68,10 +73,21 @@ public sealed class MastodonClient {
     public AccountsApi Accounts { get; }
 
     /// <summary>
+    /// Gets the blocks API: the accounts the user blocks, a page at a time. Blocking one is
+    /// <see cref="AccountsApi.BlockAsync"/>.
+    /// </summary>
+    public BlocksApi Blocks { get; }
+
+    /// <summary>
     /// Gets the conversations API: the user's private mentions (direct messages), grouped by the
     /// accounts taking part. Mastodon 2.6 (<see cref="ServerFeature.Conversations"/>).
     /// </summary>
     public ConversationsApi Conversations { get; }
+
+    /// <summary>
+    /// Gets the domain blocks API: the servers the user blocks, blocking one and unblocking one.
+    /// </summary>
+    public DomainBlocksApi DomainBlocks { get; }
 
     /// <summary>
     /// Gets the filters API (filters v2): the user's filters, their keywords and the statuses they
@@ -80,6 +96,12 @@ public sealed class MastodonClient {
     /// <see cref="LegacyFilters"/>.
     /// </summary>
     public FiltersApi Filters { get; }
+
+    /// <summary>
+    /// Gets the follow requests API: the accounts asking to follow the user, accepting and
+    /// rejecting each.
+    /// </summary>
+    public FollowRequestsApi FollowRequests { get; }
 
     /// <summary>
     /// Gets the grouped notifications API: the user's notifications grouped by the server, on
@@ -122,6 +144,12 @@ public sealed class MastodonClient {
     public MediaApi Media { get; }
 
     /// <summary>
+    /// Gets the mutes API: the accounts the user mutes, a page at a time, with when each mute
+    /// ends. Muting one is <see cref="AccountsApi.MuteAsync"/>.
+    /// </summary>
+    public MutesApi Mutes { get; }
+
+    /// <summary>
     /// Gets the notifications API: the user's notifications one by one, on every server, and
     /// their unread count.
     /// </summary>
@@ -140,6 +168,12 @@ public sealed class MastodonClient {
     /// changes the profile.
     /// </summary>
     public ProfileApi Profile { get; }
+
+    /// <summary>
+    /// Gets the reports API: reporting an account, and some of its posts, to the server's
+    /// moderators.
+    /// </summary>
+    public ReportsApi Reports { get; }
 
     /// <summary>
     /// Gets the scheduled statuses API: the user's statuses waiting to be posted, moving one to

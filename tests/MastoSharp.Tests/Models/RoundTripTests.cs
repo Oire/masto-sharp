@@ -136,6 +136,15 @@ public class RoundTripTests {
         AssertRoundTrips("mastodon/filter-statuses.json", MastodonJsonContext.Default.IReadOnlyListFilterStatus);
     }
 
+    [Fact]
+    public void TheModerationMethodsModels_RoundTrip() {
+        AssertRoundTrips("mastodon/follow-requests.json", MastodonJsonContext.Default.IReadOnlyListAccount);
+        AssertRoundTrips("mastodon/blocks.json", MastodonJsonContext.Default.IReadOnlyListAccount);
+        AssertRoundTrips("mastodon/mutes.json", MastodonJsonContext.Default.IReadOnlyListMutedAccount);
+        AssertRoundTrips("mastodon/user-domain-blocks.json", MastodonJsonContext.Default.IReadOnlyListString);
+        AssertRoundTrips("mastodon/report.json", MastodonJsonContext.Default.Report);
+    }
+
     [Theory]
     [InlineData("mastodon/filters-v1.json")]
     [InlineData("pleroma/filters-v1.json")]

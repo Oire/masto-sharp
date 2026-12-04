@@ -56,10 +56,16 @@ Oire.MastoSharp.Api.AccountsApi.UnfollowAsync(string! id, System.Threading.Cance
 Oire.MastoSharp.Api.AccountsApi.UnmuteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Relationship!>!
 Oire.MastoSharp.Api.AccountsApi.UpdateCredentialsAsync(Oire.MastoSharp.Api.UpdateCredentialsParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.CredentialAccount!>!
 Oire.MastoSharp.Api.AccountsApi.VerifyCredentialsAsync(bool allowNonfunctional = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.CredentialAccount!>!
+Oire.MastoSharp.Api.BlocksApi
+Oire.MastoSharp.Api.BlocksApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Account!>!>!
 Oire.MastoSharp.Api.ConversationsApi
 Oire.MastoSharp.Api.ConversationsApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.ConversationsApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Conversation!>!>!
 Oire.MastoSharp.Api.ConversationsApi.MarkReadAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Conversation!>!
+Oire.MastoSharp.Api.DomainBlocksApi
+Oire.MastoSharp.Api.DomainBlocksApi.BlockAsync(string! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.DomainBlocksApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<string!>!>!
+Oire.MastoSharp.Api.DomainBlocksApi.UnblockAsync(string! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.EditStatusParameters
 Oire.MastoSharp.Api.EditStatusParameters.<Clone>$() -> Oire.MastoSharp.Api.EditStatusParameters!
 Oire.MastoSharp.Api.EditStatusParameters.ContentType.get -> Oire.MastoSharp.Models.StatusContentType?
@@ -146,6 +152,10 @@ Oire.MastoSharp.Api.FollowParameters.Notify.get -> bool?
 Oire.MastoSharp.Api.FollowParameters.Notify.init -> void
 Oire.MastoSharp.Api.FollowParameters.Reblogs.get -> bool?
 Oire.MastoSharp.Api.FollowParameters.Reblogs.init -> void
+Oire.MastoSharp.Api.FollowRequestsApi
+Oire.MastoSharp.Api.FollowRequestsApi.AuthorizeAsync(string! accountId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Relationship!>!
+Oire.MastoSharp.Api.FollowRequestsApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Account!>!>!
+Oire.MastoSharp.Api.FollowRequestsApi.RejectAsync(string! accountId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Relationship!>!
 Oire.MastoSharp.Api.GroupedNotificationParameters
 Oire.MastoSharp.Api.GroupedNotificationParameters.<Clone>$() -> Oire.MastoSharp.Api.GroupedNotificationParameters!
 Oire.MastoSharp.Api.GroupedNotificationParameters.AccountId.get -> string?
@@ -314,6 +324,8 @@ Oire.MastoSharp.Api.MediaUploadOptions.Progress.get -> System.IProgress<long>?
 Oire.MastoSharp.Api.MediaUploadOptions.Progress.init -> void
 Oire.MastoSharp.Api.MediaUploadOptions.WaitForProcessing.get -> bool
 Oire.MastoSharp.Api.MediaUploadOptions.WaitForProcessing.init -> void
+Oire.MastoSharp.Api.MutesApi
+Oire.MastoSharp.Api.MutesApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.MutedAccount!>!>!
 Oire.MastoSharp.Api.NotificationParameters
 Oire.MastoSharp.Api.NotificationParameters.<Clone>$() -> Oire.MastoSharp.Api.NotificationParameters!
 Oire.MastoSharp.Api.NotificationParameters.AccountId.get -> string?
@@ -418,6 +430,26 @@ Oire.MastoSharp.Api.RegistrationParameters.Reason.init -> void
 Oire.MastoSharp.Api.RegistrationParameters.RegistrationParameters() -> void
 Oire.MastoSharp.Api.RegistrationParameters.Username.get -> string!
 Oire.MastoSharp.Api.RegistrationParameters.Username.init -> void
+Oire.MastoSharp.Api.ReportParameters
+Oire.MastoSharp.Api.ReportParameters.<Clone>$() -> Oire.MastoSharp.Api.ReportParameters!
+Oire.MastoSharp.Api.ReportParameters.AccountId.get -> string!
+Oire.MastoSharp.Api.ReportParameters.AccountId.init -> void
+Oire.MastoSharp.Api.ReportParameters.Category.get -> Oire.MastoSharp.Models.ReportCategory?
+Oire.MastoSharp.Api.ReportParameters.Category.init -> void
+Oire.MastoSharp.Api.ReportParameters.CollectionIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Oire.MastoSharp.Api.ReportParameters.CollectionIds.init -> void
+Oire.MastoSharp.Api.ReportParameters.Comment.get -> string?
+Oire.MastoSharp.Api.ReportParameters.Comment.init -> void
+Oire.MastoSharp.Api.ReportParameters.Equals(Oire.MastoSharp.Api.ReportParameters? other) -> bool
+Oire.MastoSharp.Api.ReportParameters.Forward.get -> bool?
+Oire.MastoSharp.Api.ReportParameters.Forward.init -> void
+Oire.MastoSharp.Api.ReportParameters.ReportParameters() -> void
+Oire.MastoSharp.Api.ReportParameters.RuleIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Oire.MastoSharp.Api.ReportParameters.RuleIds.init -> void
+Oire.MastoSharp.Api.ReportParameters.StatusIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Oire.MastoSharp.Api.ReportParameters.StatusIds.init -> void
+Oire.MastoSharp.Api.ReportsApi
+Oire.MastoSharp.Api.ReportsApi.CreateAsync(Oire.MastoSharp.Api.ReportParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Report!>!
 Oire.MastoSharp.Api.ScheduledStatusesApi
 Oire.MastoSharp.Api.ScheduledStatusesApi.CancelAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.ScheduledStatusesApi.GetAllAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.ScheduledStatus!>!>!
@@ -740,8 +772,11 @@ Oire.MastoSharp.MastodonBadRequestException.MastodonBadRequestException(string? 
 Oire.MastoSharp.MastodonClient
 Oire.MastoSharp.MastodonClient.Accounts.get -> Oire.MastoSharp.Api.AccountsApi!
 Oire.MastoSharp.MastodonClient.BaseUri.get -> System.Uri!
+Oire.MastoSharp.MastodonClient.Blocks.get -> Oire.MastoSharp.Api.BlocksApi!
 Oire.MastoSharp.MastodonClient.Conversations.get -> Oire.MastoSharp.Api.ConversationsApi!
+Oire.MastoSharp.MastodonClient.DomainBlocks.get -> Oire.MastoSharp.Api.DomainBlocksApi!
 Oire.MastoSharp.MastodonClient.Filters.get -> Oire.MastoSharp.Api.FiltersApi!
+Oire.MastoSharp.MastodonClient.FollowRequests.get -> Oire.MastoSharp.Api.FollowRequestsApi!
 Oire.MastoSharp.MastodonClient.GetServerAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Servers.ServerInfo!>!
 Oire.MastoSharp.MastodonClient.GroupedNotifications.get -> Oire.MastoSharp.Api.GroupedNotificationsApi!
 Oire.MastoSharp.MastodonClient.HasAccessToken.get -> bool
@@ -752,9 +787,11 @@ Oire.MastoSharp.MastodonClient.Lists.get -> Oire.MastoSharp.Api.ListsApi!
 Oire.MastoSharp.MastodonClient.Markers.get -> Oire.MastoSharp.Api.MarkersApi!
 Oire.MastoSharp.MastodonClient.MastodonClient(System.Uri! baseUri, string? accessToken, Oire.MastoSharp.MastodonClientOptions? options = null) -> void
 Oire.MastoSharp.MastodonClient.Media.get -> Oire.MastoSharp.Api.MediaApi!
+Oire.MastoSharp.MastodonClient.Mutes.get -> Oire.MastoSharp.Api.MutesApi!
 Oire.MastoSharp.MastodonClient.Notifications.get -> Oire.MastoSharp.Api.NotificationsApi!
 Oire.MastoSharp.MastodonClient.Polls.get -> Oire.MastoSharp.Api.PollsApi!
 Oire.MastoSharp.MastodonClient.Profile.get -> Oire.MastoSharp.Api.ProfileApi!
+Oire.MastoSharp.MastodonClient.Reports.get -> Oire.MastoSharp.Api.ReportsApi!
 Oire.MastoSharp.MastodonClient.ScheduledStatuses.get -> Oire.MastoSharp.Api.ScheduledStatusesApi!
 Oire.MastoSharp.MastodonClient.Server.get -> Oire.MastoSharp.Servers.ServerInfo?
 Oire.MastoSharp.MastodonClient.Statuses.get -> Oire.MastoSharp.Api.StatusesApi!
@@ -1702,6 +1739,11 @@ Oire.MastoSharp.Models.MediaType.MediaType() -> void
 Oire.MastoSharp.Models.MediaType.MediaType(string? Value) -> void
 Oire.MastoSharp.Models.MediaType.Value.get -> string?
 Oire.MastoSharp.Models.MediaType.Value.init -> void
+Oire.MastoSharp.Models.MutedAccount
+Oire.MastoSharp.Models.MutedAccount.Equals(Oire.MastoSharp.Models.MutedAccount? other) -> bool
+Oire.MastoSharp.Models.MutedAccount.MuteExpiresAt.get -> System.DateTimeOffset?
+Oire.MastoSharp.Models.MutedAccount.MuteExpiresAt.init -> void
+Oire.MastoSharp.Models.MutedAccount.MutedAccount() -> void
 Oire.MastoSharp.Models.Notification
 Oire.MastoSharp.Models.Notification.<Clone>$() -> Oire.MastoSharp.Models.Notification!
 Oire.MastoSharp.Models.Notification.Account.get -> Oire.MastoSharp.Models.Account!
@@ -2855,6 +2897,9 @@ override Oire.MastoSharp.Api.PublicTimelineParameters.ToString() -> string!
 override Oire.MastoSharp.Api.RegistrationParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.RegistrationParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.RegistrationParameters.ToString() -> string!
+override Oire.MastoSharp.Api.ReportParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.ReportParameters.GetHashCode() -> int
+override Oire.MastoSharp.Api.ReportParameters.ToString() -> string!
 override Oire.MastoSharp.Api.UnreadCountParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.UnreadCountParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.UnreadCountParameters.ToString() -> string!
@@ -3101,6 +3146,10 @@ override Oire.MastoSharp.Models.MediaMetaSize.GetHashCode() -> int
 override Oire.MastoSharp.Models.MediaMetaSize.ToString() -> string!
 override Oire.MastoSharp.Models.MediaType.GetHashCode() -> int
 override Oire.MastoSharp.Models.MediaType.ToString() -> string!
+override Oire.MastoSharp.Models.MutedAccount.<Clone>$() -> Oire.MastoSharp.Models.MutedAccount!
+override Oire.MastoSharp.Models.MutedAccount.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.MutedAccount.GetHashCode() -> int
+override Oire.MastoSharp.Models.MutedAccount.ToString() -> string!
 override Oire.MastoSharp.Models.Notification.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.Notification.GetHashCode() -> int
 override Oire.MastoSharp.Models.Notification.ToString() -> string!
@@ -3313,6 +3362,7 @@ override Oire.MastoSharp.ValidationErrorDetail.Equals(object? obj) -> bool
 override Oire.MastoSharp.ValidationErrorDetail.GetHashCode() -> int
 override Oire.MastoSharp.ValidationErrorDetail.ToString() -> string!
 override sealed Oire.MastoSharp.Models.CredentialAccount.Equals(Oire.MastoSharp.Models.Account? other) -> bool
+override sealed Oire.MastoSharp.Models.MutedAccount.Equals(Oire.MastoSharp.Models.Account? other) -> bool
 override sealed Oire.MastoSharp.Streaming.ConnectedEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
 override sealed Oire.MastoSharp.Streaming.ConversationEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
 override sealed Oire.MastoSharp.Streaming.DeleteEvent.Equals(Oire.MastoSharp.Streaming.StreamEvent? other) -> bool
@@ -3369,6 +3419,8 @@ static Oire.MastoSharp.Api.PublicTimelineParameters.operator !=(Oire.MastoSharp.
 static Oire.MastoSharp.Api.PublicTimelineParameters.operator ==(Oire.MastoSharp.Api.PublicTimelineParameters? left, Oire.MastoSharp.Api.PublicTimelineParameters? right) -> bool
 static Oire.MastoSharp.Api.RegistrationParameters.operator !=(Oire.MastoSharp.Api.RegistrationParameters? left, Oire.MastoSharp.Api.RegistrationParameters? right) -> bool
 static Oire.MastoSharp.Api.RegistrationParameters.operator ==(Oire.MastoSharp.Api.RegistrationParameters? left, Oire.MastoSharp.Api.RegistrationParameters? right) -> bool
+static Oire.MastoSharp.Api.ReportParameters.operator !=(Oire.MastoSharp.Api.ReportParameters? left, Oire.MastoSharp.Api.ReportParameters? right) -> bool
+static Oire.MastoSharp.Api.ReportParameters.operator ==(Oire.MastoSharp.Api.ReportParameters? left, Oire.MastoSharp.Api.ReportParameters? right) -> bool
 static Oire.MastoSharp.Api.UnreadCountParameters.operator !=(Oire.MastoSharp.Api.UnreadCountParameters? left, Oire.MastoSharp.Api.UnreadCountParameters? right) -> bool
 static Oire.MastoSharp.Api.UnreadCountParameters.operator ==(Oire.MastoSharp.Api.UnreadCountParameters? left, Oire.MastoSharp.Api.UnreadCountParameters? right) -> bool
 static Oire.MastoSharp.Api.UpdateCredentialsParameters.operator !=(Oire.MastoSharp.Api.UpdateCredentialsParameters? left, Oire.MastoSharp.Api.UpdateCredentialsParameters? right) -> bool
@@ -3600,6 +3652,8 @@ static Oire.MastoSharp.Models.MediaType.Unknown.get -> Oire.MastoSharp.Models.Me
 static Oire.MastoSharp.Models.MediaType.Video.get -> Oire.MastoSharp.Models.MediaType
 static Oire.MastoSharp.Models.MediaType.operator !=(Oire.MastoSharp.Models.MediaType left, Oire.MastoSharp.Models.MediaType right) -> bool
 static Oire.MastoSharp.Models.MediaType.operator ==(Oire.MastoSharp.Models.MediaType left, Oire.MastoSharp.Models.MediaType right) -> bool
+static Oire.MastoSharp.Models.MutedAccount.operator !=(Oire.MastoSharp.Models.MutedAccount? left, Oire.MastoSharp.Models.MutedAccount? right) -> bool
+static Oire.MastoSharp.Models.MutedAccount.operator ==(Oire.MastoSharp.Models.MutedAccount? left, Oire.MastoSharp.Models.MutedAccount? right) -> bool
 static Oire.MastoSharp.Models.Notification.operator !=(Oire.MastoSharp.Models.Notification? left, Oire.MastoSharp.Models.Notification? right) -> bool
 static Oire.MastoSharp.Models.Notification.operator ==(Oire.MastoSharp.Models.Notification? left, Oire.MastoSharp.Models.Notification? right) -> bool
 static Oire.MastoSharp.Models.NotificationEmojiReaction.operator !=(Oire.MastoSharp.Models.NotificationEmojiReaction? left, Oire.MastoSharp.Models.NotificationEmojiReaction? right) -> bool
@@ -3901,6 +3955,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListLegacyFilter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.LegacyFilter>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListMastodonList.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.MastodonList>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListMediaAttachment.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.MediaAttachment>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListMutedAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.MutedAccount>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListNotification.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Notification>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListNotificationGroup.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.NotificationGroup>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListOAuthPrompt.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Auth.OAuthPrompt>>
@@ -3961,6 +4016,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.MediaMeta.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.MediaMeta>
 ~Oire.MastoSharp.Json.MastodonJsonContext.MediaMetaSize.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.MediaMetaSize>
 ~Oire.MastoSharp.Json.MastodonJsonContext.MediaType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.MediaType>
+~Oire.MastoSharp.Json.MastodonJsonContext.MutedAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.MutedAccount>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Notification.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Notification>
 ~Oire.MastoSharp.Json.MastodonJsonContext.NotificationEmojiReaction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationEmojiReaction>
 ~Oire.MastoSharp.Json.MastodonJsonContext.NotificationFallback.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationFallback>
