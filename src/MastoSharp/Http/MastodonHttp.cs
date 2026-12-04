@@ -100,10 +100,28 @@ internal sealed partial class MastodonHttp {
             (response, body) => ParseBody(response, body, responseType),
             cancellationToken);
 
-    /// <summary>Sends a request with a JSON body and reads the response as <typeparamref name="T"/>.</summary>
+    /// <summary>
+    /// Sends a request with a JSON body and reads the response as <typeparamref name="T"/>, with
+    /// any further headers the request needs (an <c>Idempotency-Key</c>).
+    /// </summary>
     public Task<T> SendJsonAsync<TBody, T>(HttpMethod method, string path, TBody body, JsonTypeInfo<TBody> bodyType,
-        JsonTypeInfo<T> responseType, CancellationToken cancellationToken) =>
-        SendAsync(method, path, query: null, CreateJsonContent(body, bodyType), responseType, cancellationToken);
+        JsonTypeInfo<T> responseType, CancellationToken cancellationToken,
+        IReadOnlyDictionary<string, string>? headers = null) =>
+        SendCoreAsync(
+            method, BuildUri(path), CreateJsonContent(body, bodyType), options.RequestTimeout,
+            (response, responseBody) => ParseBody(response, responseBody, responseType),
+            cancellationToken, headers: headers);
+
+    /// <summary>
+    /// Sends a GET and reads the response as <typeparamref name="T"/>, then lets
+    /// <paramref name="read"/> combine it with the response's headers.
+    /// </summary>
+    public Task<TResult> GetWithHeadersAsync<T, TResult>(string path, QueryBuilder? query, JsonTypeInfo<T> responseType,
+        Func<T, HttpResponseMessage, TResult> read, CancellationToken cancellationToken) =>
+        SendCoreAsync(
+            HttpMethod.Get, BuildUri(path, query), content: null, options.RequestTimeout,
+            (response, body) => read(ParseBody(response, body, responseType), response),
+            cancellationToken);
 
     /// <summary>
     /// Sends a GET to an absolute URI, which may be on another host (server detection), and reads
@@ -136,7 +154,7 @@ internal sealed partial class MastodonHttp {
     private async Task<TResult> SendCoreAsync<TResult>(
         HttpMethod method, Uri uri, HttpContent? content, TimeSpan timeout,
         Func<HttpResponseMessage, byte[], TResult> readResponse, CancellationToken cancellationToken,
-        string accept = "application/json") {
+        string accept = "application/json", IReadOnlyDictionary<string, string>? headers = null) {
         cancellationToken.ThrowIfCancellationRequested();
 
         // The path alone, never the query, goes into logs and exception messages.
@@ -145,7 +163,7 @@ internal sealed partial class MastodonHttp {
         using var timeoutSource = new CancellationTokenSource(timeout, options.TimeProvider);
         using var linkedSource =
             CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeoutSource.Token);
-        using var request = CreateRequest(method, uri, content, accept);
+        using var request = CreateRequest(method, uri, content, accept, headers);
 
         LogSending(method.Method, path);
 
@@ -195,11 +213,18 @@ internal sealed partial class MastodonHttp {
         }
     }
 
-    private HttpRequestMessage CreateRequest(HttpMethod method, Uri uri, HttpContent? content, string accept) {
+    private HttpRequestMessage CreateRequest(
+        HttpMethod method, Uri uri, HttpContent? content, string accept, IReadOnlyDictionary<string, string>? headers) {
         var request = new HttpRequestMessage(method, uri) { Content = content };
 
         request.Headers.TryAddWithoutValidation("Accept", accept);
         request.Headers.TryAddWithoutValidation("User-Agent", options.UserAgent);
+
+        if (headers is not null) {
+            foreach (var (name, value) in headers) {
+                request.Headers.TryAddWithoutValidation(name, value);
+            }
+        }
 
         if (accessToken is not null) {
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);

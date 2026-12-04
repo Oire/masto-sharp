@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Servers;
@@ -20,6 +21,9 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(ErrorResponse))]
 [JsonSerializable(typeof(NodeInfo))]
 [JsonSerializable(typeof(NodeInfoLinks))]
+[JsonSerializable(typeof(PostStatusBody))]
+[JsonSerializable(typeof(ReblogBody))]
 [JsonSerializable(typeof(UnreadCount))]
 [JsonSerializable(typeof(WebFingerResult))]
+[JsonSerializable(typeof(WrappedAsyncRefresh))]
 internal sealed partial class InternalJsonContext: JsonSerializerContext;

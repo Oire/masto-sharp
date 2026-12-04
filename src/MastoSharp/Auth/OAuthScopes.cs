@@ -12,8 +12,7 @@ namespace Oire.MastoSharp.Auth;
 /// <remarks>
 /// Granular scopes ask for no more than an app needs, which the authorization page shows the
 /// user. <see cref="AuthorizationServerMetadata.ScopesSupported"/> lists what a server knows
-/// (Mastodon 4.3 and later). The two granular scopes for favorites have no constant yet: pass
-/// their strings as the server's documentation writes them.
+/// (Mastodon 4.3 and later).
 /// </remarks>
 public sealed class OAuthScopes: IReadOnlyCollection<string>, IEquatable<OAuthScopes> {
     /// <summary>Reading everything the user can read (<c>read</c>).</summary>
@@ -48,6 +47,12 @@ public sealed class OAuthScopes: IReadOnlyCollection<string>, IEquatable<OAuthSc
 
     /// <summary>Reading collections (<c>read:collections</c>). Mastodon 4.6.</summary>
     public const string ReadCollections = "read:collections";
+
+    /// <summary>
+    /// Reading the user's favorites, which Mastodon 5.0 calls likes (<c>read:</c> and the word
+    /// spelled the British way, as the server knows it).
+    /// </summary>
+    public const string ReadFavorites = "read:favourites"; // american-english: allow
 
     /// <summary>Reading the user's filters (<c>read:filters</c>).</summary>
     public const string ReadFilters = "read:filters";
@@ -84,6 +89,12 @@ public sealed class OAuthScopes: IReadOnlyCollection<string>, IEquatable<OAuthSc
 
     /// <summary>Changing direct conversations (<c>write:conversations</c>).</summary>
     public const string WriteConversations = "write:conversations";
+
+    /// <summary>
+    /// Favoriting and undoing favorites, which Mastodon 5.0 calls likes (<c>write:</c> and the
+    /// word spelled the British way, as the server knows it).
+    /// </summary>
+    public const string WriteFavorites = "write:favourites"; // american-english: allow
 
     /// <summary>Changing the user's filters (<c>write:filters</c>).</summary>
     public const string WriteFilters = "write:filters";

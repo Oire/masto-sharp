@@ -22,6 +22,9 @@ internal static class WireNames {
     /// <summary>The notification type of a favorite, spelled the British way.</summary>
     public const string FavoriteNotificationType = "favourite"; // american-english: allow
 
+    /// <summary>The path segment that favorites a status, spelled the British way.</summary>
+    public const string Favorite = "favourite"; // american-english: allow
+
     /// <summary>The <c>unfavourite</c> path segment: undoes a favorite.</summary>
     public const string Unfavorite = "unfavourite";
 }

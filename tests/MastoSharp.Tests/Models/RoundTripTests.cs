@@ -20,6 +20,7 @@ public class RoundTripTests {
         "mastodon/status-poll.json",
         "mastodon/status-media.json",
         "mastodon/status-filtered.json",
+        "mastodon/status-posted.json",
         "gotosocial/status.json",
         "akkoma/status.json",
         "pleroma/status.json",
@@ -91,6 +92,28 @@ public class RoundTripTests {
     [InlineData("mastodon/notifications-grouped-partial.json")]
     public void GroupedNotifications_RoundTrip(string fixture) =>
         AssertRoundTrips(fixture, MastodonJsonContext.Default.GroupedNotificationsResults);
+
+    [Fact]
+    public void TheStatusesMethodsModels_RoundTrip() {
+        AssertRoundTrips("mastodon/scheduled-status.json", MastodonJsonContext.Default.ScheduledStatus);
+        AssertRoundTrips("mastodon/context.json", MastodonJsonContext.Default.StatusContext);
+        AssertRoundTrips("mastodon/accounts-list.json", MastodonJsonContext.Default.IReadOnlyListAccount);
+    }
+
+    [Fact]
+    public void AContextWithItsRefresh_RoundTrips() {
+        var read = JsonSerializer.Deserialize(
+            Fixture.Read("mastodon/context.json"), MastodonJsonContext.Default.StatusContext)!;
+        var context = read with {
+            AsyncRefresh = new() { Id = "abc", ResultCount = 2, RetryAfter = TimeSpan.FromSeconds(5) },
+        };
+
+        var first = JsonSerializer.Serialize(context, MastodonJsonContext.Default.StatusContext);
+        var again = JsonSerializer.Deserialize(first, MastodonJsonContext.Default.StatusContext)!;
+
+        again.AsyncRefresh.Should().Be(context.AsyncRefresh);
+        JsonSerializer.Serialize(again, MastodonJsonContext.Default.StatusContext).Should().Be(first);
+    }
 
     [Fact]
     public void TheInstanceMethodsModels_RoundTrip() {

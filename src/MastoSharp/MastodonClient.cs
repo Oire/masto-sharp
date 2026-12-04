@@ -45,6 +45,7 @@ public sealed class MastodonClient {
         GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
         Notifications = new NotificationsApi(this);
+        Statuses = new StatusesApi(this);
         Timelines = new TimelinesApi(this);
         server = Options.Server;
     }
@@ -72,6 +73,12 @@ public sealed class MastodonClient {
     /// their unread count.
     /// </summary>
     public NotificationsApi Notifications { get; }
+
+    /// <summary>
+    /// Gets the statuses API: reading, posting and scheduling statuses, deleting them, reblogging,
+    /// favoriting and bookmarking them, who reblogged or favorited one, and a status's thread.
+    /// </summary>
+    public StatusesApi Statuses { get; }
 
     /// <summary>
     /// Gets the timelines API: the home, public, hashtag, list and link timelines, and the user's

@@ -1,0 +1,26 @@
+{
+  "id": "3221",
+  "scheduled_at": "2026-12-05T08:00:00.000Z",
+  "params": {
+    "text": "Which tea goes with a long train ride?",
+    "poll": {
+      "options": ["Assam", "Darjeeling", "Genmaicha"],
+      "expires_in": 86400,
+      "multiple": true,
+      "hide_totals": false
+    },
+    "media_ids": null,
+    "sensitive": null,
+    "spoiler_text": null,
+    "visibility": "public",
+    "language": "en",
+    "scheduled_at": null,
+    "idempotency": "0b8e7c52-6a4f-4d0e-9a51-3f2b8a7d6c10",
+    "with_rate_limit": false,
+    "in_reply_to_id": 113597940000000001,
+    "application_id": 7,
+    "quoted_status_id": "113597950000000002",
+    "quote_approval_policy": "followers"
+  },
+  "media_attachments": []
+}

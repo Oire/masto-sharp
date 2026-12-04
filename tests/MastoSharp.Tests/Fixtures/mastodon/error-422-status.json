@@ -1,0 +1,11 @@
+{
+  "error": "Validation failed: Text character limit of 500 exceeded",
+  "details": {
+    "text": [
+      {
+        "error": "ERR_TOO_LONG",
+        "description": "character limit of 500 exceeded"
+      }
+    ]
+  }
+}

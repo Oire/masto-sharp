@@ -1,4 +1,5 @@
 using Oire.MastoSharp.Auth;
+using Oire.MastoSharp.Http;
 
 namespace Oire.MastoSharp.Tests.Auth;
 
@@ -61,5 +62,12 @@ public class OAuthScopesTests {
         OAuthScopes.ReadCollections.Should().Be("read:collections");
         OAuthScopes.AdminReadCanonicalEmailBlocks.Should().Be("admin:read:canonical_email_blocks");
         OAuthScopes.AdminWriteReports.Should().Be("admin:write:reports");
+    }
+
+    [Fact]
+    public void TheFavoritesScopes_SpellTheWordAsTheServerDoes() {
+        // The scopes spell the word the British way, as the favorites path does; WireNames holds it.
+        OAuthScopes.ReadFavorites.Should().Be("read:" + WireNames.Favorites);
+        OAuthScopes.WriteFavorites.Should().Be("write:" + WireNames.Favorites);
     }
 }

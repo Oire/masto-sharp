@@ -79,5 +79,15 @@ in a major one.
   the user's `Appeal`) and its `NotificationFallback`; `NotificationType` knows every Mastodon
   type and the emoji reactions of Akkoma and Pleroma (`PleromaEmojiReaction`) and of Fedibird and
   other forks (`EmojiReaction`), whose `Emoji` and `EmojiUrl` it reads.
+- `MastodonClient.Statuses`: a status, several at once (Mastodon 4.3), posting
+  (`PostStatusParameters`: text, media, a poll with `PollParameters`, a reply, a content
+  warning, visibility, language, a quote and its policy on Mastodon 4.5, and Markdown or HTML
+  through `ContentType` where the server accepts it), with an `Idempotency-Key` that a retry can
+  repeat; scheduling (`ScheduleAsync`, returning a `ScheduledStatus`); deleting, with its source
+  for "delete and redraft" and Mastodon 4.4's `deleteMedia`; reblogging (with a visibility),
+  favoriting and bookmarking and their undoing; who reblogged or favorited a status; and a
+  status's thread (`StatusContext`), with Mastodon 4.5's `AsyncRefresh` for remote replies still
+  being fetched, and `GetAsyncRefreshAsync` to ask where it stands.
+- `OAuthScopes.ReadFavorites` and `OAuthScopes.WriteFavorites`.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master
