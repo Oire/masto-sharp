@@ -151,6 +151,16 @@ public class RoundTripTests {
         AssertRoundTrips("mastodon/followed-tags.json", MastodonJsonContext.Default.IReadOnlyListTag);
     }
 
+    [Fact]
+    public void TheDiscoveryModels_RoundTrip() {
+        AssertRoundTrips("mastodon/search.json", MastodonJsonContext.Default.SearchResults);
+        AssertRoundTrips("mastodon/trends-tags.json", MastodonJsonContext.Default.IReadOnlyListTag);
+        AssertRoundTrips("mastodon/trends-statuses.json", MastodonJsonContext.Default.IReadOnlyListStatus);
+        AssertRoundTrips("mastodon/trends-links.json", MastodonJsonContext.Default.IReadOnlyListTrendsLink);
+        AssertRoundTrips("mastodon/directory.json", MastodonJsonContext.Default.IReadOnlyListAccount);
+        AssertRoundTrips("mastodon/suggestions.json", MastodonJsonContext.Default.IReadOnlyListAccountSuggestion);
+    }
+
     [Theory]
     [InlineData("mastodon/filters-v1.json")]
     [InlineData("pleroma/filters-v1.json")]

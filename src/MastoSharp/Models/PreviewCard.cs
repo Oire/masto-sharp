@@ -2,9 +2,10 @@ namespace Oire.MastoSharp.Models;
 
 /// <summary>
 /// A preview of a link in a status, from the page's own metadata. Empty strings stand for what
-/// the page did not give.
+/// the page did not give. A plain record, not sealed, so that a trending link
+/// (<see cref="TrendsLink"/>) can add its history.
 /// </summary>
-public sealed record PreviewCard {
+public record PreviewCard {
     /// <summary>Gets the address of the linked page.</summary>
     public string Url { get; init => field = value ?? string.Empty; } = string.Empty;
 

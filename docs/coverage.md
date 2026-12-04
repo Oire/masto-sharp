@@ -84,9 +84,9 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `PATCH /api/v1/profile`: `Profile.UpdateAsync`, with `UpdateProfileParameters` (Task 17)
 - [x] `DELETE /api/v1/profile/avatar`: `Profile.DeleteAvatarAsync` (Task 17)
 - [x] `DELETE /api/v1/profile/header`: `Profile.DeleteHeaderAsync` (Task 17)
-- [ ] `GET /api/v2/suggestions`: `Suggestions.GetAsync` (Task 22)
-- [ ] `DELETE /api/v1/suggestions/:account_id`: `Suggestions.RemoveAsync` (Task 22)
-- [ ] `GET /api/v1/suggestions` (deprecated, v1): Task 22 decides
+- [x] `GET /api/v2/suggestions`: `Suggestions.GetAsync`, returning `AccountSuggestion` with the `AccountSuggestionSource` open enum (Task 22)
+- [x] `DELETE /api/v1/suggestions/:account_id`: `Suggestions.RemoveAsync` (Task 22)
+- [x] `GET /api/v1/suggestions` (deprecated, v1): `Suggestions.GetLegacyAsync`, for servers without v2 (Task 22)
 - [x] `GET /api/v1/tags/:name`: `Tags.GetAsync` (Task 21)
 - [x] `POST /api/v1/tags/:name/follow`: `Tags.FollowAsync` (Task 21)
 - [x] `POST /api/v1/tags/:name/unfollow`: `Tags.UnfollowAsync` (Task 21)
@@ -233,7 +233,7 @@ spelling lives in one place, `Http/WireNames.cs`.
 
 #### Search
 
-- [ ] `GET /api/v2/search`: `Search.SearchAsync` (Task 22)
+- [x] `GET /api/v2/search`: `Search.SearchAsync`, with `SearchParameters` and `SearchType` (Task 22)
 - [ ] `GET /api/v1/search` (removed in 3.0): not planned, replaced by v2 (Task 33)
 
 #### Instance and discovery
@@ -250,10 +250,10 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v1/instance/terms_of_service/:date`: `Instance.GetTermsOfServiceAsync(effectiveDate)` (Task 6)
 - [x] `GET /api/v1/instance/translation_languages`: `Instance.GetTranslationLanguagesAsync`, returning `TranslationLanguage` pairs (Task 6)
 - [x] `GET /api/v1/custom_emojis`: `Instance.GetCustomEmojisAsync` (Task 6)
-- [ ] `GET /api/v1/trends/tags`: `Trends.GetTagsAsync` (Task 22)
-- [ ] `GET /api/v1/trends/statuses`: `Trends.GetStatusesAsync` (Task 22)
-- [ ] `GET /api/v1/trends/links`: `Trends.GetLinksAsync` (Task 22)
-- [ ] `GET /api/v1/directory`: `Directory.GetAsync` (Task 22)
+- [x] `GET /api/v1/trends/tags`: `Trends.GetTagsAsync` (Task 22)
+- [x] `GET /api/v1/trends/statuses`: `Trends.GetStatusesAsync` (Task 22)
+- [x] `GET /api/v1/trends/links`: `Trends.GetLinksAsync` (Task 22)
+- [x] `GET /api/v1/directory`: `Directory.GetAsync`, with `DirectoryParameters` and `DirectoryOrder` (Task 22)
 - [ ] `GET /api/v1/announcements`: `Announcements.GetAllAsync` (Task 25)
 - [ ] `POST /api/v1/announcements/:id/dismiss`: `Announcements.DismissAsync` (Task 25)
 - [ ] `PUT /api/v1/announcements/:id/reactions/:name`: `Announcements.AddReactionAsync` (Task 25)
@@ -411,7 +411,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `Preferences`: `UserPreferences`, with the `MediaDisplay` open enum (Task 17)
 - [x] `PreviewCard`: `PreviewCard` (Task 4)
 - [x] `PreviewCardAuthor`: `PreviewCardAuthor` (Task 4)
-- [ ] `Trends::Link`: `TrendsLink` (Task 22)
+- [x] `Trends::Link`: `TrendsLink`, a `PreviewCard` with `TrendsLinkHistory` (Task 22)
 - [x] `PrivacyPolicy`: `PrivacyPolicy` (Task 6)
 - [x] `Profile`: `Profile` (Task 17)
 - [x] `Quote`: `Quote` (Task 4)
@@ -423,7 +423,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `Role`: `Role`, the role on `CredentialAccount` (Task 5); Task 27's admin entities use the same type
 - [x] `Rule`: `InstanceRule`, with `InstanceRuleTranslation` (Task 6)
 - [x] `ScheduledStatus`: `ScheduledStatus`, with `ScheduledStatusParams` and `ScheduledStatusParamsPoll` (Task 9)
-- [ ] `Search`: `SearchResults` (Task 22)
+- [x] `Search`: `SearchResults` (Task 22)
 - [x] `ShallowQuote`: read into `Quote` by `QuoteConverter` (Task 4)
 - [ ] `ShallowTag`: `ShallowTag` (Task 24)
 - [ ] `Status`: `Status`, every attribute but `tagged_collections` (Task 4); Task 24 adds `TaggedCollections` and ticks this line
@@ -431,7 +431,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `Status::Tag`: `Tag` (Task 4)
 - [x] `StatusEdit`: `StatusEdit`, with `StatusEditPoll` and `StatusEditPollOption` (Task 15)
 - [x] `StatusSource`: `StatusSource` (Task 15)
-- [ ] `Suggestion`: `AccountSuggestion` (Task 22)
+- [x] `Suggestion`: `AccountSuggestion`, with the `AccountSuggestionSource` open enum (Task 22)
 - [x] `Tag`: `Tag`, with `TagHistory` (Task 4)
 - [x] `TermsOfService`: `TermsOfService` (Task 6)
 - [x] `Token`: `OAuthToken` (Task 5)

@@ -185,5 +185,15 @@ in a major one.
 - `MastodonClient.FeaturedTags`: the hashtags the user features on their profile
   (`FeaturedTag`), featuring one, removing one by its ID, and the hashtags the server suggests
   featuring.
+- `MastodonClient.Search`: searching for accounts, statuses and hashtags at once
+  (`SearchParameters`, with `SearchType`), paged by offset, into `SearchResults`.
+- `MastodonClient.Trends`: the hashtags, statuses and links trending on the server, paged by
+  offset; a trending link is a `TrendsLink`, which derives from `PreviewCard` and adds its daily
+  history.
+- `MastodonClient.Directory`: the profile directory (`DirectoryParameters`, with
+  `DirectoryOrder`), paged by offset.
+- `MastodonClient.Suggestions`: the accounts the server suggests following, as
+  `AccountSuggestion` with its `AccountSuggestionSource` reasons, the older list without reasons
+  for servers that have only it, and removing an account from the suggestions.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

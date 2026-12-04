@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://news.example.org/trains",
+    "title": "Night trains are back",
+    "description": "A look at the new sleeper routes.",
+    "type": "link",
+    "authors": [
+      {
+        "name": "Bob Example",
+        "url": "https://news.example.org/authors/bob",
+        "account": null
+      }
+    ],
+    "author_name": "Bob Example",
+    "author_url": "https://news.example.org/authors/bob",
+    "provider_name": "Example News",
+    "provider_url": "https://news.example.org",
+    "html": "",
+    "width": 400,
+    "height": 210,
+    "image": "https://files.example.com/cache/preview_cards/images/trains.jpg",
+    "embed_url": "",
+    "blurhash": "UcQmF#ay~qofj[WBj[j[~qof9Fayofj[fQay",
+    "published_at": "2026-12-02T08:00:00.000Z",
+    "history": [
+      {
+        "day": "1796256000",
+        "uses": "96",
+        "accounts": "80"
+      },
+      {
+        "day": "1796169600",
+        "uses": "3",
+        "accounts": "3"
+      }
+    ]
+  }
+]

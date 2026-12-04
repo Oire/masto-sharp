@@ -45,6 +45,7 @@ public sealed class MastodonClient {
         Accounts = new AccountsApi(this);
         Blocks = new BlocksApi(this);
         Conversations = new ConversationsApi(this);
+        Directory = new DirectoryApi(this);
         DomainBlocks = new DomainBlocksApi(this);
         FeaturedTags = new FeaturedTagsApi(this);
         Filters = new FiltersApi(this);
@@ -61,10 +62,13 @@ public sealed class MastodonClient {
         Profile = new ProfileApi(this);
         Reports = new ReportsApi(this);
         ScheduledStatuses = new ScheduledStatusesApi(this);
+        Search = new SearchApi(this);
         Statuses = new StatusesApi(this);
         Streaming = new StreamingApi(this);
+        Suggestions = new SuggestionsApi(this);
         Tags = new TagsApi(this);
         Timelines = new TimelinesApi(this);
+        Trends = new TrendsApi(this);
         server = Options.Server;
     }
 
@@ -85,6 +89,12 @@ public sealed class MastodonClient {
     /// accounts taking part. Mastodon 2.6 (<see cref="ServerFeature.Conversations"/>).
     /// </summary>
     public ConversationsApi Conversations { get; }
+
+    /// <summary>
+    /// Gets the directory API: the profile directory, the accounts that chose to be listed.
+    /// Mastodon 3.0 (<see cref="ServerFeature.Directory"/>).
+    /// </summary>
+    public DirectoryApi Directory { get; }
 
     /// <summary>
     /// Gets the domain blocks API: the servers the user blocks, blocking one and unblocking one.
@@ -191,6 +201,12 @@ public sealed class MastodonClient {
     public ScheduledStatusesApi ScheduledStatuses { get; }
 
     /// <summary>
+    /// Gets the search API: searching the server for accounts, statuses and hashtags at once,
+    /// paged by offset.
+    /// </summary>
+    public SearchApi Search { get; }
+
+    /// <summary>
     /// Gets the statuses API: reading, posting and scheduling statuses, editing them, their history
     /// and source, deleting them, reblogging, favoriting, bookmarking and pinning them, muting
     /// their conversation, translating them, their quotes and quote policy, who reblogged or
@@ -205,6 +221,12 @@ public sealed class MastodonClient {
     public StreamingApi Streaming { get; }
 
     /// <summary>
+    /// Gets the suggestions API: the accounts the server suggests the user follow, with why
+    /// (Mastodon 3.4, <see cref="ServerFeature.SuggestionsV2"/>), and removing one.
+    /// </summary>
+    public SuggestionsApi Suggestions { get; }
+
+    /// <summary>
     /// Gets the tags API: reading a hashtag, following and unfollowing it (Mastodon 4.0,
     /// <see cref="ServerFeature.FollowedTags"/>), the hashtags the user follows, and featuring one
     /// by its name (Mastodon 4.4, <see cref="ServerFeature.FeatureTagsByName"/>).
@@ -216,6 +238,11 @@ public sealed class MastodonClient {
     /// favorites and bookmarks.
     /// </summary>
     public TimelinesApi Timelines { get; }
+
+    /// <summary>
+    /// Gets the trends API: the hashtags, statuses and links trending on the server.
+    /// </summary>
+    public TrendsApi Trends { get; }
 
     /// <summary>
     /// Gets the server the client talks to: <see cref="MastodonClientOptions.Server"/>, or what
