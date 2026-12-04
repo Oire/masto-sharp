@@ -119,5 +119,11 @@ in a major one.
 - The console sample (`samples/MastoSharp.Samples.Cli`) detects a server, signs in, reads the
   home timeline and a thread, and streams the user's events; its `--self-test`, which needs no
   server, is what CI runs on the NativeAOT build.
+- `MastodonClient.Conversations`: the user's private mentions grouped into conversations, a page
+  at a time, removing one from the list, and marking one read (Mastodon 2.6).
+- `MastodonClient.Markers`: the read markers of the home timeline and the notifications, read
+  for one or both and saved for one or both, with the new `Marker` and `TimelineMarkers` models
+  (Mastodon 3.0). A marker another client saved at the same moment is a
+  `MastodonConflictException`, after which the caller reads the markers again and retries.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

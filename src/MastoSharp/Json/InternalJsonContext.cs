@@ -23,6 +23,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(NodeInfoLinks))]
 [JsonSerializable(typeof(PostStatusBody))]
 [JsonSerializable(typeof(ReblogBody))]
+[JsonSerializable(typeof(SaveMarkersBody))]
 [JsonSerializable(typeof(UnreadCount))]
 [JsonSerializable(typeof(WebFingerResult))]
 [JsonSerializable(typeof(WrappedAsyncRefresh))]

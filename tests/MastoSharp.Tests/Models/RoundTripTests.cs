@@ -155,6 +155,28 @@ public class RoundTripTests {
         AssertRoundTrips("mastodon/conversation.json", MastodonJsonContext.Default.Conversation);
 
     [Fact]
+    public void AListOfConversations_RoundTrips() =>
+        AssertRoundTrips("mastodon/conversations.json", MastodonJsonContext.Default.IReadOnlyListConversation);
+
+    [Fact]
+    public void TheMarkers_RoundTrip() =>
+        AssertRoundTrips("mastodon/markers.json", MastodonJsonContext.Default.TimelineMarkers);
+
+    [Fact]
+    public void AMarker_WritesItsWireNames() {
+        var markers = JsonSerializer.Deserialize(
+            Fixture.Read("mastodon/markers.json"), MastodonJsonContext.Default.TimelineMarkers)!;
+
+        using var json = JsonDocument.Parse(
+            JsonSerializer.Serialize(markers, MastodonJsonContext.Default.TimelineMarkers));
+        var home = json.RootElement.GetProperty("home");
+
+        home.GetProperty("last_read_id").GetString().Should().Be("113598300000000003");
+        home.GetProperty("version").GetInt32().Should().Be(412);
+        home.GetProperty("updated_at").GetString().Should().Be("2026-12-04T11:12:30+00:00");
+    }
+
+    [Fact]
     public void TheSerializedForm_UsesTheWireNames() {
         var status = JsonSerializer.Deserialize(Fixture.Read("mastodon/status.json"), MastodonJsonContext.Default.Status)!;
 

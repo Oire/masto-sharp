@@ -163,9 +163,9 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v1/timelines/link`: `Timelines.GetLinkAsync` (Task 7)
 - [x] `GET /api/v1/timelines/list/:list_id`: `Timelines.GetListAsync` (Task 7)
 - [ ] `GET /api/v1/timelines/direct` (deprecated in 2.6, removed in 3.0): not planned, conversations (Task 14) replace it (Task 7; Task 33 confirms)
-- [ ] `GET /api/v1/conversations`: `Conversations.GetAsync` (Task 14)
-- [ ] `DELETE /api/v1/conversations/:id`: `Conversations.DeleteAsync` (Task 14)
-- [ ] `POST /api/v1/conversations/:id/read`: `Conversations.MarkReadAsync` (Task 14)
+- [x] `GET /api/v1/conversations`: `Conversations.GetAsync` (Task 14)
+- [x] `DELETE /api/v1/conversations/:id`: `Conversations.DeleteAsync` (Task 14)
+- [x] `POST /api/v1/conversations/:id/read`: `Conversations.MarkReadAsync` (Task 14)
 - [ ] `GET /api/v1/lists`: `Lists.GetAllAsync` (Task 18)
 - [ ] `GET /api/v1/lists/:id`: `Lists.GetAsync` (Task 18)
 - [ ] `POST /api/v1/lists`: `Lists.CreateAsync` (Task 18)
@@ -174,8 +174,8 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [ ] `GET /api/v1/lists/:id/accounts`: `Lists.GetAccountsAsync` (Task 18)
 - [ ] `POST /api/v1/lists/:id/accounts`: `Lists.AddAccountsAsync` (Task 18)
 - [ ] `DELETE /api/v1/lists/:id/accounts`: `Lists.RemoveAccountsAsync` (Task 18)
-- [ ] `GET /api/v1/markers`: `Markers.GetAsync` (Task 14)
-- [ ] `POST /api/v1/markers`: `Markers.SaveAsync` (Task 14)
+- [x] `GET /api/v1/markers`: `Markers.GetAsync`, returning `TimelineMarkers` (Task 14)
+- [x] `POST /api/v1/markers`: `Markers.SaveAsync`, a 409 as `MastodonConflictException` (Task 14)
 
 #### Streaming
 
@@ -398,7 +398,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `Instance`: `Instance` and its parts, `configuration.collections`, `wrapstodon` and `configuration.vapid` included (Task 6)
 - [x] `InstanceIcon`: `InstanceIcon`, a part of `Instance` (Task 6)
 - [ ] `List`: `MastodonList` (Task 16)
-- [ ] `Marker`: `Marker` (Task 14)
+- [x] `Marker`: `Marker`, held per timeline in `TimelineMarkers` (Task 14)
 - [x] `MediaAttachment`: `MediaAttachment`, with `MediaMeta`, `MediaMetaSize` and `MediaFocus` (Task 4)
 - [ ] `Notification`: `Notification`, with the `NotificationType` open enum, every attribute but `collection` (Task 8); Task 24 adds `Collection` and ticks this line
 - [x] `NotificationFallback`: `NotificationFallback` (Task 8)

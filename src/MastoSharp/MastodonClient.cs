@@ -43,8 +43,10 @@ public sealed class MastodonClient {
         HasAccessToken = !string.IsNullOrEmpty(accessToken);
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
+        Conversations = new ConversationsApi(this);
         GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
+        Markers = new MarkersApi(this);
         Media = new MediaApi(this);
         Notifications = new NotificationsApi(this);
         Statuses = new StatusesApi(this);
@@ -60,6 +62,12 @@ public sealed class MastodonClient {
     public AccountsApi Accounts { get; }
 
     /// <summary>
+    /// Gets the conversations API: the user's private mentions (direct messages), grouped by the
+    /// accounts taking part. Mastodon 2.6 (<see cref="ServerFeature.Conversations"/>).
+    /// </summary>
+    public ConversationsApi Conversations { get; }
+
+    /// <summary>
     /// Gets the grouped notifications API: the user's notifications grouped by the server, on
     /// Mastodon 4.3 and later (<see cref="ServerFeature.GroupedNotifications"/>).
     /// </summary>
@@ -70,6 +78,13 @@ public sealed class MastodonClient {
     /// moderation, policies, languages and activity.
     /// </summary>
     public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets the markers API: where the user stopped reading the home timeline and the
+    /// notifications, shared between the user's clients. Mastodon 3.0
+    /// (<see cref="ServerFeature.Markers"/>).
+    /// </summary>
+    public MarkersApi Markers { get; }
 
     /// <summary>
     /// Gets the media API: uploading images, videos, animations and audio to attach to a status,

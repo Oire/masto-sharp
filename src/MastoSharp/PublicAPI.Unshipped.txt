@@ -18,6 +18,10 @@ Oire.MastoSharp.Api.AccountStatusesParameters.Tagged.init -> void
 Oire.MastoSharp.Api.AccountsApi
 Oire.MastoSharp.Api.AccountsApi.GetStatusesAsync(string! accountId, Oire.MastoSharp.Api.AccountStatusesParameters? parameters = null, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Status!>!>!
 Oire.MastoSharp.Api.AccountsApi.VerifyCredentialsAsync(bool allowNonfunctional = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.CredentialAccount!>!
+Oire.MastoSharp.Api.ConversationsApi
+Oire.MastoSharp.Api.ConversationsApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.ConversationsApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Conversation!>!>!
+Oire.MastoSharp.Api.ConversationsApi.MarkReadAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Conversation!>!
 Oire.MastoSharp.Api.ExpandAccounts
 Oire.MastoSharp.Api.ExpandAccounts.Full = 0 -> Oire.MastoSharp.Api.ExpandAccounts
 Oire.MastoSharp.Api.ExpandAccounts.PartialAvatars = 1 -> Oire.MastoSharp.Api.ExpandAccounts
@@ -112,6 +116,9 @@ Oire.MastoSharp.Api.InstanceApi.GetRulesAsync(System.Threading.CancellationToken
 Oire.MastoSharp.Api.InstanceApi.GetTermsOfServiceAsync(System.DateOnly? effectiveDate = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.TermsOfService!>!
 Oire.MastoSharp.Api.InstanceApi.GetTranslationLanguagesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.TranslationLanguage!>!>!
 Oire.MastoSharp.Api.InstanceApi.IsHealthyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+Oire.MastoSharp.Api.MarkersApi
+Oire.MastoSharp.Api.MarkersApi.GetAsync(bool home = true, bool notifications = true, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.TimelineMarkers!>!
+Oire.MastoSharp.Api.MarkersApi.SaveAsync(string? homeLastReadId, string? notificationsLastReadId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.TimelineMarkers!>!
 Oire.MastoSharp.Api.MediaApi
 Oire.MastoSharp.Api.MediaApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.MediaApi.GetAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.MediaAttachment!>!
@@ -447,11 +454,13 @@ Oire.MastoSharp.MastodonBadRequestException.MastodonBadRequestException(string? 
 Oire.MastoSharp.MastodonClient
 Oire.MastoSharp.MastodonClient.Accounts.get -> Oire.MastoSharp.Api.AccountsApi!
 Oire.MastoSharp.MastodonClient.BaseUri.get -> System.Uri!
+Oire.MastoSharp.MastodonClient.Conversations.get -> Oire.MastoSharp.Api.ConversationsApi!
 Oire.MastoSharp.MastodonClient.GetServerAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Servers.ServerInfo!>!
 Oire.MastoSharp.MastodonClient.GroupedNotifications.get -> Oire.MastoSharp.Api.GroupedNotificationsApi!
 Oire.MastoSharp.MastodonClient.HasAccessToken.get -> bool
 Oire.MastoSharp.MastodonClient.Instance.get -> Oire.MastoSharp.Api.InstanceApi!
 Oire.MastoSharp.MastodonClient.LastRateLimit.get -> Oire.MastoSharp.RateLimitStatus?
+Oire.MastoSharp.MastodonClient.Markers.get -> Oire.MastoSharp.Api.MarkersApi!
 Oire.MastoSharp.MastodonClient.MastodonClient(System.Uri! baseUri, string? accessToken, Oire.MastoSharp.MastodonClientOptions? options = null) -> void
 Oire.MastoSharp.MastodonClient.Media.get -> Oire.MastoSharp.Api.MediaApi!
 Oire.MastoSharp.MastodonClient.Notifications.get -> Oire.MastoSharp.Api.NotificationsApi!
@@ -1244,6 +1253,16 @@ Oire.MastoSharp.Models.LegacyInstanceUrls.Equals(Oire.MastoSharp.Models.LegacyIn
 Oire.MastoSharp.Models.LegacyInstanceUrls.LegacyInstanceUrls() -> void
 Oire.MastoSharp.Models.LegacyInstanceUrls.StreamingApi.get -> string!
 Oire.MastoSharp.Models.LegacyInstanceUrls.StreamingApi.init -> void
+Oire.MastoSharp.Models.Marker
+Oire.MastoSharp.Models.Marker.<Clone>$() -> Oire.MastoSharp.Models.Marker!
+Oire.MastoSharp.Models.Marker.Equals(Oire.MastoSharp.Models.Marker? other) -> bool
+Oire.MastoSharp.Models.Marker.LastReadId.get -> string!
+Oire.MastoSharp.Models.Marker.LastReadId.init -> void
+Oire.MastoSharp.Models.Marker.Marker() -> void
+Oire.MastoSharp.Models.Marker.UpdatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Models.Marker.UpdatedAt.init -> void
+Oire.MastoSharp.Models.Marker.Version.get -> int
+Oire.MastoSharp.Models.Marker.Version.init -> void
 Oire.MastoSharp.Models.MediaAttachment
 Oire.MastoSharp.Models.MediaAttachment.<Clone>$() -> Oire.MastoSharp.Models.MediaAttachment!
 Oire.MastoSharp.Models.MediaAttachment.Blurhash.get -> string?
@@ -1870,6 +1889,14 @@ Oire.MastoSharp.Models.TermsOfService.Equals(Oire.MastoSharp.Models.TermsOfServi
 Oire.MastoSharp.Models.TermsOfService.SucceededBy.get -> System.DateOnly?
 Oire.MastoSharp.Models.TermsOfService.SucceededBy.init -> void
 Oire.MastoSharp.Models.TermsOfService.TermsOfService() -> void
+Oire.MastoSharp.Models.TimelineMarkers
+Oire.MastoSharp.Models.TimelineMarkers.<Clone>$() -> Oire.MastoSharp.Models.TimelineMarkers!
+Oire.MastoSharp.Models.TimelineMarkers.Equals(Oire.MastoSharp.Models.TimelineMarkers? other) -> bool
+Oire.MastoSharp.Models.TimelineMarkers.Home.get -> Oire.MastoSharp.Models.Marker?
+Oire.MastoSharp.Models.TimelineMarkers.Home.init -> void
+Oire.MastoSharp.Models.TimelineMarkers.Notifications.get -> Oire.MastoSharp.Models.Marker?
+Oire.MastoSharp.Models.TimelineMarkers.Notifications.init -> void
+Oire.MastoSharp.Models.TimelineMarkers.TimelineMarkers() -> void
 Oire.MastoSharp.Models.TranslationLanguage
 Oire.MastoSharp.Models.TranslationLanguage.<Clone>$() -> Oire.MastoSharp.Models.TranslationLanguage!
 Oire.MastoSharp.Models.TranslationLanguage.Equals(Oire.MastoSharp.Models.TranslationLanguage? other) -> bool
@@ -2459,6 +2486,9 @@ override Oire.MastoSharp.Models.LegacyInstanceStats.ToString() -> string!
 override Oire.MastoSharp.Models.LegacyInstanceUrls.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.LegacyInstanceUrls.GetHashCode() -> int
 override Oire.MastoSharp.Models.LegacyInstanceUrls.ToString() -> string!
+override Oire.MastoSharp.Models.Marker.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.Marker.GetHashCode() -> int
+override Oire.MastoSharp.Models.Marker.ToString() -> string!
 override Oire.MastoSharp.Models.MediaAttachment.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.MediaAttachment.GetHashCode() -> int
 override Oire.MastoSharp.Models.MediaAttachment.ToString() -> string!
@@ -2567,6 +2597,9 @@ override Oire.MastoSharp.Models.TagHistory.ToString() -> string!
 override Oire.MastoSharp.Models.TermsOfService.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.TermsOfService.GetHashCode() -> int
 override Oire.MastoSharp.Models.TermsOfService.ToString() -> string!
+override Oire.MastoSharp.Models.TimelineMarkers.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.TimelineMarkers.GetHashCode() -> int
+override Oire.MastoSharp.Models.TimelineMarkers.ToString() -> string!
 override Oire.MastoSharp.Models.TranslationLanguage.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.TranslationLanguage.GetHashCode() -> int
 override Oire.MastoSharp.Models.TranslationLanguage.ToString() -> string!
@@ -2877,6 +2910,8 @@ static Oire.MastoSharp.Models.LegacyInstanceStats.operator !=(Oire.MastoSharp.Mo
 static Oire.MastoSharp.Models.LegacyInstanceStats.operator ==(Oire.MastoSharp.Models.LegacyInstanceStats? left, Oire.MastoSharp.Models.LegacyInstanceStats? right) -> bool
 static Oire.MastoSharp.Models.LegacyInstanceUrls.operator !=(Oire.MastoSharp.Models.LegacyInstanceUrls? left, Oire.MastoSharp.Models.LegacyInstanceUrls? right) -> bool
 static Oire.MastoSharp.Models.LegacyInstanceUrls.operator ==(Oire.MastoSharp.Models.LegacyInstanceUrls? left, Oire.MastoSharp.Models.LegacyInstanceUrls? right) -> bool
+static Oire.MastoSharp.Models.Marker.operator !=(Oire.MastoSharp.Models.Marker? left, Oire.MastoSharp.Models.Marker? right) -> bool
+static Oire.MastoSharp.Models.Marker.operator ==(Oire.MastoSharp.Models.Marker? left, Oire.MastoSharp.Models.Marker? right) -> bool
 static Oire.MastoSharp.Models.MediaAttachment.operator !=(Oire.MastoSharp.Models.MediaAttachment? left, Oire.MastoSharp.Models.MediaAttachment? right) -> bool
 static Oire.MastoSharp.Models.MediaAttachment.operator ==(Oire.MastoSharp.Models.MediaAttachment? left, Oire.MastoSharp.Models.MediaAttachment? right) -> bool
 static Oire.MastoSharp.Models.MediaFocus.operator !=(Oire.MastoSharp.Models.MediaFocus? left, Oire.MastoSharp.Models.MediaFocus? right) -> bool
@@ -3010,6 +3045,8 @@ static Oire.MastoSharp.Models.TagHistory.operator !=(Oire.MastoSharp.Models.TagH
 static Oire.MastoSharp.Models.TagHistory.operator ==(Oire.MastoSharp.Models.TagHistory? left, Oire.MastoSharp.Models.TagHistory? right) -> bool
 static Oire.MastoSharp.Models.TermsOfService.operator !=(Oire.MastoSharp.Models.TermsOfService? left, Oire.MastoSharp.Models.TermsOfService? right) -> bool
 static Oire.MastoSharp.Models.TermsOfService.operator ==(Oire.MastoSharp.Models.TermsOfService? left, Oire.MastoSharp.Models.TermsOfService? right) -> bool
+static Oire.MastoSharp.Models.TimelineMarkers.operator !=(Oire.MastoSharp.Models.TimelineMarkers? left, Oire.MastoSharp.Models.TimelineMarkers? right) -> bool
+static Oire.MastoSharp.Models.TimelineMarkers.operator ==(Oire.MastoSharp.Models.TimelineMarkers? left, Oire.MastoSharp.Models.TimelineMarkers? right) -> bool
 static Oire.MastoSharp.Models.TranslationLanguage.operator !=(Oire.MastoSharp.Models.TranslationLanguage? left, Oire.MastoSharp.Models.TranslationLanguage? right) -> bool
 static Oire.MastoSharp.Models.TranslationLanguage.operator ==(Oire.MastoSharp.Models.TranslationLanguage? left, Oire.MastoSharp.Models.TranslationLanguage? right) -> bool
 static Oire.MastoSharp.Page<T>.operator !=(Oire.MastoSharp.Page<T>? left, Oire.MastoSharp.Page<T>? right) -> bool
@@ -3149,6 +3186,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAccountField.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AccountField>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAccountRole.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AccountRole>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListApprovalAudience.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.ApprovalAudience>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListConversation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Conversation>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListCustomEmoji.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.CustomEmoji>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListDomainBlock.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.DomainBlock>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListFilterContext.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterContext>>
@@ -3205,6 +3243,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.LegacyInstance.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.LegacyInstance>
 ~Oire.MastoSharp.Json.MastodonJsonContext.LegacyInstanceStats.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.LegacyInstanceStats>
 ~Oire.MastoSharp.Json.MastodonJsonContext.LegacyInstanceUrls.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.LegacyInstanceUrls>
+~Oire.MastoSharp.Json.MastodonJsonContext.Marker.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Marker>
 ~Oire.MastoSharp.Json.MastodonJsonContext.MediaAttachment.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.MediaAttachment>
 ~Oire.MastoSharp.Json.MastodonJsonContext.MediaFocus.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.MediaFocus>
 ~Oire.MastoSharp.Json.MastodonJsonContext.MediaMeta.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.MediaMeta>
@@ -3258,6 +3297,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.TagHistory.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.TagHistory>
 ~Oire.MastoSharp.Json.MastodonJsonContext.TermsOfService.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.TermsOfService>
 ~Oire.MastoSharp.Json.MastodonJsonContext.TimeSpan.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.TimeSpan>
+~Oire.MastoSharp.Json.MastodonJsonContext.TimelineMarkers.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.TimelineMarkers>
 ~Oire.MastoSharp.Json.MastodonJsonContext.TranslationLanguage.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.TranslationLanguage>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Uri.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Uri>
 ~Oire.MastoSharp.Json.MastodonJsonContext.ValidationErrorDetail.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.ValidationErrorDetail>
