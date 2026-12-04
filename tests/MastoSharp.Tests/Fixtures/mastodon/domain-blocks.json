@@ -1,0 +1,18 @@
+[
+  {
+    "domain": "spam.example.net",
+    "digest": "3a1f6e0b6c0c3d8f6b3c1a6e9d2f4b7a8c5d0e1f2a3b4c5d6e7f8091a2b3c4d5",
+    "severity": "suspend",
+    "comment": "Spam"
+  },
+  {
+    "domain": "noi**.example.net",
+    "digest": "9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c",
+    "severity": "silence"
+  },
+  {
+    "domain": "odd.example.net",
+    "digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "severity": "reject_media"
+  }
+]

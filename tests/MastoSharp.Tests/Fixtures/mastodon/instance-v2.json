@@ -1,0 +1,164 @@
+{
+  "domain": "example.com",
+  "title": "Example Social",
+  "version": "5.0.0",
+  "source_url": "https://github.com/mastodon/mastodon",
+  "description": "A small server for tea and trains.",
+  "wrapstodon": 2026,
+  "usage": {
+    "users": {
+      "active_month": 340
+    }
+  },
+  "thumbnail": {
+    "url": "https://files.example.com/site_uploads/files/thumbnail/original/t1.png",
+    "description": "A teapot on a railway platform",
+    "blurhash": "UeKUpFxuo~R%0nW;WCnhF6RjaJt757oJodS$",
+    "versions": {
+      "@1x": "https://files.example.com/site_uploads/files/thumbnail/@1x/t1.png",
+      "@2x": "https://files.example.com/site_uploads/files/thumbnail/@2x/t1.png"
+    }
+  },
+  "icon": [
+    {
+      "src": "https://social.example.com/packs/media/icons/icon-48x48.png",
+      "size": "48x48"
+    },
+    {
+      "src": "https://social.example.com/packs/media/icons/icon-192x192.png",
+      "size": "192x192"
+    }
+  ],
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "configuration": {
+    "urls": {
+      "streaming": "wss://streaming.example.com",
+      "status": "https://status.example.com",
+      "about": "https://social.example.com/about",
+      "privacy_policy": "https://social.example.com/privacy-policy",
+      "terms_of_service": null
+    },
+    "vapid": {
+      "public_key": "BExampleVapidKeyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    "accounts": {
+      "max_display_name_length": 30,
+      "max_note_length": 500,
+      "max_avatar_description_length": 1500,
+      "max_header_description_length": 1500,
+      "max_featured_tags": 10,
+      "max_pinned_statuses": 5,
+      "max_profile_fields": 4,
+      "profile_field_name_limit": 255,
+      "profile_field_value_limit": 255
+    },
+    "statuses": {
+      "max_characters": 500,
+      "max_media_attachments": 4,
+      "characters_reserved_per_url": 23
+    },
+    "media_attachments": {
+      "supported_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "video/mp4",
+        "audio/mpeg"
+      ],
+      "description_limit": 1500,
+      "image_size_limit": 16777216,
+      "image_matrix_limit": 33177600,
+      "video_size_limit": 103809024,
+      "video_frame_rate_limit": 120,
+      "video_matrix_limit": 8294400
+    },
+    "polls": {
+      "max_options": 4,
+      "max_characters_per_option": 50,
+      "min_expiration": 300,
+      "max_expiration": 2629746
+    },
+    "translation": {
+      "enabled": true
+    },
+    "timelines_access": {
+      "live_feeds": {
+        "local": "public",
+        "remote": "authenticated"
+      },
+      "hashtag_feeds": {
+        "local": "public",
+        "remote": "public"
+      },
+      "trending_link_feeds": {
+        "local": "authenticated",
+        "remote": "disabled"
+      }
+    },
+    "limited_federation": false,
+    "collections": {
+      "max_items": 25,
+      "max_name_length": 40,
+      "max_description_length": 100
+    }
+  },
+  "registrations": {
+    "enabled": true,
+    "approval_required": true,
+    "reason_required": true,
+    "message": null,
+    "min_age": 16,
+    "url": null,
+    "oauth": true
+  },
+  "api_versions": {
+    "mastodon": 12
+  },
+  "contact": {
+    "email": "admin@example.com",
+    "account": {
+      "id": "1",
+      "username": "admin",
+      "acct": "admin",
+      "display_name": "Example Admin",
+      "locked": false,
+      "bot": false,
+      "discoverable": true,
+      "group": false,
+      "created_at": "2024-01-15T00:00:00.000Z",
+      "note": "<p>Runs this server.</p>",
+      "url": "https://example.com/@admin",
+      "uri": "https://example.com/users/admin",
+      "avatar": "https://files.example.com/accounts/avatars/admin/original/a.png",
+      "avatar_static": "https://files.example.com/accounts/avatars/admin/static/a.png",
+      "header": "https://files.example.com/accounts/headers/admin/original/h.png",
+      "header_static": "https://files.example.com/accounts/headers/admin/static/h.png",
+      "followers_count": 120,
+      "following_count": 30,
+      "statuses_count": 410,
+      "last_status_at": "2026-12-01",
+      "emojis": [],
+      "fields": []
+    }
+  },
+  "rules": [
+    {
+      "id": "1",
+      "text": "Be kind.",
+      "hint": "No harassment, no slurs.",
+      "translations": {
+        "fr": {
+          "text": "Soyez gentils.",
+          "hint": "Pas de harcèlement, pas d'insultes."
+        }
+      }
+    },
+    {
+      "id": "2",
+      "text": "Mark sensitive media.",
+      "hint": ""
+    }
+  ]
+}

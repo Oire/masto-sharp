@@ -1,5 +1,6 @@
 using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
+using Oire.MastoSharp.Servers;
 
 namespace Oire.MastoSharp;
 
@@ -14,6 +15,10 @@ namespace Oire.MastoSharp;
 /// into a shared <see cref="HttpClient"/>'s default headers.
 /// </remarks>
 public sealed class MastodonClient {
+    private readonly Lock detectionGate = new();
+    private ServerInfo? server;
+    private Task<ServerInfo>? detection;
+
     /// <summary>
     /// Initializes a client for the server at <paramref name="baseUri"/>.
     /// </summary>
@@ -37,6 +42,8 @@ public sealed class MastodonClient {
         HasAccessToken = !string.IsNullOrEmpty(accessToken);
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
+        Instance = new InstanceApi(this);
+        server = Options.Server;
     }
 
     /// <summary>
@@ -44,6 +51,18 @@ public sealed class MastodonClient {
     /// relationships between them.
     /// </summary>
     public AccountsApi Accounts { get; }
+
+    /// <summary>
+    /// Gets the instance API: the server's instance document, rules, custom emoji, published
+    /// moderation, policies, languages and activity.
+    /// </summary>
+    public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets the server the client talks to: <see cref="MastodonClientOptions.Server"/>, or what
+    /// <see cref="GetServerAsync"/> detected; <see langword="null"/> before either.
+    /// </summary>
+    public ServerInfo? Server => Volatile.Read(ref server);
 
     /// <summary>
     /// Gets the server's address: the scheme, host and port the client sends its requests to.
@@ -63,7 +82,55 @@ public sealed class MastodonClient {
 
     internal MastodonClientOptions Options { get; }
 
+    /// <summary>
+    /// Gets the server the client talks to: <see cref="MastodonClientOptions.Server"/> when it was
+    /// given, otherwise the server detected at <see cref="BaseUri"/> on the first call, which the
+    /// client keeps. However many calls race for it, the server is detected once; a failed
+    /// detection is not kept, so the next call tries again. Members whose request differs between
+    /// servers call it.
+    /// </summary>
+    /// <param name="cancellationToken">
+    /// Stops this call waiting; a detection that other calls wait for goes on.
+    /// </param>
+    /// <returns>The server.</returns>
+    /// <exception cref="MastodonException">Detection failed (see <see cref="ServerDetector.DetectAsync"/>).</exception>
+    public async Task<ServerInfo> GetServerAsync(CancellationToken cancellationToken = default) {
+        if (Volatile.Read(ref server) is { } known) {
+            return known;
+        }
+
+        Task<ServerInfo> task;
+
+        lock (detectionGate) {
+            task = detection ??= DetectServerAsync();
+        }
+
+        try {
+            return await task.WaitAsync(cancellationToken).ConfigureAwait(false);
+        } catch when (task.IsFaulted || task.IsCanceled) {
+            // A failure is not kept: the next call detects again.
+            lock (detectionGate) {
+                if (detection == task) {
+                    detection = null;
+                }
+            }
+
+            throw;
+        }
+    }
+
     internal MastodonHttp Http { get; }
+
+    private async Task<ServerInfo> DetectServerAsync() {
+        // Not the first caller's token: other calls may wait for this detection.
+        var detected = await new ServerDetector(Options)
+            .DetectAsync(BaseUri.AbsoluteUri, CancellationToken.None)
+            .ConfigureAwait(false);
+
+        Volatile.Write(ref server, detected);
+
+        return detected;
+    }
 
     internal static Uri NormalizeBaseUri(Uri baseUri) {
         if (!baseUri.IsAbsoluteUri || (baseUri.Scheme != Uri.UriSchemeHttps && baseUri.Scheme != Uri.UriSchemeHttp)) {

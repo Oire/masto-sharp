@@ -1,0 +1,37 @@
+{
+  "uri": "example.org",
+  "account_domain": "example.org",
+  "title": "Example GoToSocial",
+  "description": "<p>A quiet single-user server.</p>",
+  "short_description": "<p>A quiet server.</p>",
+  "email": "",
+  "version": "0.20.1",
+  "languages": [
+    "en"
+  ],
+  "registrations": false,
+  "approval_required": true,
+  "invites_enabled": false,
+  "configuration": {
+    "statuses": {
+      "max_characters": 5000,
+      "max_media_attachments": 6,
+      "characters_reserved_per_url": 25,
+      "supported_mime_types": [
+        "text/plain",
+        "text/markdown"
+      ]
+    }
+  },
+  "urls": {
+    "streaming_api": "wss://gts.example.org"
+  },
+  "stats": {
+    "domain_count": 210,
+    "status_count": 1830,
+    "user_count": 1
+  },
+  "thumbnail": "https://gts.example.org/assets/logo.png",
+  "contact_account": null,
+  "rules": []
+}

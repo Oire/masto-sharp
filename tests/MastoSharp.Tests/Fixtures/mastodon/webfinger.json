@@ -1,0 +1,23 @@
+{
+  "subject": "acct:alice@example.com",
+  "aliases": [
+    "https://social.example.com/@alice",
+    "https://social.example.com/users/alice"
+  ],
+  "links": [
+    {
+      "rel": "http://webfinger.net/rel/profile-page",
+      "type": "text/html",
+      "href": "https://social.example.com/@alice"
+    },
+    {
+      "rel": "self",
+      "type": "application/activity+json",
+      "href": "https://social.example.com/users/alice"
+    },
+    {
+      "rel": "http://ostatus.org/schema/1.0/subscribe",
+      "template": "https://social.example.com/authorize_interaction?uri={uri}"
+    }
+  ]
+}

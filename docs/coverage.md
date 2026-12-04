@@ -238,18 +238,18 @@ spelling lives in one place, `Http/WireNames.cs`.
 
 #### Instance and discovery
 
-- [ ] `GET /api/v2/instance`: `Instance.GetAsync` (Task 6)
-- [ ] `GET /api/v1/instance` (deprecated): the fallback of `Instance.GetAsync`, through `LegacyInstance` (Task 6)
-- [ ] `GET /api/v1/instance/peers`: `Instance.GetPeersAsync` (Task 6)
-- [ ] `GET /api/v1/instance/activity`: `Instance.GetActivityAsync` (Task 6)
-- [ ] `GET /api/v1/instance/rules`: `Instance.GetRulesAsync` (Task 6)
-- [ ] `GET /api/v1/instance/domain_blocks`: `Instance.GetDomainBlocksAsync` (Task 6)
-- [ ] `GET /api/v1/instance/extended_description`: `Instance.GetExtendedDescriptionAsync` (Task 6)
-- [ ] `GET /api/v1/instance/privacy_policy`: `Instance.GetPrivacyPolicyAsync` (Task 6)
-- [ ] `GET /api/v1/instance/terms_of_service`: `Instance.GetTermsOfServiceAsync` (Task 6)
-- [ ] `GET /api/v1/instance/terms_of_service/:date`: Task 6 decides
-- [ ] `GET /api/v1/instance/translation_languages`: `Instance.GetTranslationLanguagesAsync` (Task 6)
-- [ ] `GET /api/v1/custom_emojis`: `Instance.GetCustomEmojisAsync` (Task 6)
+- [x] `GET /api/v2/instance`: `Instance.GetAsync`, and `ServerDetector` (Task 6)
+- [x] `GET /api/v1/instance` (deprecated): the fallback of `Instance.GetAsync`, through `LegacyInstance`, and `Instance.GetLegacyAsync` (Task 6)
+- [x] `GET /api/v1/instance/peers`: `Instance.GetPeersAsync` (Task 6)
+- [x] `GET /api/v1/instance/activity`: `Instance.GetActivityAsync`, returning `InstanceActivity` (Task 6)
+- [x] `GET /api/v1/instance/rules`: `Instance.GetRulesAsync` (Task 6)
+- [x] `GET /api/v1/instance/domain_blocks`: `Instance.GetDomainBlocksAsync` (Task 6)
+- [x] `GET /api/v1/instance/extended_description`: `Instance.GetExtendedDescriptionAsync` (Task 6)
+- [x] `GET /api/v1/instance/privacy_policy`: `Instance.GetPrivacyPolicyAsync` (Task 6)
+- [x] `GET /api/v1/instance/terms_of_service`: `Instance.GetTermsOfServiceAsync` (Task 6)
+- [x] `GET /api/v1/instance/terms_of_service/:date`: `Instance.GetTermsOfServiceAsync(effectiveDate)` (Task 6)
+- [x] `GET /api/v1/instance/translation_languages`: `Instance.GetTranslationLanguagesAsync`, returning `TranslationLanguage` pairs (Task 6)
+- [x] `GET /api/v1/custom_emojis`: `Instance.GetCustomEmojisAsync` (Task 6)
 - [ ] `GET /api/v1/trends/tags`: `Trends.GetTagsAsync` (Task 22)
 - [ ] `GET /api/v1/trends/statuses`: `Trends.GetStatusesAsync` (Task 22)
 - [ ] `GET /api/v1/trends/links`: `Trends.GetLinksAsync` (Task 22)
@@ -258,14 +258,15 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [ ] `POST /api/v1/announcements/:id/dismiss`: `Announcements.DismissAsync` (Task 25)
 - [ ] `PUT /api/v1/announcements/:id/reactions/:name`: `Announcements.AddReactionAsync` (Task 25)
 - [ ] `DELETE /api/v1/announcements/:id/reactions/:name`: `Announcements.RemoveReactionAsync` (Task 25)
-- [ ] `GET /health`: Task 6 decides
-- [ ] `GET /api/oembed`: Task 6 decides
+- [x] `GET /health`: `Instance.IsHealthyAsync` (Task 6)
+- [x] `GET /api/oembed`: `Instance.GetOEmbedAsync`, returning `OEmbed` (Task 6)
 - [ ] `GET /api/proofs` (removed in 3.5): not planned, identity proofs are gone (Task 33)
 
-Named in the plan but not on the documentation's methods pages as of 2026-12-04; Task 6 checks
-it against Mastodon's routes:
+Named in the plan but not on the documentation's methods pages as of 2026-12-04: Mastodon serves
+it since 4.0 (`Api::V1::Instances::LanguagesController`, which its web app reads), with each
+language's `code` and `name`:
 
-- [ ] `GET /api/v1/instance/languages`: `Instance.GetLanguagesAsync` (Task 6)
+- [x] `GET /api/v1/instance/languages`: `Instance.GetLanguagesAsync`, returning `InstanceLanguage` (Task 6)
 
 #### Annual reports
 
@@ -383,9 +384,9 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `Context`: `StatusContext` (Task 9)
 - [ ] `Conversation`: `Conversation` (Task 11)
 - [x] `CustomEmoji`: `CustomEmoji` (Task 4)
-- [ ] `DomainBlock` (the instance's moderated servers): Task 6, with `Instance.GetDomainBlocksAsync`
+- [x] `DomainBlock` (the instance's moderated servers): `DomainBlock`, with `DomainBlockSeverity` (Task 6)
 - [x] `Error`: `ErrorResponse`, read into the typed exceptions (Task 3)
-- [ ] `ExtendedDescription`: Task 6, with `Instance.GetExtendedDescriptionAsync`
+- [x] `ExtendedDescription`: `ExtendedDescription` (Task 6)
 - [ ] `FamiliarFollowers`: `FamiliarFollowers` (Task 16)
 - [x] `FeatureApproval` (4.6, `Account.feature_approval`): `FeatureApproval`, with `ApprovalAudience` and `ApprovalOutcome` (Task 4)
 - [ ] `FeaturedTag`: `FeaturedTag` (Task 16)
@@ -394,8 +395,8 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `FilterResult`: `FilterResult` (Task 4)
 - [x] `FilterStatus`: `FilterStatus` (Task 4)
 - [ ] `IdentityProof` (deprecated in 3.5): not planned, identity proofs are gone (Task 33)
-- [ ] `Instance`: `Instance` and its parts (Task 6)
-- [ ] `InstanceIcon`: a part of `Instance` (Task 6)
+- [x] `Instance`: `Instance` and its parts, `configuration.collections`, `wrapstodon` and `configuration.vapid` included (Task 6)
+- [x] `InstanceIcon`: `InstanceIcon`, a part of `Instance` (Task 6)
 - [ ] `List`: `MastodonList` (Task 16)
 - [ ] `Marker`: `Marker` (Task 14)
 - [x] `MediaAttachment`: `MediaAttachment`, with `MediaMeta`, `MediaMetaSize` and `MediaFocus` (Task 4)
@@ -409,7 +410,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [x] `PreviewCard`: `PreviewCard` (Task 4)
 - [x] `PreviewCardAuthor`: `PreviewCardAuthor` (Task 4)
 - [ ] `Trends::Link`: `TrendsLink` (Task 22)
-- [ ] `PrivacyPolicy`: Task 6, with `Instance.GetPrivacyPolicyAsync`
+- [x] `PrivacyPolicy`: `PrivacyPolicy` (Task 6)
 - [ ] `Profile`: `Profile` (Task 17)
 - [x] `Quote`: `Quote` (Task 4)
 - [x] `QuoteApproval`: `QuoteApproval` (Task 4)
@@ -418,7 +419,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `RelationshipSeveranceEvent`: `RelationshipSeveranceEvent` (Task 8)
 - [ ] `Report`: `Report` (Task 8)
 - [x] `Role`: `Role`, the role on `CredentialAccount` (Task 5); Task 27's admin entities use the same type
-- [ ] `Rule`: `InstanceRule` (Task 6)
+- [x] `Rule`: `InstanceRule`, with `InstanceRuleTranslation` (Task 6)
 - [ ] `ScheduledStatus`: `ScheduledStatus` (Task 9)
 - [ ] `Search`: `SearchResults` (Task 22)
 - [x] `ShallowQuote`: read into `Quote` by `QuoteConverter` (Task 4)
@@ -430,12 +431,12 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `StatusSource`: `StatusSource` (Task 15)
 - [ ] `Suggestion`: `AccountSuggestion` (Task 22)
 - [x] `Tag`: `Tag`, with `TagHistory` (Task 4)
-- [ ] `TermsOfService`: Task 6, with `Instance.GetTermsOfServiceAsync`
+- [x] `TermsOfService`: `TermsOfService` (Task 6)
 - [x] `Token`: `OAuthToken` (Task 5)
 - [ ] `Translation`: `StatusTranslation` (Task 15)
 - [ ] `Translation::Poll`, `Translation::Poll::Option` and `Translation::Attachment`: parts of `StatusTranslation` (Task 15)
 - [ ] `V1::Filter`: `LegacyFilter` (Task 19)
-- [ ] `V1::Instance`: `LegacyInstance` (Task 6)
+- [x] `V1::Instance`: `LegacyInstance` (Task 6)
 - [ ] `V1::NotificationPolicy` (deprecated): Task 23 decides
 - [ ] `WebPushSubscription`: `WebPushSubscription` (Task 26)
 
@@ -446,13 +447,13 @@ it, and corrects the path here if the source differs.
 
 ### Server detection
 
-- [ ] `/.well-known/nodeinfo` and the NodeInfo 2.0 and 2.1 documents: `ServerDetector` (Task 6)
-- [ ] `/.well-known/host-meta` (RFC 6415): `ServerDetector`, for split-domain servers (Task 6)
-- [ ] `/.well-known/webfinger` (RFC 7033): `ServerDetector`, for a handle on a split-domain server (Task 6)
+- [x] `/.well-known/nodeinfo` and the NodeInfo 2.0 and 2.1 documents: `ServerDetector` (Task 6)
+- [x] `/.well-known/host-meta` (RFC 6415, XML or JSON): `ServerDetector`, for split-domain servers (Task 6)
+- [x] `/.well-known/webfinger` (RFC 7033): `ServerDetector`, for a handle on a split-domain server (Task 6)
 
 ### Post formats
 
-- [ ] `configuration.statuses.supported_mime_types` (glitch-soc, GoToSocial and others) and `pleroma.metadata.post_formats` (Akkoma, Pleroma): `ServerInfo.PostFormats` (Task 6)
+- [x] `configuration.statuses.supported_mime_types` (glitch-soc, GoToSocial and others) and `pleroma.metadata.post_formats` (Akkoma, Pleroma): `ServerInfo.PostFormats` (Task 6)
 - [ ] `content_type` on posting: `PostStatusParameters.ContentType` (Task 9)
 - [ ] `content_type` on editing and in the status source: `EditStatusParameters.ContentType` and `StatusSource.ContentType` (Task 15)
 

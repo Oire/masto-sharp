@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Oire.MastoSharp.Http;
+using Oire.MastoSharp.Servers;
 
 namespace Oire.MastoSharp.Json;
 
@@ -14,5 +15,9 @@ namespace Oire.MastoSharp.Json;
     NumberHandling = JsonNumberHandling.AllowReadingFromString,
     UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip,
     Converters = [typeof(FlexibleDateConverter)])]
+[JsonSerializable(typeof(Dictionary<string, string[]>))]
 [JsonSerializable(typeof(ErrorResponse))]
+[JsonSerializable(typeof(NodeInfo))]
+[JsonSerializable(typeof(NodeInfoLinks))]
+[JsonSerializable(typeof(WebFingerResult))]
 internal sealed partial class InternalJsonContext: JsonSerializerContext;

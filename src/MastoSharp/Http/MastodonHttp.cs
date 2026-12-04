@@ -89,6 +89,28 @@ internal sealed partial class MastodonHttp {
         JsonTypeInfo<T> responseType, CancellationToken cancellationToken) =>
         SendAsync(method, path, query: null, CreateJsonContent(body, bodyType), responseType, cancellationToken);
 
+    /// <summary>
+    /// Sends a GET to an absolute URI, which may be on another host (server detection), and reads
+    /// the response as <typeparamref name="T"/>, with the final URI after any redirect.
+    /// </summary>
+    public Task<(T Value, Uri FinalUri)> GetWithFinalUriAsync<T>(Uri uri, JsonTypeInfo<T> responseType,
+        CancellationToken cancellationToken) =>
+        SendCoreAsync(
+            HttpMethod.Get, uri, content: null, options.RequestTimeout,
+            (response, body) => (ParseBody(response, body, responseType), FinalUri(response, uri)),
+            cancellationToken);
+
+    /// <summary>
+    /// Sends a GET to an absolute URI with the given <c>Accept</c> header and reads the response as
+    /// text (host-meta, which is XML), with the final URI after any redirect.
+    /// </summary>
+    public Task<(string Text, Uri FinalUri)> GetTextAsync(
+        Uri uri, string accept, CancellationToken cancellationToken) =>
+        SendCoreAsync(
+            HttpMethod.Get, uri, content: null, options.RequestTimeout,
+            (response, body) => (Encoding.UTF8.GetString(body), FinalUri(response, uri)),
+            cancellationToken, accept);
+
     /// <summary>Sends a request whose response body, if any, the caller does not need.</summary>
     public Task SendAsync(HttpMethod method, string path, QueryBuilder? query, HttpContent? content,
         CancellationToken cancellationToken) =>
@@ -97,7 +119,8 @@ internal sealed partial class MastodonHttp {
 
     private async Task<TResult> SendCoreAsync<TResult>(
         HttpMethod method, Uri uri, HttpContent? content, TimeSpan timeout,
-        Func<HttpResponseMessage, byte[], TResult> readResponse, CancellationToken cancellationToken) {
+        Func<HttpResponseMessage, byte[], TResult> readResponse, CancellationToken cancellationToken,
+        string accept = "application/json") {
         cancellationToken.ThrowIfCancellationRequested();
 
         // The path alone, never the query, goes into logs and exception messages.
@@ -106,7 +129,7 @@ internal sealed partial class MastodonHttp {
         using var timeoutSource = new CancellationTokenSource(timeout, options.TimeProvider);
         using var linkedSource =
             CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeoutSource.Token);
-        using var request = CreateRequest(method, uri, content);
+        using var request = CreateRequest(method, uri, content, accept);
 
         LogSending(method.Method, path);
 
@@ -156,10 +179,10 @@ internal sealed partial class MastodonHttp {
         }
     }
 
-    private HttpRequestMessage CreateRequest(HttpMethod method, Uri uri, HttpContent? content) {
+    private HttpRequestMessage CreateRequest(HttpMethod method, Uri uri, HttpContent? content, string accept) {
         var request = new HttpRequestMessage(method, uri) { Content = content };
 
-        request.Headers.TryAddWithoutValidation("Accept", "application/json");
+        request.Headers.TryAddWithoutValidation("Accept", accept);
         request.Headers.TryAddWithoutValidation("User-Agent", options.UserAgent);
 
         if (accessToken is not null) {
@@ -168,6 +191,10 @@ internal sealed partial class MastodonHttp {
 
         return request;
     }
+
+    // The handler sets the request's URI to the last one it was redirected to.
+    private static Uri FinalUri(HttpResponseMessage response, Uri requested) =>
+        response.RequestMessage?.RequestUri is { IsAbsoluteUri: true } final ? final : requested;
 
     private MastodonApiException CreateApiException(
         HttpResponseMessage response, byte[] body, RateLimitStatus? rateLimit) {

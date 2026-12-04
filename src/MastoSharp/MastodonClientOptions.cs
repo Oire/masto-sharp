@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using Oire.MastoSharp.Servers;
 
 namespace Oire.MastoSharp;
 
@@ -55,4 +56,13 @@ public sealed record MastodonClientOptions {
     /// authorization code never appears in a log message.
     /// </summary>
     public ILoggerFactory? LoggerFactory { get; init; }
+
+    /// <summary>
+    /// Gets the server a <see cref="MastodonClient"/> talks to, as <see cref="ServerDetector"/> gave
+    /// it (kept from an earlier detection, say), or <see langword="null"/> (the default) to let the
+    /// client detect it once, on the first call that needs it. Members whose request differs
+    /// between servers read it through <see cref="MastodonClient.GetServerAsync"/>. The other entry
+    /// points ignore it.
+    /// </summary>
+    public ServerInfo? Server { get; init; }
 }

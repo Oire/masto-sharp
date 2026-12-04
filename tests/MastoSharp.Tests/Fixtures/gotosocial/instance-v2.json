@@ -1,0 +1,76 @@
+{
+  "domain": "example.org",
+  "account_domain": "example.org",
+  "title": "Example GoToSocial",
+  "version": "0.20.1 git-abc1234",
+  "source_url": "https://codeberg.org/superseriousbusiness/gotosocial",
+  "description": "<p>A quiet single-user server.</p>",
+  "description_text": "A quiet single-user server.",
+  "usage": {
+    "users": {
+      "active_month": 1
+    }
+  },
+  "thumbnail": {
+    "url": "https://gts.example.org/assets/logo.png",
+    "type": "image/png",
+    "description": "A sloth",
+    "blurhash": "LG9Zs-tR00-;M{xuWBWB_3M{WBWB"
+  },
+  "languages": [
+    "en"
+  ],
+  "configuration": {
+    "urls": {
+      "streaming": "wss://gts.example.org"
+    },
+    "vapid": {
+      "public_key": "BGtsExampleKeyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    "accounts": {
+      "allow_custom_css": true,
+      "max_featured_tags": 10,
+      "max_profile_fields": 6
+    },
+    "statuses": {
+      "max_characters": 5000,
+      "max_media_attachments": 6,
+      "characters_reserved_per_url": 25,
+      "supported_mime_types": [
+        "text/plain",
+        "text/markdown"
+      ]
+    },
+    "media_attachments": {
+      "supported_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "image_size_limit": 41943040,
+      "image_matrix_limit": 16777216,
+      "video_size_limit": 41943040,
+      "video_frame_rate_limit": 60,
+      "video_matrix_limit": 16777216
+    },
+    "polls": {
+      "max_options": 6,
+      "max_characters_per_option": 50,
+      "min_expiration": 300,
+      "max_expiration": 2629746
+    },
+    "translation": {
+      "enabled": false
+    }
+  },
+  "registrations": {
+    "enabled": false,
+    "approval_required": true,
+    "message": null
+  },
+  "contact": {
+    "email": "",
+    "account": null
+  },
+  "rules": []
+}

@@ -32,6 +32,19 @@ public class RoundTripTests {
         "mastodon/credential-account-pending.json",
     ];
 
+    public static TheoryData<string> InstanceFixtures => [
+        "mastodon/instance-v2.json",
+        "mastodon/instance-v2-glitch.json",
+        "gotosocial/instance-v2.json",
+    ];
+
+    public static TheoryData<string> LegacyInstanceFixtures => [
+        "mastodon/instance-v1.json",
+        "gotosocial/instance-v1.json",
+        "akkoma/instance-v1.json",
+        "pleroma/instance-v1.json",
+    ];
+
     [Theory]
     [MemberData(nameof(StatusFixtures))]
     public void AStatus_RoundTrips(string fixture) => AssertRoundTrips(fixture, MastodonJsonContext.Default.Status);
@@ -44,6 +57,43 @@ public class RoundTripTests {
     [MemberData(nameof(CredentialAccountFixtures))]
     public void ACredentialAccount_RoundTrips(string fixture) =>
         AssertRoundTrips(fixture, MastodonJsonContext.Default.CredentialAccount);
+
+    [Theory]
+    [MemberData(nameof(InstanceFixtures))]
+    public void AnInstance_RoundTrips(string fixture) => AssertRoundTrips(fixture, MastodonJsonContext.Default.Instance);
+
+    [Theory]
+    [MemberData(nameof(LegacyInstanceFixtures))]
+    public void ALegacyInstance_RoundTrips(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.LegacyInstance);
+
+    [Fact]
+    public void TheInstanceMethodsModels_RoundTrip() {
+        AssertRoundTrips("mastodon/custom-emojis.json", MastodonJsonContext.Default.IReadOnlyListCustomEmoji);
+        AssertRoundTrips("mastodon/rules.json", MastodonJsonContext.Default.IReadOnlyListInstanceRule);
+        AssertRoundTrips("mastodon/domain-blocks.json", MastodonJsonContext.Default.IReadOnlyListDomainBlock);
+        AssertRoundTrips("mastodon/activity.json", MastodonJsonContext.Default.IReadOnlyListInstanceActivity);
+        AssertRoundTrips("mastodon/languages.json", MastodonJsonContext.Default.IReadOnlyListInstanceLanguage);
+        AssertRoundTrips("mastodon/peers.json", MastodonJsonContext.Default.IReadOnlyListString);
+        AssertRoundTrips("mastodon/extended-description.json", MastodonJsonContext.Default.ExtendedDescription);
+        AssertRoundTrips("mastodon/privacy-policy.json", MastodonJsonContext.Default.PrivacyPolicy);
+        AssertRoundTrips("mastodon/terms-of-service.json", MastodonJsonContext.Default.TermsOfService);
+        AssertRoundTrips("mastodon/oembed.json", MastodonJsonContext.Default.OEmbed);
+    }
+
+    [Fact]
+    public void TheInstance_WritesItsSpecialWireNames() {
+        var instance = JsonSerializer.Deserialize(
+            Fixture.Read("mastodon/instance-v2.json"), MastodonJsonContext.Default.Instance)!;
+
+        using var json = JsonDocument.Parse(JsonSerializer.Serialize(instance, MastodonJsonContext.Default.Instance));
+        var root = json.RootElement;
+
+        root.GetProperty("thumbnail").GetProperty("versions").GetProperty("@2x").GetString().Should().EndWith("t1.png");
+        root.GetProperty("registrations").GetProperty("oauth").GetBoolean().Should().BeTrue();
+        root.GetProperty("configuration").GetProperty("urls").GetProperty("privacy_policy").GetString()
+            .Should().EndWith("/privacy-policy");
+    }
 
     [Fact]
     public void TheSerializedForm_UsesTheWireNames() {

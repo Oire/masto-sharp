@@ -45,5 +45,21 @@ in a major one.
 - `MastodonClient.Accounts.VerifyCredentialsAsync`: the signed-in user's `CredentialAccount`,
   with its `AccountSource`, its `Role` and, on Mastodon 5.0, its `AccountState`
   (`allowNonfunctional` returns an account still waiting for confirmation or approval).
+- Server detection in `Oire.MastoSharp.Servers`: `ServerDetector.DetectAsync` takes a domain,
+  an address or a handle, follows NodeInfo, host-meta and WebFinger to the host that serves the
+  API (split-domain servers included), and returns a `ServerInfo`: the `ServerSoftware` (Mastodon
+  with glitch-soc and Hometown, Fedibird, GoToSocial, Akkoma, Pleroma, Friendica, Mitra,
+  Iceshrimp.NET, Sharkey, Firefish, Pixelfed, Hollo, snac, Takahē, and any other name as
+  reported), its parsed `ServerVersion` (prereleases, build labels and git-describe builds
+  included), Mastodon's API version, the account domain, the instance document and the post
+  formats it accepts (`StatusContentType`). A server without Mastodon's API, such as Misskey, is
+  a `MastodonApiNotSupportedException` naming it. `ServerFeatures.Get` answers each
+  `ServerFeature` for a server as Supported, Unsupported or Unknown.
+- `MastodonClientOptions.Server` and `MastodonClient.GetServerAsync`: the server a client talks
+  to, given or detected once and kept.
+- `MastodonClient.Instance`: the instance document (v2, falling back to v1), the older document
+  as it is, custom emoji, rules, the published domain blocks, the extended description, the
+  privacy policy, the terms of service (current or from a given day), the translation and
+  server languages, peers, weekly activity, a post's oEmbed preview, and the health check.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master
