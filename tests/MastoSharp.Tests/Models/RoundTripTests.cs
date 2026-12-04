@@ -27,6 +27,11 @@ public class RoundTripTests {
 
     public static TheoryData<string> AccountFixtures => ["mastodon/account.json"];
 
+    public static TheoryData<string> CredentialAccountFixtures => [
+        "mastodon/credential-account.json",
+        "mastodon/credential-account-pending.json",
+    ];
+
     [Theory]
     [MemberData(nameof(StatusFixtures))]
     public void AStatus_RoundTrips(string fixture) => AssertRoundTrips(fixture, MastodonJsonContext.Default.Status);
@@ -34,6 +39,11 @@ public class RoundTripTests {
     [Theory]
     [MemberData(nameof(AccountFixtures))]
     public void AnAccount_RoundTrips(string fixture) => AssertRoundTrips(fixture, MastodonJsonContext.Default.Account);
+
+    [Theory]
+    [MemberData(nameof(CredentialAccountFixtures))]
+    public void ACredentialAccount_RoundTrips(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.CredentialAccount);
 
     [Fact]
     public void TheSerializedForm_UsesTheWireNames() {

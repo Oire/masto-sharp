@@ -1,3 +1,4 @@
+using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Http;
 
 namespace Oire.MastoSharp;
@@ -35,7 +36,14 @@ public sealed class MastodonClient {
         Options = options ?? new MastodonClientOptions();
         HasAccessToken = !string.IsNullOrEmpty(accessToken);
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
+        Accounts = new AccountsApi(this);
     }
+
+    /// <summary>
+    /// Gets the accounts API: the signed-in user's own account, other accounts, and the
+    /// relationships between them.
+    /// </summary>
+    public AccountsApi Accounts { get; }
 
     /// <summary>
     /// Gets the server's address: the scheme, host and port the client sends its requests to.

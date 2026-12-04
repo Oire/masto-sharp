@@ -22,20 +22,20 @@ spelling lives in one place, `Http/WireNames.cs`.
 
 #### Apps and sign-in
 
-- [ ] `POST /api/v1/apps`: `MastodonAuthorization.RegisterAppAsync` (Task 5)
-- [ ] `GET /api/v1/apps/verify_credentials`: Task 5 decides
-- [ ] `GET /oauth/authorize` (`prompt`, `invite_code` and `force_login` included): `MastodonAuthorization.CreateAuthorizationRequest` (Task 5)
-- [ ] `POST /oauth/token` (`authorization_code`): `MastodonAuthorization.ExchangeCodeAsync` (Task 5)
-- [ ] `POST /oauth/token` (`client_credentials`): `MastodonAuthorization.GetAppTokenAsync` (Task 5)
-- [ ] `POST /oauth/revoke`: `MastodonAuthorization.RevokeTokenAsync` (Task 5)
-- [ ] `GET /oauth/userinfo`: Task 5 decides
-- [ ] `GET /.well-known/oauth-authorization-server`: `MastodonAuthorization.GetServerMetadataAsync` (Task 5)
+- [x] `POST /api/v1/apps`: `MastodonAuthorization.RegisterAppAsync` (Task 5)
+- [x] `GET /api/v1/apps/verify_credentials`: `MastodonAuthorization.VerifyAppAsync`, returning `ApplicationInfo` (Task 5)
+- [x] `GET /oauth/authorize` (`prompt`, `invite_code` and `force_login` included): `MastodonAuthorization.CreateAuthorizationRequest` (Task 5)
+- [x] `POST /oauth/token` (`authorization_code`): `MastodonAuthorization.ExchangeCodeAsync` (Task 5)
+- [x] `POST /oauth/token` (`client_credentials`): `MastodonAuthorization.GetAppTokenAsync` (Task 5)
+- [x] `POST /oauth/revoke`: `MastodonAuthorization.RevokeTokenAsync` (Task 5)
+- [x] `GET /oauth/userinfo` (4.4): `MastodonAuthorization.GetUserInfoAsync`, returning `OAuthUserInfo` (Task 5)
+- [x] `GET /.well-known/oauth-authorization-server`: `MastodonAuthorization.GetServerMetadataAsync` (Task 5)
 - [ ] `POST /api/v1/emails/confirmations`: Task 16 decides, with registration
 
 #### Accounts
 
 - [ ] `POST /api/v1/accounts` (deprecated in 5.0, still used by other servers): `Accounts.RegisterAsync` (Task 16)
-- [ ] `GET /api/v1/accounts/verify_credentials` (`allow_nonfunctional` included): `Accounts.VerifyCredentialsAsync` (Task 5)
+- [x] `GET /api/v1/accounts/verify_credentials` (`allow_nonfunctional` included): `Accounts.VerifyCredentialsAsync` (Task 5)
 - [ ] `PATCH /api/v1/accounts/update_credentials`: `Accounts.UpdateCredentialsAsync` (Task 17)
 - [ ] `GET /api/v1/accounts/:id`: `Accounts.GetAsync` (Task 16)
 - [ ] `GET /api/v1/accounts`: `Accounts.GetManyAsync` (Task 16)
@@ -347,12 +347,12 @@ each against Mastodon's routes and its 5.0 developer notes:
 ### Entities
 
 - [x] `Account`: `Account` (Task 4)
-- [ ] `CredentialAccount`: `CredentialAccount` (Task 5)
+- [x] `CredentialAccount`: `CredentialAccount`, with `AccountSource` (Task 5)
 - [ ] `MutedAccount`: Task 20 decides, with `Mutes.GetAsync`
 - [ ] `PartialAccountWithAvatar`: `PartialAccountWithAvatar` (Task 8)
 - [x] `AccountRole`: `AccountRole` (Task 4)
 - [x] `Field`: `AccountField` (Task 4)
-- [ ] `AccountState` (5.0): `AccountState` (Task 5)
+- [x] `AccountState` (5.0): `AccountState`, with the `AccountStateErrorCode` open enum (Task 5)
 - [ ] `AccountWarning`: `AccountWarning` (Task 8)
 - [ ] `Appeal`: the appeal of `AccountWarning` (Task 8)
 - [ ] `Admin::Account`: `AdminAccount` (Task 27)
@@ -372,8 +372,8 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `Announcement::Status`: `AnnouncementStatus` (Task 25)
 - [ ] `AnnualReport`: `AnnualReport` (Task 25)
 - [ ] `WrappedAnnualReports`: `AnnualReportsResults` (Task 25)
-- [x] `Application`: `StatusApplication`, the name and website a status carries (Task 4); the attributes only a registration returns come with `AppRegistration` (Task 5)
-- [ ] `CredentialApplication`: `AppRegistration` (Task 5)
+- [x] `Application`: `StatusApplication`, the name and website a status carries (Task 4); the whole entity is `ApplicationInfo`, which `apps/verify_credentials` returns (Task 5)
+- [x] `CredentialApplication`: `AppRegistration` (Task 5)
 - [ ] `AsyncRefresh`: `AsyncRefresh` (Task 9)
 - [ ] `Collection`: `Collection` (Task 24)
 - [ ] `WrappedCollection` and `Collections`: unwrapped inside `CollectionsApi` (Task 24)
@@ -417,7 +417,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `Relationship`: `Relationship` (Task 16)
 - [ ] `RelationshipSeveranceEvent`: `RelationshipSeveranceEvent` (Task 8)
 - [ ] `Report`: `Report` (Task 8)
-- [ ] `Role`: `Role` (Task 27), and the role on `CredentialAccount` (Task 5)
+- [x] `Role`: `Role`, the role on `CredentialAccount` (Task 5); Task 27's admin entities use the same type
 - [ ] `Rule`: `InstanceRule` (Task 6)
 - [ ] `ScheduledStatus`: `ScheduledStatus` (Task 9)
 - [ ] `Search`: `SearchResults` (Task 22)
@@ -431,7 +431,7 @@ each against Mastodon's routes and its 5.0 developer notes:
 - [ ] `Suggestion`: `AccountSuggestion` (Task 22)
 - [x] `Tag`: `Tag`, with `TagHistory` (Task 4)
 - [ ] `TermsOfService`: Task 6, with `Instance.GetTermsOfServiceAsync`
-- [ ] `Token`: `OAuthToken` (Task 5)
+- [x] `Token`: `OAuthToken` (Task 5)
 - [ ] `Translation`: `StatusTranslation` (Task 15)
 - [ ] `Translation::Poll`, `Translation::Poll::Option` and `Translation::Attachment`: parts of `StatusTranslation` (Task 15)
 - [ ] `V1::Filter`: `LegacyFilter` (Task 19)

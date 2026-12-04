@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Oire.MastoSharp.Auth;
 using Oire.MastoSharp.Models;
 
 namespace Oire.MastoSharp.Json;
@@ -22,6 +23,13 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(Account))]
 [JsonSerializable(typeof(AccountField))]
 [JsonSerializable(typeof(AccountRole))]
+[JsonSerializable(typeof(AccountSource))]
+[JsonSerializable(typeof(AccountState))]
+[JsonSerializable(typeof(ApplicationInfo))]
+[JsonSerializable(typeof(AppRegistration))]
+[JsonSerializable(typeof(AuthorizationRequest))]
+[JsonSerializable(typeof(AuthorizationServerMetadata))]
+[JsonSerializable(typeof(CredentialAccount))]
 [JsonSerializable(typeof(CustomEmoji))]
 [JsonSerializable(typeof(FeatureApproval))]
 [JsonSerializable(typeof(Filter))]
@@ -32,12 +40,15 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(MediaFocus))]
 [JsonSerializable(typeof(MediaMeta))]
 [JsonSerializable(typeof(MediaMetaSize))]
+[JsonSerializable(typeof(OAuthToken))]
+[JsonSerializable(typeof(OAuthUserInfo))]
 [JsonSerializable(typeof(Poll))]
 [JsonSerializable(typeof(PollOption))]
 [JsonSerializable(typeof(PreviewCard))]
 [JsonSerializable(typeof(PreviewCardAuthor))]
 [JsonSerializable(typeof(Quote))]
 [JsonSerializable(typeof(QuoteApproval))]
+[JsonSerializable(typeof(Role))]
 [JsonSerializable(typeof(Status))]
 [JsonSerializable(typeof(StatusApplication))]
 [JsonSerializable(typeof(StatusMention))]

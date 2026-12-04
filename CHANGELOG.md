@@ -35,5 +35,15 @@ in a major one.
   `FilterContext`, `FilterAction`, `PreviewCardType`, `ApprovalAudience`, `ApprovalOutcome`)
   that keep values the library does not know. Missing or `null` collections read as empty, and
   times read from full timestamps, dates alone and Unix seconds.
+- Sign-in and sign-up in `Oire.MastoSharp.Auth`: `MastodonAuthorization` registers an app,
+  reads the server's OAuth metadata, builds the authorization address with a PKCE challenge
+  (and, on Mastodon 5.0, `OAuthPrompt.Create` and an invite code for signing up), exchanges the
+  code, reads a pasted code with `ParseCode`, gets an app token, revokes tokens, and verifies an
+  app token and the OpenID Connect user information. `LoopbackRedirectListener` receives the
+  redirect on `127.0.0.1` with a page the caller can replace. `OAuthScopes` names every scope.
+  Secrets never appear in logs, exception messages or `ToString()`.
+- `MastodonClient.Accounts.VerifyCredentialsAsync`: the signed-in user's `CredentialAccount`,
+  with its `AccountSource`, its `Role` and, on Mastodon 5.0, its `AccountState`
+  (`allowNonfunctional` returns an account still waiting for confirmation or approval).
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

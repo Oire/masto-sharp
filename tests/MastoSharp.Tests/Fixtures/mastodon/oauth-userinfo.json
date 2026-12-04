@@ -1,0 +1,8 @@
+{
+  "iss": "https://social.example.com/",
+  "sub": "https://social.example.com/users/alice",
+  "name": "Alice :wave:",
+  "preferred_username": "alice",
+  "profile": "https://social.example.com/@alice",
+  "picture": "https://files.example.com/accounts/avatars/alice/original/a1.png"
+}

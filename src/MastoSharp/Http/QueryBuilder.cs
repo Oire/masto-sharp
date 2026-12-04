@@ -49,6 +49,12 @@ internal sealed class QueryBuilder {
     }
 
     /// <summary>
+    /// Creates a form body (<c>application/x-www-form-urlencoded</c>) of the same parameters, for
+    /// the OAuth endpoints.
+    /// </summary>
+    public FormUrlEncodedContent ToFormContent() => new(parameters);
+
+    /// <summary>
     /// Gets the query string, without the leading <c>?</c>; empty when no parameter was added.
     /// </summary>
     public override string ToString() {

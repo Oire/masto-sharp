@@ -116,6 +116,12 @@ public enum ServerFeature {
     DeleteMedia,
 
     /// <summary>
+    /// The OpenID Connect user information endpoint (<c>/oauth/userinfo</c>) and the
+    /// <c>profile</c> scope's claims. Mastodon 4.4.0.
+    /// </summary>
+    OAuthUserInfo,
+
+    /// <summary>
     /// Posting quotes, the quote policy, listing and revoking quotes. Mastodon 4.5.0 (API version 7).
     /// </summary>
     QuotesWrite,
