@@ -1,0 +1,55 @@
+[
+  {
+    "id": "3221",
+    "scheduled_at": "2026-12-05T08:00:00.000Z",
+    "params": {
+      "text": "Which tea goes with a long train ride?",
+      "poll": null,
+      "media_ids": null,
+      "sensitive": null,
+      "spoiler_text": null,
+      "visibility": "public",
+      "language": "en",
+      "scheduled_at": null,
+      "idempotency": null,
+      "with_rate_limit": false,
+      "in_reply_to_id": null,
+      "application_id": 7
+    },
+    "media_attachments": []
+  },
+  {
+    "id": "3224",
+    "scheduled_at": "2026-12-06T07:30:00.000Z",
+    "params": {
+      "text": "The morning train, seen from the viaduct.",
+      "poll": null,
+      "media_ids": ["22345792"],
+      "sensitive": false,
+      "spoiler_text": null,
+      "visibility": "unlisted",
+      "language": "en",
+      "scheduled_at": null,
+      "idempotency": null,
+      "with_rate_limit": false,
+      "in_reply_to_id": null,
+      "application_id": 7
+    },
+    "media_attachments": [
+      {
+        "id": "22345792",
+        "type": "image",
+        "url": "https://files.example.com/media_attachments/files/022/345/792/original/viaduct.jpg",
+        "preview_url": "https://files.example.com/media_attachments/files/022/345/792/small/viaduct.jpg",
+        "remote_url": null,
+        "text_url": null,
+        "meta": {
+          "original": { "width": 1600, "height": 1200, "size": "1600x1200", "aspect": 1.3333333333333333 },
+          "small": { "width": 554, "height": 416, "size": "554x416", "aspect": 1.3317307692307692 }
+        },
+        "description": "A red train crossing a stone viaduct in morning mist",
+        "blurhash": "UFBWY:8_0Jxv%M%MIUxu00xu-;WB~qj[M{of"
+      }
+    ]
+  }
+]

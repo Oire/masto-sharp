@@ -108,6 +108,15 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void TheStatusDetailsModels_RoundTrip() {
+        AssertRoundTrips("mastodon/status-history.json", MastodonJsonContext.Default.IReadOnlyListStatusEdit);
+        AssertRoundTrips("mastodon/status-source.json", MastodonJsonContext.Default.StatusSource);
+        AssertRoundTrips("mastodon/translation.json", MastodonJsonContext.Default.StatusTranslation);
+        AssertRoundTrips("mastodon/poll.json", MastodonJsonContext.Default.Poll);
+        AssertRoundTrips("mastodon/scheduled-statuses.json", MastodonJsonContext.Default.IReadOnlyListScheduledStatus);
+    }
+
+    [Fact]
     public void AContextWithItsRefresh_RoundTrips() {
         var read = JsonSerializer.Deserialize(
             Fixture.Read("mastodon/context.json"), MastodonJsonContext.Default.StatusContext)!;

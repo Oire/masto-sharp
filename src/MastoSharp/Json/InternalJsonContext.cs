@@ -18,13 +18,18 @@ namespace Oire.MastoSharp.Json;
     UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip,
     Converters = [typeof(FlexibleDateConverter)])]
 [JsonSerializable(typeof(Dictionary<string, string[]>))]
+[JsonSerializable(typeof(EditStatusBody))]
 [JsonSerializable(typeof(ErrorResponse))]
 [JsonSerializable(typeof(NodeInfo))]
 [JsonSerializable(typeof(NodeInfoLinks))]
 [JsonSerializable(typeof(PostStatusBody))]
+[JsonSerializable(typeof(QuotePolicyBody))]
 [JsonSerializable(typeof(ReblogBody))]
+[JsonSerializable(typeof(RescheduleBody))]
 [JsonSerializable(typeof(SaveMarkersBody))]
+[JsonSerializable(typeof(TranslateBody))]
 [JsonSerializable(typeof(UnreadCount))]
+[JsonSerializable(typeof(VoteBody))]
 [JsonSerializable(typeof(WebFingerResult))]
 [JsonSerializable(typeof(WrappedAsyncRefresh))]
 internal sealed partial class InternalJsonContext: JsonSerializerContext;

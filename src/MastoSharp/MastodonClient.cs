@@ -49,6 +49,8 @@ public sealed class MastodonClient {
         Markers = new MarkersApi(this);
         Media = new MediaApi(this);
         Notifications = new NotificationsApi(this);
+        Polls = new PollsApi(this);
+        ScheduledStatuses = new ScheduledStatusesApi(this);
         Statuses = new StatusesApi(this);
         Streaming = new StreamingApi(this);
         Timelines = new TimelinesApi(this);
@@ -100,8 +102,22 @@ public sealed class MastodonClient {
     public NotificationsApi Notifications { get; }
 
     /// <summary>
-    /// Gets the statuses API: reading, posting and scheduling statuses, deleting them, reblogging,
-    /// favoriting and bookmarking them, who reblogged or favorited one, and a status's thread.
+    /// Gets the polls API: reading a poll and voting in it. Mastodon 2.8
+    /// (<see cref="ServerFeature.Polls"/>).
+    /// </summary>
+    public PollsApi Polls { get; }
+
+    /// <summary>
+    /// Gets the scheduled statuses API: the user's statuses waiting to be posted, moving one to
+    /// another time and canceling one. Mastodon 2.7 (<see cref="ServerFeature.ScheduledStatuses"/>).
+    /// </summary>
+    public ScheduledStatusesApi ScheduledStatuses { get; }
+
+    /// <summary>
+    /// Gets the statuses API: reading, posting and scheduling statuses, editing them, their history
+    /// and source, deleting them, reblogging, favoriting, bookmarking and pinning them, muting
+    /// their conversation, translating them, their quotes and quote policy, who reblogged or
+    /// favorited one, and a status's thread.
     /// </summary>
     public StatusesApi Statuses { get; }
 

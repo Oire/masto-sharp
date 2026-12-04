@@ -30,4 +30,11 @@ public sealed record PollParameters {
     /// False by default.
     /// </summary>
     public bool HideTotals { get; init; }
+
+    internal PostStatusPollBody ToBody() => new() {
+        Options = Options,
+        ExpiresIn = (long)ExpiresIn.TotalSeconds,
+        Multiple = Multiple ? true : null,
+        HideTotals = HideTotals ? true : null,
+    };
 }

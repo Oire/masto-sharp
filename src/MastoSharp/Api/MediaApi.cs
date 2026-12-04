@@ -257,7 +257,7 @@ public sealed class MediaApi {
         return $"{MediaPath}/{Uri.EscapeDataString(id)}";
     }
 
-    private static ArgumentException MissingDescription(string parameterName) =>
+    internal static ArgumentException MissingDescription(string parameterName) =>
         new(
             "A media description is required (MastodonClientOptions.RequireMediaDescriptions is on), "
             + "and this one is missing, empty or white space.",
@@ -277,7 +277,7 @@ public sealed class MediaApi {
         }
     }
 
-    private static void ValidateFocus(MediaFocus? focus, string parameterName) {
+    internal static void ValidateFocus(MediaFocus? focus, string parameterName) {
         if (focus is not null && (!IsCoordinate(focus.X) || !IsCoordinate(focus.Y))) {
             throw new ArgumentException("Each coordinate of a focal point runs from -1.0 to 1.0.", parameterName);
         }
@@ -299,8 +299,11 @@ public sealed class MediaApi {
         }
 
         if (focus is not null) {
-            content.Add(
-                new StringContent(string.Create(CultureInfo.InvariantCulture, $"{focus.X},{focus.Y}")), "focus");
+            content.Add(new StringContent(FormatFocus(focus)), "focus");
         }
     }
+
+    // Mastodon reads a focal point as "x,y", in the invariant culture.
+    internal static string FormatFocus(MediaFocus focus) =>
+        string.Create(CultureInfo.InvariantCulture, $"{focus.X},{focus.Y}");
 }

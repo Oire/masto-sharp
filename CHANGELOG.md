@@ -125,5 +125,17 @@ in a major one.
   for one or both and saved for one or both, with the new `Marker` and `TimelineMarkers` models
   (Mastodon 3.0). A marker another client saved at the same moment is a
   `MastodonConflictException`, after which the caller reads the markers again and retries.
+- `MastodonClient.Statuses`, further: editing a status (`EditAsync` with `EditStatusParameters`,
+  which replaces the status as Mastodon expects, and `MediaAttributeParameters` to describe or
+  refocus media already attached to it, under `RequireMediaDescriptions` too); its revisions
+  (`GetHistoryAsync`, returning `StatusEdit`s) and its source (`GetSourceAsync`, a
+  `StatusSource` with the format it was written in, such as Markdown, where the server says);
+  translating it (`TranslateAsync`, a `StatusTranslation` with its content warning, poll options
+  and media descriptions); pinning and unpinning it, and muting and unmuting its conversation;
+  and, on Mastodon 4.5, the statuses that quote it (`GetQuotesAsync`), revoking a quote
+  (`RevokeQuoteAsync`) and setting its quote policy alone (`SetQuotePolicyAsync`).
+- `MastodonClient.Polls`: a poll and voting in it (Mastodon 2.8).
+- `MastodonClient.ScheduledStatuses`: the user's scheduled statuses a page at a time, one by
+  its ID, moving one to another time, and canceling one (Mastodon 2.7).
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

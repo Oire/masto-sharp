@@ -6,10 +6,11 @@ using Oire.MastoSharp.Models;
 namespace Oire.MastoSharp.Api;
 
 /// <summary>
-/// Statuses (posts): reading, posting and scheduling, deleting, the everyday actions (reblogging,
-/// which Mastodon's interface calls boosting; favoriting, which Mastodon 5.0's interface calls
-/// liking; bookmarking, which it calls saving), who reblogged or favorited a status, and its
-/// thread. Reached through <see cref="MastodonClient.Statuses"/>.
+/// Statuses (posts): reading, posting and scheduling, editing and their history and source,
+/// deleting, the everyday actions (reblogging, which Mastodon's interface calls boosting;
+/// favoriting, which Mastodon 5.0's interface calls liking; bookmarking, which it calls saving;
+/// pinning, and muting a conversation), translation, quotes and their policy, who reblogged or
+/// favorited a status, and its thread. Reached through <see cref="MastodonClient.Statuses"/>.
 /// </summary>
 public sealed class StatusesApi {
     private const string StatusesPath = "/api/v1/statuses";
@@ -328,6 +329,244 @@ public sealed class StatusesApi {
             ?? throw new MastodonResponseException(
                 "The response to GET /api/v1_alpha/async_refreshes/:id has no async_refresh.",
                 System.Net.HttpStatusCode.OK, string.Empty, innerException: null);
+    }
+
+    /// <summary>
+    /// Edits one of the user's statuses (<c>PUT /api/v1/statuses/:id</c>). Mastodon 3.5
+    /// (<see cref="Servers.ServerFeature.Edit"/>).
+    /// </summary>
+    /// <remarks>
+    /// The edit replaces the status: give its text, content warning, media and poll again, even
+    /// those that do not change (<see cref="EditStatusParameters"/>). Media already attached to
+    /// the status is described, or given a new focal point, here, through
+    /// <see cref="EditStatusParameters.MediaAttributes"/>, not through
+    /// <see cref="MediaApi.UpdateAsync"/>.
+    /// </remarks>
+    /// <param name="id">The status's ID.</param>
+    /// <param name="parameters">The status's new version.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The edited status, with its <see cref="Status.EditedAt"/>.</returns>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="id"/> is empty; <paramref name="parameters"/> has no text, media or poll,
+    /// has both media and a poll, or has media attributes without an ID, for media not in
+    /// <see cref="EditStatusParameters.MediaIds"/>, or with a focal point outside -1.0 to 1.0; or
+    /// a media attribute's description is empty or white space while
+    /// <see cref="MastodonClientOptions.RequireMediaDescriptions"/> is on.
+    /// </exception>
+    /// <exception cref="MastodonNotFoundException">The user has no status with that ID.</exception>
+    /// <exception cref="MastodonValidationException">The server refused the edit, with the details.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Status> EditAsync(
+        string id, EditStatusParameters parameters, CancellationToken cancellationToken = default) {
+        var path = StatusPath(id);
+        ArgumentNullException.ThrowIfNull(parameters);
+        parameters.Validate(nameof(parameters), client.Options.RequireMediaDescriptions);
+
+        return client.Http.SendJsonAsync(
+            HttpMethod.Put, path, parameters.ToBody(), InternalJsonContext.Default.EditStatusBody,
+            MastodonJsonContext.Default.Status, cancellationToken);
+    }
+
+    /// <summary>
+    /// Gets a status's revisions (<c>GET /api/v1/statuses/:id/history</c>): its first version,
+    /// each edit, and the current version. Mastodon 3.5 (<see cref="Servers.ServerFeature.Edit"/>).
+    /// </summary>
+    /// <param name="id">The status's ID.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The revisions, the oldest first; one for a status never edited.</returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">There is no such status, or the user may not see it.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<IReadOnlyList<StatusEdit>> GetHistoryAsync(string id, CancellationToken cancellationToken = default) =>
+        client.Http.GetAsync(
+            StatusPath(id) + "/history", query: null, MastodonJsonContext.Default.IReadOnlyListStatusEdit,
+            cancellationToken);
+
+    /// <summary>
+    /// Gets the source of one of the user's statuses (<c>GET /api/v1/statuses/:id/source</c>):
+    /// its text and content warning as written, to edit them. Mastodon 3.5
+    /// (<see cref="Servers.ServerFeature.Edit"/>).
+    /// </summary>
+    /// <param name="id">The status's ID.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>
+    /// The source, with the format it was written in (<see cref="StatusSource.ContentType"/>) on
+    /// servers that send one.
+    /// </returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">The user has no status with that ID.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<StatusSource> GetSourceAsync(string id, CancellationToken cancellationToken = default) =>
+        client.Http.GetAsync(
+            StatusPath(id) + "/source", query: null, MastodonJsonContext.Default.StatusSource, cancellationToken);
+
+    /// <summary>
+    /// Translates a status through the server's translation service
+    /// (<c>POST /api/v1/statuses/:id/translate</c>). Mastodon 4.0
+    /// (<see cref="Servers.ServerFeature.Translation"/>); the instance document's
+    /// <see cref="InstanceTranslationConfiguration.Enabled"/> says whether the server has a
+    /// service, and <see cref="InstanceApi.GetTranslationLanguagesAsync"/> which languages it
+    /// translates.
+    /// </summary>
+    /// <param name="id">The status's ID. Only public and unlisted statuses can be translated.</param>
+    /// <param name="language">
+    /// The language to translate into, an ISO 639 code such as <c>de</c> (<c>lang</c>), or
+    /// <see langword="null"/> (the default) for the user's interface language, else the server's.
+    /// </param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The translation, with the language the server found the status written in.</returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonForbiddenException">The status may not be translated (it is private or direct).</exception>
+    /// <exception cref="MastodonNotFoundException">There is no such status, or the user may not see it.</exception>
+    /// <exception cref="MastodonServerException">
+    /// The server has no translation service, or the service failed (503).
+    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<StatusTranslation> TranslateAsync(
+        string id, string? language = null, CancellationToken cancellationToken = default) {
+        var path = StatusPath(id) + "/translate";
+
+        return string.IsNullOrEmpty(language)
+            ? client.Http.SendAsync(
+                HttpMethod.Post, path, query: null, content: null, MastodonJsonContext.Default.StatusTranslation,
+                cancellationToken)
+            : client.Http.SendJsonAsync(
+                HttpMethod.Post, path, new TranslateBody { Lang = language }, InternalJsonContext.Default.TranslateBody,
+                MastodonJsonContext.Default.StatusTranslation, cancellationToken);
+    }
+
+    /// <summary>
+    /// Pins one of the user's statuses to the top of their profile
+    /// (<c>POST /api/v1/statuses/:id/pin</c>). Mastodon pins public and unlisted statuses, and,
+    /// since 3.5, private ones; a server limits how many a user may pin.
+    /// </summary>
+    /// <param name="id">The status's ID.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The status, with <see cref="Status.Pinned"/> <see langword="true"/>.</returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">The user has no status with that ID.</exception>
+    /// <exception cref="MastodonValidationException">
+    /// The status cannot be pinned (a direct status, someone else's, or one past the limit).
+    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Status> PinAsync(string id, CancellationToken cancellationToken = default) =>
+        PostActionAsync(StatusPath(id) + "/pin", cancellationToken);
+
+    /// <summary>
+    /// Unpins one of the user's statuses from their profile (<c>POST /api/v1/statuses/:id/unpin</c>).
+    /// </summary>
+    /// <param name="id">The status's ID.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The status, with <see cref="Status.Pinned"/> <see langword="false"/>.</returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">The user has no status with that ID.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Status> UnpinAsync(string id, CancellationToken cancellationToken = default) =>
+        PostActionAsync(StatusPath(id) + "/unpin", cancellationToken);
+
+    /// <summary>
+    /// Mutes the conversation a status belongs to (<c>POST /api/v1/statuses/:id/mute</c>), so its
+    /// replies no longer bring notifications. The user must take part in the conversation.
+    /// </summary>
+    /// <param name="id">The ID of a status in the conversation.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The status, with <see cref="Status.Muted"/> <see langword="true"/>.</returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">There is no such status, or the user may not see it.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Status> MuteConversationAsync(string id, CancellationToken cancellationToken = default) =>
+        PostActionAsync(StatusPath(id) + "/mute", cancellationToken);
+
+    /// <summary>
+    /// Unmutes the conversation a status belongs to (<c>POST /api/v1/statuses/:id/unmute</c>).
+    /// </summary>
+    /// <param name="id">The ID of a status in the conversation.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The status, with <see cref="Status.Muted"/> <see langword="false"/>.</returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">There is no such status, or the user may not see it.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Status> UnmuteConversationAsync(string id, CancellationToken cancellationToken = default) =>
+        PostActionAsync(StatusPath(id) + "/unmute", cancellationToken);
+
+    /// <summary>
+    /// Gets a page of the statuses that quote one of the user's statuses
+    /// (<c>GET /api/v1/statuses/:id/quotes</c>). Mastodon 4.5
+    /// (<see cref="Servers.ServerFeature.QuotesWrite"/>). The pages go by IDs of the server's own,
+    /// not the statuses' IDs: take the next page from <see cref="Page{T}.Next"/>.
+    /// </summary>
+    /// <param name="id">The quoted status's ID.</param>
+    /// <param name="paging">
+    /// Which page, or <see langword="null"/> (the default) for the newest. Mastodon returns 20
+    /// statuses by default, and at most 40.
+    /// </param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The page of quoting statuses, each with its <see cref="Status.Quote"/>.</returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">There is no such status, or the user may not see it.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Page<Status>> GetQuotesAsync(
+        string id, Paging? paging = null, CancellationToken cancellationToken = default) {
+        var path = StatusPath(id) + "/quotes";
+        var query = new QueryBuilder();
+        paging?.AddTo(query);
+
+        return client.Http.GetPageAsync(path, query, MastodonJsonContext.Default.IReadOnlyListStatus, cancellationToken);
+    }
+
+    /// <summary>
+    /// Revokes a quote of one of the user's statuses
+    /// (<c>POST /api/v1/statuses/:id/quotes/:quoting_status_id/revoke</c>): the quoting status
+    /// stays, but no longer shows the user's. Mastodon 4.5
+    /// (<see cref="Servers.ServerFeature.QuotesWrite"/>).
+    /// </summary>
+    /// <param name="id">The ID of the user's quoted status.</param>
+    /// <param name="quotingStatusId">The ID of the status that quotes it.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>
+    /// The quoting status, whose <see cref="Status.Quote"/> is now
+    /// <see cref="QuoteState.Revoked"/>, without the quoted status.
+    /// </returns>
+    /// <exception cref="ArgumentException"><paramref name="id"/> or <paramref name="quotingStatusId"/> is empty.</exception>
+    /// <exception cref="MastodonForbiddenException">The quoted status is not the user's.</exception>
+    /// <exception cref="MastodonNotFoundException">There is no such status or quote.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Status> RevokeQuoteAsync(
+        string id, string quotingStatusId, CancellationToken cancellationToken = default) {
+        var path = StatusPath(id);
+        ArgumentException.ThrowIfNullOrEmpty(quotingStatusId);
+
+        return PostActionAsync($"{path}/quotes/{Uri.EscapeDataString(quotingStatusId)}/revoke", cancellationToken);
+    }
+
+    /// <summary>
+    /// Sets who may quote one of the user's statuses from now on
+    /// (<c>PUT /api/v1/statuses/:id/interaction_policy</c>), without editing it. Past quotes stay.
+    /// Mastodon 4.5 (<see cref="Servers.ServerFeature.QuotesWrite"/>).
+    /// </summary>
+    /// <param name="id">The status's ID.</param>
+    /// <param name="policy">
+    /// Who may quote it (<c>quote_approval_policy</c>). A private or direct status can be quoted
+    /// by nobody whatever this says.
+    /// </param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The status, with its new <see cref="Status.QuoteApproval"/>.</returns>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="id"/> is empty, or <paramref name="policy"/> has no value.
+    /// </exception>
+    /// <exception cref="MastodonNotFoundException">The user has no status with that ID.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Status> SetQuotePolicyAsync(
+        string id, QuoteApprovalPolicy policy, CancellationToken cancellationToken = default) {
+        var path = StatusPath(id) + "/interaction_policy";
+
+        if (policy.Value is null) {
+            throw new ArgumentException("The quote policy has no value.", nameof(policy));
+        }
+
+        return client.Http.SendJsonAsync(
+            HttpMethod.Put, path, new QuotePolicyBody { QuoteApprovalPolicy = policy },
+            InternalJsonContext.Default.QuotePolicyBody, MastodonJsonContext.Default.Status, cancellationToken);
     }
 
     // Every method's ID parameter is named id, so the exception names the caller's parameter.

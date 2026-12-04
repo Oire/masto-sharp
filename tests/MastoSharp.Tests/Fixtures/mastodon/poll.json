@@ -1,0 +1,25 @@
+{
+  "id": "34830",
+  "expires_at": "2026-12-04T17:00:00.000Z",
+  "expired": false,
+  "multiple": true,
+  "votes_count": 12,
+  "voters_count": 7,
+  "options": [
+    {
+      "title": "Assam",
+      "votes_count": 7
+    },
+    {
+      "title": "Darjeeling",
+      "votes_count": 4
+    },
+    {
+      "title": "Rooibos",
+      "votes_count": 1
+    }
+  ],
+  "emojis": [],
+  "voted": true,
+  "own_votes": [0, 2]
+}

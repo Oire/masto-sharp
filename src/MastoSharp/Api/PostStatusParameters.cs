@@ -90,10 +90,14 @@ public sealed record PostStatusParameters {
     /// </summary>
     public string? IdempotencyKey { get; init; }
 
-    internal void Validate(string parameterName) {
-        var hasText = !string.IsNullOrWhiteSpace(Text);
-        var hasMedia = MediaIds.Count > 0;
-        var hasPoll = Poll is not null;
+    internal void Validate(string parameterName) => ValidateContent(Text, MediaIds, Poll, parameterName);
+
+    // Shared with EditStatusParameters: a status needs text, media or a poll, and not both of the last two.
+    internal static void ValidateContent(
+        string? text, IReadOnlyList<string> mediaIds, PollParameters? poll, string parameterName) {
+        var hasText = !string.IsNullOrWhiteSpace(text);
+        var hasMedia = mediaIds.Count > 0;
+        var hasPoll = poll is not null;
 
         if (!hasText && !hasMedia && !hasPoll) {
             throw new ArgumentException("A status needs text, media or a poll.", parameterName);
@@ -107,14 +111,7 @@ public sealed record PostStatusParameters {
     internal PostStatusBody ToBody(DateTimeOffset? scheduledAt) => new() {
         Status = Text,
         MediaIds = MediaIds.Count > 0 ? MediaIds : null,
-        Poll = Poll is null
-            ? null
-            : new PostStatusPollBody {
-                Options = Poll.Options,
-                ExpiresIn = (long)Poll.ExpiresIn.TotalSeconds,
-                Multiple = Poll.Multiple ? true : null,
-                HideTotals = Poll.HideTotals ? true : null,
-            },
+        Poll = Poll?.ToBody(),
         InReplyToId = InReplyToId,
         Sensitive = Sensitive ? true : null,
         SpoilerText = SpoilerText,
@@ -123,6 +120,6 @@ public sealed record PostStatusParameters {
         ScheduledAt = scheduledAt,
         QuotedStatusId = QuotedStatusId,
         QuoteApprovalPolicy = QuoteApprovalPolicy,
-        ContentType = ContentType,
+        ContentType = ContentType is { Value: not null } ? ContentType : null,
     };
 }
