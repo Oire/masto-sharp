@@ -112,5 +112,12 @@ in a major one.
   `InMemoryStreamingTransport` feeds a connection in an application's own tests, and every event
   type has a public constructor. `Streaming.IsHealthyAsync` asks the streaming server's health
   check.
+- The usage guide in `README.md`: detecting the server and asking `ServerFeatures`, signing in
+  through the loopback listener or an out-of-band code, reading a timeline, its next page and a
+  thread, posting with an idempotency key and with media, streaming with gap filling after a
+  reconnect, and handling errors and rate limits. Every example is run by a test.
+- The console sample (`samples/MastoSharp.Samples.Cli`) detects a server, signs in, reads the
+  home timeline and a thread, and streams the user's events; its `--self-test`, which needs no
+  server, is what CI runs on the NativeAOT build.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

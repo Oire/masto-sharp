@@ -122,5 +122,8 @@ through Trusted Publishing. The tag is the point of no return: nuget.org version
   content (`example.com` and `example.org` accounts, `alice`, `bob`): never copied from the
   documentation, never recorded from real people's posts. A fixture for one server's quirk goes
   under that server's folder in `Fixtures/`.
+- Every example in `README.md`'s *Usage* is copied by hand into `ReadmeExampleTests`, which runs
+  it against `FakeHttpHandler` and asserts the values the README shows. A change to an example
+  changes its test, and the other way round.
 - The live suite runs against GoToSocial and Mastodon in Docker, and skips where
   `MASTOSHARP_LIVE_SERVER` is not set.

@@ -84,6 +84,8 @@ jobs:
     - name: Publish NativeAOT
       run: dotnet publish samples/MastoSharp.Samples.Cli -c Release -p:PublishAot=true
 
+    # --self-test parses embedded JSON and a stream message through the library, with no server,
+    # and fails when the AOT build reads them wrongly.
     - name: Run the AOT sample
       shell: bash
       run: |
@@ -93,8 +95,8 @@ jobs:
           echo "::error::The NativeAOT executable was not found."
           exit 1
         fi
-        echo "Running $exe"
-        "$exe"
+        echo "Running $exe --self-test"
+        "$exe" --self-test
 
     # Coverage is deliberately not collected. A percentage that nothing gates on and nobody
     # reads is cost without signal.

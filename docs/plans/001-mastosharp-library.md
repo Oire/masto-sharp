@@ -360,15 +360,16 @@ The live suite is not a validation command: it runs only with `MASTOSHARP_LIVE_S
 - Create: `tests/MastoSharp.Tests/ReadmeExampleTests.cs`
 
 #### Steps
-- [ ] The sample, with plain line output:
+- [x] The sample, with plain line output:
   - `detect <address>` prints the `ServerInfo`, including the API base URI and the account domain;
   - `signin <address>` detects the server, registers an app, starts the loopback listener, prints the authorization URL and opens it in the default browser, waits for the code, and prints the token once, with a warning to keep it secret; `signin <address> --oob` reads a pasted out-of-band code instead;
   - `home <address> <token>` prints the newest 20 home posts (author, time, text with tags stripped crudely, for display only), and `thread <address> <token> <status id>` prints a post's ancestors and replies;
   - `stream <address> <token>` prints user-stream events, disconnects and reconnects included, until Ctrl+C;
   - `--self-test` parses a few embedded JSON strings and exits, so CI runs the AOT build without a server.
-- [ ] `README.md` *Usage*: detecting the server from a handle and asking `ServerFeatures`; sign-in with the loopback listener and with an out-of-band code; reading a timeline and its next page, and a thread; posting with an idempotency key and with media; streaming with gap filling on reconnect; errors and rate limits. The examples name no application; where one helps, "a desktop client".
-- [ ] `ReadmeExampleTests`, as in `sharp-moji`: each README example is copied by hand into a test that runs it against `FakeHttpHandler` and asserts the output or values the README shows next to it, so a change that breaks an example fails a test, and the README is updated with the test.
-- [ ] CI's AOT step runs the sample with `--self-test`; the publish still shows no warning.
+- [x] `README.md` *Usage*: detecting the server from a handle and asking `ServerFeatures`; sign-in with the loopback listener and with an out-of-band code; reading a timeline and its next page, and a thread; posting with an idempotency key and with media; streaming with gap filling on reconnect; errors and rate limits. The examples name no application; where one helps, "a desktop client".
+- [x] `ReadmeExampleTests`, as in `sharp-moji`: each README example is copied by hand into a test that runs it against `FakeHttpHandler` and asserts the output or values the README shows next to it, so a change that breaks an example fails a test, and the README is updated with the test.
+- [x] CI's AOT step runs the sample with `--self-test`; the publish still shows no warning.
+- As built: the sample is `Program.cs` (top-level statements: the commands, Ctrl+C, the usage text, exit codes 0, 1 for a `MastodonException` and 2 for a usage or argument error), `SampleCommands.cs`, `Display.cs` (the crude tag stripping, through generated regexes) and `SelfTest.cs`, one type per file. `home`, `thread` and `stream` detect the server from the address first and pass the `ServerInfo` in `MastodonClientOptions.Server`, so a handle or a split domain works there too. `signin` asks for the `read` scope only, which is all the sample uses, and registers the app as "MastoSharp sample". `detect` also prints the support for three features (grouped notifications, streaming multiplex, writable quotes). `stream` reads the newest home post first and, after a reconnect or dropped events, prints what it missed through `Pagination.FetchNewerAsync` (at most 200). `--self-test` checks a status (open enum, a `null` list read as empty, the tag stripping, snake_case when writing), a notification of an unknown type, a version string, and a `delete` message through `InMemoryStreamingTransport`, and exits 1 on a wrong value; CI's AOT step runs it. `ReadmeExampleTests` has one test per README example, the loopback sign-in with a real GET to the listener standing in for the browser, and the streaming one with the in-memory transport and a real reconnect. `detect` was tried against a real server, as a check of the sample, not as Task 13's checkpoint.
 
 ### Task 13: ⏸ Checkpoint: a real sign-in
 
