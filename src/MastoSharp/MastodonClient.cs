@@ -44,6 +44,7 @@ public sealed class MastodonClient {
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
         Blocks = new BlocksApi(this);
+        Collections = new CollectionsApi(this);
         Conversations = new ConversationsApi(this);
         Directory = new DirectoryApi(this);
         DomainBlocks = new DomainBlocksApi(this);
@@ -83,6 +84,13 @@ public sealed class MastodonClient {
     /// <see cref="AccountsApi.BlockAsync"/>.
     /// </summary>
     public BlocksApi Blocks { get; }
+
+    /// <summary>
+    /// Gets the collections API: named groups of accounts a user recommends others follow, the
+    /// accounts in them, and leaving another user's collection. Mastodon 4.6
+    /// (<see cref="ServerFeature.Collections"/>).
+    /// </summary>
+    public CollectionsApi Collections { get; }
 
     /// <summary>
     /// Gets the conversations API: the user's private mentions (direct messages), grouped by the

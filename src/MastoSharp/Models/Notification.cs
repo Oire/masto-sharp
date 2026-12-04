@@ -57,6 +57,13 @@ public sealed record Notification {
     public AccountWarning? ModerationWarning { get; init; }
 
     /// <summary>
+    /// Gets the collection of an <see cref="NotificationType.AddedToCollection"/> or
+    /// <see cref="NotificationType.CollectionUpdate"/> notification, otherwise
+    /// <see langword="null"/>. Mastodon 4.6 (<see cref="Servers.ServerFeature.Collections"/>).
+    /// </summary>
+    public Collection? Collection { get; init; }
+
+    /// <summary>
     /// Gets text to show for a type the client does not support, or <see langword="null"/>. The
     /// server sends it only when the request listed the supported types and this type was not
     /// among them. Mastodon 4.6 (<see cref="Servers.ServerFeature.NotificationSupportedTypes"/>).

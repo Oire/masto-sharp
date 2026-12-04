@@ -21,6 +21,7 @@ public class RoundTripTests {
         "mastodon/status-media.json",
         "mastodon/status-filtered.json",
         "mastodon/status-posted.json",
+        "mastodon/status-tagged-collection.json",
         "gotosocial/status.json",
         "akkoma/status.json",
         "pleroma/status.json",
@@ -84,6 +85,7 @@ public class RoundTripTests {
     [InlineData("akkoma/notification-emoji-reaction.json")]
     [InlineData("pleroma/notification-emoji-reaction-custom.json")]
     [InlineData("fedibird/notification-emoji-reaction.json")]
+    [InlineData("mastodon/notification-added-to-collection.json")]
     public void AnEmojiReactionNotification_RoundTrips(string fixture) =>
         AssertRoundTrips(fixture, MastodonJsonContext.Default.Notification);
 
@@ -166,6 +168,16 @@ public class RoundTripTests {
         AssertRoundTrips("mastodon/notification-policy.json", MastodonJsonContext.Default.NotificationPolicy);
         AssertRoundTrips(
             "mastodon/notification-requests.json", MastodonJsonContext.Default.IReadOnlyListNotificationRequest);
+    }
+
+    [Fact]
+    public void TheCollections_RoundTrip() {
+        AssertRoundTrips("mastodon/collection-with-accounts.json", MastodonJsonContext.Default.CollectionWithAccounts);
+        AssertRoundTrips(Unwrap("mastodon/collection.json", "collection"), MastodonJsonContext.Default.Collection);
+        AssertRoundTrips(
+            Unwrap("mastodon/collections.json", "collections"), MastodonJsonContext.Default.IReadOnlyListCollection);
+        AssertRoundTrips(
+            Unwrap("mastodon/collection-item.json", "collection_item"), MastodonJsonContext.Default.CollectionItem);
     }
 
     [Theory]
@@ -279,10 +291,24 @@ public class RoundTripTests {
         root.GetProperty("created_at").GetString().Should().Be("2026-12-03T14:22:05.123+00:00");
     }
 
-    private static void AssertRoundTrips<T>(string fixture, JsonTypeInfo<T> typeInfo) {
-        var first = JsonSerializer.Serialize(JsonSerializer.Deserialize(Fixture.Read(fixture), typeInfo)!, typeInfo);
+    private static void AssertRoundTrips<T>(string fixture, JsonTypeInfo<T> typeInfo) =>
+        AssertJsonRoundTrips(Fixture.Read(fixture), typeInfo);
+
+    private static void AssertRoundTrips<T>(JsonElement json, JsonTypeInfo<T> typeInfo) =>
+        AssertJsonRoundTrips(json.GetRawText(), typeInfo);
+
+    private static void AssertJsonRoundTrips<T>(string json, JsonTypeInfo<T> typeInfo) {
+        var first = JsonSerializer.Serialize(JsonSerializer.Deserialize(json, typeInfo)!, typeInfo);
         var second = JsonSerializer.Serialize(JsonSerializer.Deserialize(first, typeInfo)!, typeInfo);
 
         second.Should().Be(first);
+    }
+
+    // A fixture that holds a wrapped answer ({"collection": …}) round-trips the entity inside it,
+    // since the wrapper stays inside the client.
+    private static JsonElement Unwrap(string fixture, string member) {
+        using var document = JsonDocument.Parse(Fixture.Read(fixture));
+
+        return document.RootElement.GetProperty(member).Clone();
     }
 }

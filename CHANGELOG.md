@@ -200,5 +200,13 @@ in a major one.
   filter or drop), with a summary of what waits; the filtered notification requests, a page at a
   time or one by one, accepting or dismissing one or several at once, and whether accepted ones
   have been merged yet.
+- `MastodonClient.Collections` (Mastodon 4.6): creating, reading, changing and deleting
+  collections of accounts a user recommends (`CollectionParameters`), an account's collections
+  and the collections it is featured in, adding and removing accounts, and withdrawing from
+  another user's collection. `Collection`, `CollectionItem` (with the `CollectionItemState` open
+  enum), `CollectionWithAccounts` and `ShallowTag`; `Status.TaggedCollections`, and the
+  `Collection` of a collection notification and notification group.
+- A 422 whose error object is nested in an outer `error` (Mastodon's collection methods) now
+  gives its message and field details to `MastodonValidationException`.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

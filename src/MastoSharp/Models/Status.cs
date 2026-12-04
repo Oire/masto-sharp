@@ -178,4 +178,11 @@ public sealed record Status {
     /// did, or there is no signed-in user. Mastodon 4.0 (<see cref="Servers.ServerFeature.FiltersV2"/>).
     /// </summary>
     public IReadOnlyList<FilterResult> Filtered { get; init => field = value ?? []; } = [];
+
+    /// <summary>
+    /// Gets the collections whose address the status's text links to, as the server recognized
+    /// them, for a client to show as previews and open in the app. Empty when there are none, or
+    /// the server does not send them. Mastodon 4.6 (<see cref="Servers.ServerFeature.Collections"/>).
+    /// </summary>
+    public IReadOnlyList<Collection> TaggedCollections { get; init => field = value ?? []; } = [];
 }

@@ -277,13 +277,22 @@ internal sealed partial class MastodonHttp {
     }
 
     // An error body that is not the expected JSON (a proxy's HTML page) still maps by its status.
+    // Mastodon's collection methods nest the error object in "error" on a 422
+    // ({"error": {"error": …, "details": …}}); that inner object is read as the error.
     private static ErrorResponse? TryParseError(byte[] body) {
         if (body.Length == 0) {
             return null;
         }
 
         try {
-            return JsonSerializer.Deserialize(body, InternalJsonContext.Default.ErrorResponse);
+            using var document = JsonDocument.Parse(body);
+            var root = document.RootElement;
+            var error = root.ValueKind == JsonValueKind.Object
+                && root.TryGetProperty("error", out var nested) && nested.ValueKind == JsonValueKind.Object
+                    ? nested
+                    : root;
+
+            return error.Deserialize(InternalJsonContext.Default.ErrorResponse);
         } catch (JsonException) {
             return null;
         }

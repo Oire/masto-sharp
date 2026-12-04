@@ -58,6 +58,34 @@ Oire.MastoSharp.Api.AccountsApi.UpdateCredentialsAsync(Oire.MastoSharp.Api.Updat
 Oire.MastoSharp.Api.AccountsApi.VerifyCredentialsAsync(bool allowNonfunctional = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.CredentialAccount!>!
 Oire.MastoSharp.Api.BlocksApi
 Oire.MastoSharp.Api.BlocksApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Account!>!>!
+Oire.MastoSharp.Api.CollectionParameters
+Oire.MastoSharp.Api.CollectionParameters.<Clone>$() -> Oire.MastoSharp.Api.CollectionParameters!
+Oire.MastoSharp.Api.CollectionParameters.AccountIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Oire.MastoSharp.Api.CollectionParameters.AccountIds.init -> void
+Oire.MastoSharp.Api.CollectionParameters.CollectionParameters() -> void
+Oire.MastoSharp.Api.CollectionParameters.Description.get -> string?
+Oire.MastoSharp.Api.CollectionParameters.Description.init -> void
+Oire.MastoSharp.Api.CollectionParameters.Discoverable.get -> bool?
+Oire.MastoSharp.Api.CollectionParameters.Discoverable.init -> void
+Oire.MastoSharp.Api.CollectionParameters.Equals(Oire.MastoSharp.Api.CollectionParameters? other) -> bool
+Oire.MastoSharp.Api.CollectionParameters.Language.get -> string?
+Oire.MastoSharp.Api.CollectionParameters.Language.init -> void
+Oire.MastoSharp.Api.CollectionParameters.Name.get -> string?
+Oire.MastoSharp.Api.CollectionParameters.Name.init -> void
+Oire.MastoSharp.Api.CollectionParameters.Sensitive.get -> bool?
+Oire.MastoSharp.Api.CollectionParameters.Sensitive.init -> void
+Oire.MastoSharp.Api.CollectionParameters.TagName.get -> string?
+Oire.MastoSharp.Api.CollectionParameters.TagName.init -> void
+Oire.MastoSharp.Api.CollectionsApi
+Oire.MastoSharp.Api.CollectionsApi.AddAccountAsync(string! collectionId, string! accountId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.CollectionItem!>!
+Oire.MastoSharp.Api.CollectionsApi.CreateAsync(Oire.MastoSharp.Api.CollectionParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Collection!>!
+Oire.MastoSharp.Api.CollectionsApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.CollectionsApi.GetAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.CollectionWithAccounts!>!
+Oire.MastoSharp.Api.CollectionsApi.GetContainingAsync(string! accountId, int? limit = null, int? offset = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Collection!>!>!
+Oire.MastoSharp.Api.CollectionsApi.GetForAccountAsync(string! accountId, int? limit = null, int? offset = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Collection!>!>!
+Oire.MastoSharp.Api.CollectionsApi.RemoveItemAsync(string! collectionId, string! itemId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.CollectionsApi.RevokeAsync(string! collectionId, string! itemId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.CollectionsApi.UpdateAsync(string! id, Oire.MastoSharp.Api.CollectionParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Collection!>!
 Oire.MastoSharp.Api.ConversationsApi
 Oire.MastoSharp.Api.ConversationsApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.ConversationsApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Conversation!>!>!
@@ -861,6 +889,7 @@ Oire.MastoSharp.MastodonClient
 Oire.MastoSharp.MastodonClient.Accounts.get -> Oire.MastoSharp.Api.AccountsApi!
 Oire.MastoSharp.MastodonClient.BaseUri.get -> System.Uri!
 Oire.MastoSharp.MastodonClient.Blocks.get -> Oire.MastoSharp.Api.BlocksApi!
+Oire.MastoSharp.MastodonClient.Collections.get -> Oire.MastoSharp.Api.CollectionsApi!
 Oire.MastoSharp.MastodonClient.Conversations.get -> Oire.MastoSharp.Api.ConversationsApi!
 Oire.MastoSharp.MastodonClient.Directory.get -> Oire.MastoSharp.Api.DirectoryApi!
 Oire.MastoSharp.MastodonClient.DomainBlocks.get -> Oire.MastoSharp.Api.DomainBlocksApi!
@@ -1177,6 +1206,67 @@ Oire.MastoSharp.Models.AsyncRefreshStatus.Deconstruct(out string? Value) -> void
 Oire.MastoSharp.Models.AsyncRefreshStatus.Equals(Oire.MastoSharp.Models.AsyncRefreshStatus other) -> bool
 Oire.MastoSharp.Models.AsyncRefreshStatus.Value.get -> string?
 Oire.MastoSharp.Models.AsyncRefreshStatus.Value.init -> void
+Oire.MastoSharp.Models.Collection
+Oire.MastoSharp.Models.Collection.<Clone>$() -> Oire.MastoSharp.Models.Collection!
+Oire.MastoSharp.Models.Collection.AccountId.get -> string!
+Oire.MastoSharp.Models.Collection.AccountId.init -> void
+Oire.MastoSharp.Models.Collection.Collection() -> void
+Oire.MastoSharp.Models.Collection.CreatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Models.Collection.CreatedAt.init -> void
+Oire.MastoSharp.Models.Collection.Description.get -> string?
+Oire.MastoSharp.Models.Collection.Description.init -> void
+Oire.MastoSharp.Models.Collection.Discoverable.get -> bool
+Oire.MastoSharp.Models.Collection.Discoverable.init -> void
+Oire.MastoSharp.Models.Collection.Equals(Oire.MastoSharp.Models.Collection? other) -> bool
+Oire.MastoSharp.Models.Collection.Id.get -> string!
+Oire.MastoSharp.Models.Collection.Id.init -> void
+Oire.MastoSharp.Models.Collection.ItemCount.get -> int
+Oire.MastoSharp.Models.Collection.ItemCount.init -> void
+Oire.MastoSharp.Models.Collection.Items.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.CollectionItem!>!
+Oire.MastoSharp.Models.Collection.Items.init -> void
+Oire.MastoSharp.Models.Collection.Language.get -> string?
+Oire.MastoSharp.Models.Collection.Language.init -> void
+Oire.MastoSharp.Models.Collection.Local.get -> bool
+Oire.MastoSharp.Models.Collection.Local.init -> void
+Oire.MastoSharp.Models.Collection.Name.get -> string!
+Oire.MastoSharp.Models.Collection.Name.init -> void
+Oire.MastoSharp.Models.Collection.Sensitive.get -> bool
+Oire.MastoSharp.Models.Collection.Sensitive.init -> void
+Oire.MastoSharp.Models.Collection.Tag.get -> Oire.MastoSharp.Models.ShallowTag?
+Oire.MastoSharp.Models.Collection.Tag.init -> void
+Oire.MastoSharp.Models.Collection.UpdatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Models.Collection.UpdatedAt.init -> void
+Oire.MastoSharp.Models.Collection.Uri.get -> string!
+Oire.MastoSharp.Models.Collection.Uri.init -> void
+Oire.MastoSharp.Models.Collection.Url.get -> string?
+Oire.MastoSharp.Models.Collection.Url.init -> void
+Oire.MastoSharp.Models.CollectionItem
+Oire.MastoSharp.Models.CollectionItem.<Clone>$() -> Oire.MastoSharp.Models.CollectionItem!
+Oire.MastoSharp.Models.CollectionItem.AccountId.get -> string?
+Oire.MastoSharp.Models.CollectionItem.AccountId.init -> void
+Oire.MastoSharp.Models.CollectionItem.CollectionItem() -> void
+Oire.MastoSharp.Models.CollectionItem.CreatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Models.CollectionItem.CreatedAt.init -> void
+Oire.MastoSharp.Models.CollectionItem.Equals(Oire.MastoSharp.Models.CollectionItem? other) -> bool
+Oire.MastoSharp.Models.CollectionItem.Id.get -> string!
+Oire.MastoSharp.Models.CollectionItem.Id.init -> void
+Oire.MastoSharp.Models.CollectionItem.State.get -> Oire.MastoSharp.Models.CollectionItemState
+Oire.MastoSharp.Models.CollectionItem.State.init -> void
+Oire.MastoSharp.Models.CollectionItemState
+Oire.MastoSharp.Models.CollectionItemState.CollectionItemState() -> void
+Oire.MastoSharp.Models.CollectionItemState.CollectionItemState(string? Value) -> void
+Oire.MastoSharp.Models.CollectionItemState.Deconstruct(out string? Value) -> void
+Oire.MastoSharp.Models.CollectionItemState.Equals(Oire.MastoSharp.Models.CollectionItemState other) -> bool
+Oire.MastoSharp.Models.CollectionItemState.Value.get -> string?
+Oire.MastoSharp.Models.CollectionItemState.Value.init -> void
+Oire.MastoSharp.Models.CollectionWithAccounts
+Oire.MastoSharp.Models.CollectionWithAccounts.<Clone>$() -> Oire.MastoSharp.Models.CollectionWithAccounts!
+Oire.MastoSharp.Models.CollectionWithAccounts.Accounts.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Account!>!
+Oire.MastoSharp.Models.CollectionWithAccounts.Accounts.init -> void
+Oire.MastoSharp.Models.CollectionWithAccounts.Collection.get -> Oire.MastoSharp.Models.Collection!
+Oire.MastoSharp.Models.CollectionWithAccounts.Collection.init -> void
+Oire.MastoSharp.Models.CollectionWithAccounts.CollectionWithAccounts() -> void
+Oire.MastoSharp.Models.CollectionWithAccounts.Equals(Oire.MastoSharp.Models.CollectionWithAccounts? other) -> bool
 Oire.MastoSharp.Models.Conversation
 Oire.MastoSharp.Models.Conversation.<Clone>$() -> Oire.MastoSharp.Models.Conversation!
 Oire.MastoSharp.Models.Conversation.Accounts.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Account!>!
@@ -1859,6 +1949,8 @@ Oire.MastoSharp.Models.Notification
 Oire.MastoSharp.Models.Notification.<Clone>$() -> Oire.MastoSharp.Models.Notification!
 Oire.MastoSharp.Models.Notification.Account.get -> Oire.MastoSharp.Models.Account!
 Oire.MastoSharp.Models.Notification.Account.init -> void
+Oire.MastoSharp.Models.Notification.Collection.get -> Oire.MastoSharp.Models.Collection?
+Oire.MastoSharp.Models.Notification.Collection.init -> void
 Oire.MastoSharp.Models.Notification.CreatedAt.get -> System.DateTimeOffset
 Oire.MastoSharp.Models.Notification.CreatedAt.init -> void
 Oire.MastoSharp.Models.Notification.Emoji.get -> string?
@@ -1909,6 +2001,8 @@ Oire.MastoSharp.Models.NotificationFallback.Title.get -> string!
 Oire.MastoSharp.Models.NotificationFallback.Title.init -> void
 Oire.MastoSharp.Models.NotificationGroup
 Oire.MastoSharp.Models.NotificationGroup.<Clone>$() -> Oire.MastoSharp.Models.NotificationGroup!
+Oire.MastoSharp.Models.NotificationGroup.Collection.get -> Oire.MastoSharp.Models.Collection?
+Oire.MastoSharp.Models.NotificationGroup.Collection.init -> void
 Oire.MastoSharp.Models.NotificationGroup.Equals(Oire.MastoSharp.Models.NotificationGroup? other) -> bool
 Oire.MastoSharp.Models.NotificationGroup.Event.get -> Oire.MastoSharp.Models.RelationshipSeveranceEvent?
 Oire.MastoSharp.Models.NotificationGroup.Event.init -> void
@@ -2384,6 +2478,14 @@ Oire.MastoSharp.Models.SearchResults.Hashtags.init -> void
 Oire.MastoSharp.Models.SearchResults.SearchResults() -> void
 Oire.MastoSharp.Models.SearchResults.Statuses.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Status!>!
 Oire.MastoSharp.Models.SearchResults.Statuses.init -> void
+Oire.MastoSharp.Models.ShallowTag
+Oire.MastoSharp.Models.ShallowTag.<Clone>$() -> Oire.MastoSharp.Models.ShallowTag!
+Oire.MastoSharp.Models.ShallowTag.Equals(Oire.MastoSharp.Models.ShallowTag? other) -> bool
+Oire.MastoSharp.Models.ShallowTag.Name.get -> string!
+Oire.MastoSharp.Models.ShallowTag.Name.init -> void
+Oire.MastoSharp.Models.ShallowTag.ShallowTag() -> void
+Oire.MastoSharp.Models.ShallowTag.Url.get -> string!
+Oire.MastoSharp.Models.ShallowTag.Url.init -> void
 Oire.MastoSharp.Models.Status
 Oire.MastoSharp.Models.Status.<Clone>$() -> Oire.MastoSharp.Models.Status!
 Oire.MastoSharp.Models.Status.Account.get -> Oire.MastoSharp.Models.Account!
@@ -2446,6 +2548,8 @@ Oire.MastoSharp.Models.Status.Sensitive.init -> void
 Oire.MastoSharp.Models.Status.SpoilerText.get -> string!
 Oire.MastoSharp.Models.Status.SpoilerText.init -> void
 Oire.MastoSharp.Models.Status.Status() -> void
+Oire.MastoSharp.Models.Status.TaggedCollections.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Collection!>!
+Oire.MastoSharp.Models.Status.TaggedCollections.init -> void
 Oire.MastoSharp.Models.Status.Tags.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Tag!>!
 Oire.MastoSharp.Models.Status.Tags.init -> void
 Oire.MastoSharp.Models.Status.Text.get -> string?
@@ -3019,6 +3123,9 @@ override Oire.MastoSharp.Api.AccountSearchParameters.ToString() -> string!
 override Oire.MastoSharp.Api.AccountStatusesParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.AccountStatusesParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.AccountStatusesParameters.ToString() -> string!
+override Oire.MastoSharp.Api.CollectionParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.CollectionParameters.GetHashCode() -> int
+override Oire.MastoSharp.Api.CollectionParameters.ToString() -> string!
 override Oire.MastoSharp.Api.DirectoryParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.DirectoryParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.DirectoryParameters.ToString() -> string!
@@ -3180,6 +3287,17 @@ override Oire.MastoSharp.Models.AsyncRefresh.GetHashCode() -> int
 override Oire.MastoSharp.Models.AsyncRefresh.ToString() -> string!
 override Oire.MastoSharp.Models.AsyncRefreshStatus.GetHashCode() -> int
 override Oire.MastoSharp.Models.AsyncRefreshStatus.ToString() -> string!
+override Oire.MastoSharp.Models.Collection.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.Collection.GetHashCode() -> int
+override Oire.MastoSharp.Models.Collection.ToString() -> string!
+override Oire.MastoSharp.Models.CollectionItem.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.CollectionItem.GetHashCode() -> int
+override Oire.MastoSharp.Models.CollectionItem.ToString() -> string!
+override Oire.MastoSharp.Models.CollectionItemState.GetHashCode() -> int
+override Oire.MastoSharp.Models.CollectionItemState.ToString() -> string!
+override Oire.MastoSharp.Models.CollectionWithAccounts.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.CollectionWithAccounts.GetHashCode() -> int
+override Oire.MastoSharp.Models.CollectionWithAccounts.ToString() -> string!
 override Oire.MastoSharp.Models.Conversation.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.Conversation.GetHashCode() -> int
 override Oire.MastoSharp.Models.Conversation.ToString() -> string!
@@ -3435,6 +3553,9 @@ override Oire.MastoSharp.Models.ScheduledStatusParamsPoll.ToString() -> string!
 override Oire.MastoSharp.Models.SearchResults.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.SearchResults.GetHashCode() -> int
 override Oire.MastoSharp.Models.SearchResults.ToString() -> string!
+override Oire.MastoSharp.Models.ShallowTag.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.ShallowTag.GetHashCode() -> int
+override Oire.MastoSharp.Models.ShallowTag.ToString() -> string!
 override Oire.MastoSharp.Models.Status.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.Status.GetHashCode() -> int
 override Oire.MastoSharp.Models.Status.ToString() -> string!
@@ -3597,6 +3718,8 @@ static Oire.MastoSharp.Api.AccountSearchParameters.operator !=(Oire.MastoSharp.A
 static Oire.MastoSharp.Api.AccountSearchParameters.operator ==(Oire.MastoSharp.Api.AccountSearchParameters? left, Oire.MastoSharp.Api.AccountSearchParameters? right) -> bool
 static Oire.MastoSharp.Api.AccountStatusesParameters.operator !=(Oire.MastoSharp.Api.AccountStatusesParameters? left, Oire.MastoSharp.Api.AccountStatusesParameters? right) -> bool
 static Oire.MastoSharp.Api.AccountStatusesParameters.operator ==(Oire.MastoSharp.Api.AccountStatusesParameters? left, Oire.MastoSharp.Api.AccountStatusesParameters? right) -> bool
+static Oire.MastoSharp.Api.CollectionParameters.operator !=(Oire.MastoSharp.Api.CollectionParameters? left, Oire.MastoSharp.Api.CollectionParameters? right) -> bool
+static Oire.MastoSharp.Api.CollectionParameters.operator ==(Oire.MastoSharp.Api.CollectionParameters? left, Oire.MastoSharp.Api.CollectionParameters? right) -> bool
 static Oire.MastoSharp.Api.DirectoryParameters.operator !=(Oire.MastoSharp.Api.DirectoryParameters? left, Oire.MastoSharp.Api.DirectoryParameters? right) -> bool
 static Oire.MastoSharp.Api.DirectoryParameters.operator ==(Oire.MastoSharp.Api.DirectoryParameters? left, Oire.MastoSharp.Api.DirectoryParameters? right) -> bool
 static Oire.MastoSharp.Api.EditStatusParameters.operator !=(Oire.MastoSharp.Api.EditStatusParameters? left, Oire.MastoSharp.Api.EditStatusParameters? right) -> bool
@@ -3752,6 +3875,18 @@ static Oire.MastoSharp.Models.AsyncRefreshStatus.Finished.get -> Oire.MastoSharp
 static Oire.MastoSharp.Models.AsyncRefreshStatus.Running.get -> Oire.MastoSharp.Models.AsyncRefreshStatus
 static Oire.MastoSharp.Models.AsyncRefreshStatus.operator !=(Oire.MastoSharp.Models.AsyncRefreshStatus left, Oire.MastoSharp.Models.AsyncRefreshStatus right) -> bool
 static Oire.MastoSharp.Models.AsyncRefreshStatus.operator ==(Oire.MastoSharp.Models.AsyncRefreshStatus left, Oire.MastoSharp.Models.AsyncRefreshStatus right) -> bool
+static Oire.MastoSharp.Models.Collection.operator !=(Oire.MastoSharp.Models.Collection? left, Oire.MastoSharp.Models.Collection? right) -> bool
+static Oire.MastoSharp.Models.Collection.operator ==(Oire.MastoSharp.Models.Collection? left, Oire.MastoSharp.Models.Collection? right) -> bool
+static Oire.MastoSharp.Models.CollectionItem.operator !=(Oire.MastoSharp.Models.CollectionItem? left, Oire.MastoSharp.Models.CollectionItem? right) -> bool
+static Oire.MastoSharp.Models.CollectionItem.operator ==(Oire.MastoSharp.Models.CollectionItem? left, Oire.MastoSharp.Models.CollectionItem? right) -> bool
+static Oire.MastoSharp.Models.CollectionItemState.Accepted.get -> Oire.MastoSharp.Models.CollectionItemState
+static Oire.MastoSharp.Models.CollectionItemState.Pending.get -> Oire.MastoSharp.Models.CollectionItemState
+static Oire.MastoSharp.Models.CollectionItemState.Rejected.get -> Oire.MastoSharp.Models.CollectionItemState
+static Oire.MastoSharp.Models.CollectionItemState.Revoked.get -> Oire.MastoSharp.Models.CollectionItemState
+static Oire.MastoSharp.Models.CollectionItemState.operator !=(Oire.MastoSharp.Models.CollectionItemState left, Oire.MastoSharp.Models.CollectionItemState right) -> bool
+static Oire.MastoSharp.Models.CollectionItemState.operator ==(Oire.MastoSharp.Models.CollectionItemState left, Oire.MastoSharp.Models.CollectionItemState right) -> bool
+static Oire.MastoSharp.Models.CollectionWithAccounts.operator !=(Oire.MastoSharp.Models.CollectionWithAccounts? left, Oire.MastoSharp.Models.CollectionWithAccounts? right) -> bool
+static Oire.MastoSharp.Models.CollectionWithAccounts.operator ==(Oire.MastoSharp.Models.CollectionWithAccounts? left, Oire.MastoSharp.Models.CollectionWithAccounts? right) -> bool
 static Oire.MastoSharp.Models.Conversation.operator !=(Oire.MastoSharp.Models.Conversation? left, Oire.MastoSharp.Models.Conversation? right) -> bool
 static Oire.MastoSharp.Models.Conversation.operator ==(Oire.MastoSharp.Models.Conversation? left, Oire.MastoSharp.Models.Conversation? right) -> bool
 static Oire.MastoSharp.Models.CredentialAccount.operator !=(Oire.MastoSharp.Models.CredentialAccount? left, Oire.MastoSharp.Models.CredentialAccount? right) -> bool
@@ -3998,6 +4133,8 @@ static Oire.MastoSharp.Models.ScheduledStatusParamsPoll.operator !=(Oire.MastoSh
 static Oire.MastoSharp.Models.ScheduledStatusParamsPoll.operator ==(Oire.MastoSharp.Models.ScheduledStatusParamsPoll? left, Oire.MastoSharp.Models.ScheduledStatusParamsPoll? right) -> bool
 static Oire.MastoSharp.Models.SearchResults.operator !=(Oire.MastoSharp.Models.SearchResults? left, Oire.MastoSharp.Models.SearchResults? right) -> bool
 static Oire.MastoSharp.Models.SearchResults.operator ==(Oire.MastoSharp.Models.SearchResults? left, Oire.MastoSharp.Models.SearchResults? right) -> bool
+static Oire.MastoSharp.Models.ShallowTag.operator !=(Oire.MastoSharp.Models.ShallowTag? left, Oire.MastoSharp.Models.ShallowTag? right) -> bool
+static Oire.MastoSharp.Models.ShallowTag.operator ==(Oire.MastoSharp.Models.ShallowTag? left, Oire.MastoSharp.Models.ShallowTag? right) -> bool
 static Oire.MastoSharp.Models.Status.operator !=(Oire.MastoSharp.Models.Status? left, Oire.MastoSharp.Models.Status? right) -> bool
 static Oire.MastoSharp.Models.Status.operator ==(Oire.MastoSharp.Models.Status? left, Oire.MastoSharp.Models.Status? right) -> bool
 static Oire.MastoSharp.Models.StatusApplication.operator !=(Oire.MastoSharp.Models.StatusApplication? left, Oire.MastoSharp.Models.StatusApplication? right) -> bool
@@ -4171,6 +4308,10 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.AuthorizationRequest.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Auth.AuthorizationRequest>
 ~Oire.MastoSharp.Json.MastodonJsonContext.AuthorizationServerMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Auth.AuthorizationServerMetadata>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Oire.MastoSharp.Json.MastodonJsonContext.Collection.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Collection>
+~Oire.MastoSharp.Json.MastodonJsonContext.CollectionItem.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.CollectionItem>
+~Oire.MastoSharp.Json.MastodonJsonContext.CollectionItemState.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.CollectionItemState>
+~Oire.MastoSharp.Json.MastodonJsonContext.CollectionWithAccounts.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.CollectionWithAccounts>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Conversation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Conversation>
 ~Oire.MastoSharp.Json.MastodonJsonContext.CredentialAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.CredentialAccount>
 ~Oire.MastoSharp.Json.MastodonJsonContext.CustomEmoji.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.CustomEmoji>
@@ -4198,6 +4339,8 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAccountSuggestion.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AccountSuggestion>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListAccountSuggestionSource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.AccountSuggestionSource>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListApprovalAudience.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.ApprovalAudience>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListCollection.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Collection>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListCollectionItem.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.CollectionItem>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListConversation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Conversation>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListCustomEmoji.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.CustomEmoji>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListDomainBlock.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.DomainBlock>>
@@ -4325,6 +4468,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.ServerInfo.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Servers.ServerInfo>
 ~Oire.MastoSharp.Json.MastodonJsonContext.ServerSoftware.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Servers.ServerSoftware>
 ~Oire.MastoSharp.Json.MastodonJsonContext.ServerVersion.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Servers.ServerVersion>
+~Oire.MastoSharp.Json.MastodonJsonContext.ShallowTag.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.ShallowTag>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Status.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.Status>
 ~Oire.MastoSharp.Json.MastodonJsonContext.StatusApplication.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.StatusApplication>
 ~Oire.MastoSharp.Json.MastodonJsonContext.StatusContentType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.StatusContentType>
@@ -4359,6 +4503,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~override Oire.MastoSharp.Models.ApprovalAudience.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.ApprovalOutcome.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.AsyncRefreshStatus.Equals(object obj) -> bool
+~override Oire.MastoSharp.Models.CollectionItemState.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.DomainBlockSeverity.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.FeedAccess.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.FilterAction.Equals(object obj) -> bool

@@ -19,6 +19,8 @@ namespace Oire.MastoSharp.Json;
     Converters = [typeof(FlexibleDateConverter)])]
 [JsonSerializable(typeof(Dictionary<string, string[]>))]
 [JsonSerializable(typeof(AccountNoteBody))]
+[JsonSerializable(typeof(CollectionBody))]
+[JsonSerializable(typeof(CollectionItemBody))]
 [JsonSerializable(typeof(DomainBlockBody))]
 [JsonSerializable(typeof(EditStatusBody))]
 [JsonSerializable(typeof(EmailConfirmationBody))]
@@ -51,4 +53,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(VoteBody))]
 [JsonSerializable(typeof(WebFingerResult))]
 [JsonSerializable(typeof(WrappedAsyncRefresh))]
+[JsonSerializable(typeof(WrappedCollection))]
+[JsonSerializable(typeof(WrappedCollectionItem))]
+[JsonSerializable(typeof(WrappedCollections))]
 internal sealed partial class InternalJsonContext: JsonSerializerContext;

@@ -74,6 +74,13 @@ public sealed record NotificationGroup {
     public AccountWarning? ModerationWarning { get; init; }
 
     /// <summary>
+    /// Gets the collection of an <see cref="NotificationType.AddedToCollection"/> or
+    /// <see cref="NotificationType.CollectionUpdate"/> group, otherwise <see langword="null"/>.
+    /// Mastodon 4.6 (<see cref="Servers.ServerFeature.Collections"/>).
+    /// </summary>
+    public Collection? Collection { get; init; }
+
+    /// <summary>
     /// Gets text to show for a type the client does not support, or <see langword="null"/> (see
     /// <see cref="Notification.Fallback"/>). Mastodon 4.6
     /// (<see cref="Servers.ServerFeature.NotificationSupportedTypes"/>).
