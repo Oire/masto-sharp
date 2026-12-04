@@ -73,6 +73,22 @@ internal sealed partial class MastodonHttp {
             cancellationToken);
 
     /// <summary>
+    /// Sends a GET for a paged response that is not a plain list (grouped notifications), and
+    /// reads its <c>Link</c> header into the paging of the pages beside it.
+    /// </summary>
+    public Task<(T Value, Paging? Next, Paging? Previous)> GetWithPagingAsync<T>(
+        string path, QueryBuilder? query, JsonTypeInfo<T> responseType, CancellationToken cancellationToken) =>
+        SendCoreAsync(
+            HttpMethod.Get, BuildUri(path, query), content: null, options.RequestTimeout,
+            (response, body) => {
+                var value = ParseBody(response, body, responseType);
+                var (next, previous) = LinkHeader.Read(response);
+
+                return (value, next, previous);
+            },
+            cancellationToken);
+
+    /// <summary>
     /// Sends a request with an optional body (JSON, form or multipart) and reads the response as
     /// <typeparamref name="T"/>, within <c>timeout</c>, or <see cref="MastodonClientOptions.RequestTimeout"/>
     /// when it is null.

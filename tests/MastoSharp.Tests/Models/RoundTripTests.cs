@@ -73,6 +73,25 @@ public class RoundTripTests {
     public void ATimeline_RoundTrips(string fixture) =>
         AssertRoundTrips(fixture, MastodonJsonContext.Default.IReadOnlyListStatus);
 
+    [Theory]
+    [InlineData("mastodon/notifications.json")]
+    [InlineData("gotosocial/notifications.json")]
+    public void ANotificationList_RoundTrips(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.IReadOnlyListNotification);
+
+    [Theory]
+    [InlineData("akkoma/notification-emoji-reaction.json")]
+    [InlineData("pleroma/notification-emoji-reaction-custom.json")]
+    [InlineData("fedibird/notification-emoji-reaction.json")]
+    public void AnEmojiReactionNotification_RoundTrips(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.Notification);
+
+    [Theory]
+    [InlineData("mastodon/notifications-grouped.json")]
+    [InlineData("mastodon/notifications-grouped-partial.json")]
+    public void GroupedNotifications_RoundTrip(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.GroupedNotificationsResults);
+
     [Fact]
     public void TheInstanceMethodsModels_RoundTrip() {
         AssertRoundTrips("mastodon/custom-emojis.json", MastodonJsonContext.Default.IReadOnlyListCustomEmoji);

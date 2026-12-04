@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using Oire.MastoSharp.Json;
 
 namespace Oire.MastoSharp.Http;
 
@@ -47,6 +48,10 @@ internal sealed class QueryBuilder {
 
         return this;
     }
+
+    /// <summary>Adds an array of open-enum values by their wire values, leaving out a default (null) one.</summary>
+    public QueryBuilder AddArray<T>(string name, IEnumerable<T>? values) where T : struct, IOpenEnum<T> =>
+        AddArray(name, values?.Select(value => value.Value).OfType<string>());
 
     /// <summary>
     /// Creates a form body (<c>application/x-www-form-urlencoded</c>) of the same parameters, for

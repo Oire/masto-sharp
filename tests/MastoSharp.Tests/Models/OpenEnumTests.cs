@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
 
@@ -60,6 +61,56 @@ public class OpenEnumTests {
         ApprovalOutcome.Denied.Value.Should().Be("denied");
         ApprovalOutcome.Unknown.Value.Should().Be("unknown");
         ApprovalOutcome.Missing.Value.Should().Be("missing");
+    }
+
+    [Fact]
+    public void TheNotificationEnums_HaveTheirWireStrings() {
+        NotificationType.Mention.Value.Should().Be("mention");
+        NotificationType.Status.Value.Should().Be("status");
+        NotificationType.Reblog.Value.Should().Be("reblog");
+        NotificationType.Follow.Value.Should().Be("follow");
+        NotificationType.FollowRequest.Value.Should().Be("follow_request");
+        NotificationType.Favorite.Value.Should().Be(WireNames.FavoriteNotificationType);
+        NotificationType.Poll.Value.Should().Be("poll");
+        NotificationType.Update.Value.Should().Be("update");
+        NotificationType.AdminSignUp.Value.Should().Be("admin.sign_up");
+        NotificationType.AdminReport.Value.Should().Be("admin.report");
+        NotificationType.SeveredRelationships.Value.Should().Be("severed_relationships");
+        NotificationType.ModerationWarning.Value.Should().Be("moderation_warning");
+        NotificationType.Quote.Value.Should().Be("quote");
+        NotificationType.QuotedUpdate.Value.Should().Be("quoted_update");
+        NotificationType.AddedToCollection.Value.Should().Be("added_to_collection");
+        NotificationType.CollectionUpdate.Value.Should().Be("collection_update");
+        NotificationType.PleromaEmojiReaction.Value.Should().Be("pleroma:emoji_reaction");
+        NotificationType.EmojiReaction.Value.Should().Be("emoji_reaction");
+        ReportCategory.Spam.Value.Should().Be("spam");
+        ReportCategory.Legal.Value.Should().Be("legal");
+        ReportCategory.Violation.Value.Should().Be("violation");
+        ReportCategory.Other.Value.Should().Be("other");
+        RelationshipSeveranceEventType.DomainBlock.Value.Should().Be("domain_block");
+        RelationshipSeveranceEventType.UserDomainBlock.Value.Should().Be("user_domain_block");
+        RelationshipSeveranceEventType.AccountSuspension.Value.Should().Be("account_suspension");
+        AccountWarningAction.None.Value.Should().Be("none");
+        AccountWarningAction.Disable.Value.Should().Be("disable");
+        AccountWarningAction.MarkStatusesAsSensitive.Value.Should().Be("mark_statuses_as_sensitive");
+        AccountWarningAction.DeleteStatuses.Value.Should().Be("delete_statuses");
+        AccountWarningAction.Sensitive.Value.Should().Be("sensitive");
+        AccountWarningAction.Silence.Value.Should().Be("silence");
+        AccountWarningAction.Suspend.Value.Should().Be("suspend");
+        AppealState.Approved.Value.Should().Be("approved");
+        AppealState.Rejected.Value.Should().Be("rejected");
+        AppealState.Pending.Value.Should().Be("pending");
+    }
+
+    [Fact]
+    public void AnUnknownNotificationType_IsKept_AndRoundTrips() {
+        var unknown = JsonSerializer.Deserialize(
+            "\"birthday_reminder\"", MastodonJsonContext.Default.NotificationType);
+
+        unknown.Value.Should().Be("birthday_reminder");
+        unknown.Should().NotBe(NotificationType.Mention);
+        JsonSerializer.Serialize(unknown, MastodonJsonContext.Default.NotificationType)
+            .Should().Be("\"birthday_reminder\"");
     }
 
     [Fact]

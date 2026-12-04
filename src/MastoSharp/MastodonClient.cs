@@ -42,7 +42,9 @@ public sealed class MastodonClient {
         HasAccessToken = !string.IsNullOrEmpty(accessToken);
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
+        GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
+        Notifications = new NotificationsApi(this);
         Timelines = new TimelinesApi(this);
         server = Options.Server;
     }
@@ -54,10 +56,22 @@ public sealed class MastodonClient {
     public AccountsApi Accounts { get; }
 
     /// <summary>
+    /// Gets the grouped notifications API: the user's notifications grouped by the server, on
+    /// Mastodon 4.3 and later (<see cref="ServerFeature.GroupedNotifications"/>).
+    /// </summary>
+    public GroupedNotificationsApi GroupedNotifications { get; }
+
+    /// <summary>
     /// Gets the instance API: the server's instance document, rules, custom emoji, published
     /// moderation, policies, languages and activity.
     /// </summary>
     public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets the notifications API: the user's notifications one by one, on every server, and
+    /// their unread count.
+    /// </summary>
+    public NotificationsApi Notifications { get; }
 
     /// <summary>
     /// Gets the timelines API: the home, public, hashtag, list and link timelines, and the user's

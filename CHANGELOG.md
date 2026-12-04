@@ -68,5 +68,16 @@ in a major one.
 - `MastodonClient.Accounts.GetStatusesAsync`: an account's posts, with media only, without
   replies, reblogs or private mentions, pinned only, or with a given hashtag
   (`AccountStatusesParameters`).
+- `MastodonClient.Notifications`: the user's notifications one by one, on every server, filtered
+  by type or account, with Mastodon 4.3's filtered notifications and 4.6's fallback text for
+  types a client does not support; a single notification, dismissing one or all, and the unread
+  count. `MastodonClient.GroupedNotifications`: Mastodon 4.3's grouped notifications, with the
+  accounts (in full or, with `ExpandAccounts.PartialAvatars`, in part) and posts they refer to and
+  `FindAccount`, `FindPartialAccount` and `FindStatus` to resolve them; a group, its accounts,
+  dismissing it, and the unread count. `Notification` carries its `Report`, its severed
+  relationships (`RelationshipSeveranceEvent`), its moderation warning (`AccountWarning`, with
+  the user's `Appeal`) and its `NotificationFallback`; `NotificationType` knows every Mastodon
+  type and the emoji reactions of Akkoma and Pleroma (`PleromaEmojiReaction`) and of Fedibird and
+  other forks (`EmojiReaction`), whose `Emoji` and `EmojiUrl` it reads.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master
