@@ -12,6 +12,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
     NumberHandling = JsonNumberHandling.AllowReadingFromString,
-    UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip)]
+    UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip,
+    Converters = [typeof(FlexibleDateConverter)])]
 [JsonSerializable(typeof(ErrorResponse))]
 internal sealed partial class InternalJsonContext: JsonSerializerContext;

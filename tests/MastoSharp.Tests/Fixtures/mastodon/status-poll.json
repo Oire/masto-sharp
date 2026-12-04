@@ -1,0 +1,71 @@
+{
+  "id": "113598100000000020",
+  "uri": "https://example.com/users/alice/statuses/113598100000000020",
+  "url": "https://example.com/@alice/113598100000000020",
+  "created_at": "2026-12-03T17:00:00.000Z",
+  "edited_at": null,
+  "account": {
+    "id": "109302436954721982",
+    "username": "alice",
+    "acct": "alice",
+    "url": "https://example.com/@alice",
+    "uri": "https://example.com/users/alice",
+    "display_name": "Alice",
+    "created_at": "2022-11-07T00:00:00.000Z",
+    "last_status_at": "2026-12-03",
+    "statuses_count": 1237,
+    "followers_count": 567,
+    "following_count": 89
+  },
+  "content": "<p>Which tea next?</p>",
+  "visibility": "public",
+  "sensitive": false,
+  "spoiler_text": "",
+  "language": "en",
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [],
+  "emojis": [],
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "reblog": null,
+  "poll": {
+    "id": "34830",
+    "expires_at": "2026-12-04T17:00:00.000Z",
+    "expired": false,
+    "multiple": true,
+    "votes_count": 10,
+    "voters_count": 6,
+    "options": [
+      {
+        "title": "Assam",
+        "votes_count": 6
+      },
+      {
+        "title": "Darjeeling :leaf:",
+        "votes_count": 4
+      },
+      {
+        "title": "Rooibos",
+        "votes_count": 0
+      }
+    ],
+    "emojis": [
+      {
+        "shortcode": "leaf",
+        "url": "https://files.example.com/custom_emojis/images/leaf/original/leaf.png",
+        "static_url": "https://files.example.com/custom_emojis/images/leaf/static/leaf.png",
+        "visible_in_picker": true,
+        "category": "Nature"
+      }
+    ],
+    "voted": true,
+    "own_votes": [0, 1]
+  },
+  "card": null,
+  "quote": null,
+  "reblogs_count": 0,
+  "favourites_count": 0,
+  "quotes_count": 0,
+  "replies_count": 0
+}

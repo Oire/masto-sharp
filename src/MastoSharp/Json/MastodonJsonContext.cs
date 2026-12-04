@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Oire.MastoSharp.Models;
 
 namespace Oire.MastoSharp.Json;
 
@@ -10,11 +11,37 @@ namespace Oire.MastoSharp.Json;
 /// <remarks>
 /// Its naming policy turns the models' PascalCase properties into Mastodon's snake_case
 /// (<c>SpoilerText</c> is <c>spoiler_text</c>); numbers are also read from strings, as some
-/// servers send them; members the models do not know are ignored.
+/// servers send them; members the models do not know are ignored; times read in every form the
+/// servers send them (a full timestamp, a date alone, Unix seconds) and write as ISO 8601.
 /// </remarks>
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
     NumberHandling = JsonNumberHandling.AllowReadingFromString,
-    UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip)]
+    UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip,
+    Converters = [typeof(FlexibleDateConverter)])]
+[JsonSerializable(typeof(Account))]
+[JsonSerializable(typeof(AccountField))]
+[JsonSerializable(typeof(AccountRole))]
+[JsonSerializable(typeof(CustomEmoji))]
+[JsonSerializable(typeof(FeatureApproval))]
+[JsonSerializable(typeof(Filter))]
+[JsonSerializable(typeof(FilterKeyword))]
+[JsonSerializable(typeof(FilterResult))]
+[JsonSerializable(typeof(FilterStatus))]
+[JsonSerializable(typeof(MediaAttachment))]
+[JsonSerializable(typeof(MediaFocus))]
+[JsonSerializable(typeof(MediaMeta))]
+[JsonSerializable(typeof(MediaMetaSize))]
+[JsonSerializable(typeof(Poll))]
+[JsonSerializable(typeof(PollOption))]
+[JsonSerializable(typeof(PreviewCard))]
+[JsonSerializable(typeof(PreviewCardAuthor))]
+[JsonSerializable(typeof(Quote))]
+[JsonSerializable(typeof(QuoteApproval))]
+[JsonSerializable(typeof(Status))]
+[JsonSerializable(typeof(StatusApplication))]
+[JsonSerializable(typeof(StatusMention))]
+[JsonSerializable(typeof(Tag))]
+[JsonSerializable(typeof(TagHistory))]
 [JsonSerializable(typeof(ValidationErrorDetail))]
 public sealed partial class MastodonJsonContext: JsonSerializerContext;

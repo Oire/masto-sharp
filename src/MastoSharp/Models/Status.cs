@@ -1,0 +1,181 @@
+using System.Text.Json.Serialization;
+using Oire.MastoSharp.Http;
+
+namespace Oire.MastoSharp.Models;
+
+/// <summary>
+/// A status (a post, or toot): its text, media, poll, quote and counts, and what the signed-in
+/// user did with it. A reblog (a boost) is a status of its own whose <see cref="Reblog"/> is the
+/// boosted one.
+/// </summary>
+/// <remarks>
+/// <see cref="Content"/> is HTML as the server sent it: untrusted, for the caller to sanitize.
+/// Mastodon 5.0's interface calls favorites "likes"; the API, and the library, keep the old name.
+/// </remarks>
+public sealed record Status {
+    /// <summary>
+    /// Gets the status's ID on this server: a string, not always a number. Order IDs with
+    /// <see cref="MastodonId.Compare"/>.
+    /// </summary>
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the status's ActivityPub identifier, which federation uses.</summary>
+    public string Uri { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>
+    /// Gets the address of the status's web page, or <see langword="null"/> when there is none
+    /// (a reblog, on some servers).
+    /// </summary>
+    public string? Url { get; init; }
+
+    /// <summary>Gets when the status was posted.</summary>
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
+    /// Gets when the status was last edited, or <see langword="null"/> when it never was.
+    /// Mastodon 3.5 (<see cref="Servers.ServerFeature.Edit"/>).
+    /// </summary>
+    public DateTimeOffset? EditedAt { get; init; }
+
+    /// <summary>Gets the account that posted the status.</summary>
+    public Account Account { get; init => field = value ?? new(); } = new();
+
+    /// <summary>
+    /// Gets the status's text, as HTML: untrusted, for the caller to sanitize. Empty for a reblog,
+    /// whose text is in <see cref="Reblog"/>.
+    /// </summary>
+    public string Content { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>
+    /// Gets the plain-text source of the status, which the server sends in place of
+    /// <see cref="Content"/> when the status is deleted, so it can be redrafted; otherwise
+    /// <see langword="null"/>.
+    /// </summary>
+    public string? Text { get; init; }
+
+    /// <summary>Gets who can see the status.</summary>
+    public StatusVisibility Visibility { get; init; }
+
+    /// <summary>Gets whether the status's media is marked sensitive, to be hidden until opened.</summary>
+    public bool Sensitive { get; init; }
+
+    /// <summary>
+    /// Gets the content warning (the summary shown before the text, which stays collapsed until
+    /// opened), or an empty string when there is none.
+    /// </summary>
+    public string SpoilerText { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>
+    /// Gets the status's language, as an ISO 639 code such as <c>en</c>, or
+    /// <see langword="null"/> when it is not known.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>Gets the media attached to the status. Empty when there is none.</summary>
+    public IReadOnlyList<MediaAttachment> MediaAttachments { get; init => field = value ?? []; } = [];
+
+    /// <summary>Gets the accounts the status mentions. Empty when there are none.</summary>
+    public IReadOnlyList<StatusMention> Mentions { get; init => field = value ?? []; } = [];
+
+    /// <summary>Gets the hashtags in the status. Empty when there are none.</summary>
+    public IReadOnlyList<Tag> Tags { get; init => field = value ?? []; } = [];
+
+    /// <summary>Gets the custom emoji used in the status. Empty when there are none.</summary>
+    public IReadOnlyList<CustomEmoji> Emojis { get; init => field = value ?? []; } = [];
+
+    /// <summary>
+    /// Gets the application the status was posted from, or <see langword="null"/> when the server
+    /// does not say (for a remote status, or when its author hides it).
+    /// </summary>
+    public StatusApplication? Application { get; init; }
+
+    /// <summary>
+    /// Gets the ID of the status this one replies to, or <see langword="null"/> when it is not a
+    /// reply.
+    /// </summary>
+    public string? InReplyToId { get; init; }
+
+    /// <summary>
+    /// Gets the ID of the account this status replies to, or <see langword="null"/> when it is not
+    /// a reply. In a chain of self-replies under another account's status, Mastodon may give that
+    /// other account here.
+    /// </summary>
+    public string? InReplyToAccountId { get; init; }
+
+    /// <summary>
+    /// Gets the status this one reblogs (boosts), or <see langword="null"/> when it is not a
+    /// reblog.
+    /// </summary>
+    public Status? Reblog { get; init; }
+
+    /// <summary>Gets the status's poll, or <see langword="null"/> when it has none.</summary>
+    public Poll? Poll { get; init; }
+
+    /// <summary>
+    /// Gets the preview card of the first link in the status, or <see langword="null"/> when there
+    /// is none.
+    /// </summary>
+    public PreviewCard? Card { get; init; }
+
+    /// <summary>
+    /// Gets the status this one quotes, or <see langword="null"/> when it quotes none. Mastodon 4.4
+    /// (<see cref="Servers.ServerFeature.QuotesRead"/>).
+    /// </summary>
+    public Quote? Quote { get; init; }
+
+    /// <summary>
+    /// Gets who may quote the status, and whether the user may, or <see langword="null"/> when the
+    /// server did not say. Mastodon 4.5 (<see cref="Servers.ServerFeature.QuotesWrite"/>).
+    /// </summary>
+    public QuoteApproval? QuoteApproval { get; init; }
+
+    /// <summary>Gets how many times the status was reblogged (boosted).</summary>
+    public int ReblogsCount { get; init; }
+
+    /// <summary>Gets how many times the status was favorited (liked in Mastodon 5.0's interface).</summary>
+    [JsonPropertyName(WireNames.FavoritesCount)]
+    public int FavoritesCount { get; init; }
+
+    /// <summary>Gets how many accepted quotes the status has. Mastodon 4.4.</summary>
+    public int QuotesCount { get; init; }
+
+    /// <summary>Gets how many replies the status has.</summary>
+    public int RepliesCount { get; init; }
+
+    /// <summary>
+    /// Gets whether the user favorited the status, or <see langword="null"/> when there is no
+    /// signed-in user.
+    /// </summary>
+    [JsonPropertyName(WireNames.Favorited)]
+    public bool? Favorited { get; init; }
+
+    /// <summary>
+    /// Gets whether the user reblogged (boosted) the status, or <see langword="null"/> when there
+    /// is no signed-in user.
+    /// </summary>
+    public bool? Reblogged { get; init; }
+
+    /// <summary>
+    /// Gets whether the user muted notifications from the status's conversation, or
+    /// <see langword="null"/> when there is no signed-in user.
+    /// </summary>
+    public bool? Muted { get; init; }
+
+    /// <summary>
+    /// Gets whether the user bookmarked the status (saved it, in Mastodon 5.0's interface), or
+    /// <see langword="null"/> when there is no signed-in user.
+    /// </summary>
+    public bool? Bookmarked { get; init; }
+
+    /// <summary>
+    /// Gets whether the user pinned the status to their profile, or <see langword="null"/> when
+    /// there is no signed-in user or the status cannot be pinned.
+    /// </summary>
+    public bool? Pinned { get; init; }
+
+    /// <summary>
+    /// Gets the user's filters that matched the status, with what they matched. Empty when none
+    /// did, or there is no signed-in user. Mastodon 4.0 (<see cref="Servers.ServerFeature.FiltersV2"/>).
+    /// </summary>
+    public IReadOnlyList<FilterResult> Filtered { get; init => field = value ?? []; } = [];
+}

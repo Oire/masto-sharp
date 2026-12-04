@@ -29,5 +29,11 @@ in a major one.
   `MastodonId.Compare` to order IDs of any server's format.
 - `MastodonJsonContext`, the public source-generated JSON context, and `ServerFeature` and
   `FeatureSupport`, which the documentation of gated members names.
+- The core models in `Oire.MastoSharp.Models`: `Status` (reblogs, polls, media, preview cards,
+  quotes in both of Mastodon's forms, the quote policy and filter matches), `Account` and their
+  parts, with open enums (`StatusVisibility`, `MediaType`, `QuoteState`, `QuoteApprovalPolicy`,
+  `FilterContext`, `FilterAction`, `PreviewCardType`, `ApprovalAudience`, `ApprovalOutcome`)
+  that keep values the library does not know. Missing or `null` collections read as empty, and
+  times read from full timestamps, dates alone and Unix seconds.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master
