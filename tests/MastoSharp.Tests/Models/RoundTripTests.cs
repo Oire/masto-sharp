@@ -125,6 +125,10 @@ public class RoundTripTests {
     }
 
     [Fact]
+    public void TheList_RoundTrips() =>
+        AssertRoundTrips("mastodon/list.json", MastodonJsonContext.Default.MastodonList);
+
+    [Fact]
     public void TheProfileAndPreferences_RoundTrip() {
         AssertRoundTrips("mastodon/profile.json", MastodonJsonContext.Default.Profile);
         AssertRoundTrips("mastodon/preferences.json", MastodonJsonContext.Default.UserPreferences);

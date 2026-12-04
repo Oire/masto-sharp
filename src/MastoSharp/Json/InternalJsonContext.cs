@@ -23,6 +23,8 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(EmailConfirmationBody))]
 [JsonSerializable(typeof(ErrorResponse))]
 [JsonSerializable(typeof(FollowBody))]
+[JsonSerializable(typeof(ListAccountsBody))]
+[JsonSerializable(typeof(ListBody))]
 [JsonSerializable(typeof(MuteBody))]
 [JsonSerializable(typeof(NodeInfo))]
 [JsonSerializable(typeof(NodeInfoLinks))]

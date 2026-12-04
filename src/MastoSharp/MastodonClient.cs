@@ -46,6 +46,7 @@ public sealed class MastodonClient {
         Conversations = new ConversationsApi(this);
         GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
+        Lists = new ListsApi(this);
         Markers = new MarkersApi(this);
         Media = new MediaApi(this);
         Notifications = new NotificationsApi(this);
@@ -81,6 +82,13 @@ public sealed class MastodonClient {
     /// moderation, policies, languages and activity.
     /// </summary>
     public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets the lists API: the user's lists of followed accounts (custom feeds, in Mastodon 5.0's
+    /// interface), their settings and their members. A list's timeline is
+    /// <see cref="TimelinesApi.GetListAsync"/>.
+    /// </summary>
+    public ListsApi Lists { get; }
 
     /// <summary>
     /// Gets the markers API: where the user stopped reading the home timeline and the

@@ -160,5 +160,9 @@ in a major one.
   `MastodonClient.Profile` reads and changes the profile as written on Mastodon 4.6 (`Profile`,
   `UpdateProfileParameters`, with its Media and Featured tabs), and removes the avatar or the
   header image (Mastodon 4.2).
+- `MastodonClient.Lists`: the user's lists (custom feeds, in Mastodon 5.0's interface), one by
+  its ID, creating and changing one (`ListParameters`: the title, the `ListRepliesPolicy` and, on
+  Mastodon 4.2, whether it is exclusive), deleting one, and its members: a page at a time (or all
+  at once, with a limit of 0), adding them and removing them.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master
