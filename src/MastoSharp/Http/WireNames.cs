@@ -16,6 +16,9 @@ internal static class WireNames {
     /// <summary>The <c>favourites_count</c> JSON name: how many times a status was favorited.</summary>
     public const string FavoritesCount = "favourites_count";
 
+    /// <summary>The path segment of the user's favorites list, under <c>/api/v1/</c>, spelled the British way.</summary>
+    public const string Favorites = "favourites"; // american-english: allow
+
     /// <summary>The <c>unfavourite</c> path segment: undoes a favorite.</summary>
     public const string Unfavorite = "unfavourite";
 }

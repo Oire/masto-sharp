@@ -98,6 +98,7 @@ namespace Oire.MastoSharp.Json;
 [JsonSerializable(typeof(IReadOnlyList<InstanceActivity>))]
 [JsonSerializable(typeof(IReadOnlyList<InstanceLanguage>))]
 [JsonSerializable(typeof(IReadOnlyList<InstanceRule>))]
+[JsonSerializable(typeof(IReadOnlyList<Status>))]
 [JsonSerializable(typeof(IReadOnlyList<string>))]
 [JsonSerializable(typeof(IReadOnlyList<TranslationLanguage>))]
 public sealed partial class MastodonJsonContext: JsonSerializerContext;

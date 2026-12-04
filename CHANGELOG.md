@@ -61,5 +61,12 @@ in a major one.
   as it is, custom emoji, rules, the published domain blocks, the extended description, the
   privacy policy, the terms of service (current or from a given day), the translation and
   server languages, peers, weekly activity, a post's oEmbed preview, and the health check.
+- `MastodonClient.Timelines`: the home timeline (with Mastodon 5.0's filters in
+  `HomeTimelineParameters`), the public timeline (also anonymously, on any server), a hashtag's
+  (with more tags to match any, all or none of), a list's, a trending link's, and the user's
+  favorites and bookmarks, each a `Page<Status>` with the paging of the pages beside it.
+- `MastodonClient.Accounts.GetStatusesAsync`: an account's posts, with media only, without
+  replies, reblogs or private mentions, pinned only, or with a given hashtag
+  (`AccountStatusesParameters`).
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

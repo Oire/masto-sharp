@@ -1,3 +1,4 @@
+using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Tests.TestSupport;
 
@@ -112,6 +113,71 @@ public class AccountsApiTests {
         var act = () => handler.CreateMastodonClient().Accounts.VerifyCredentialsAsync();
 
         await act.Should().ThrowAsync<MastodonUnauthorizedException>();
+    }
+
+    [Fact]
+    public async Task GetStatuses_WithoutParameters_SendsNoParameter() {
+        const string uri = "https://social.example.com/api/v1/accounts/109302436954721982/statuses";
+        handler.On(HttpMethod.Get, uri).WithFixture("mastodon/timeline-public.json");
+
+        var page = await handler.CreateMastodonClient().Accounts.GetStatusesAsync("109302436954721982");
+
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsoluteUri.Should().Be(uri);
+        page.Items.Should().HaveCount(2);
+        page.Items[0].Account.Username.Should().Be("alice");
+        page.Next.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetStatuses_SendsEveryParameter_AndPaging() {
+        const string uri = "https://social.example.com/api/v1/accounts/1/statuses";
+        handler.On(HttpMethod.Get, uri)
+            .WithFixture("mastodon/timeline-public.json")
+            .WithHeader("Link", $"<{uri}?max_id=113597940000000001>; rel=\"next\"");
+        var parameters = new AccountStatusesParameters {
+            OnlyMedia = true,
+            ExcludeReplies = true,
+            ExcludeReblogs = true,
+            Pinned = true,
+            Tagged = "trains",
+            ExcludeDirect = true,
+        };
+
+        var page = await handler.CreateMastodonClient().Accounts.GetStatusesAsync("1", parameters, Paging.Latest(40));
+
+        handler.Requests.Single().Uri.Query.Should().Be(
+            "?only_media=true&exclude_replies=true&exclude_reblogs=true&pinned=true&tagged=trains&exclude_direct=true"
+            + "&limit=40");
+        page.Next.Should().Be(new Paging(MaxId: "113597940000000001"));
+    }
+
+    [Fact]
+    public async Task GetStatuses_WithFlagsOff_SendsNoParameter() {
+        const string uri = "https://social.example.com/api/v1/accounts/1/statuses";
+        handler.On(HttpMethod.Get, uri).WithFixture("mastodon/timeline-public.json");
+
+        await handler.CreateMastodonClient(accessToken: null).Accounts.GetStatusesAsync(
+            "1", new AccountStatusesParameters { Tagged = "" });
+
+        var request = handler.Requests.Single();
+        request.Uri.Query.Should().BeEmpty();
+        request.Header("Authorization").Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetStatuses_ForASuspendedAccount_IsNotFound() {
+        var act = () => handler.CreateMastodonClient().Accounts.GetStatusesAsync("404");
+
+        await act.Should().ThrowAsync<MastodonNotFoundException>();
+    }
+
+    [Fact]
+    public async Task GetStatuses_WithoutAnAccount_IsRefused() {
+        var act = () => handler.CreateMastodonClient().Accounts.GetStatusesAsync("");
+
+        await act.Should().ThrowAsync<ArgumentException>();
     }
 
     [Theory]

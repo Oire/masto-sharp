@@ -67,6 +67,12 @@ public class RoundTripTests {
     public void ALegacyInstance_RoundTrips(string fixture) =>
         AssertRoundTrips(fixture, MastodonJsonContext.Default.LegacyInstance);
 
+    [Theory]
+    [InlineData("mastodon/timeline-home.json")]
+    [InlineData("mastodon/timeline-public.json")]
+    public void ATimeline_RoundTrips(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.IReadOnlyListStatus);
+
     [Fact]
     public void TheInstanceMethodsModels_RoundTrip() {
         AssertRoundTrips("mastodon/custom-emojis.json", MastodonJsonContext.Default.IReadOnlyListCustomEmoji);

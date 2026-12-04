@@ -39,7 +39,7 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [ ] `PATCH /api/v1/accounts/update_credentials`: `Accounts.UpdateCredentialsAsync` (Task 17)
 - [ ] `GET /api/v1/accounts/:id`: `Accounts.GetAsync` (Task 16)
 - [ ] `GET /api/v1/accounts`: `Accounts.GetManyAsync` (Task 16)
-- [ ] `GET /api/v1/accounts/:id/statuses`: `Accounts.GetStatusesAsync` (Task 7)
+- [x] `GET /api/v1/accounts/:id/statuses`: `Accounts.GetStatusesAsync` (Task 7)
 - [ ] `GET /api/v1/accounts/:id/followers`: `Accounts.GetFollowersAsync` (Task 16)
 - [ ] `GET /api/v1/accounts/:id/following`: `Accounts.GetFollowingAsync` (Task 16)
 - [ ] `GET /api/v1/accounts/:id/featured_tags`: `Accounts.GetFeaturedTagsAsync` (Task 16)
@@ -62,8 +62,8 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [ ] `GET /api/v1/accounts/search`: `Accounts.SearchAsync` (Task 16)
 - [ ] `GET /api/v1/accounts/lookup`: `Accounts.LookupAsync` (Task 16)
 - [ ] `GET /api/v1/accounts/:id/identity_proofs` (deprecated in 3.5): not planned, identity proofs are gone (Task 33)
-- [ ] `GET /api/v1/bookmarks`: `Timelines.GetBookmarksAsync` (Task 7)
-- [ ] The favorites list (`GET`, under `/api/v1/`): `Timelines.GetFavoritesAsync` (Task 7)
+- [x] `GET /api/v1/bookmarks`: `Timelines.GetBookmarksAsync` (Task 7)
+- [x] The favorites list (`GET`, under `/api/v1/`): `Timelines.GetFavoritesAsync` (Task 7)
 - [ ] `GET /api/v1/mutes`: `Mutes.GetAsync` (Task 20)
 - [ ] `GET /api/v1/blocks`: `Blocks.GetAsync` (Task 20)
 - [ ] `GET /api/v1/domain_blocks`: `DomainBlocks.GetAsync` (Task 20)
@@ -157,12 +157,12 @@ spelling lives in one place, `Http/WireNames.cs`.
 
 #### Timelines
 
-- [ ] `GET /api/v1/timelines/public`: `Timelines.GetPublicAsync` (Task 7)
-- [ ] `GET /api/v1/timelines/tag/:hashtag`: `Timelines.GetHashtagAsync` (Task 7)
-- [ ] `GET /api/v1/timelines/home` (5.0's `exclude_*` filters included): `Timelines.GetHomeAsync` (Task 7)
-- [ ] `GET /api/v1/timelines/link`: `Timelines.GetLinkAsync` (Task 7)
-- [ ] `GET /api/v1/timelines/list/:list_id`: `Timelines.GetListAsync` (Task 7)
-- [ ] `GET /api/v1/timelines/direct` (deprecated): Task 7 decides; conversations (Task 14) replace it
+- [x] `GET /api/v1/timelines/public`: `Timelines.GetPublicAsync` (Task 7)
+- [x] `GET /api/v1/timelines/tag/:hashtag`: `Timelines.GetHashtagAsync` (Task 7)
+- [x] `GET /api/v1/timelines/home` (5.0's `exclude_*` filters included): `Timelines.GetHomeAsync` (Task 7)
+- [x] `GET /api/v1/timelines/link`: `Timelines.GetLinkAsync` (Task 7)
+- [x] `GET /api/v1/timelines/list/:list_id`: `Timelines.GetListAsync` (Task 7)
+- [ ] `GET /api/v1/timelines/direct` (deprecated in 2.6, removed in 3.0): not planned, conversations (Task 14) replace it (Task 7; Task 33 confirms)
 - [ ] `GET /api/v1/conversations`: `Conversations.GetAsync` (Task 14)
 - [ ] `DELETE /api/v1/conversations/:id`: `Conversations.DeleteAsync` (Task 14)
 - [ ] `POST /api/v1/conversations/:id/read`: `Conversations.MarkReadAsync` (Task 14)

@@ -36,4 +36,30 @@ public sealed class AccountsApi {
             "/api/v1/accounts/verify_credentials", query, MastodonJsonContext.Default.CredentialAccount,
             cancellationToken);
     }
+
+    /// <summary>
+    /// Gets a page of an account's posts (<c>GET /api/v1/accounts/:id/statuses</c>), newest first:
+    /// the public ones without a token, and those the user may see with one.
+    /// </summary>
+    /// <param name="accountId">The account's ID.</param>
+    /// <param name="parameters">Which posts, or <see langword="null"/> (the default) for all.</param>
+    /// <param name="paging">Which page, or <see langword="null"/> (the default) for the newest.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The page of posts.</returns>
+    /// <exception cref="ArgumentException"><paramref name="accountId"/> is empty.</exception>
+    /// <exception cref="MastodonNotFoundException">There is no such account, or it is suspended.</exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
+    public Task<Page<Status>> GetStatusesAsync(
+        string accountId, AccountStatusesParameters? parameters = null, Paging? paging = null,
+        CancellationToken cancellationToken = default) {
+        ArgumentException.ThrowIfNullOrEmpty(accountId);
+
+        var query = new QueryBuilder();
+        parameters?.AddTo(query);
+        paging?.AddTo(query);
+
+        return client.Http.GetPageAsync(
+            $"/api/v1/accounts/{Uri.EscapeDataString(accountId)}/statuses", query,
+            MastodonJsonContext.Default.IReadOnlyListStatus, cancellationToken);
+    }
 }

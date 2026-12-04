@@ -43,6 +43,7 @@ public sealed class MastodonClient {
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
         Instance = new InstanceApi(this);
+        Timelines = new TimelinesApi(this);
         server = Options.Server;
     }
 
@@ -57,6 +58,12 @@ public sealed class MastodonClient {
     /// moderation, policies, languages and activity.
     /// </summary>
     public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets the timelines API: the home, public, hashtag, list and link timelines, and the user's
+    /// favorites and bookmarks.
+    /// </summary>
+    public TimelinesApi Timelines { get; }
 
     /// <summary>
     /// Gets the server the client talks to: <see cref="MastodonClientOptions.Server"/>, or what
