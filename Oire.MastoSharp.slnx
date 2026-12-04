@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/solution items/">
+    <File Path=".editorconfig" />
+    <File Path="CHANGELOG.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="GitVersion.yml" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="NOTICE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/coverage.md" />
+  </Folder>
+  <Folder Name="/scripts/">
+    <File Path="scripts/Get-ChangelogSection.ps1" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MastoSharp/MastoSharp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MastoSharp.Tests/MastoSharp.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/MastoSharp.Samples.Cli/MastoSharp.Samples.Cli.csproj" />
+  </Folder>
+</Solution>

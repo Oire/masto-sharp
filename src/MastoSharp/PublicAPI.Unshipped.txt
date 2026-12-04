@@ -1,0 +1,4 @@
+#nullable enable
+Oire.MastoSharp.MastoSharpInfo
+static Oire.MastoSharp.MastoSharpInfo.UserAgent.get -> string!
+static Oire.MastoSharp.MastoSharpInfo.Version.get -> string!
