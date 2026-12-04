@@ -195,5 +195,10 @@ in a major one.
 - `MastodonClient.Suggestions`: the accounts the server suggests following, as
   `AccountSuggestion` with its `AccountSuggestionSource` reasons, the older list without reasons
   for servers that have only it, and removing an account from the suggestions.
+- `MastodonClient.Notifications`, further: the notification policy (Mastodon 4.3), read and
+  changed (`NotificationPolicyParameters`), each setting a `NotificationPolicyValue` (accept,
+  filter or drop), with a summary of what waits; the filtered notification requests, a page at a
+  time or one by one, accepting or dismissing one or several at once, and whether accepted ones
+  have been merged yet.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

@@ -161,6 +161,13 @@ public class RoundTripTests {
         AssertRoundTrips("mastodon/suggestions.json", MastodonJsonContext.Default.IReadOnlyListAccountSuggestion);
     }
 
+    [Fact]
+    public void TheNotificationPolicyAndRequests_RoundTrip() {
+        AssertRoundTrips("mastodon/notification-policy.json", MastodonJsonContext.Default.NotificationPolicy);
+        AssertRoundTrips(
+            "mastodon/notification-requests.json", MastodonJsonContext.Default.IReadOnlyListNotificationRequest);
+    }
+
     [Theory]
     [InlineData("mastodon/filters-v1.json")]
     [InlineData("pleroma/filters-v1.json")]

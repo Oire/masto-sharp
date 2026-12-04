@@ -362,12 +362,35 @@ Oire.MastoSharp.Api.NotificationParameters.SupportedTypes.get -> System.Collecti
 Oire.MastoSharp.Api.NotificationParameters.SupportedTypes.init -> void
 Oire.MastoSharp.Api.NotificationParameters.Types.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.NotificationType>!
 Oire.MastoSharp.Api.NotificationParameters.Types.init -> void
+Oire.MastoSharp.Api.NotificationPolicyParameters
+Oire.MastoSharp.Api.NotificationPolicyParameters.<Clone>$() -> Oire.MastoSharp.Api.NotificationPolicyParameters!
+Oire.MastoSharp.Api.NotificationPolicyParameters.Equals(Oire.MastoSharp.Api.NotificationPolicyParameters? other) -> bool
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForLimitedAccounts.get -> Oire.MastoSharp.Models.NotificationPolicyValue?
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForLimitedAccounts.init -> void
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForNewAccounts.get -> Oire.MastoSharp.Models.NotificationPolicyValue?
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForNewAccounts.init -> void
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForNotFollowers.get -> Oire.MastoSharp.Models.NotificationPolicyValue?
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForNotFollowers.init -> void
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForNotFollowing.get -> Oire.MastoSharp.Models.NotificationPolicyValue?
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForNotFollowing.init -> void
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForPrivateMentions.get -> Oire.MastoSharp.Models.NotificationPolicyValue?
+Oire.MastoSharp.Api.NotificationPolicyParameters.ForPrivateMentions.init -> void
+Oire.MastoSharp.Api.NotificationPolicyParameters.NotificationPolicyParameters() -> void
 Oire.MastoSharp.Api.NotificationsApi
+Oire.MastoSharp.Api.NotificationsApi.AcceptRequestAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.NotificationsApi.AcceptRequestsAsync(System.Collections.Generic.IReadOnlyList<string!>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.NotificationsApi.ClearAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.NotificationsApi.DismissAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.NotificationsApi.DismissRequestAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.NotificationsApi.DismissRequestsAsync(System.Collections.Generic.IReadOnlyList<string!>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.NotificationsApi.GetAsync(Oire.MastoSharp.Api.NotificationParameters? parameters = null, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.Notification!>!>!
 Oire.MastoSharp.Api.NotificationsApi.GetByIdAsync(string! id, System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.NotificationType>? supportedTypes = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Notification!>!
+Oire.MastoSharp.Api.NotificationsApi.GetPolicyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.NotificationPolicy!>!
+Oire.MastoSharp.Api.NotificationsApi.GetRequestAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.NotificationRequest!>!
+Oire.MastoSharp.Api.NotificationsApi.GetRequestsAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.NotificationRequest!>!>!
+Oire.MastoSharp.Api.NotificationsApi.GetRequestsMergedAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
 Oire.MastoSharp.Api.NotificationsApi.GetUnreadCountAsync(Oire.MastoSharp.Api.UnreadCountParameters? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+Oire.MastoSharp.Api.NotificationsApi.UpdatePolicyAsync(Oire.MastoSharp.Api.NotificationPolicyParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.NotificationPolicy!>!
 Oire.MastoSharp.Api.PollParameters
 Oire.MastoSharp.Api.PollParameters.<Clone>$() -> Oire.MastoSharp.Api.PollParameters!
 Oire.MastoSharp.Api.PollParameters.Equals(Oire.MastoSharp.Api.PollParameters? other) -> bool
@@ -1914,6 +1937,53 @@ Oire.MastoSharp.Models.NotificationGroup.StatusId.get -> string?
 Oire.MastoSharp.Models.NotificationGroup.StatusId.init -> void
 Oire.MastoSharp.Models.NotificationGroup.Type.get -> Oire.MastoSharp.Models.NotificationType
 Oire.MastoSharp.Models.NotificationGroup.Type.init -> void
+Oire.MastoSharp.Models.NotificationPolicy
+Oire.MastoSharp.Models.NotificationPolicy.<Clone>$() -> Oire.MastoSharp.Models.NotificationPolicy!
+Oire.MastoSharp.Models.NotificationPolicy.Equals(Oire.MastoSharp.Models.NotificationPolicy? other) -> bool
+Oire.MastoSharp.Models.NotificationPolicy.ForLimitedAccounts.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+Oire.MastoSharp.Models.NotificationPolicy.ForLimitedAccounts.init -> void
+Oire.MastoSharp.Models.NotificationPolicy.ForNewAccounts.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+Oire.MastoSharp.Models.NotificationPolicy.ForNewAccounts.init -> void
+Oire.MastoSharp.Models.NotificationPolicy.ForNotFollowers.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+Oire.MastoSharp.Models.NotificationPolicy.ForNotFollowers.init -> void
+Oire.MastoSharp.Models.NotificationPolicy.ForNotFollowing.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+Oire.MastoSharp.Models.NotificationPolicy.ForNotFollowing.init -> void
+Oire.MastoSharp.Models.NotificationPolicy.ForPrivateMentions.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+Oire.MastoSharp.Models.NotificationPolicy.ForPrivateMentions.init -> void
+Oire.MastoSharp.Models.NotificationPolicy.NotificationPolicy() -> void
+Oire.MastoSharp.Models.NotificationPolicy.Summary.get -> Oire.MastoSharp.Models.NotificationPolicySummary!
+Oire.MastoSharp.Models.NotificationPolicy.Summary.init -> void
+Oire.MastoSharp.Models.NotificationPolicySummary
+Oire.MastoSharp.Models.NotificationPolicySummary.<Clone>$() -> Oire.MastoSharp.Models.NotificationPolicySummary!
+Oire.MastoSharp.Models.NotificationPolicySummary.Equals(Oire.MastoSharp.Models.NotificationPolicySummary? other) -> bool
+Oire.MastoSharp.Models.NotificationPolicySummary.NotificationPolicySummary() -> void
+Oire.MastoSharp.Models.NotificationPolicySummary.PendingNotificationsCount.get -> int
+Oire.MastoSharp.Models.NotificationPolicySummary.PendingNotificationsCount.init -> void
+Oire.MastoSharp.Models.NotificationPolicySummary.PendingRequestsCount.get -> int
+Oire.MastoSharp.Models.NotificationPolicySummary.PendingRequestsCount.init -> void
+Oire.MastoSharp.Models.NotificationPolicyValue
+Oire.MastoSharp.Models.NotificationPolicyValue.Deconstruct(out string? Value) -> void
+Oire.MastoSharp.Models.NotificationPolicyValue.Equals(Oire.MastoSharp.Models.NotificationPolicyValue other) -> bool
+Oire.MastoSharp.Models.NotificationPolicyValue.NotificationPolicyValue() -> void
+Oire.MastoSharp.Models.NotificationPolicyValue.NotificationPolicyValue(string? Value) -> void
+Oire.MastoSharp.Models.NotificationPolicyValue.Value.get -> string?
+Oire.MastoSharp.Models.NotificationPolicyValue.Value.init -> void
+Oire.MastoSharp.Models.NotificationRequest
+Oire.MastoSharp.Models.NotificationRequest.<Clone>$() -> Oire.MastoSharp.Models.NotificationRequest!
+Oire.MastoSharp.Models.NotificationRequest.Account.get -> Oire.MastoSharp.Models.Account!
+Oire.MastoSharp.Models.NotificationRequest.Account.init -> void
+Oire.MastoSharp.Models.NotificationRequest.CreatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Models.NotificationRequest.CreatedAt.init -> void
+Oire.MastoSharp.Models.NotificationRequest.Equals(Oire.MastoSharp.Models.NotificationRequest? other) -> bool
+Oire.MastoSharp.Models.NotificationRequest.Id.get -> string!
+Oire.MastoSharp.Models.NotificationRequest.Id.init -> void
+Oire.MastoSharp.Models.NotificationRequest.LastStatus.get -> Oire.MastoSharp.Models.Status?
+Oire.MastoSharp.Models.NotificationRequest.LastStatus.init -> void
+Oire.MastoSharp.Models.NotificationRequest.NotificationRequest() -> void
+Oire.MastoSharp.Models.NotificationRequest.NotificationsCount.get -> int
+Oire.MastoSharp.Models.NotificationRequest.NotificationsCount.init -> void
+Oire.MastoSharp.Models.NotificationRequest.UpdatedAt.get -> System.DateTimeOffset
+Oire.MastoSharp.Models.NotificationRequest.UpdatedAt.init -> void
 Oire.MastoSharp.Models.NotificationType
 Oire.MastoSharp.Models.NotificationType.Deconstruct(out string? Value) -> void
 Oire.MastoSharp.Models.NotificationType.Equals(Oire.MastoSharp.Models.NotificationType other) -> bool
@@ -2997,6 +3067,9 @@ override Oire.MastoSharp.Api.MediaUploadOptions.ToString() -> string!
 override Oire.MastoSharp.Api.NotificationParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.NotificationParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.NotificationParameters.ToString() -> string!
+override Oire.MastoSharp.Api.NotificationPolicyParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.NotificationPolicyParameters.GetHashCode() -> int
+override Oire.MastoSharp.Api.NotificationPolicyParameters.ToString() -> string!
 override Oire.MastoSharp.Api.PollParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.PollParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.PollParameters.ToString() -> string!
@@ -3285,6 +3358,17 @@ override Oire.MastoSharp.Models.NotificationFallback.ToString() -> string!
 override Oire.MastoSharp.Models.NotificationGroup.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.NotificationGroup.GetHashCode() -> int
 override Oire.MastoSharp.Models.NotificationGroup.ToString() -> string!
+override Oire.MastoSharp.Models.NotificationPolicy.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.NotificationPolicy.GetHashCode() -> int
+override Oire.MastoSharp.Models.NotificationPolicy.ToString() -> string!
+override Oire.MastoSharp.Models.NotificationPolicySummary.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.NotificationPolicySummary.GetHashCode() -> int
+override Oire.MastoSharp.Models.NotificationPolicySummary.ToString() -> string!
+override Oire.MastoSharp.Models.NotificationPolicyValue.GetHashCode() -> int
+override Oire.MastoSharp.Models.NotificationPolicyValue.ToString() -> string!
+override Oire.MastoSharp.Models.NotificationRequest.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.NotificationRequest.GetHashCode() -> int
+override Oire.MastoSharp.Models.NotificationRequest.ToString() -> string!
 override Oire.MastoSharp.Models.NotificationType.GetHashCode() -> int
 override Oire.MastoSharp.Models.NotificationType.ToString() -> string!
 override Oire.MastoSharp.Models.OEmbed.Equals(object? obj) -> bool
@@ -3545,6 +3629,8 @@ static Oire.MastoSharp.Api.MediaUploadOptions.operator !=(Oire.MastoSharp.Api.Me
 static Oire.MastoSharp.Api.MediaUploadOptions.operator ==(Oire.MastoSharp.Api.MediaUploadOptions? left, Oire.MastoSharp.Api.MediaUploadOptions? right) -> bool
 static Oire.MastoSharp.Api.NotificationParameters.operator !=(Oire.MastoSharp.Api.NotificationParameters? left, Oire.MastoSharp.Api.NotificationParameters? right) -> bool
 static Oire.MastoSharp.Api.NotificationParameters.operator ==(Oire.MastoSharp.Api.NotificationParameters? left, Oire.MastoSharp.Api.NotificationParameters? right) -> bool
+static Oire.MastoSharp.Api.NotificationPolicyParameters.operator !=(Oire.MastoSharp.Api.NotificationPolicyParameters? left, Oire.MastoSharp.Api.NotificationPolicyParameters? right) -> bool
+static Oire.MastoSharp.Api.NotificationPolicyParameters.operator ==(Oire.MastoSharp.Api.NotificationPolicyParameters? left, Oire.MastoSharp.Api.NotificationPolicyParameters? right) -> bool
 static Oire.MastoSharp.Api.PollParameters.operator !=(Oire.MastoSharp.Api.PollParameters? left, Oire.MastoSharp.Api.PollParameters? right) -> bool
 static Oire.MastoSharp.Api.PollParameters.operator ==(Oire.MastoSharp.Api.PollParameters? left, Oire.MastoSharp.Api.PollParameters? right) -> bool
 static Oire.MastoSharp.Api.PostStatusParameters.operator !=(Oire.MastoSharp.Api.PostStatusParameters? left, Oire.MastoSharp.Api.PostStatusParameters? right) -> bool
@@ -3812,6 +3898,17 @@ static Oire.MastoSharp.Models.NotificationFallback.operator !=(Oire.MastoSharp.M
 static Oire.MastoSharp.Models.NotificationFallback.operator ==(Oire.MastoSharp.Models.NotificationFallback? left, Oire.MastoSharp.Models.NotificationFallback? right) -> bool
 static Oire.MastoSharp.Models.NotificationGroup.operator !=(Oire.MastoSharp.Models.NotificationGroup? left, Oire.MastoSharp.Models.NotificationGroup? right) -> bool
 static Oire.MastoSharp.Models.NotificationGroup.operator ==(Oire.MastoSharp.Models.NotificationGroup? left, Oire.MastoSharp.Models.NotificationGroup? right) -> bool
+static Oire.MastoSharp.Models.NotificationPolicy.operator !=(Oire.MastoSharp.Models.NotificationPolicy? left, Oire.MastoSharp.Models.NotificationPolicy? right) -> bool
+static Oire.MastoSharp.Models.NotificationPolicy.operator ==(Oire.MastoSharp.Models.NotificationPolicy? left, Oire.MastoSharp.Models.NotificationPolicy? right) -> bool
+static Oire.MastoSharp.Models.NotificationPolicySummary.operator !=(Oire.MastoSharp.Models.NotificationPolicySummary? left, Oire.MastoSharp.Models.NotificationPolicySummary? right) -> bool
+static Oire.MastoSharp.Models.NotificationPolicySummary.operator ==(Oire.MastoSharp.Models.NotificationPolicySummary? left, Oire.MastoSharp.Models.NotificationPolicySummary? right) -> bool
+static Oire.MastoSharp.Models.NotificationPolicyValue.Accept.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+static Oire.MastoSharp.Models.NotificationPolicyValue.Drop.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+static Oire.MastoSharp.Models.NotificationPolicyValue.Filter.get -> Oire.MastoSharp.Models.NotificationPolicyValue
+static Oire.MastoSharp.Models.NotificationPolicyValue.operator !=(Oire.MastoSharp.Models.NotificationPolicyValue left, Oire.MastoSharp.Models.NotificationPolicyValue right) -> bool
+static Oire.MastoSharp.Models.NotificationPolicyValue.operator ==(Oire.MastoSharp.Models.NotificationPolicyValue left, Oire.MastoSharp.Models.NotificationPolicyValue right) -> bool
+static Oire.MastoSharp.Models.NotificationRequest.operator !=(Oire.MastoSharp.Models.NotificationRequest? left, Oire.MastoSharp.Models.NotificationRequest? right) -> bool
+static Oire.MastoSharp.Models.NotificationRequest.operator ==(Oire.MastoSharp.Models.NotificationRequest? left, Oire.MastoSharp.Models.NotificationRequest? right) -> bool
 static Oire.MastoSharp.Models.NotificationType.AddedToCollection.get -> Oire.MastoSharp.Models.NotificationType
 static Oire.MastoSharp.Models.NotificationType.AdminReport.get -> Oire.MastoSharp.Models.NotificationType
 static Oire.MastoSharp.Models.NotificationType.AdminSignUp.get -> Oire.MastoSharp.Models.NotificationType
@@ -4122,6 +4219,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListMutedAccount.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.MutedAccount>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListNotification.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Notification>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListNotificationGroup.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.NotificationGroup>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListNotificationRequest.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.NotificationRequest>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListOAuthPrompt.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Auth.OAuthPrompt>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListPartialAccountWithAvatar.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.PartialAccountWithAvatar>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListPollOption.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.PollOption>>
@@ -4187,6 +4285,10 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.NotificationEmojiReaction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationEmojiReaction>
 ~Oire.MastoSharp.Json.MastodonJsonContext.NotificationFallback.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationFallback>
 ~Oire.MastoSharp.Json.MastodonJsonContext.NotificationGroup.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationGroup>
+~Oire.MastoSharp.Json.MastodonJsonContext.NotificationPolicy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationPolicy>
+~Oire.MastoSharp.Json.MastodonJsonContext.NotificationPolicySummary.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationPolicySummary>
+~Oire.MastoSharp.Json.MastodonJsonContext.NotificationPolicyValue.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationPolicyValue>
+~Oire.MastoSharp.Json.MastodonJsonContext.NotificationRequest.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationRequest>
 ~Oire.MastoSharp.Json.MastodonJsonContext.NotificationType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.NotificationType>
 ~Oire.MastoSharp.Json.MastodonJsonContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
 ~Oire.MastoSharp.Json.MastodonJsonContext.NullableDateOnly.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateOnly?>
@@ -4264,6 +4366,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~override Oire.MastoSharp.Models.ListRepliesPolicy.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.MediaDisplay.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.MediaType.Equals(object obj) -> bool
+~override Oire.MastoSharp.Models.NotificationPolicyValue.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.NotificationType.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.PreviewCardType.Equals(object obj) -> bool
 ~override Oire.MastoSharp.Models.QuoteApprovalPolicy.Equals(object obj) -> bool
