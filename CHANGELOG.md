@@ -164,5 +164,11 @@ in a major one.
   its ID, creating and changing one (`ListParameters`: the title, the `ListRepliesPolicy` and, on
   Mastodon 4.2, whether it is exclusive), deleting one, and its members: a page at a time (or all
   at once, with a limit of 0), adding them and removing them.
+- `MastodonClient.Filters` (filters v2, Mastodon 4.0): the user's filters, creating and changing
+  one (`FilterParameters`: the title, the contexts, the `FilterAction`, `blur` included, the
+  expiry, and keywords added, changed or removed in the same request through
+  `FilterKeywordParameters`), deleting one, and a filter's keywords and statuses one by one.
+- `MastodonClient.LegacyFilters` (filters v1, for servers without v2): the user's `LegacyFilter`
+  list, creating, changing (`LegacyFilterParameters`) and deleting one.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

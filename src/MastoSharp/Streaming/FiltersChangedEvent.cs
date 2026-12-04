@@ -1,7 +1,9 @@
 namespace Oire.MastoSharp.Streaming;
 
 /// <summary>
-/// The user's filters changed (the <c>filters_changed</c> event): the client fetches them again, and
+/// The user's filters changed (the <c>filters_changed</c> event), in this client or another: the
+/// cue to fetch them again (<see cref="Api.FiltersApi.GetAllAsync"/>, or
+/// <see cref="Api.LegacyFiltersApi.GetAllAsync"/> on a server without filters v2), and to reload
 /// the timelines they apply to.
 /// </summary>
 public sealed record FiltersChangedEvent: StreamEvent {

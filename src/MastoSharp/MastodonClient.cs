@@ -44,8 +44,10 @@ public sealed class MastodonClient {
         Http = new MastodonHttp(BaseUri, HasAccessToken ? accessToken : null, Options);
         Accounts = new AccountsApi(this);
         Conversations = new ConversationsApi(this);
+        Filters = new FiltersApi(this);
         GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
+        LegacyFilters = new LegacyFiltersApi(this);
         Lists = new ListsApi(this);
         Markers = new MarkersApi(this);
         Media = new MediaApi(this);
@@ -72,6 +74,14 @@ public sealed class MastodonClient {
     public ConversationsApi Conversations { get; }
 
     /// <summary>
+    /// Gets the filters API (filters v2): the user's filters, their keywords and the statuses they
+    /// match, which the server applies to timelines and notifications. Mastodon 4.0
+    /// (<see cref="ServerFeature.FiltersV2"/>); on a server without them,
+    /// <see cref="LegacyFilters"/>.
+    /// </summary>
+    public FiltersApi Filters { get; }
+
+    /// <summary>
     /// Gets the grouped notifications API: the user's notifications grouped by the server, on
     /// Mastodon 4.3 and later (<see cref="ServerFeature.GroupedNotifications"/>).
     /// </summary>
@@ -82,6 +92,13 @@ public sealed class MastodonClient {
     /// moderation, policies, languages and activity.
     /// </summary>
     public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets the v1 filters API: the older filters, one word or phrase each, which the client
+    /// applies itself, for servers without filters v2 (<see cref="ServerFeature.FiltersV2"/>
+    /// unsupported, <see cref="ServerFeature.FiltersV1"/> supported).
+    /// </summary>
+    public LegacyFiltersApi LegacyFilters { get; }
 
     /// <summary>
     /// Gets the lists API: the user's lists of followed accounts (custom feeds, in Mastodon 5.0's

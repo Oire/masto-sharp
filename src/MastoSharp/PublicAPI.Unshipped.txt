@@ -95,6 +95,47 @@ Oire.MastoSharp.Api.FileUpload.Equals(Oire.MastoSharp.Api.FileUpload? other) -> 
 Oire.MastoSharp.Api.FileUpload.FileName.get -> string!
 Oire.MastoSharp.Api.FileUpload.FileName.init -> void
 Oire.MastoSharp.Api.FileUpload.FileUpload() -> void
+Oire.MastoSharp.Api.FilterKeywordParameters
+Oire.MastoSharp.Api.FilterKeywordParameters.<Clone>$() -> Oire.MastoSharp.Api.FilterKeywordParameters!
+Oire.MastoSharp.Api.FilterKeywordParameters.Destroy.get -> bool
+Oire.MastoSharp.Api.FilterKeywordParameters.Destroy.init -> void
+Oire.MastoSharp.Api.FilterKeywordParameters.Equals(Oire.MastoSharp.Api.FilterKeywordParameters? other) -> bool
+Oire.MastoSharp.Api.FilterKeywordParameters.FilterKeywordParameters() -> void
+Oire.MastoSharp.Api.FilterKeywordParameters.Id.get -> string?
+Oire.MastoSharp.Api.FilterKeywordParameters.Id.init -> void
+Oire.MastoSharp.Api.FilterKeywordParameters.Keyword.get -> string?
+Oire.MastoSharp.Api.FilterKeywordParameters.Keyword.init -> void
+Oire.MastoSharp.Api.FilterKeywordParameters.WholeWord.get -> bool?
+Oire.MastoSharp.Api.FilterKeywordParameters.WholeWord.init -> void
+Oire.MastoSharp.Api.FilterParameters
+Oire.MastoSharp.Api.FilterParameters.<Clone>$() -> Oire.MastoSharp.Api.FilterParameters!
+Oire.MastoSharp.Api.FilterParameters.Action.get -> Oire.MastoSharp.Models.FilterAction?
+Oire.MastoSharp.Api.FilterParameters.Action.init -> void
+Oire.MastoSharp.Api.FilterParameters.Context.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterContext>?
+Oire.MastoSharp.Api.FilterParameters.Context.init -> void
+Oire.MastoSharp.Api.FilterParameters.Equals(Oire.MastoSharp.Api.FilterParameters? other) -> bool
+Oire.MastoSharp.Api.FilterParameters.ExpiresIn.get -> System.TimeSpan?
+Oire.MastoSharp.Api.FilterParameters.ExpiresIn.init -> void
+Oire.MastoSharp.Api.FilterParameters.FilterParameters() -> void
+Oire.MastoSharp.Api.FilterParameters.Keywords.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Api.FilterKeywordParameters!>?
+Oire.MastoSharp.Api.FilterParameters.Keywords.init -> void
+Oire.MastoSharp.Api.FilterParameters.Title.get -> string?
+Oire.MastoSharp.Api.FilterParameters.Title.init -> void
+Oire.MastoSharp.Api.FiltersApi
+Oire.MastoSharp.Api.FiltersApi.AddKeywordAsync(string! filterId, string! keyword, bool? wholeWord = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.FilterKeyword!>!
+Oire.MastoSharp.Api.FiltersApi.AddStatusAsync(string! filterId, string! statusId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.FilterStatus!>!
+Oire.MastoSharp.Api.FiltersApi.CreateAsync(Oire.MastoSharp.Api.FilterParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Filter!>!
+Oire.MastoSharp.Api.FiltersApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.FiltersApi.DeleteKeywordAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.FiltersApi.DeleteStatusAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.FiltersApi.GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Filter!>!>!
+Oire.MastoSharp.Api.FiltersApi.GetAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Filter!>!
+Oire.MastoSharp.Api.FiltersApi.GetKeywordAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.FilterKeyword!>!
+Oire.MastoSharp.Api.FiltersApi.GetKeywordsAsync(string! filterId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterKeyword!>!>!
+Oire.MastoSharp.Api.FiltersApi.GetStatusAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.FilterStatus!>!
+Oire.MastoSharp.Api.FiltersApi.GetStatusesAsync(string! filterId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterStatus!>!>!
+Oire.MastoSharp.Api.FiltersApi.UpdateAsync(string! id, Oire.MastoSharp.Api.FilterParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Filter!>!
+Oire.MastoSharp.Api.FiltersApi.UpdateKeywordAsync(string! id, string! keyword, bool? wholeWord = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.FilterKeyword!>!
 Oire.MastoSharp.Api.FollowParameters
 Oire.MastoSharp.Api.FollowParameters.<Clone>$() -> Oire.MastoSharp.Api.FollowParameters!
 Oire.MastoSharp.Api.FollowParameters.Equals(Oire.MastoSharp.Api.FollowParameters? other) -> bool
@@ -186,6 +227,26 @@ Oire.MastoSharp.Api.InstanceApi.GetRulesAsync(System.Threading.CancellationToken
 Oire.MastoSharp.Api.InstanceApi.GetTermsOfServiceAsync(System.DateOnly? effectiveDate = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.TermsOfService!>!
 Oire.MastoSharp.Api.InstanceApi.GetTranslationLanguagesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.TranslationLanguage!>!>!
 Oire.MastoSharp.Api.InstanceApi.IsHealthyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+Oire.MastoSharp.Api.LegacyFilterParameters
+Oire.MastoSharp.Api.LegacyFilterParameters.<Clone>$() -> Oire.MastoSharp.Api.LegacyFilterParameters!
+Oire.MastoSharp.Api.LegacyFilterParameters.Context.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterContext>!
+Oire.MastoSharp.Api.LegacyFilterParameters.Context.init -> void
+Oire.MastoSharp.Api.LegacyFilterParameters.Equals(Oire.MastoSharp.Api.LegacyFilterParameters? other) -> bool
+Oire.MastoSharp.Api.LegacyFilterParameters.ExpiresIn.get -> System.TimeSpan?
+Oire.MastoSharp.Api.LegacyFilterParameters.ExpiresIn.init -> void
+Oire.MastoSharp.Api.LegacyFilterParameters.Irreversible.get -> bool?
+Oire.MastoSharp.Api.LegacyFilterParameters.Irreversible.init -> void
+Oire.MastoSharp.Api.LegacyFilterParameters.LegacyFilterParameters() -> void
+Oire.MastoSharp.Api.LegacyFilterParameters.Phrase.get -> string!
+Oire.MastoSharp.Api.LegacyFilterParameters.Phrase.init -> void
+Oire.MastoSharp.Api.LegacyFilterParameters.WholeWord.get -> bool?
+Oire.MastoSharp.Api.LegacyFilterParameters.WholeWord.init -> void
+Oire.MastoSharp.Api.LegacyFiltersApi
+Oire.MastoSharp.Api.LegacyFiltersApi.CreateAsync(Oire.MastoSharp.Api.LegacyFilterParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.LegacyFilter!>!
+Oire.MastoSharp.Api.LegacyFiltersApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.LegacyFiltersApi.GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.LegacyFilter!>!>!
+Oire.MastoSharp.Api.LegacyFiltersApi.GetAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.LegacyFilter!>!
+Oire.MastoSharp.Api.LegacyFiltersApi.UpdateAsync(string! id, Oire.MastoSharp.Api.LegacyFilterParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.LegacyFilter!>!
 Oire.MastoSharp.Api.ListParameters
 Oire.MastoSharp.Api.ListParameters.<Clone>$() -> Oire.MastoSharp.Api.ListParameters!
 Oire.MastoSharp.Api.ListParameters.Equals(Oire.MastoSharp.Api.ListParameters? other) -> bool
@@ -680,11 +741,13 @@ Oire.MastoSharp.MastodonClient
 Oire.MastoSharp.MastodonClient.Accounts.get -> Oire.MastoSharp.Api.AccountsApi!
 Oire.MastoSharp.MastodonClient.BaseUri.get -> System.Uri!
 Oire.MastoSharp.MastodonClient.Conversations.get -> Oire.MastoSharp.Api.ConversationsApi!
+Oire.MastoSharp.MastodonClient.Filters.get -> Oire.MastoSharp.Api.FiltersApi!
 Oire.MastoSharp.MastodonClient.GetServerAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Servers.ServerInfo!>!
 Oire.MastoSharp.MastodonClient.GroupedNotifications.get -> Oire.MastoSharp.Api.GroupedNotificationsApi!
 Oire.MastoSharp.MastodonClient.HasAccessToken.get -> bool
 Oire.MastoSharp.MastodonClient.Instance.get -> Oire.MastoSharp.Api.InstanceApi!
 Oire.MastoSharp.MastodonClient.LastRateLimit.get -> Oire.MastoSharp.RateLimitStatus?
+Oire.MastoSharp.MastodonClient.LegacyFilters.get -> Oire.MastoSharp.Api.LegacyFiltersApi!
 Oire.MastoSharp.MastodonClient.Lists.get -> Oire.MastoSharp.Api.ListsApi!
 Oire.MastoSharp.MastodonClient.Markers.get -> Oire.MastoSharp.Api.MarkersApi!
 Oire.MastoSharp.MastodonClient.MastodonClient(System.Uri! baseUri, string? accessToken, Oire.MastoSharp.MastodonClientOptions? options = null) -> void
@@ -1450,6 +1513,22 @@ Oire.MastoSharp.Models.InstanceVapid.Equals(Oire.MastoSharp.Models.InstanceVapid
 Oire.MastoSharp.Models.InstanceVapid.InstanceVapid() -> void
 Oire.MastoSharp.Models.InstanceVapid.PublicKey.get -> string!
 Oire.MastoSharp.Models.InstanceVapid.PublicKey.init -> void
+Oire.MastoSharp.Models.LegacyFilter
+Oire.MastoSharp.Models.LegacyFilter.<Clone>$() -> Oire.MastoSharp.Models.LegacyFilter!
+Oire.MastoSharp.Models.LegacyFilter.Context.get -> System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterContext>!
+Oire.MastoSharp.Models.LegacyFilter.Context.init -> void
+Oire.MastoSharp.Models.LegacyFilter.Equals(Oire.MastoSharp.Models.LegacyFilter? other) -> bool
+Oire.MastoSharp.Models.LegacyFilter.ExpiresAt.get -> System.DateTimeOffset?
+Oire.MastoSharp.Models.LegacyFilter.ExpiresAt.init -> void
+Oire.MastoSharp.Models.LegacyFilter.Id.get -> string!
+Oire.MastoSharp.Models.LegacyFilter.Id.init -> void
+Oire.MastoSharp.Models.LegacyFilter.Irreversible.get -> bool
+Oire.MastoSharp.Models.LegacyFilter.Irreversible.init -> void
+Oire.MastoSharp.Models.LegacyFilter.LegacyFilter() -> void
+Oire.MastoSharp.Models.LegacyFilter.Phrase.get -> string!
+Oire.MastoSharp.Models.LegacyFilter.Phrase.init -> void
+Oire.MastoSharp.Models.LegacyFilter.WholeWord.get -> bool
+Oire.MastoSharp.Models.LegacyFilter.WholeWord.init -> void
 Oire.MastoSharp.Models.LegacyInstance
 Oire.MastoSharp.Models.LegacyInstance.<Clone>$() -> Oire.MastoSharp.Models.LegacyInstance!
 Oire.MastoSharp.Models.LegacyInstance.ApprovalRequired.get -> bool
@@ -2722,6 +2801,12 @@ override Oire.MastoSharp.Api.EditStatusParameters.ToString() -> string!
 override Oire.MastoSharp.Api.FileUpload.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.FileUpload.GetHashCode() -> int
 override Oire.MastoSharp.Api.FileUpload.ToString() -> string!
+override Oire.MastoSharp.Api.FilterKeywordParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.FilterKeywordParameters.GetHashCode() -> int
+override Oire.MastoSharp.Api.FilterKeywordParameters.ToString() -> string!
+override Oire.MastoSharp.Api.FilterParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.FilterParameters.GetHashCode() -> int
+override Oire.MastoSharp.Api.FilterParameters.ToString() -> string!
 override Oire.MastoSharp.Api.FollowParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.FollowParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.FollowParameters.ToString() -> string!
@@ -2737,6 +2822,9 @@ override Oire.MastoSharp.Api.HashtagTimelineParameters.ToString() -> string!
 override Oire.MastoSharp.Api.HomeTimelineParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.HomeTimelineParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.HomeTimelineParameters.ToString() -> string!
+override Oire.MastoSharp.Api.LegacyFilterParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.LegacyFilterParameters.GetHashCode() -> int
+override Oire.MastoSharp.Api.LegacyFilterParameters.ToString() -> string!
 override Oire.MastoSharp.Api.ListParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.ListParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.ListParameters.ToString() -> string!
@@ -2977,6 +3065,9 @@ override Oire.MastoSharp.Models.InstanceUsageUsers.ToString() -> string!
 override Oire.MastoSharp.Models.InstanceVapid.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.InstanceVapid.GetHashCode() -> int
 override Oire.MastoSharp.Models.InstanceVapid.ToString() -> string!
+override Oire.MastoSharp.Models.LegacyFilter.Equals(object? obj) -> bool
+override Oire.MastoSharp.Models.LegacyFilter.GetHashCode() -> int
+override Oire.MastoSharp.Models.LegacyFilter.ToString() -> string!
 override Oire.MastoSharp.Models.LegacyInstance.Equals(object? obj) -> bool
 override Oire.MastoSharp.Models.LegacyInstance.GetHashCode() -> int
 override Oire.MastoSharp.Models.LegacyInstance.ToString() -> string!
@@ -3242,6 +3333,10 @@ static Oire.MastoSharp.Api.EditStatusParameters.operator !=(Oire.MastoSharp.Api.
 static Oire.MastoSharp.Api.EditStatusParameters.operator ==(Oire.MastoSharp.Api.EditStatusParameters? left, Oire.MastoSharp.Api.EditStatusParameters? right) -> bool
 static Oire.MastoSharp.Api.FileUpload.operator !=(Oire.MastoSharp.Api.FileUpload? left, Oire.MastoSharp.Api.FileUpload? right) -> bool
 static Oire.MastoSharp.Api.FileUpload.operator ==(Oire.MastoSharp.Api.FileUpload? left, Oire.MastoSharp.Api.FileUpload? right) -> bool
+static Oire.MastoSharp.Api.FilterKeywordParameters.operator !=(Oire.MastoSharp.Api.FilterKeywordParameters? left, Oire.MastoSharp.Api.FilterKeywordParameters? right) -> bool
+static Oire.MastoSharp.Api.FilterKeywordParameters.operator ==(Oire.MastoSharp.Api.FilterKeywordParameters? left, Oire.MastoSharp.Api.FilterKeywordParameters? right) -> bool
+static Oire.MastoSharp.Api.FilterParameters.operator !=(Oire.MastoSharp.Api.FilterParameters? left, Oire.MastoSharp.Api.FilterParameters? right) -> bool
+static Oire.MastoSharp.Api.FilterParameters.operator ==(Oire.MastoSharp.Api.FilterParameters? left, Oire.MastoSharp.Api.FilterParameters? right) -> bool
 static Oire.MastoSharp.Api.FollowParameters.operator !=(Oire.MastoSharp.Api.FollowParameters? left, Oire.MastoSharp.Api.FollowParameters? right) -> bool
 static Oire.MastoSharp.Api.FollowParameters.operator ==(Oire.MastoSharp.Api.FollowParameters? left, Oire.MastoSharp.Api.FollowParameters? right) -> bool
 static Oire.MastoSharp.Api.GroupedNotificationParameters.operator !=(Oire.MastoSharp.Api.GroupedNotificationParameters? left, Oire.MastoSharp.Api.GroupedNotificationParameters? right) -> bool
@@ -3252,6 +3347,8 @@ static Oire.MastoSharp.Api.HashtagTimelineParameters.operator !=(Oire.MastoSharp
 static Oire.MastoSharp.Api.HashtagTimelineParameters.operator ==(Oire.MastoSharp.Api.HashtagTimelineParameters? left, Oire.MastoSharp.Api.HashtagTimelineParameters? right) -> bool
 static Oire.MastoSharp.Api.HomeTimelineParameters.operator !=(Oire.MastoSharp.Api.HomeTimelineParameters? left, Oire.MastoSharp.Api.HomeTimelineParameters? right) -> bool
 static Oire.MastoSharp.Api.HomeTimelineParameters.operator ==(Oire.MastoSharp.Api.HomeTimelineParameters? left, Oire.MastoSharp.Api.HomeTimelineParameters? right) -> bool
+static Oire.MastoSharp.Api.LegacyFilterParameters.operator !=(Oire.MastoSharp.Api.LegacyFilterParameters? left, Oire.MastoSharp.Api.LegacyFilterParameters? right) -> bool
+static Oire.MastoSharp.Api.LegacyFilterParameters.operator ==(Oire.MastoSharp.Api.LegacyFilterParameters? left, Oire.MastoSharp.Api.LegacyFilterParameters? right) -> bool
 static Oire.MastoSharp.Api.ListParameters.operator !=(Oire.MastoSharp.Api.ListParameters? left, Oire.MastoSharp.Api.ListParameters? right) -> bool
 static Oire.MastoSharp.Api.ListParameters.operator ==(Oire.MastoSharp.Api.ListParameters? left, Oire.MastoSharp.Api.ListParameters? right) -> bool
 static Oire.MastoSharp.Api.MediaAttributeParameters.operator !=(Oire.MastoSharp.Api.MediaAttributeParameters? left, Oire.MastoSharp.Api.MediaAttributeParameters? right) -> bool
@@ -3466,6 +3563,8 @@ static Oire.MastoSharp.Models.InstanceUsageUsers.operator !=(Oire.MastoSharp.Mod
 static Oire.MastoSharp.Models.InstanceUsageUsers.operator ==(Oire.MastoSharp.Models.InstanceUsageUsers? left, Oire.MastoSharp.Models.InstanceUsageUsers? right) -> bool
 static Oire.MastoSharp.Models.InstanceVapid.operator !=(Oire.MastoSharp.Models.InstanceVapid? left, Oire.MastoSharp.Models.InstanceVapid? right) -> bool
 static Oire.MastoSharp.Models.InstanceVapid.operator ==(Oire.MastoSharp.Models.InstanceVapid? left, Oire.MastoSharp.Models.InstanceVapid? right) -> bool
+static Oire.MastoSharp.Models.LegacyFilter.operator !=(Oire.MastoSharp.Models.LegacyFilter? left, Oire.MastoSharp.Models.LegacyFilter? right) -> bool
+static Oire.MastoSharp.Models.LegacyFilter.operator ==(Oire.MastoSharp.Models.LegacyFilter? left, Oire.MastoSharp.Models.LegacyFilter? right) -> bool
 static Oire.MastoSharp.Models.LegacyInstance.operator !=(Oire.MastoSharp.Models.LegacyInstance? left, Oire.MastoSharp.Models.LegacyInstance? right) -> bool
 static Oire.MastoSharp.Models.LegacyInstance.operator ==(Oire.MastoSharp.Models.LegacyInstance? left, Oire.MastoSharp.Models.LegacyInstance? right) -> bool
 static Oire.MastoSharp.Models.LegacyInstanceStats.operator !=(Oire.MastoSharp.Models.LegacyInstanceStats? left, Oire.MastoSharp.Models.LegacyInstanceStats? right) -> bool
@@ -3789,6 +3888,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListDomainBlock.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.DomainBlock>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListFamiliarFollowers.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FamiliarFollowers>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListFeaturedTag.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FeaturedTag>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListFilter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Filter>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListFilterContext.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterContext>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListFilterKeyword.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterKeyword>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListFilterResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.FilterResult>>
@@ -3798,6 +3898,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListInstanceLanguage.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.InstanceLanguage>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListInstanceRule.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.InstanceRule>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<int>>
+~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListLegacyFilter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.LegacyFilter>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListMastodonList.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.MastodonList>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListMediaAttachment.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.MediaAttachment>>
 ~Oire.MastoSharp.Json.MastodonJsonContext.IReadOnlyListNotification.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Notification>>
@@ -3847,6 +3948,7 @@ virtual Oire.MastoSharp.Streaming.StreamEvent.PrintMembers(System.Text.StringBui
 ~Oire.MastoSharp.Json.MastodonJsonContext.InstanceVapid.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.InstanceVapid>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Int32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int>
 ~Oire.MastoSharp.Json.MastodonJsonContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Oire.MastoSharp.Json.MastodonJsonContext.LegacyFilter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.LegacyFilter>
 ~Oire.MastoSharp.Json.MastodonJsonContext.LegacyInstance.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.LegacyInstance>
 ~Oire.MastoSharp.Json.MastodonJsonContext.LegacyInstanceStats.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.LegacyInstanceStats>
 ~Oire.MastoSharp.Json.MastodonJsonContext.LegacyInstanceUrls.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Oire.MastoSharp.Models.LegacyInstanceUrls>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "19972",
+    "title": "Railway spoilers",
+    "context": ["home", "public", "thread"],
+    "expires_at": "2027-01-15T09:30:00.000Z",
+    "filter_action": "warn",
+    "keywords": [
+      {
+        "id": "1197",
+        "keyword": "season finale",
+        "whole_word": false
+      },
+      {
+        "id": "1198",
+        "keyword": "timetable leak",
+        "whole_word": true
+      }
+    ],
+    "statuses": [
+      {
+        "id": "301",
+        "status_id": "113598300000000050"
+      }
+    ]
+  },
+  {
+    "id": "19973",
+    "title": "Tea debates",
+    "context": ["notifications", "account"],
+    "expires_at": null,
+    "filter_action": "blur",
+    "keywords": [
+      {
+        "id": "1199",
+        "keyword": "milk first",
+        "whole_word": true
+      }
+    ],
+    "statuses": []
+  }
+]
