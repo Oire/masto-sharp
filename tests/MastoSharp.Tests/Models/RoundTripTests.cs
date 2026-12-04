@@ -88,6 +88,13 @@ public class RoundTripTests {
         AssertRoundTrips(fixture, MastodonJsonContext.Default.Notification);
 
     [Theory]
+    [InlineData("mastodon/media-processed.json")]
+    [InlineData("mastodon/media-processing.json")]
+    [InlineData("mastodon/media-video-processed.json")]
+    public void AMediaAttachment_RoundTrips(string fixture) =>
+        AssertRoundTrips(fixture, MastodonJsonContext.Default.MediaAttachment);
+
+    [Theory]
     [InlineData("mastodon/notifications-grouped.json")]
     [InlineData("mastodon/notifications-grouped-partial.json")]
     public void GroupedNotifications_RoundTrip(string fixture) =>

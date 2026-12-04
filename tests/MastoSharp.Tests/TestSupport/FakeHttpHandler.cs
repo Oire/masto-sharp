@@ -74,7 +74,9 @@ public sealed class FakeHttpHandler: HttpMessageHandler {
             }
 
             if (route.RedirectTarget is null || redirects == MaxRedirects) {
-                return Respond(request, route.Status, route.Body, route.Headers);
+                var (status, responseBody) = route.TakeResponse();
+
+                return Respond(request, status, responseBody, route.Headers);
             }
 
             request.RequestUri = route.RedirectTarget;

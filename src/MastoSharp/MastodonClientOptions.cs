@@ -45,8 +45,24 @@ public sealed record MastodonClientOptions {
     public TimeSpan UploadTimeout { get; init; } = TimeSpan.FromMinutes(10);
 
     /// <summary>
-    /// Gets the clock every delay and every time calculation uses (timeouts, rate-limit delays).
-    /// The default is <see cref="TimeProvider.System"/>; tests pass a fake one.
+    /// Gets whether every media upload must carry a description (alt text). The default is
+    /// <see langword="false"/>. When it is <see langword="true"/>, an upload whose
+    /// <see cref="Api.MediaUpload.Description"/> is <see langword="null"/>, empty or white space
+    /// throws an <see cref="ArgumentException"/> before a byte is sent, whatever the media type,
+    /// since a description serves a blind reader of an image and a deaf one of a video or an
+    /// audio track alike; and <see cref="Api.MediaApi.UpdateAsync"/> refuses to clear a
+    /// description the same way.
+    /// </summary>
+    /// <remarks>
+    /// A safety net, not a user interface: an application asks for the description in its own
+    /// interface, in the user's language, before it uploads, and sets this option only to make
+    /// sure nothing slips through.
+    /// </remarks>
+    public bool RequireMediaDescriptions { get; init; }
+
+    /// <summary>
+    /// Gets the clock every delay and every time calculation uses (timeouts, media polling,
+    /// rate-limit delays). The default is <see cref="TimeProvider.System"/>; tests pass a fake one.
     /// </summary>
     public TimeProvider TimeProvider { get; init; } = TimeProvider.System;
 

@@ -113,6 +113,20 @@ internal sealed partial class MastodonHttp {
             cancellationToken, headers: headers);
 
     /// <summary>
+    /// Sends a request with an optional body and reads the response as <typeparamref name="T"/>,
+    /// then lets <paramref name="read"/> combine it with the response (its status code, which
+    /// tells a media upload still being processed from a finished one), within <c>timeout</c>, or
+    /// <see cref="MastodonClientOptions.RequestTimeout"/> when it is null.
+    /// </summary>
+    public Task<TResult> SendWithResponseAsync<T, TResult>(HttpMethod method, string path, HttpContent? content,
+        JsonTypeInfo<T> responseType, Func<T, HttpResponseMessage, TResult> read, CancellationToken cancellationToken,
+        TimeSpan? timeout = null) =>
+        SendCoreAsync(
+            method, BuildUri(path), content, timeout ?? options.RequestTimeout,
+            (response, body) => read(ParseBody(response, body, responseType), response),
+            cancellationToken);
+
+    /// <summary>
     /// Sends a GET and reads the response as <typeparamref name="T"/>, then lets
     /// <paramref name="read"/> combine it with the response's headers.
     /// </summary>

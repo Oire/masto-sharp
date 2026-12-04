@@ -1,0 +1,27 @@
+{
+  "id": "113598200000000001",
+  "type": "image",
+  "url": "https://files.social.example.com/media_attachments/files/113/598/200/000/000/001/original/harbor.jpg",
+  "preview_url": "https://files.social.example.com/media_attachments/files/113/598/200/000/000/001/small/harbor.jpg",
+  "remote_url": null,
+  "meta": {
+    "original": {
+      "width": 1600,
+      "height": 900,
+      "size": "1600x900",
+      "aspect": 1.7777777777777777
+    },
+    "small": {
+      "width": 640,
+      "height": 360,
+      "size": "640x360",
+      "aspect": 1.7777777777777777
+    },
+    "focus": {
+      "x": 0.5,
+      "y": -0.25
+    }
+  },
+  "description": "Fishing boats moored in a small harbor at dawn, with mist over the water.",
+  "blurhash": "UFBWY:8_0Jxv%M%MM{WB4nRj-;WB-;M{ofof"
+}

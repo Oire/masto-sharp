@@ -21,6 +21,16 @@ Oire.MastoSharp.Api.AccountsApi.VerifyCredentialsAsync(bool allowNonfunctional =
 Oire.MastoSharp.Api.ExpandAccounts
 Oire.MastoSharp.Api.ExpandAccounts.Full = 0 -> Oire.MastoSharp.Api.ExpandAccounts
 Oire.MastoSharp.Api.ExpandAccounts.PartialAvatars = 1 -> Oire.MastoSharp.Api.ExpandAccounts
+Oire.MastoSharp.Api.FileUpload
+Oire.MastoSharp.Api.FileUpload.<Clone>$() -> Oire.MastoSharp.Api.FileUpload!
+Oire.MastoSharp.Api.FileUpload.Content.get -> System.IO.Stream!
+Oire.MastoSharp.Api.FileUpload.Content.init -> void
+Oire.MastoSharp.Api.FileUpload.ContentType.get -> string!
+Oire.MastoSharp.Api.FileUpload.ContentType.init -> void
+Oire.MastoSharp.Api.FileUpload.Equals(Oire.MastoSharp.Api.FileUpload? other) -> bool
+Oire.MastoSharp.Api.FileUpload.FileName.get -> string!
+Oire.MastoSharp.Api.FileUpload.FileName.init -> void
+Oire.MastoSharp.Api.FileUpload.FileUpload() -> void
 Oire.MastoSharp.Api.GroupedNotificationParameters
 Oire.MastoSharp.Api.GroupedNotificationParameters.<Clone>$() -> Oire.MastoSharp.Api.GroupedNotificationParameters!
 Oire.MastoSharp.Api.GroupedNotificationParameters.AccountId.get -> string?
@@ -102,6 +112,41 @@ Oire.MastoSharp.Api.InstanceApi.GetRulesAsync(System.Threading.CancellationToken
 Oire.MastoSharp.Api.InstanceApi.GetTermsOfServiceAsync(System.DateOnly? effectiveDate = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.TermsOfService!>!
 Oire.MastoSharp.Api.InstanceApi.GetTranslationLanguagesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.TranslationLanguage!>!>!
 Oire.MastoSharp.Api.InstanceApi.IsHealthyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+Oire.MastoSharp.Api.MediaApi
+Oire.MastoSharp.Api.MediaApi.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Oire.MastoSharp.Api.MediaApi.GetAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.MediaAttachment!>!
+Oire.MastoSharp.Api.MediaApi.UpdateAsync(string! id, string? description = null, Oire.MastoSharp.Models.MediaFocus? focus = null, Oire.MastoSharp.Api.FileUpload? thumbnail = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.MediaAttachment!>!
+Oire.MastoSharp.Api.MediaApi.UploadAsync(Oire.MastoSharp.Api.MediaUpload! upload, Oire.MastoSharp.Api.MediaUploadOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.MediaAttachment!>!
+Oire.MastoSharp.Api.MediaUpload
+Oire.MastoSharp.Api.MediaUpload.<Clone>$() -> Oire.MastoSharp.Api.MediaUpload!
+Oire.MastoSharp.Api.MediaUpload.Content.get -> System.IO.Stream!
+Oire.MastoSharp.Api.MediaUpload.Content.init -> void
+Oire.MastoSharp.Api.MediaUpload.ContentType.get -> string!
+Oire.MastoSharp.Api.MediaUpload.ContentType.init -> void
+Oire.MastoSharp.Api.MediaUpload.Description.get -> string?
+Oire.MastoSharp.Api.MediaUpload.Description.init -> void
+Oire.MastoSharp.Api.MediaUpload.Equals(Oire.MastoSharp.Api.MediaUpload? other) -> bool
+Oire.MastoSharp.Api.MediaUpload.FileName.get -> string!
+Oire.MastoSharp.Api.MediaUpload.FileName.init -> void
+Oire.MastoSharp.Api.MediaUpload.Focus.get -> Oire.MastoSharp.Models.MediaFocus?
+Oire.MastoSharp.Api.MediaUpload.Focus.init -> void
+Oire.MastoSharp.Api.MediaUpload.MediaUpload() -> void
+Oire.MastoSharp.Api.MediaUpload.Thumbnail.get -> Oire.MastoSharp.Api.FileUpload?
+Oire.MastoSharp.Api.MediaUpload.Thumbnail.init -> void
+Oire.MastoSharp.Api.MediaUploadOptions
+Oire.MastoSharp.Api.MediaUploadOptions.<Clone>$() -> Oire.MastoSharp.Api.MediaUploadOptions!
+Oire.MastoSharp.Api.MediaUploadOptions.Equals(Oire.MastoSharp.Api.MediaUploadOptions? other) -> bool
+Oire.MastoSharp.Api.MediaUploadOptions.MaxPollInterval.get -> System.TimeSpan
+Oire.MastoSharp.Api.MediaUploadOptions.MaxPollInterval.init -> void
+Oire.MastoSharp.Api.MediaUploadOptions.MediaUploadOptions() -> void
+Oire.MastoSharp.Api.MediaUploadOptions.PollInterval.get -> System.TimeSpan
+Oire.MastoSharp.Api.MediaUploadOptions.PollInterval.init -> void
+Oire.MastoSharp.Api.MediaUploadOptions.ProcessingTimeout.get -> System.TimeSpan
+Oire.MastoSharp.Api.MediaUploadOptions.ProcessingTimeout.init -> void
+Oire.MastoSharp.Api.MediaUploadOptions.Progress.get -> System.IProgress<long>?
+Oire.MastoSharp.Api.MediaUploadOptions.Progress.init -> void
+Oire.MastoSharp.Api.MediaUploadOptions.WaitForProcessing.get -> bool
+Oire.MastoSharp.Api.MediaUploadOptions.WaitForProcessing.init -> void
 Oire.MastoSharp.Api.NotificationParameters
 Oire.MastoSharp.Api.NotificationParameters.<Clone>$() -> Oire.MastoSharp.Api.NotificationParameters!
 Oire.MastoSharp.Api.NotificationParameters.AccountId.get -> string?
@@ -408,6 +453,7 @@ Oire.MastoSharp.MastodonClient.HasAccessToken.get -> bool
 Oire.MastoSharp.MastodonClient.Instance.get -> Oire.MastoSharp.Api.InstanceApi!
 Oire.MastoSharp.MastodonClient.LastRateLimit.get -> Oire.MastoSharp.RateLimitStatus?
 Oire.MastoSharp.MastodonClient.MastodonClient(System.Uri! baseUri, string? accessToken, Oire.MastoSharp.MastodonClientOptions? options = null) -> void
+Oire.MastoSharp.MastodonClient.Media.get -> Oire.MastoSharp.Api.MediaApi!
 Oire.MastoSharp.MastodonClient.Notifications.get -> Oire.MastoSharp.Api.NotificationsApi!
 Oire.MastoSharp.MastodonClient.Server.get -> Oire.MastoSharp.Servers.ServerInfo?
 Oire.MastoSharp.MastodonClient.Statuses.get -> Oire.MastoSharp.Api.StatusesApi!
@@ -422,6 +468,8 @@ Oire.MastoSharp.MastodonClientOptions.LoggerFactory.init -> void
 Oire.MastoSharp.MastodonClientOptions.MastodonClientOptions() -> void
 Oire.MastoSharp.MastodonClientOptions.RequestTimeout.get -> System.TimeSpan
 Oire.MastoSharp.MastodonClientOptions.RequestTimeout.init -> void
+Oire.MastoSharp.MastodonClientOptions.RequireMediaDescriptions.get -> bool
+Oire.MastoSharp.MastodonClientOptions.RequireMediaDescriptions.init -> void
 Oire.MastoSharp.MastodonClientOptions.Server.get -> Oire.MastoSharp.Servers.ServerInfo?
 Oire.MastoSharp.MastodonClientOptions.Server.init -> void
 Oire.MastoSharp.MastodonClientOptions.TimeProvider.get -> System.TimeProvider!
@@ -456,6 +504,10 @@ Oire.MastoSharp.MastodonUnauthorizedException.MastodonUnauthorizedException(stri
 Oire.MastoSharp.MastodonValidationException
 Oire.MastoSharp.MastodonValidationException.Details.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.ValidationErrorDetail!>!>!
 Oire.MastoSharp.MastodonValidationException.MastodonValidationException(string? error, string? errorDescription, System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.ValidationErrorDetail!>!>? details, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
+Oire.MastoSharp.MediaProcessingTimeoutException
+Oire.MastoSharp.MediaProcessingTimeoutException.MediaId.get -> string!
+Oire.MastoSharp.MediaProcessingTimeoutException.MediaProcessingTimeoutException(string! mediaId, System.TimeSpan timeout) -> void
+Oire.MastoSharp.MediaProcessingTimeoutException.Timeout.get -> System.TimeSpan
 Oire.MastoSharp.Models.Account
 Oire.MastoSharp.Models.Account.Account() -> void
 Oire.MastoSharp.Models.Account.Account(Oire.MastoSharp.Models.Account! original) -> void
@@ -2038,6 +2090,9 @@ const Oire.MastoSharp.Auth.OAuthScopes.WriteStatuses = "write:statuses" -> strin
 override Oire.MastoSharp.Api.AccountStatusesParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.AccountStatusesParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.AccountStatusesParameters.ToString() -> string!
+override Oire.MastoSharp.Api.FileUpload.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.FileUpload.GetHashCode() -> int
+override Oire.MastoSharp.Api.FileUpload.ToString() -> string!
 override Oire.MastoSharp.Api.GroupedNotificationParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.GroupedNotificationParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.GroupedNotificationParameters.ToString() -> string!
@@ -2050,6 +2105,12 @@ override Oire.MastoSharp.Api.HashtagTimelineParameters.ToString() -> string!
 override Oire.MastoSharp.Api.HomeTimelineParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.HomeTimelineParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.HomeTimelineParameters.ToString() -> string!
+override Oire.MastoSharp.Api.MediaUpload.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.MediaUpload.GetHashCode() -> int
+override Oire.MastoSharp.Api.MediaUpload.ToString() -> string!
+override Oire.MastoSharp.Api.MediaUploadOptions.Equals(object? obj) -> bool
+override Oire.MastoSharp.Api.MediaUploadOptions.GetHashCode() -> int
+override Oire.MastoSharp.Api.MediaUploadOptions.ToString() -> string!
 override Oire.MastoSharp.Api.NotificationParameters.Equals(object? obj) -> bool
 override Oire.MastoSharp.Api.NotificationParameters.GetHashCode() -> int
 override Oire.MastoSharp.Api.NotificationParameters.ToString() -> string!
@@ -2400,6 +2461,8 @@ override Oire.MastoSharp.ValidationErrorDetail.ToString() -> string!
 override sealed Oire.MastoSharp.Models.CredentialAccount.Equals(Oire.MastoSharp.Models.Account? other) -> bool
 static Oire.MastoSharp.Api.AccountStatusesParameters.operator !=(Oire.MastoSharp.Api.AccountStatusesParameters? left, Oire.MastoSharp.Api.AccountStatusesParameters? right) -> bool
 static Oire.MastoSharp.Api.AccountStatusesParameters.operator ==(Oire.MastoSharp.Api.AccountStatusesParameters? left, Oire.MastoSharp.Api.AccountStatusesParameters? right) -> bool
+static Oire.MastoSharp.Api.FileUpload.operator !=(Oire.MastoSharp.Api.FileUpload? left, Oire.MastoSharp.Api.FileUpload? right) -> bool
+static Oire.MastoSharp.Api.FileUpload.operator ==(Oire.MastoSharp.Api.FileUpload? left, Oire.MastoSharp.Api.FileUpload? right) -> bool
 static Oire.MastoSharp.Api.GroupedNotificationParameters.operator !=(Oire.MastoSharp.Api.GroupedNotificationParameters? left, Oire.MastoSharp.Api.GroupedNotificationParameters? right) -> bool
 static Oire.MastoSharp.Api.GroupedNotificationParameters.operator ==(Oire.MastoSharp.Api.GroupedNotificationParameters? left, Oire.MastoSharp.Api.GroupedNotificationParameters? right) -> bool
 static Oire.MastoSharp.Api.GroupedUnreadCountParameters.operator !=(Oire.MastoSharp.Api.GroupedUnreadCountParameters? left, Oire.MastoSharp.Api.GroupedUnreadCountParameters? right) -> bool
@@ -2408,6 +2471,10 @@ static Oire.MastoSharp.Api.HashtagTimelineParameters.operator !=(Oire.MastoSharp
 static Oire.MastoSharp.Api.HashtagTimelineParameters.operator ==(Oire.MastoSharp.Api.HashtagTimelineParameters? left, Oire.MastoSharp.Api.HashtagTimelineParameters? right) -> bool
 static Oire.MastoSharp.Api.HomeTimelineParameters.operator !=(Oire.MastoSharp.Api.HomeTimelineParameters? left, Oire.MastoSharp.Api.HomeTimelineParameters? right) -> bool
 static Oire.MastoSharp.Api.HomeTimelineParameters.operator ==(Oire.MastoSharp.Api.HomeTimelineParameters? left, Oire.MastoSharp.Api.HomeTimelineParameters? right) -> bool
+static Oire.MastoSharp.Api.MediaUpload.operator !=(Oire.MastoSharp.Api.MediaUpload? left, Oire.MastoSharp.Api.MediaUpload? right) -> bool
+static Oire.MastoSharp.Api.MediaUpload.operator ==(Oire.MastoSharp.Api.MediaUpload? left, Oire.MastoSharp.Api.MediaUpload? right) -> bool
+static Oire.MastoSharp.Api.MediaUploadOptions.operator !=(Oire.MastoSharp.Api.MediaUploadOptions? left, Oire.MastoSharp.Api.MediaUploadOptions? right) -> bool
+static Oire.MastoSharp.Api.MediaUploadOptions.operator ==(Oire.MastoSharp.Api.MediaUploadOptions? left, Oire.MastoSharp.Api.MediaUploadOptions? right) -> bool
 static Oire.MastoSharp.Api.NotificationParameters.operator !=(Oire.MastoSharp.Api.NotificationParameters? left, Oire.MastoSharp.Api.NotificationParameters? right) -> bool
 static Oire.MastoSharp.Api.NotificationParameters.operator ==(Oire.MastoSharp.Api.NotificationParameters? left, Oire.MastoSharp.Api.NotificationParameters? right) -> bool
 static Oire.MastoSharp.Api.PollParameters.operator !=(Oire.MastoSharp.Api.PollParameters? left, Oire.MastoSharp.Api.PollParameters? right) -> bool

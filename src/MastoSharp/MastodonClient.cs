@@ -44,6 +44,7 @@ public sealed class MastodonClient {
         Accounts = new AccountsApi(this);
         GroupedNotifications = new GroupedNotificationsApi(this);
         Instance = new InstanceApi(this);
+        Media = new MediaApi(this);
         Notifications = new NotificationsApi(this);
         Statuses = new StatusesApi(this);
         Timelines = new TimelinesApi(this);
@@ -67,6 +68,13 @@ public sealed class MastodonClient {
     /// moderation, policies, languages and activity.
     /// </summary>
     public InstanceApi Instance { get; }
+
+    /// <summary>
+    /// Gets the media API: uploading images, videos, animations and audio to attach to a status,
+    /// waiting for the server to process them, and describing, reading or deleting an upload
+    /// before it is attached.
+    /// </summary>
+    public MediaApi Media { get; }
 
     /// <summary>
     /// Gets the notifications API: the user's notifications one by one, on every server, and

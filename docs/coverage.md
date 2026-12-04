@@ -143,11 +143,11 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [ ] `GET /api/v1/statuses/:id/source`: `Statuses.GetSourceAsync` (Task 15)
 - [ ] `GET /api/v1/statuses/:id/card` (removed in 3.0): not planned, the status carries its card (Task 33)
 - [x] `GET /api/v1_alpha/async_refreshes/:id`: `Statuses.GetAsyncRefreshAsync`, for the refresh `StatusContext.AsyncRefresh` reports (Task 9)
-- [ ] `POST /api/v2/media`: `Media.UploadAsync` (Task 10)
-- [ ] `GET /api/v1/media/:id`: `Media.GetAsync` (Task 10)
-- [ ] `PUT /api/v1/media/:id`: `Media.UpdateAsync` (Task 10)
-- [ ] `DELETE /api/v1/media/:id` (4.4): Task 10 decides
-- [ ] `POST /api/v1/media` (deprecated, v1): Task 10 decides, for servers without v2
+- [x] `POST /api/v2/media`: `Media.UploadAsync`, polling until processed (Task 10)
+- [x] `GET /api/v1/media/:id`: `Media.GetAsync` (Task 10)
+- [x] `PUT /api/v1/media/:id`: `Media.UpdateAsync` (Task 10)
+- [x] `DELETE /api/v1/media/:id` (4.4): `Media.DeleteAsync` (Task 10)
+- [ ] `POST /api/v1/media` (deprecated in 3.1.3): not planned, v2 replaces it on Mastodon 3.1.3 and later and on the other servers the library covers (Task 10; Task 33 confirms)
 - [ ] `GET /api/v1/polls/:id`: `Polls.GetAsync` (Task 15)
 - [ ] `POST /api/v1/polls/:id/votes`: `Polls.VoteAsync` (Task 15)
 - [ ] `GET /api/v1/scheduled_statuses`: `ScheduledStatuses.GetAllAsync` (Task 15)

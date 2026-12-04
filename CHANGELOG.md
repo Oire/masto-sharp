@@ -88,6 +88,14 @@ in a major one.
   favoriting and bookmarking and their undoing; who reblogged or favorited a status; and a
   status's thread (`StatusContext`), with Mastodon 4.5's `AsyncRefresh` for remote replies still
   being fetched, and `GetAsyncRefreshAsync` to ask where it stands.
+- `MastodonClient.Media`: uploading an image, a video, an animation or an audio track
+  (`MediaUpload`, with its description, focal point and a custom thumbnail as a `FileUpload`),
+  waiting while the server processes it (`MediaUploadOptions`: poll intervals, a processing
+  timeout that ends in a `MediaProcessingTimeoutException` with the media's ID, or no waiting at
+  all) and reporting the bytes sent through an `IProgress<long>`; reading, describing and (on
+  Mastodon 4.4) deleting an upload not yet attached to a status. The caller's streams are never
+  disposed. `MastodonClientOptions.RequireMediaDescriptions` refuses an upload without a
+  description, or clearing one, before anything is sent.
 - `OAuthScopes.ReadFavorites` and `OAuthScopes.WriteFavorites`.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

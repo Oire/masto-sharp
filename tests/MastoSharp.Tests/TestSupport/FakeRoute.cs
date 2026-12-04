@@ -5,10 +5,13 @@ namespace Oire.MastoSharp.Tests.TestSupport;
 
 /// <summary>
 /// What the <see cref="FakeHttpHandler"/> answers to one method and URI: a status, headers and a
-/// body, after an optional delay; or a redirect, or an exception.
+/// body, after an optional delay; or a redirect, or an exception. Further answers added with
+/// <see cref="Then"/> come one per request, in order, and the last one repeats.
 /// </summary>
 public sealed class FakeRoute {
+    private readonly Lock gate = new();
     private readonly List<KeyValuePair<string, string>> headers = [];
+    private readonly Queue<(HttpStatusCode Status, string? Body)> laterResponses = new();
 
     internal FakeRoute(HttpMethod method, Uri uri) {
         Method = method;
@@ -45,6 +48,15 @@ public sealed class FakeRoute {
 
     public FakeRoute WithFixture(string relativePath) => WithBody(Fixture.Read(relativePath));
 
+    /// <summary>Adds the answer to the next request after those already given.</summary>
+    public FakeRoute Then(HttpStatusCode status, string fixturePath) {
+        lock (gate) {
+            laterResponses.Enqueue((status, Fixture.Read(fixturePath)));
+        }
+
+        return this;
+    }
+
     public FakeRoute WithHeader(string name, string value) {
         headers.Add(new(name, value));
 
@@ -72,6 +84,19 @@ public sealed class FakeRoute {
         RedirectTarget = new Uri(uri);
 
         return this;
+    }
+
+    // The answer to this request; the next one moves on to the next answer added with Then.
+    internal (HttpStatusCode Status, string? Body) TakeResponse() {
+        lock (gate) {
+            var current = (Status, Body);
+
+            if (laterResponses.TryDequeue(out var next)) {
+                (Status, Body) = next;
+            }
+
+            return current;
+        }
     }
 
     // A route with a query string matches that query exactly; one without matches any query.
