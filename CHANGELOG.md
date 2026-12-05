@@ -109,14 +109,16 @@ new.
 
 - `Statuses.PostAsync` and `ScheduleAsync` (`PostStatusParameters`: text, media, a poll, a
   reply, a content warning, visibility, language, a quote and its policy, and Markdown or HTML
-  where the server accepts it), with an `Idempotency-Key` a retry can repeat; editing,
-  deleting (with Mastodon 4.4's `deleteMedia`), boosting, favoriting, bookmarking, pinning and
-  muting a conversation, and their undoing; revoking a quote and setting a quote policy.
+  where the server accepts it; a quote needs no text), with an `Idempotency-Key` a retry can
+  repeat; editing (an edit with no text, media or poll is left to the server, since a quote keeps
+  its quote), deleting (with Mastodon 4.4's `deleteMedia`), boosting, favoriting, bookmarking,
+  pinning and muting a conversation, and their undoing; revoking a quote and setting a quote
+  policy.
 - `Media`: uploading through `/api/v2/media` (`MediaUpload`, with a description, focal point and
   thumbnail), waiting while the server processes it (`MediaUploadOptions`, ending in a
-  `MediaProcessingTimeoutException`), reporting the bytes sent, and reading, describing and
-  deleting an upload. `RequireMediaDescriptions` refuses an upload without a description before
-  anything is sent.
+  `MediaProcessingTimeoutException`, which a poll still waiting for its answer cannot outlast),
+  reporting the bytes sent, and reading, describing and deleting an upload.
+  `RequireMediaDescriptions` refuses an upload without a description before anything is sent.
 - `ScheduledStatuses`: listing, reading, rescheduling and canceling.
 
 #### Notifications

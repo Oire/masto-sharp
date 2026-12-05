@@ -10,14 +10,17 @@ namespace Oire.MastoSharp.Api;
 /// An edit replaces the status rather than patching it: Mastodon takes what is left out as
 /// removed. Its text, content warning, media and poll must all be given again, even those that do
 /// not change; <see cref="StatusesApi.GetSourceAsync"/> gives the text and content warning as
-/// they were written, and the status itself its media IDs. Like a new status, the edit needs
-/// <see cref="Text"/>, <see cref="MediaIds"/> or a <see cref="Poll"/>, and media and a poll
-/// exclude each other. A status's visibility and the status it replies to cannot be edited.
+/// they were written, and the status itself its media IDs. Media and a poll exclude each other.
+/// A status's visibility, the status it replies to and the status it quotes cannot be edited.
+/// The edit needs <see cref="Text"/>, <see cref="MediaIds"/> or a <see cref="Poll"/> unless the
+/// status quotes another, which it keeps; the client cannot tell, so the server judges an edit
+/// with none of them.
 /// </remarks>
 public sealed record EditStatusParameters {
     /// <summary>
     /// Gets the status's new text (<c>status</c>), plain text unless <see cref="ContentType"/> says
-    /// otherwise. May be <see langword="null"/> when there is media or a poll.
+    /// otherwise. May be <see langword="null"/> when there is media or a poll, or when the status
+    /// quotes another.
     /// </summary>
     public string? Text { get; init; }
 
@@ -79,7 +82,7 @@ public sealed record EditStatusParameters {
     public StatusContentType? ContentType { get; init; }
 
     internal void Validate(string parameterName, bool requireMediaDescriptions) {
-        PostStatusParameters.ValidateContent(Text, MediaIds, Poll, parameterName);
+        PostStatusParameters.ValidateMediaOrPoll(MediaIds, Poll, parameterName);
 
         foreach (var attributes in MediaAttributes) {
             if (attributes is null || string.IsNullOrEmpty(attributes.Id)) {

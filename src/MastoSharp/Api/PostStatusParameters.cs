@@ -5,15 +5,16 @@ namespace Oire.MastoSharp.Api;
 
 /// <summary>
 /// A status to post, for <see cref="StatusesApi.PostAsync"/> and
-/// <see cref="StatusesApi.ScheduleAsync"/>. It needs <see cref="Text"/>, <see cref="MediaIds"/> or
-/// a <see cref="Poll"/>, and media and a poll exclude each other. A member left at its default is
+/// <see cref="StatusesApi.ScheduleAsync"/>. It needs <see cref="Text"/>, <see cref="MediaIds"/>,
+/// a <see cref="Poll"/> or a <see cref="QuotedStatusId"/> (Mastodon 4.5 posts a quote with no
+/// text), and media and a poll exclude each other. A member left at its default is
 /// not sent, so the server's default (or the user's preference) applies.
 /// </summary>
 public sealed record PostStatusParameters {
     /// <summary>
     /// Gets the status's text (<c>status</c>), plain text unless <see cref="ContentType"/> says
     /// otherwise; mentions, hashtags and links in it are found by the server. May be
-    /// <see langword="null"/> when there is media.
+    /// <see langword="null"/> when there is media, a poll or a quoted status.
     /// </summary>
     public string? Text { get; init; }
 
@@ -121,7 +122,12 @@ public sealed record PostStatusParameters {
     public string? IdempotencyKey { get; init; }
 
     internal void Validate(string parameterName) {
-        ValidateContent(Text, MediaIds, Poll, parameterName);
+        if (string.IsNullOrWhiteSpace(Text) && MediaIds.Count == 0 && Poll is null
+            && string.IsNullOrEmpty(QuotedStatusId)) {
+            throw new ArgumentException("A status needs text, media, a poll or a quoted status.", parameterName);
+        }
+
+        ValidateMediaOrPoll(MediaIds, Poll, parameterName);
 
         if (ExpiresIn is { } expiresIn && expiresIn < TimeSpan.FromSeconds(1)) {
             throw new ArgumentOutOfRangeException(
@@ -129,18 +135,9 @@ public sealed record PostStatusParameters {
         }
     }
 
-    // Shared with EditStatusParameters: a status needs text, media or a poll, and not both of the last two.
-    internal static void ValidateContent(
-        string? text, IReadOnlyList<string> mediaIds, PollParameters? poll, string parameterName) {
-        var hasText = !string.IsNullOrWhiteSpace(text);
-        var hasMedia = mediaIds.Count > 0;
-        var hasPoll = poll is not null;
-
-        if (!hasText && !hasMedia && !hasPoll) {
-            throw new ArgumentException("A status needs text, media or a poll.", parameterName);
-        }
-
-        if (hasMedia && hasPoll) {
+    // Shared with EditStatusParameters: media and a poll exclude each other.
+    internal static void ValidateMediaOrPoll(IReadOnlyList<string> mediaIds, PollParameters? poll, string parameterName) {
+        if (mediaIds.Count > 0 && poll is not null) {
             throw new ArgumentException("A status cannot have both media and a poll.", parameterName);
         }
     }

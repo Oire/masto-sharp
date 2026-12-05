@@ -115,11 +115,14 @@ public class StatusDetailsTests {
     }
 
     [Fact]
-    public async Task Edit_WithoutTextMediaOrPoll_IsRefused_BeforeSending() {
-        var act = () => handler.CreateMastodonClient().Statuses.EditAsync(StatusId, new EditStatusParameters());
+    public async Task Edit_WithoutTextMediaOrPoll_IsSent_ForTheServerToJudge() {
+        handler.On(HttpMethod.Put, StatusUri).WithFixture("mastodon/status-quote.json");
 
-        (await act.Should().ThrowAsync<ArgumentException>()).Which.ParamName.Should().Be("parameters");
-        handler.Requests.Should().BeEmpty();
+        // A quote keeps its quote through an edit, and Mastodon takes it with no text; the client
+        // cannot tell whether the status quotes another.
+        await handler.CreateMastodonClient().Statuses.EditAsync(StatusId, new EditStatusParameters());
+
+        AssertJson(handler.Requests.Single().Body, """{"spoiler_text":"","sensitive":false,"media_ids":[]}""");
     }
 
     [Fact]

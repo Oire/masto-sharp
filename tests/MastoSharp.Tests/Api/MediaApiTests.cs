@@ -154,9 +154,35 @@ public class MediaApiTests {
         exception.IsTransient.Should().BeFalse();
         exception.Message.Should().Contain(VideoId);
         (clock.GetUtcNow() - started).Should().BeGreaterThanOrEqualTo(TimeSpan.FromSeconds(10));
-        // Polled after 1, 3, 7 and 10 seconds: the last wait is cut to the time left.
-        PollTimes(started).Should().Equal(
-            TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(7), TimeSpan.FromSeconds(10));
+        // Polled after 1, 3 and 7 seconds; the last wait is cut to the time left, which leaves none
+        // for another poll.
+        PollTimes(started).Should().Equal(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(7));
+    }
+
+    [Fact]
+    public async Task Upload_APollStillWaitingWhenTheProcessingTimeoutRunsOut_ThrowsWithTheMediaId() {
+        handler.On(HttpMethod.Post, UploadUri)
+            .WithStatus(HttpStatusCode.Accepted)
+            .WithFixture("mastodon/media-processing.json");
+        // A poll the server never answers in time; only a cancellation ends it.
+        handler.On(HttpMethod.Get, VideoUri)
+            .WithDelay(TimeSpan.FromHours(1))
+            .WithStatus(HttpStatusCode.OK)
+            .WithFixture("mastodon/media-video-processed.json");
+        using var file = Text("bytes");
+        var options = new MediaUploadOptions { ProcessingTimeout = TimeSpan.FromSeconds(10) };
+        var started = clock.GetUtcNow();
+
+        var act = () => RunWithClockAsync(CreateClient().Media.UploadAsync(Video(file), options));
+
+        // The request timeout (30 seconds) would end the poll with a connection exception; the
+        // processing timeout comes first.
+        var exception = (await act.Should().ThrowAsync<MediaProcessingTimeoutException>()).Which;
+        exception.MediaId.Should().Be(VideoId);
+        exception.Timeout.Should().Be(TimeSpan.FromSeconds(10));
+        (clock.GetUtcNow() - started).Should().BeGreaterThanOrEqualTo(TimeSpan.FromSeconds(10))
+            .And.BeLessThan(TimeSpan.FromSeconds(11));
+        PollTimes(started).Should().Equal(TimeSpan.FromSeconds(1));
     }
 
     [Fact]
@@ -178,10 +204,10 @@ public class MediaApiTests {
         var act = () => RunWithClockAsync(CreateClient().Media.UploadAsync(Video(file), options));
 
         await act.Should().ThrowAsync<MediaProcessingTimeoutException>();
-        // One second, then two each time: six polls in ten seconds, where doubling would make four.
+        // One second, then two each time: five polls in ten seconds, where doubling would make three.
         PollTimes(started).Should().Equal(
             TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(7),
-            TimeSpan.FromSeconds(9), TimeSpan.FromSeconds(10));
+            TimeSpan.FromSeconds(9));
     }
 
     // When each poll was sent, on the fake clock, counted from the start of the upload.

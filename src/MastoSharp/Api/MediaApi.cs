@@ -39,7 +39,7 @@ public sealed class MediaApi {
     /// <c>GET /api/v1/media/:id</c>, first after <see cref="MediaUploadOptions.PollInterval"/>
     /// and then at doubling intervals up to <see cref="MediaUploadOptions.MaxPollInterval"/>,
     /// until the server answers 200 or <see cref="MediaUploadOptions.ProcessingTimeout"/> runs
-    /// out. With <see cref="MediaUploadOptions.WaitForProcessing"/> off, it returns the 202
+    /// out, a poll still waiting for its answer included. With <see cref="MediaUploadOptions.WaitForProcessing"/> off, it returns the 202
     /// attachment at once.
     /// </para>
     /// <para>
@@ -218,7 +218,7 @@ public sealed class MediaApi {
         var interval = options.PollInterval;
 
         while (true) {
-            var remaining = options.ProcessingTimeout - timeProvider.GetElapsedTime(started);
+            var remaining = Remaining();
 
             if (remaining <= TimeSpan.Zero) {
                 throw new MediaProcessingTimeoutException(id, options.ProcessingTimeout);
@@ -227,10 +227,27 @@ public sealed class MediaApi {
             await Task.Delay(interval < remaining ? interval : remaining, timeProvider, cancellationToken)
                 .ConfigureAwait(false);
 
-            var (attachment, processed) = await client.Http
-                .GetWithHeadersAsync(
-                    path, query: null, MastodonJsonContext.Default.MediaAttachment, WithState, cancellationToken)
-                .ConfigureAwait(false);
+            // The poll gets only the time left, so it cannot run past the processing timeout.
+            remaining = Remaining();
+
+            if (remaining <= TimeSpan.Zero) {
+                throw new MediaProcessingTimeoutException(id, options.ProcessingTimeout);
+            }
+
+            using var deadline = new CancellationTokenSource(remaining, timeProvider);
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, deadline.Token);
+            MediaAttachment attachment;
+            bool processed;
+
+            try {
+                (attachment, processed) = await client.Http
+                    .GetWithHeadersAsync(
+                        path, query: null, MastodonJsonContext.Default.MediaAttachment, WithState, linked.Token)
+                    .ConfigureAwait(false);
+            } catch (OperationCanceledException) when (
+                deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested) {
+                throw new MediaProcessingTimeoutException(id, options.ProcessingTimeout);
+            }
 
             if (processed) {
                 return attachment;
@@ -238,6 +255,8 @@ public sealed class MediaApi {
 
             interval = interval * 2 < longest ? interval * 2 : longest;
         }
+
+        TimeSpan Remaining() => options.ProcessingTimeout - timeProvider.GetElapsedTime(started);
     }
 
     // 202 (an upload) and 206 (a poll) mean the server is still processing the media.

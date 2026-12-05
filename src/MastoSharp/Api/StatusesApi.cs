@@ -68,7 +68,8 @@ public sealed class StatusesApi {
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The posted status.</returns>
     /// <exception cref="ArgumentException">
-    /// <paramref name="parameters"/> has no text, media or poll, or has both media and a poll.
+    /// <paramref name="parameters"/> has no text, media, poll or quoted status, or has both media
+    /// and a poll.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">
     /// <see cref="PostStatusParameters.ExpiresIn"/> is under a second.
@@ -104,7 +105,8 @@ public sealed class StatusesApi {
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The scheduled status.</returns>
     /// <exception cref="ArgumentException">
-    /// <paramref name="parameters"/> has no text, media or poll, or has both media and a poll.
+    /// <paramref name="parameters"/> has no text, media, poll or quoted status, or has both media
+    /// and a poll.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">
     /// <see cref="PostStatusParameters.ExpiresIn"/> is under a second.
@@ -359,8 +361,8 @@ public sealed class StatusesApi {
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The edited status, with its <see cref="Status.EditedAt"/>.</returns>
     /// <exception cref="ArgumentException">
-    /// <paramref name="id"/> is empty; <paramref name="parameters"/> has no text, media or poll,
-    /// has both media and a poll, or has media attributes without an ID, for media not in
+    /// <paramref name="id"/> is empty; <paramref name="parameters"/> has both media and a poll, or
+    /// has media attributes without an ID, for media not in
     /// <see cref="EditStatusParameters.MediaIds"/>, or with a focal point outside -1.0 to 1.0; or
     /// a media attribute's description is empty or white space while
     /// <see cref="MastodonClientOptions.RequireMediaDescriptions"/> is on.

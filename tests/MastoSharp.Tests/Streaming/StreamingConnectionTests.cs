@@ -174,6 +174,36 @@ public class StreamingConnectionTests {
     }
 
     [Fact]
+    public async Task ASubscribeCanceledBeforeOrWhileItSends_IsNotRecorded_AndARetrySends() {
+        var gated = new GatedStreamingTransport();
+        await using var connection = await ConnectAsync(through: gated);
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        using var canceled = new CancellationTokenSource();
+        await canceled.CancelAsync();
+        await FluentActions.Awaiting(() => connection.SubscribeAsync(StreamName.User, canceled.Token))
+            .Should().ThrowAsync<OperationCanceledException>();
+        connection.Subscriptions.Should().BeEmpty();
+
+        gated.HoldSends();
+        using var cancel = new CancellationTokenSource();
+        var waiting = gated.SendWaiting;
+        var subscribe = connection.SubscribeAsync(StreamName.User, cancel.Token);
+        await waiting.WaitAsync(TimeSpan.FromSeconds(10));
+        await cancel.CancelAsync();
+
+        await FluentActions.Awaiting(() => subscribe).Should().ThrowAsync<OperationCanceledException>();
+        gated.ReleaseSends();
+        connection.Subscriptions.Should().BeEmpty();
+
+        await connection.SubscribeAsync(StreamName.User);
+
+        connection.Subscriptions.Should().Equal(StreamName.User);
+        gated.Inner.SentMessages.Should().Equal("""{"type":"subscribe","stream":"user"}""");
+    }
+
+    [Fact]
     public async Task AnUnsubscribeAndASubscribeAtOnce_LeaveTheServerAsTheSubscriptionsSay() {
         var trains = StreamName.Hashtag("trains");
         await using var connection = await ConnectAsync();

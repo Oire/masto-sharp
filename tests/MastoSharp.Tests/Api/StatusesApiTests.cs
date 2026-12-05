@@ -162,6 +162,24 @@ public class StatusesApiTests {
     }
 
     [Fact]
+    public async Task Post_AQuoteWithoutText_IsSent() {
+        handler.On(HttpMethod.Post, StatusesUri).WithFixture("mastodon/status-quote.json");
+
+        var mastodon = new ServerInfo {
+            Software = ServerSoftware.Mastodon,
+            SoftwareName = "mastodon",
+            ApiBaseUri = new Uri(Base + "/"),
+        };
+
+        var client = handler.CreateMastodonClient(options: new MastodonClientOptions { Server = mastodon });
+
+        // Mastodon 4.5 posts a quote with no text.
+        await client.Statuses.PostAsync(new PostStatusParameters { QuotedStatusId = "113597950000000002" });
+
+        AssertJson(handler.Requests.Single().Body, """{"quoted_status_id":"113597950000000002"}""");
+    }
+
+    [Fact]
     public async Task Post_Markdown_SendsTheContentType() {
         handler.On(HttpMethod.Post, StatusesUri).WithFixture("mastodon/status-posted.json");
 
