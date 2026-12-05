@@ -108,8 +108,11 @@ Where the two servers differ, the suite allows for it:
 
 - GoToSocial's default post visibility is unlisted, where Mastodon's is public, and GoToSocial
   answers 404 for the timeline of a hashtag no post on it has carried. Where writing is allowed,
-  the timeline test first posts three public posts with its tag; without them, a 404 for the tag
-  counts as an empty timeline.
+  the timeline test first posts three public posts with a tag made for that run, whose timeline
+  then holds only them: its first page of two and the page `Next` links to must hold the three.
+  The home, public and local timelines depend on the tests before it and on when the server fills
+  its feeds in the background, so the test only reads two pages of each. Without writing, a 404
+  for the shared tag counts as an empty timeline.
 - GoToSocial answers 410 (Gone) for a post that was deleted, where Mastodon answers 404; both are
   a `MastodonNotFoundException`.
 - Mastodon 5.0 features a local account in a collection only when the account is discoverable, so

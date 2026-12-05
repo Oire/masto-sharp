@@ -59,9 +59,13 @@ public class LiveReadTests {
     public async Task EachTimeline_ReadsItsFirstPage_AndItsNextPage() {
         var client = await LiveServer.GetAliceAsync();
 
-        // Where writing is allowed, three tagged public posts (GoToSocial's default is unlisted) give the home, public, local and hashtag
-        // timelines a second page at two posts a page. They also make the tag known: GoToSocial
-        // answers 404 for a tag it has never seen, which without them counts as an empty timeline.
+        // What the home, public and local timelines hold depends on the tests before this one and on
+        // when the server's background jobs fill its feeds (Mastodon's Sidekiq fills the home feed),
+        // so for them the test asserts only that both pages read. The proof that Next pages is a
+        // hashtag no other post has carried: where writing is allowed, three public posts (GoToSocial's
+        // default is unlisted) with a tag made for this run fill its timeline at two posts a page.
+        // Without writing, the shared tag may be one GoToSocial has never seen, and answers 404 for.
+        var tag = LiveServer.CanWrite ? $"mastosharp{Guid.NewGuid():N}"[..18] : "mastosharp";
         List<Status> posted = [];
 
         try {
@@ -69,22 +73,25 @@ public class LiveReadTests {
                 for (var i = 1; i <= 3; i++) {
                     posted.Add(await client.Statuses.PostAsync(
                         new PostStatusParameters {
-                            Text = $"Live test post {i}. #mastosharp",
+                            Text = $"Live test post {i}. #{tag}",
                             Visibility = StatusVisibility.Public,
                         }));
                 }
             }
 
-            var full = posted.Count > 0;
-            await ReadTwoPagesAsync(paging => client.Timelines.GetHomeAsync(paging: paging), full);
-            await ReadTwoPagesAsync(paging => client.Timelines.GetPublicAsync(paging: paging), full);
+            await ReadTwoPagesAsync(paging => client.Timelines.GetHomeAsync(paging: paging));
+            await ReadTwoPagesAsync(paging => client.Timelines.GetPublicAsync(paging: paging));
             await ReadTwoPagesAsync(
-                paging => client.Timelines.GetPublicAsync(new PublicTimelineParameters { Local = true }, paging), full);
+                paging => client.Timelines.GetPublicAsync(new PublicTimelineParameters { Local = true }, paging));
 
-            try {
-                await ReadTwoPagesAsync(paging => client.Timelines.GetHashtagAsync("mastosharp", paging: paging), full);
-            } catch (MastodonNotFoundException) when (!full) {
-                // The server has never seen the tag.
+            if (posted.Count > 0) {
+                await ReadTheTagsTwoPagesAsync(client, tag, posted);
+            } else {
+                try {
+                    await ReadTwoPagesAsync(paging => client.Timelines.GetHashtagAsync(tag, paging: paging));
+                } catch (MastodonNotFoundException) {
+                    // The server has never seen the tag.
+                }
             }
 
             await ReadTwoPagesAsync(paging => client.Timelines.GetFavoritesAsync(paging));
@@ -207,23 +214,39 @@ public class LiveReadTests {
         await client.Announcements.GetAsync();
     }
 
-    // Reads a page of two and the page after it; with full, both pages must have items.
-    private static async Task ReadTwoPagesAsync<T>(Func<Paging?, Task<Page<T>>> read, bool full = false) {
+    // Reads a page of two and the page Next links to, where there is one.
+    private static async Task ReadTwoPagesAsync<T>(Func<Paging?, Task<Page<T>>> read) {
         var first = await read(new Paging(Limit: 2));
 
-        if (full) {
-            first.Items.Should().HaveCount(2);
-            first.Next.Should().NotBeNull("a full page links to the next");
-        }
-
         if (first.Next is { } next) {
-            var second = await read(next);
-
-            if (full) {
-                second.Items.Should().NotBeEmpty();
-                second.Items.Should().NotIntersectWith(first.Items);
-            }
+            await read(next);
         }
+    }
+
+    // Reads the timeline of a tag only the three posts carry, at two a page: the first page is the
+    // two newest, and the page its Next links to starts with the oldest. A server may index a post's
+    // tags after answering the post, so this waits up to ten seconds for all three to show.
+    private static async Task ReadTheTagsTwoPagesAsync(MastodonClient client, string tag, List<Status> posted) {
+        var newestFirst = posted.Select(status => status.Id).Reverse().ToList();
+
+        for (var attempt = 1; attempt < 10; attempt++) {
+            var all = await client.Timelines.GetHashtagAsync(tag, paging: new Paging(Limit: 3));
+
+            if (all.Items.Count == newestFirst.Count) {
+                break;
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(1));
+        }
+
+        var first = await client.Timelines.GetHashtagAsync(tag, paging: new Paging(Limit: 2));
+
+        first.Items.Select(status => status.Id).Should().Equal(newestFirst[0], newestFirst[1]);
+        first.Next.Should().NotBeNull("a full page links to the next");
+
+        var second = await client.Timelines.GetHashtagAsync(tag, paging: first.Next);
+
+        second.Items.Select(status => status.Id).Should().Equal(newestFirst[2]);
     }
 
     private static bool Same(Uri address, string variable) =>
