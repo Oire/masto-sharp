@@ -1,0 +1,57 @@
+{
+  "id": "109302436954721982",
+  "display_name": "Alice :wave:",
+  "note": "Writes about tea and trains.\nhttps://alice.example.com",
+  "fields": [
+    {
+      "name": "Website",
+      "value": "https://alice.example.com",
+      "verified_at": "2026-11-02T09:15:30.000Z"
+    },
+    {
+      "name": "Pronouns",
+      "value": "she/her",
+      "verified_at": null
+    }
+  ],
+  "formatted_note": "<p>Writes about tea and trains.<br /><a href=\"https://alice.example.com\" rel=\"nofollow noopener\" target=\"_blank\">alice.example.com</a></p>",
+  "formatted_fields": [
+    {
+      "name": "Website",
+      "value": "<a href=\"https://alice.example.com\" rel=\"nofollow noopener me\" target=\"_blank\">alice.example.com</a>",
+      "verified_at": "2026-11-02T09:15:30.000Z"
+    },
+    {
+      "name": "Pronouns",
+      "value": "she/her",
+      "verified_at": null
+    }
+  ],
+  "avatar": "https://files.example.com/accounts/avatars/109/302/436/954/721/982/original/teapot.png",
+  "avatar_static": "https://files.example.com/accounts/avatars/109/302/436/954/721/982/original/teapot.png",
+  "avatar_description": "A blue teapot on a windowsill.",
+  "header": null,
+  "header_static": null,
+  "header_description": "",
+  "locked": false,
+  "bot": false,
+  "hide_collections": null,
+  "discoverable": true,
+  "indexable": true,
+  "show_media": true,
+  "show_media_replies": false,
+  "show_featured": true,
+  "attribution_domains": [
+    "alice.example.com",
+    "example.org"
+  ],
+  "featured_tags": [
+    {
+      "id": "1201",
+      "name": "trains",
+      "url": "https://social.example.com/@alice/tagged/trains",
+      "statuses_count": "27",
+      "last_status_at": "2026-12-01"
+    }
+  ]
+}

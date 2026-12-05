@@ -1,0 +1,115 @@
+{
+  "accounts": [
+    {
+      "id": "109302436954721990",
+      "username": "bob",
+      "acct": "bob@example.org",
+      "url": "https://example.org/@bob",
+      "uri": "https://example.org/users/bob",
+      "display_name": "Bob",
+      "note": "",
+      "avatar": "https://example.org/avatars/bob.png",
+      "avatar_static": "https://example.org/avatars/bob.png",
+      "header": "https://example.org/headers/missing.png",
+      "header_static": "https://example.org/headers/missing.png",
+      "locked": false,
+      "fields": [],
+      "emojis": [],
+      "bot": false,
+      "group": false,
+      "discoverable": true,
+      "created_at": "2023-01-15T00:00:00.000Z",
+      "last_status_at": "2026-12-03",
+      "statuses_count": 43,
+      "followers_count": 10,
+      "following_count": 12
+    }
+  ],
+  "partial_accounts": [
+    {
+      "id": "109302436954722001",
+      "acct": "carol@example.org",
+      "url": "https://example.org/@carol",
+      "avatar": "https://example.org/avatars/carol.png",
+      "avatar_static": "https://example.org/avatars/carol.png",
+      "avatar_description": "A cat wearing a scarf",
+      "locked": true,
+      "bot": false
+    },
+    {
+      "id": "109302436954722002",
+      "acct": "dave",
+      "url": "https://example.com/@dave",
+      "avatar": "https://example.com/avatars/dave.gif",
+      "avatar_static": "https://example.com/avatars/dave-static.png",
+      "locked": false,
+      "bot": true
+    }
+  ],
+  "statuses": [
+    {
+      "id": "113597841203456790",
+      "uri": "https://example.com/users/alice/statuses/113597841203456790",
+      "url": "https://example.com/@alice/113597841203456790",
+      "created_at": "2026-12-03T14:40:00.000Z",
+      "edited_at": null,
+      "account": {
+        "id": "109302436954721982",
+        "username": "alice",
+        "acct": "alice",
+        "url": "https://example.com/@alice",
+        "uri": "https://example.com/users/alice",
+        "display_name": "Alice",
+        "note": "",
+        "avatar": "https://example.com/avatars/alice.png",
+        "avatar_static": "https://example.com/avatars/alice.png",
+        "header": "https://example.com/headers/missing.png",
+        "header_static": "https://example.com/headers/missing.png",
+        "locked": false,
+        "fields": [],
+        "emojis": [],
+        "bot": false,
+        "group": false,
+        "discoverable": true,
+        "created_at": "2023-01-15T00:00:00.000Z",
+        "last_status_at": "2026-12-03",
+        "statuses_count": 43,
+        "followers_count": 10,
+        "following_count": 12
+      },
+      "content": "<p>The night train leaves at nine.</p>",
+      "visibility": "public",
+      "sensitive": false,
+      "spoiler_text": "",
+      "language": "en",
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "in_reply_to_id": null,
+      "in_reply_to_account_id": null,
+      "reblog": null,
+      "poll": null,
+      "card": null,
+      "reblogs_count": 1,
+      "replies_count": 0
+    }
+  ],
+  "notification_groups": [
+    {
+      "group_key": "reblog-113597841203456790-29372811",
+      "notifications_count": 3,
+      "type": "reblog",
+      "most_recent_notification_id": "9015",
+      "page_min_id": "8990",
+      "page_max_id": "9015",
+      "latest_page_notification_at": "2026-12-03T15:50:00.000Z",
+      "sample_account_ids": [
+        "109302436954721990",
+        "109302436954722001",
+        "109302436954722002"
+      ],
+      "status_id": "113597841203456790"
+    }
+  ]
+}

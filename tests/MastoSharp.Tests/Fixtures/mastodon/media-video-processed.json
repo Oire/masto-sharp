@@ -1,0 +1,34 @@
+{
+  "id": "113598200000000002",
+  "type": "video",
+  "url": "https://files.social.example.com/media_attachments/files/113/598/200/000/000/002/original/waves.mp4",
+  "preview_url": "https://files.social.example.com/media_attachments/files/113/598/200/000/000/002/small/waves.png",
+  "remote_url": null,
+  "meta": {
+    "length": "0:00:12.40",
+    "duration": 12.4,
+    "fps": 30,
+    "size": "1280x720",
+    "width": 1280,
+    "height": 720,
+    "aspect": 1.7777777777777777,
+    "audio_encode": "aac (LC) (mp4a / 0x6134706D)",
+    "audio_bitrate": "44100 Hz",
+    "audio_channels": "stereo",
+    "original": {
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration": 12.4,
+      "bitrate": 1843200
+    },
+    "small": {
+      "width": 400,
+      "height": 225,
+      "size": "400x225",
+      "aspect": 1.7777777777777777
+    }
+  },
+  "description": "Waves breaking on the harbor wall, filmed from the pier.",
+  "blurhash": "U4Cs2u~q00IU00M{%MRj00of?bWB~qRj9Fxu"
+}

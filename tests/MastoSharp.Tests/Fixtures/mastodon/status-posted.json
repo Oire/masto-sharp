@@ -1,0 +1,72 @@
+{
+  "id": "113598100000000001",
+  "uri": "https://example.com/users/alice/statuses/113598100000000001",
+  "url": "https://example.com/@alice/113598100000000001",
+  "created_at": "2026-12-04T10:30:00.000Z",
+  "edited_at": null,
+  "account": {
+    "id": "109302436954721982",
+    "username": "alice",
+    "acct": "alice",
+    "url": "https://example.com/@alice",
+    "uri": "https://example.com/users/alice",
+    "display_name": "Alice",
+    "note": "<p>Writes about tea and trains.</p>",
+    "avatar": "https://files.example.com/accounts/avatars/alice/original/a1.png",
+    "avatar_static": "https://files.example.com/accounts/avatars/alice/static/a1.png",
+    "header": "https://files.example.com/accounts/headers/alice/original/h1.jpg",
+    "header_static": "https://files.example.com/accounts/headers/alice/static/h1.jpg",
+    "locked": false,
+    "fields": [],
+    "emojis": [],
+    "bot": false,
+    "group": false,
+    "discoverable": true,
+    "created_at": "2022-11-07T00:00:00.000Z",
+    "last_status_at": "2026-12-04",
+    "statuses_count": 1237,
+    "followers_count": 567,
+    "following_count": 89
+  },
+  "content": "<p><span class=\"h-card\"><a href=\"https://example.org/@bob\" class=\"u-url mention\">@<span>bob</span></a></span> The night train was forty minutes late again.</p>",
+  "text": null,
+  "visibility": "unlisted",
+  "sensitive": true,
+  "spoiler_text": "Rail delays",
+  "language": "en",
+  "media_attachments": [],
+  "application": {
+    "name": "MastoSharp sample",
+    "website": "https://example.com/mastosharp"
+  },
+  "mentions": [
+    {
+      "id": "109302436954721990",
+      "username": "bob",
+      "url": "https://example.org/@bob",
+      "acct": "bob@example.org"
+    }
+  ],
+  "tags": [],
+  "emojis": [],
+  "in_reply_to_id": "113597940000000001",
+  "in_reply_to_account_id": "109302436954721990",
+  "reblog": null,
+  "poll": null,
+  "card": null,
+  "quote": null,
+  "quote_approval": {
+    "automatic": ["followers"],
+    "manual": [],
+    "current_user": "automatic"
+  },
+  "replies_count": 0,
+  "reblogs_count": 0,
+  "favourites_count": 0,
+  "quotes_count": 0,
+  "favourited": false,
+  "reblogged": false,
+  "muted": false,
+  "bookmarked": false,
+  "pinned": false
+}

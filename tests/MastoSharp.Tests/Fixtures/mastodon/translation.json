@@ -1,0 +1,16 @@
+{
+  "content": "<p>Welcher Tee passt zu einer langen Zugfahrt?</p>",
+  "spoiler_text": "Teemeinungen",
+  "poll": {
+    "id": "34830",
+    "options": [
+      { "title": "Assam" },
+      { "title": "Darjeeling" },
+      { "title": "Rotbusch" }
+    ]
+  },
+  "media_attachments": [],
+  "language": "de",
+  "detected_source_language": "en",
+  "provider": "Example Translate"
+}

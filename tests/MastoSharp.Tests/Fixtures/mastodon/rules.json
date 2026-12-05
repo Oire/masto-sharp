@@ -1,0 +1,21 @@
+[
+  {
+    "id": "1",
+    "text": "Be kind.",
+    "hint": "No harassment, no slurs.",
+    "translations": {
+      "fr": {
+        "text": "Soyez gentils.",
+        "hint": "Pas de harcèlement, pas d'insultes."
+      },
+      "de": {
+        "text": "Seid freundlich.",
+        "hint": ""
+      }
+    }
+  },
+  {
+    "id": "2",
+    "text": "Mark sensitive media."
+  }
+]

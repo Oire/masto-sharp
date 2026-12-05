@@ -1,0 +1,124 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net10.0 only, as in every house library: the current LTS, and no multi-targeting. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Oire.MastoSharp</AssemblyName>
+    <RootNamespace>Oire.MastoSharp</RootNamespace>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <!-- On every build, not only on CI, so a warning never survives a local build to fail CI
+         later. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Every public member needs an XML doc comment: with TreatWarningsAsErrors, a missing one
+         (CS1591) fails the build. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- RS0041 (a public member uses nullable-oblivious types) fires only on the JSON source
+         generator's output, which declares MastodonJsonContext's public properties without
+         nullable annotations (`JsonTypeInfo<string> String`). The library's own code has
+         nullable enabled everywhere, so the rule has nothing else to find; an .editorconfig
+         section cannot reach generated files. -->
+    <NoWarn>$(NoWarn);RS0041</NoWarn>
+    <!-- The library ships no reflection-based serialization: all JSON goes through the
+         source-generated MastodonJsonContext, so it is safe to trim and to publish AOT. The
+         sample's NativeAOT publish in CI enforces it. -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+
+    <!-- Package metadata. No <Version> here: GitVersion.MsBuild derives it from git tags (see
+         GitVersion.yml, ManualDeployment mode). A release is cut by pushing a `v*` tag. -->
+    <PackageId>Oire.MastoSharp</PackageId>
+    <!-- nuget.org shows the id when there is no title, which reads as a namespace rather
+         than a name. -->
+    <Title>Oire MastoSharp</Title>
+    <Authors>André Polykanine; Oire</Authors>
+    <Company>Oire Software</Company>
+    <Product>MastoSharp</Product>
+    <Description>A Mastodon API client for .NET covering the whole client API: OAuth sign-in and sign-up, timelines, notifications, posting, media, collections, streaming, Web Push and admin, with server detection and feature gating for Mastodon, GoToSocial, Akkoma, Pleroma, Friendica and other Mastodon-compatible servers. Source-generated JSON; trimming- and NativeAOT-compatible.</Description>
+    <Copyright>Copyright © 2026 André Polykanine, Oire Software</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageProjectUrl>https://github.com/Oire/masto-sharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Oire/masto-sharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>mastodon;fediverse;activitypub;gotosocial;akkoma;pleroma;friendica;oauth;streaming;api-client</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>Release notes for every version are in CHANGELOG.md, shipped in this package under docs/ and published at https://github.com/Oire/masto-sharp/blob/master/CHANGELOG.md</PackageReleaseNotes>
+
+    <!-- Compare every pack against the last published stable package and fail on a breaking
+         change to the public surface, which is what makes the semantic-versioning promise in
+         the README something the build enforces rather than something we remember.
+
+         OFF until 1.0.0 is on nuget.org, and deliberately so: the promise starts at 1.0, and
+         a baseline before then would lock in decisions at the one moment they are still
+         open to revision. The baseline also has to name a package that already exists on a
+         feed, so it cannot point at 1.0.0 in advance.
+
+         TO ENABLE, in the first change after 1.0.0 is published:
+           <EnablePackageValidation>true</EnablePackageValidation>
+           <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
+         Thereafter bump the baseline to the newest published version whenever a deliberate
+         breaking change ships in a new major. -->
+
+    <!-- Reproducible build + source debugging. SourceLink is bundled in the .NET SDK, so no explicit
+         package reference is needed; the properties below turn it on. -->
+    <Deterministic>true</Deterministic>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- SourceLink resolves source-file URLs from the git remote. Off CI the remote may be an SSH host
+         alias (e.g. "github:") that SourceLink's GitHub provider doesn't recognize, so it can't build the
+         link and emits a benign "source control information is not available" warning — which
+         TreatWarningsAsErrors would turn into a build failure. SourceLink only matters for the published
+         package (built in CI with a github.com remote and full history), so turn it off off CI. -->
+    <EnableSourceLink Condition="'$(GITHUB_ACTIONS)' != 'true'">false</EnableSourceLink>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Every public type and member is listed in these files, and RS0016 (an error under
+         TreatWarningsAsErrors) fails the build on one that is not, so every change to the public
+         surface is a reviewed diff. -->
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" Visible="false" PackagePath="\" />
+    <None Include="../../icon.png" Pack="true" Visible="false" PackagePath="\" />
+    <None Include="../../NOTICE" Pack="true" Visible="false" PackagePath="\" />
+    <None Include="../../CHANGELOG.md" Pack="true" Visible="false" PackagePath="docs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MastoSharp.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- For the optional ILogger. The 10.0 line, matching the target framework, so a caller on
+         .NET 10 is never pulled onto a newer runtime's packages by this one. -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <!-- Build-only: none of the packages below is a dependency of the published package. -->
+    <!-- GitVersion 7 reads only the v7 configuration structure (`calculation:` and `output:`),
+         which GitVersion.yml uses; `gitversion config migrate` converts a v6 file. -->
+    <PackageReference Include="GitVersion.MsBuild" Version="7.0.1">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Roslynator.Analyzers" Version="5.0.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.404" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

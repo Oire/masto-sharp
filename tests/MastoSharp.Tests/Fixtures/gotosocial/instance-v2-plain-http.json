@@ -1,0 +1,41 @@
+{
+  "domain": "localhost:8080",
+  "account_domain": "localhost:8080",
+  "title": "GoToSocial over plain HTTP",
+  "version": "0.22.3",
+  "source_url": "https://codeberg.org/superseriousbusiness/gotosocial",
+  "description": "<p>A test server served over plain HTTP.</p>",
+  "description_text": "A test server served over plain HTTP.",
+  "usage": {
+    "users": {
+      "active_month": 2
+    }
+  },
+  "languages": [
+    "en"
+  ],
+  "configuration": {
+    "urls": {
+      "streaming": "wss://localhost:8080"
+    },
+    "statuses": {
+      "max_characters": 5000,
+      "max_media_attachments": 6,
+      "characters_reserved_per_url": 25,
+      "supported_mime_types": [
+        "text/plain",
+        "text/markdown"
+      ]
+    }
+  },
+  "registrations": {
+    "enabled": false,
+    "approval_required": true,
+    "message": null
+  },
+  "contact": {
+    "email": "",
+    "account": null
+  },
+  "rules": []
+}

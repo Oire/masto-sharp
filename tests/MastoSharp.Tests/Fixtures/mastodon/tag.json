@@ -1,0 +1,19 @@
+{
+  "id": "802",
+  "name": "café",
+  "url": "https://social.example.com/tags/caf%C3%A9",
+  "history": [
+    {
+      "day": "1796256000",
+      "uses": "12",
+      "accounts": "5"
+    },
+    {
+      "day": "1796169600",
+      "uses": "0",
+      "accounts": "0"
+    }
+  ],
+  "following": true,
+  "featuring": false
+}

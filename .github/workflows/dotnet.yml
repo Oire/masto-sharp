@@ -1,0 +1,147 @@
+# Builds and tests MastoSharp on all three supported platforms.
+#
+# The unit tests need no server: they run against JSON fixtures through a fake HTTP handler and
+# a fake WebSocket transport. Trimming and NativeAOT publishing are part of the package contract,
+# so the sample is published both ways and the AOT build is run. The live job runs the live suite
+# against GoToSocial and Mastodon in Docker (TESTING.md).
+
+name: .NET
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+# Read-only is all a build needs; the release workflow asks for more where it needs it.
+permissions:
+  contents: read
+
+# A rapid series of pushes only needs the newest one built. The branch ref keeps master and
+# each pull request in their own group, so one does not stop another.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        # GitVersion computes the version from tags and history, and fails on a shallow clone
+        fetch-depth: 0
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: global.json
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Check format
+      run: dotnet format --verify-no-changes --no-restore
+
+    - name: Build
+      run: dotnet build --no-restore
+
+    - name: Test
+      run: dotnet test --no-build --verbosity normal
+
+    # Release is what ships, so a warning that only appears under Release optimization must not
+    # reach a tag unchallenged.
+    - name: Build (Release)
+      run: dotnet build -c Release --no-restore
+
+    # Rehearse the pack every time. nuget.org versions are immutable and the release workflow
+    # packs only after the tag is pushed, so without this the first exercise of every packaging
+    # property is the one run that cannot be repeated. The output is thrown away.
+    - name: Pack (rehearsal)
+      run: dotnet pack src/MastoSharp/MastoSharp.csproj --no-build -c Release -o artifacts-rehearsal
+
+    # Trim and AOT publishing are ship gates, not nice-to-haves: the library promises to work in
+    # a trimmed or NativeAOT application. A reflection-based serializer call would break these
+    # steps, which is the point of running them on every push.
+    # NativeAOT shells out to a native toolchain. clang is present on the Ubuntu image but the
+    # zlib headers are not always, and the failure it produces names a linker error rather than a
+    # missing package.
+    - name: Install NativeAOT prerequisites
+      if: matrix.os == 'ubuntu-latest'
+      run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+
+    - name: Publish trimmed
+      run: dotnet publish samples/MastoSharp.Samples.Cli -c Release -p:PublishTrimmed=true
+
+    # Runs after the trimmed publish, into the same folder, so the executable the next step runs
+    # is the native one.
+    - name: Publish NativeAOT
+      run: dotnet publish samples/MastoSharp.Samples.Cli -c Release -p:PublishAot=true
+
+    # --self-test parses embedded JSON and a stream message through the library, with no server,
+    # and fails when the AOT build reads them wrongly.
+    - name: Run the AOT sample
+      shell: bash
+      run: |
+        set -euo pipefail
+        exe=$(find samples/MastoSharp.Samples.Cli/bin/Release -path '*/publish/*' \( -name 'MastoSharp.Samples.Cli' -o -name 'MastoSharp.Samples.Cli.exe' \) -type f | head -1)
+        if [ -z "$exe" ]; then
+          echo "::error::The NativeAOT executable was not found."
+          exit 1
+        fi
+        echo "Running $exe --self-test"
+        "$exe" --self-test
+
+    # Coverage is deliberately not collected. A percentage that nothing gates on and nobody
+    # reads is cost without signal.
+
+  # The live suite against real servers: GoToSocial, and Mastodon behind Caddy, in Docker on the
+  # Ubuntu runner. A job of its own, so the matrix jobs stay quick; there the live suite skips.
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: global.json
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    # Stops any earlier run (removing its stale volumes), writes .env.live with this run's
+    # secrets, starts the services, waits for each health check and creates the test accounts.
+    - name: Start the live servers
+      shell: pwsh
+      run: ./scripts/Start-LiveServers.ps1
+
+    # Every variable the start script wrote, secrets included, for the steps that follow. The
+    # secrets belong to this run's throwaway servers only.
+    - name: Load the live variables
+      shell: pwsh
+      run: Get-Content .env.live | Where-Object { $_ -match '^[A-Za-z_][A-Za-z0-9_]*=' } | Add-Content -Path $env:GITHUB_ENV
+
+    - name: Run the live suite
+      shell: pwsh
+      run: ./scripts/Run-LiveTests.ps1
+
+    - name: Print the services' logs
+      if: failure()
+      run: docker compose -f docker-compose.test.yml --env-file .env.live logs --no-color --timestamps
+
+    - name: Stop the live servers
+      if: always()
+      shell: pwsh
+      run: ./scripts/Stop-LiveServers.ps1

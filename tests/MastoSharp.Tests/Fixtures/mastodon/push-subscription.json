@@ -1,0 +1,21 @@
+{
+  "id": 328183,
+  "endpoint": "https://push.example.com/send/alice-phone",
+  "standard": true,
+  "alerts": {
+    "mention": true,
+    "status": false,
+    "reblog": true,
+    "follow": true,
+    "follow_request": false,
+    "poll": false,
+    "update": false,
+    "admin.sign_up": false,
+    "admin.report": false,
+    "quote": true,
+    "quoted_update": false,
+    "severed_relationships": true
+  },
+  "server_key": "BA_m0dDzk8b3tvwWyQCT5g7qRCuEsxpr1aORLPnLfzoZM1j43Ucm5ZfDywSa0wA9PevoWZr8QMSOY-H7EzrAS8E=",
+  "policy": "followed"
+}

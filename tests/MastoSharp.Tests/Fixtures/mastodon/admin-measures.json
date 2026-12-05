@@ -1,0 +1,34 @@
+[
+  {
+    "key": "new_users",
+    "unit": null,
+    "total": "12",
+    "previous_total": "9",
+    "data": [
+      {
+        "date": "2026-11-01T00:00:00.000+00:00",
+        "value": "5"
+      },
+      {
+        "date": "2026-11-02T00:00:00.000+00:00",
+        "value": "7"
+      }
+    ]
+  },
+  {
+    "key": "instance_media_attachments",
+    "unit": "bytes",
+    "total": "52428800",
+    "human_value": "50 MB",
+    "data": [
+      {
+        "date": "2026-11-01T00:00:00Z",
+        "value": "52428800"
+      },
+      {
+        "date": "2026-11-02T00:00:00Z",
+        "value": "0"
+      }
+    ]
+  }
+]

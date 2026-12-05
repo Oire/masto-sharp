@@ -1,0 +1,14 @@
+{
+  "id": "563419",
+  "name": "Teapot",
+  "website": "https://teapot.example.org",
+  "scopes": ["read", "write", "push"],
+  "redirect_uri": "http://127.0.0.1:52817/callback\nurn:ietf:wg:oauth:2.0:oob",
+  "redirect_uris": [
+    "http://127.0.0.1:52817/callback",
+    "urn:ietf:wg:oauth:2.0:oob"
+  ],
+  "client_id": "client-id-7Hq2vN",
+  "client_secret": "client-secret-Zx81kP",
+  "client_secret_expires_at": 0
+}

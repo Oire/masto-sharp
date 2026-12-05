@@ -1,0 +1,24 @@
+[
+  {
+    "id": "411",
+    "name": "trains",
+    "url": "https://social.example.com/tags/trains",
+    "history": [
+      {
+        "day": "1796256000",
+        "uses": "31",
+        "accounts": "9"
+      }
+    ],
+    "following": true,
+    "featuring": true
+  },
+  {
+    "id": "433",
+    "name": "Tea",
+    "url": "https://social.example.com/tags/tea",
+    "history": [],
+    "following": true,
+    "featuring": false
+  }
+]

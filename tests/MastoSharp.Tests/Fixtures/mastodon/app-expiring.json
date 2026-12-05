@@ -1,0 +1,10 @@
+{
+  "id": "563420",
+  "name": "Teapot",
+  "website": null,
+  "scopes": ["read"],
+  "redirect_uris": ["urn:ietf:wg:oauth:2.0:oob"],
+  "client_id": "client-id-Lm40aQ",
+  "client_secret": "client-secret-Rt66wB",
+  "client_secret_expires_at": 1798761600
+}

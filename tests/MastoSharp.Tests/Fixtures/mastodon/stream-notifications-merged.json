@@ -1,0 +1,7 @@
+{
+  "stream": [
+    "user:notification"
+  ],
+  "event": "notifications_merged",
+  "payload": "1"
+}

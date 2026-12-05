@@ -1,0 +1,105 @@
+[
+  {
+    "content": "<p>Which tea goes with a long train ride?</p>",
+    "spoiler_text": "",
+    "sensitive": false,
+    "created_at": "2026-12-03T17:00:00.000Z",
+    "account": {
+      "id": "109302436954721982",
+      "username": "alice",
+      "acct": "alice",
+      "url": "https://example.com/@alice",
+      "uri": "https://example.com/users/alice",
+      "display_name": "Alice",
+      "created_at": "2022-11-07T00:00:00.000Z",
+      "last_status_at": "2026-12-03",
+      "statuses_count": 1237,
+      "followers_count": 567,
+      "following_count": 89
+    },
+    "poll": {
+      "options": [
+        { "title": "Assam" },
+        { "title": "Darjeeling" }
+      ]
+    },
+    "media_attachments": [],
+    "emojis": []
+  },
+  {
+    "content": "<p>Which tea goes with a long night train ride?</p>",
+    "spoiler_text": "",
+    "sensitive": false,
+    "created_at": "2026-12-03T17:05:00.000Z",
+    "account": {
+      "id": "109302436954721982",
+      "username": "alice",
+      "acct": "alice",
+      "url": "https://example.com/@alice",
+      "uri": "https://example.com/users/alice",
+      "display_name": "Alice",
+      "created_at": "2022-11-07T00:00:00.000Z",
+      "last_status_at": "2026-12-03",
+      "statuses_count": 1237,
+      "followers_count": 567,
+      "following_count": 89
+    },
+    "poll": {
+      "options": [
+        { "title": "Assam" },
+        { "title": "Darjeeling" },
+        { "title": "Genmaicha :leaf:" }
+      ]
+    },
+    "media_attachments": [],
+    "emojis": [
+      {
+        "shortcode": "leaf",
+        "url": "https://files.example.com/custom_emojis/images/leaf/original/leaf.png",
+        "static_url": "https://files.example.com/custom_emojis/images/leaf/static/leaf.png",
+        "visible_in_picker": true,
+        "category": "Nature"
+      }
+    ]
+  },
+  {
+    "content": "<p>Which tea goes with a long night train ride, as Bob asked?</p>",
+    "spoiler_text": "Tea opinions",
+    "sensitive": true,
+    "created_at": "2026-12-03T17:20:00.000Z",
+    "account": {
+      "id": "109302436954721982",
+      "username": "alice",
+      "acct": "alice",
+      "url": "https://example.com/@alice",
+      "uri": "https://example.com/users/alice",
+      "display_name": "Alice",
+      "created_at": "2022-11-07T00:00:00.000Z",
+      "last_status_at": "2026-12-03",
+      "statuses_count": 1237,
+      "followers_count": 567,
+      "following_count": 89
+    },
+    "poll": {
+      "options": [
+        { "title": "Assam" },
+        { "title": "Darjeeling" },
+        { "title": "Genmaicha :leaf:" }
+      ]
+    },
+    "media_attachments": [],
+    "emojis": [
+      {
+        "shortcode": "leaf",
+        "url": "https://files.example.com/custom_emojis/images/leaf/original/leaf.png",
+        "static_url": "https://files.example.com/custom_emojis/images/leaf/static/leaf.png",
+        "visible_in_picker": true,
+        "category": "Nature"
+      }
+    ],
+    "quote": {
+      "state": "accepted",
+      "quoted_status_id": "113597950000000002"
+    }
+  }
+]

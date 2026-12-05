@@ -1,0 +1,11 @@
+{
+  "for_not_following": "accept",
+  "for_not_followers": "filter",
+  "for_new_accounts": "filter",
+  "for_private_mentions": "drop",
+  "for_limited_accounts": "filter",
+  "summary": {
+    "pending_requests_count": 2,
+    "pending_notifications_count": 4
+  }
+}

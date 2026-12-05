@@ -1,0 +1,16 @@
+[
+  {
+    "id": "110000000000000001",
+    "username": "jun",
+    "acct": "jun",
+    "url": "https://fedibird.example.com/@jun",
+    "display_name": "Jun"
+  },
+  {
+    "id": "110000000000000002",
+    "username": "alice",
+    "acct": "alice@example.org",
+    "url": "https://example.org/@alice",
+    "display_name": "Alice"
+  }
+]

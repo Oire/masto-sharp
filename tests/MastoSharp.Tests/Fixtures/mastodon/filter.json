@@ -1,0 +1,20 @@
+{
+  "id": "19972",
+  "title": "Railway spoilers",
+  "context": ["home", "public", "thread"],
+  "expires_at": "2027-01-15T09:30:00.000Z",
+  "filter_action": "hide",
+  "keywords": [
+    {
+      "id": "1197",
+      "keyword": "season finale",
+      "whole_word": false
+    }
+  ],
+  "statuses": [
+    {
+      "id": "301",
+      "status_id": "113598300000000050"
+    }
+  ]
+}

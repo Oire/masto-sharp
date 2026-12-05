@@ -1,0 +1,7 @@
+{
+  "stream": [
+    "user"
+  ],
+  "event": "announcement",
+  "payload": "{\"id\":\"9\",\"content\":\"<p>The new rules are up.</p>\",\"starts_at\":null,\"ends_at\":null,\"all_day\":false,\"published_at\":\"2026-12-04T10:00:00.000Z\",\"updated_at\":\"2026-12-04T10:00:00.000Z\",\"mentions\":[],\"statuses\":[],\"tags\":[],\"emojis\":[],\"reactions\":[{\"name\":\"teapot\",\"count\":1,\"url\":\"https://files.example.com/custom_emojis/images/teapot/original/teapot.png\",\"static_url\":\"https://files.example.com/custom_emojis/images/teapot/static/teapot.png\"}]}"
+}

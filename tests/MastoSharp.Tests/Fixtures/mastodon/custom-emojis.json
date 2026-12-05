@@ -1,0 +1,15 @@
+[
+  {
+    "shortcode": "teapot",
+    "url": "https://files.example.com/custom_emojis/images/teapot/original/teapot.png",
+    "static_url": "https://files.example.com/custom_emojis/images/teapot/static/teapot.png",
+    "visible_in_picker": true,
+    "category": "Drinks"
+  },
+  {
+    "shortcode": "train_wave",
+    "url": "https://files.example.com/custom_emojis/images/train_wave/original/train_wave.gif",
+    "static_url": "https://files.example.com/custom_emojis/images/train_wave/static/train_wave.png",
+    "visible_in_picker": false
+  }
+]

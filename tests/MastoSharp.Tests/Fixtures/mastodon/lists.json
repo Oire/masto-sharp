@@ -1,0 +1,14 @@
+[
+  {
+    "id": "12249",
+    "title": "Railway friends",
+    "replies_policy": "list",
+    "exclusive": true
+  },
+  {
+    "id": "13585",
+    "title": "Tea people",
+    "replies_policy": "followed",
+    "exclusive": false
+  }
+]

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "01JE5R0000000000000000000A",
+    "type": "reply",
+    "created_at": "2026-12-04T10:05:00.000Z",
+    "account": {
+      "id": "01HQ3Z8XKQ8M4V0Y6Z5C2B1AB0",
+      "username": "bob",
+      "acct": "bob@example.org",
+      "url": "https://example.org/@bob",
+      "uri": "https://example.org/users/bob",
+      "display_name": "Bob",
+      "note": "",
+      "avatar": "https://example.org/bob.png",
+      "avatar_static": "https://example.org/bob.png",
+      "header": "",
+      "header_static": "",
+      "locked": false,
+      "fields": [],
+      "emojis": [],
+      "bot": false,
+      "created_at": "2023-01-15T00:00:00.000Z",
+      "last_status_at": "2026-12-04T00:00:00.000Z",
+      "statuses_count": 42,
+      "followers_count": 12,
+      "following_count": 30
+    },
+    "status": {
+      "id": "01JE5Q8XKQ8M4V0Y6Z5C2B1A9F",
+      "created_at": "2026-12-04T10:00:00.000Z",
+      "in_reply_to_id": null,
+      "in_reply_to_account_id": null,
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "local_only": false,
+      "language": "en",
+      "uri": "https://gts.example.net/users/helen/statuses/01JE5Q8XKQ8M4V0Y6Z5C2B1A9F",
+      "url": "https://gts.example.net/@helen/statuses/01JE5Q8XKQ8M4V0Y6Z5C2B1A9F",
+      "replies_count": 1,
+      "reblogs_count": 0,
+      "favourites_count": 0,
+      "favourited": false,
+      "reblogged": false,
+      "muted": false,
+      "bookmarked": false,
+      "pinned": false,
+      "content": "<p>Replies need my approval today.</p>",
+      "reblog": null,
+      "account": {
+        "id": "01HQ3Z8XKQ8M4V0Y6Z5C2B1A9E",
+        "username": "helen",
+        "acct": "helen",
+        "url": "https://gts.example.net/@helen",
+        "uri": "https://gts.example.net/users/helen",
+        "display_name": "Helen",
+        "note": "",
+        "avatar": "https://gts.example.net/avatar.png",
+        "avatar_static": "https://gts.example.net/avatar.png",
+        "header": "https://gts.example.net/header.png",
+        "header_static": "https://gts.example.net/header.png",
+        "locked": false,
+        "fields": [],
+        "emojis": [],
+        "bot": false,
+        "created_at": "2024-05-06T07:08:09.000Z",
+        "last_status_at": "2026-12-03T14:22:05.000Z",
+        "statuses_count": 5,
+        "followers_count": 2,
+        "following_count": 3
+      },
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "card": null,
+      "poll": null,
+      "interaction_policy": {
+        "can_favourite": {
+          "automatic_approval": [
+            "public",
+            "me"
+          ],
+          "manual_approval": []
+        },
+        "can_reply": {
+          "automatic_approval": [
+            "author",
+            "mentioned",
+            "me"
+          ],
+          "manual_approval": [
+            "followers",
+            "following",
+            "mutuals",
+            "https://example.org/users/bob"
+          ]
+        },
+        "can_reblog": {
+          "automatic_approval": [
+            "author",
+            "me"
+          ],
+          "manual_approval": [
+            "public"
+          ]
+        }
+      }
+    },
+    "reply": {
+      "id": "01JE5Q8XKQ8M4V0Y6Z5C2B1AB1",
+      "created_at": "2026-12-04T10:00:00.000Z",
+      "in_reply_to_id": "01JE5Q8XKQ8M4V0Y6Z5C2B1A9F",
+      "in_reply_to_account_id": "01HQ3Z8XKQ8M4V0Y6Z5C2B1A9E",
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "local_only": false,
+      "language": "en",
+      "uri": "https://example.org/users/bob/statuses/01JE5Q8XKQ8M4V0Y6Z5C2B1AB1",
+      "url": "https://example.org/@bob/statuses/01JE5Q8XKQ8M4V0Y6Z5C2B1AB1",
+      "replies_count": 0,
+      "reblogs_count": 0,
+      "favourites_count": 0,
+      "favourited": false,
+      "reblogged": false,
+      "muted": false,
+      "bookmarked": false,
+      "pinned": false,
+      "content": "<p>@helen May I?</p>",
+      "reblog": null,
+      "account": {
+        "id": "01HQ3Z8XKQ8M4V0Y6Z5C2B1AB0",
+        "username": "bob",
+        "acct": "bob@example.org",
+        "url": "https://example.org/@bob",
+        "uri": "https://example.org/users/bob",
+        "display_name": "Bob",
+        "note": "",
+        "avatar": "https://example.org/bob.png",
+        "avatar_static": "https://example.org/bob.png",
+        "header": "",
+        "header_static": "",
+        "locked": false,
+        "fields": [],
+        "emojis": [],
+        "bot": false,
+        "created_at": "2023-01-15T00:00:00.000Z",
+        "last_status_at": "2026-12-04T00:00:00.000Z",
+        "statuses_count": 42,
+        "followers_count": 12,
+        "following_count": 30
+      },
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "card": null,
+      "poll": null
+    }
+  },
+  {
+    "id": "01JE5R0000000000000000000B",
+    "type": "reblog",
+    "created_at": "2026-12-04T10:06:00.000Z",
+    "account": {
+      "id": "01HQ3Z8XKQ8M4V0Y6Z5C2B1AB0",
+      "username": "bob",
+      "acct": "bob@example.org",
+      "url": "https://example.org/@bob",
+      "uri": "https://example.org/users/bob",
+      "display_name": "Bob",
+      "note": "",
+      "avatar": "https://example.org/bob.png",
+      "avatar_static": "https://example.org/bob.png",
+      "header": "",
+      "header_static": "",
+      "locked": false,
+      "fields": [],
+      "emojis": [],
+      "bot": false,
+      "created_at": "2023-01-15T00:00:00.000Z",
+      "last_status_at": "2026-12-04T00:00:00.000Z",
+      "statuses_count": 42,
+      "followers_count": 12,
+      "following_count": 30
+    },
+    "status": {
+      "id": "01JE5Q8XKQ8M4V0Y6Z5C2B1A9F",
+      "created_at": "2026-12-04T10:00:00.000Z",
+      "in_reply_to_id": null,
+      "in_reply_to_account_id": null,
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "local_only": false,
+      "language": "en",
+      "uri": "https://gts.example.net/users/helen/statuses/01JE5Q8XKQ8M4V0Y6Z5C2B1A9F",
+      "url": "https://gts.example.net/@helen/statuses/01JE5Q8XKQ8M4V0Y6Z5C2B1A9F",
+      "replies_count": 1,
+      "reblogs_count": 0,
+      "favourites_count": 0,
+      "favourited": false,
+      "reblogged": false,
+      "muted": false,
+      "bookmarked": false,
+      "pinned": false,
+      "content": "<p>Replies need my approval today.</p>",
+      "reblog": null,
+      "account": {
+        "id": "01HQ3Z8XKQ8M4V0Y6Z5C2B1A9E",
+        "username": "helen",
+        "acct": "helen",
+        "url": "https://gts.example.net/@helen",
+        "uri": "https://gts.example.net/users/helen",
+        "display_name": "Helen",
+        "note": "",
+        "avatar": "https://gts.example.net/avatar.png",
+        "avatar_static": "https://gts.example.net/avatar.png",
+        "header": "https://gts.example.net/header.png",
+        "header_static": "https://gts.example.net/header.png",
+        "locked": false,
+        "fields": [],
+        "emojis": [],
+        "bot": false,
+        "created_at": "2024-05-06T07:08:09.000Z",
+        "last_status_at": "2026-12-03T14:22:05.000Z",
+        "statuses_count": 5,
+        "followers_count": 2,
+        "following_count": 3
+      },
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "card": null,
+      "poll": null,
+      "interaction_policy": {
+        "can_favourite": {
+          "automatic_approval": [
+            "public",
+            "me"
+          ],
+          "manual_approval": []
+        },
+        "can_reply": {
+          "automatic_approval": [
+            "author",
+            "mentioned",
+            "me"
+          ],
+          "manual_approval": [
+            "followers",
+            "following",
+            "mutuals",
+            "https://example.org/users/bob"
+          ]
+        },
+        "can_reblog": {
+          "automatic_approval": [
+            "author",
+            "me"
+          ],
+          "manual_approval": [
+            "public"
+          ]
+        }
+      }
+    },
+    "accepted_at": "2026-12-04T10:30:00.000Z"
+  }
+]

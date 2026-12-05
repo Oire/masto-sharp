@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1",
+    "phrase": "season finale",
+    "context": ["home", "public"],
+    "whole_word": true,
+    "expires_at": "2027-01-15T09:30:00.000Z",
+    "irreversible": false
+  },
+  {
+    "id": "2",
+    "phrase": "#spoilers",
+    "context": ["home", "notifications", "thread", "account"],
+    "whole_word": false,
+    "expires_at": null,
+    "irreversible": true
+  }
+]

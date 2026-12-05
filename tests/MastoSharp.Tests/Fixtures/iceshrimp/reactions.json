@@ -1,0 +1,41 @@
+[
+  {
+    "id": "9r0000000000001",
+    "name": "👍",
+    "url": null,
+    "static_url": null,
+    "account": {
+      "id": "9a8b7c6d5e4f3g01",
+      "username": "alice",
+      "acct": "alice@example.com",
+      "url": "https://example.com/@alice",
+      "display_name": "Alice"
+    }
+  },
+  {
+    "id": "9r0000000000002",
+    "name": ":blobcat:",
+    "url": "https://shrimp.example.net/files/blobcat.png",
+    "static_url": "https://shrimp.example.net/files/blobcat.png",
+    "account": {
+      "id": "9a8b7c6d5e4f3g2h",
+      "username": "bob",
+      "acct": "bob",
+      "url": "https://shrimp.example.net/@bob",
+      "display_name": "Bob"
+    }
+  },
+  {
+    "id": "9r0000000000003",
+    "name": "👍",
+    "url": null,
+    "static_url": null,
+    "account": {
+      "id": "9a8b7c6d5e4f3g02",
+      "username": "carol",
+      "acct": "carol@example.org",
+      "url": "https://example.org/@carol",
+      "display_name": "Carol"
+    }
+  }
+]

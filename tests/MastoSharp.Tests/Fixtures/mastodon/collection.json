@@ -1,0 +1,35 @@
+{
+  "collection": {
+    "id": "116131056935959117",
+    "account_id": "109302436954721982",
+    "uri": "https://example.com/ap/users/109302436954721982/collections/116131056935959117",
+    "url": "https://example.com/collections/116131056935959117",
+    "name": "Railway people",
+    "description": "Everyone who writes well about trains",
+    "language": "en",
+    "local": true,
+    "sensitive": false,
+    "discoverable": true,
+    "tag": {
+      "name": "trains",
+      "url": "https://example.com/tags/trains"
+    },
+    "item_count": 2,
+    "items": [
+      {
+        "id": "116141056635954112",
+        "account_id": "109302436954721990",
+        "state": "accepted",
+        "created_at": "2026-12-02T10:15:00.000Z"
+      },
+      {
+        "id": "116141056635954113",
+        "account_id": "109302436954722010",
+        "state": "pending",
+        "created_at": "2026-12-02T10:15:01.000Z"
+      }
+    ],
+    "created_at": "2026-12-02T10:15:00.000Z",
+    "updated_at": "2026-12-03T08:40:12.250Z"
+  }
+}

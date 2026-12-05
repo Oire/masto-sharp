@@ -1,0 +1,10 @@
+{
+  "posting:default:visibility": "unlisted",
+  "posting:default:sensitive": true,
+  "posting:default:language": "en",
+  "posting:default:quote_policy": "followers",
+  "posting:default:spoiler_field": false,
+  "reading:expand:media": "show_all",
+  "reading:expand:spoilers": true,
+  "reading:autoplay:gifs": false
+}

@@ -1,0 +1,13 @@
+{
+  "type": "rich",
+  "version": "1.0",
+  "title": "New post by alice",
+  "author_name": "Alice",
+  "author_url": "https://example.com/@alice",
+  "provider_name": "example.com",
+  "provider_url": "https://example.com/",
+  "cache_age": 86400,
+  "html": "<iframe src=\"https://example.com/@alice/109302436954721999/embed\" class=\"mastodon-embed\" width=\"400\"></iframe>",
+  "width": 400,
+  "height": null
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "411",
+    "name": "nighttrains",
+    "url": "https://social.example.com/tags/nighttrains",
+    "history": [
+      {
+        "day": "1796256000",
+        "uses": "48",
+        "accounts": "31"
+      },
+      {
+        "day": "1796169600",
+        "uses": "12",
+        "accounts": "9"
+      }
+    ],
+    "following": true
+  },
+  {
+    "id": "802",
+    "name": "café",
+    "url": "https://social.example.com/tags/caf%C3%A9",
+    "history": [
+      {
+        "day": "1796256000",
+        "uses": "20",
+        "accounts": "14"
+      }
+    ],
+    "following": false
+  }
+]

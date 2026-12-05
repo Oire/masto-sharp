@@ -1,0 +1,16 @@
+[
+  {
+    "id": "627",
+    "name": "trains",
+    "url": "https://example.com/@alice/tagged/trains",
+    "statuses_count": "70",
+    "last_status_at": "2026-11-29"
+  },
+  {
+    "id": "628",
+    "name": "Tea",
+    "url": "https://example.com/@alice/tagged/Tea",
+    "statuses_count": 0,
+    "last_status_at": null
+  }
+]

@@ -1,0 +1,24 @@
+# Caddy in front of the live suite's Mastodon (docker-compose.test.yml). Mastodon in production
+# mode accepts only HTTPS and builds its links from LOCAL_DOMAIN (localhost), so Caddy answers
+# https://localhost with a certificate from its own internal CA. The start script copies that CA's
+# root out of the container, and the suite trusts that one root only.
+{
+	# The root stays inside the container; nothing is installed into a trust store.
+	skip_install_trust
+	# Port 80 is not published, so there is nothing to redirect from.
+	auto_https disable_redirects
+}
+
+localhost {
+	tls internal
+
+	handle /api/v1/streaming* {
+		reverse_proxy mastodon-streaming:4000
+	}
+
+	handle {
+		reverse_proxy mastodon-web:3000 {
+			header_up X-Forwarded-Proto https
+		}
+	}
+}

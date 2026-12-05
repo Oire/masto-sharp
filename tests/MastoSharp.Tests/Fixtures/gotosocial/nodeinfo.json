@@ -1,0 +1,24 @@
+{
+  "version": "2.1",
+  "software": {
+    "name": "gotosocial",
+    "version": "0.20.1+git-abc1234"
+  },
+  "protocols": [
+    "activitypub"
+  ],
+  "services": {
+    "outbound": [],
+    "inbound": []
+  },
+  "usage": {
+    "users": {
+      "total": 1200,
+      "activeMonth": 340,
+      "activeHalfyear": 610
+    },
+    "localPosts": 98000
+  },
+  "openRegistrations": true,
+  "metadata": {}
+}
