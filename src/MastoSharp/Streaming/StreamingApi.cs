@@ -35,9 +35,12 @@ public sealed class StreamingApi {
     /// <para>
     /// The address is the instance's streaming address (<see cref="StreamingOptions.Instance"/>) when
     /// given, otherwise the client's <see cref="MastodonClient.BaseUri"/>, over <c>wss</c> (or
-    /// <c>ws</c> for an <c>http</c> server). An instance's <c>wss</c> address on the same host and
-    /// port as an <c>http</c> client is used over <c>ws</c>, since GoToSocial served over plain
-    /// HTTP gives its streaming address so; any other instance address is used as it is. The
+    /// <c>ws</c> for an <c>http</c> server). An <c>https</c> client always streams over <c>wss</c>,
+    /// even when the instance gives a <c>ws</c> or <c>http</c> address (a Mastodon behind a
+    /// TLS-terminating proxy does), so that the token never goes over plain HTTP. An instance's
+    /// <c>wss</c> address on the same host and port as an <c>http</c> client is used over <c>ws</c>,
+    /// since GoToSocial served over plain HTTP gives its streaming address so; any other instance
+    /// address keeps its scheme. The
     /// access token goes in the <c>Sec-WebSocket-Protocol</c> header, or in the query with
     /// <see cref="StreamingOptions.TokenInQuery"/>. With <see cref="MultiplexMode.Auto"/>, the
     /// client's server decides (<see cref="MastodonClient.GetServerAsync"/>, which detects it once
@@ -113,8 +116,11 @@ public sealed class StreamingApi {
     /// <summary>
     /// Gets the streaming address: the instance's streaming address when it names an absolute
     /// one, otherwise the base URI's host, with <c>ws</c> or <c>wss</c> and <c>/api/v1/streaming</c>.
-    /// An instance address with <c>wss</c> on the same host and port as an <c>http</c> base URI
-    /// is used with <c>ws</c>: GoToSocial served over plain HTTP still gives <c>wss</c> there.
+    /// An <c>https</c> base URI always streams over <c>wss</c>, whatever the instance address says
+    /// (a Mastodon behind a TLS-terminating proxy gives <c>ws</c>), so that the token never goes
+    /// over plain HTTP. An instance address with <c>wss</c> on the same host and port as an
+    /// <c>http</c> base URI is used with <c>ws</c>: GoToSocial served over plain HTTP still gives
+    /// <c>wss</c> there.
     /// </summary>
     internal static Uri GetStreamingUri(Uri baseUri, Instance? instance) {
         var source = baseUri;
@@ -125,7 +131,10 @@ public sealed class StreamingApi {
             source = configuredUri;
         }
 
-        var scheme = source.Scheme is "wss" or "https" && !IsPlainHttpServersOwnHost(baseUri, source) ? "wss" : "ws";
+        var scheme = baseUri.Scheme == Uri.UriSchemeHttps
+            || (source.Scheme is "wss" or "https" && !IsPlainHttpServersOwnHost(baseUri, source))
+                ? "wss"
+                : "ws";
 
         return new UriBuilder(scheme, source.Host, source.IsDefaultPort ? -1 : source.Port, StreamingPath).Uri;
     }

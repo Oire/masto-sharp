@@ -123,7 +123,8 @@ public sealed class MastodonAuthorization {
     /// <param name="scopes">The scopes to ask for: the app's, or fewer.</param>
     /// <param name="metadata">
     /// The server's metadata from <see cref="GetServerMetadataAsync"/>, or <see langword="null"/>.
-    /// With it, its endpoints are used, and no PKCE challenge is sent when its
+    /// With it, its endpoints are used (an <c>http</c> one as <c>https</c> when
+    /// <paramref name="baseUri"/> is <c>https</c>), and no PKCE challenge is sent when its
     /// <see cref="AuthorizationServerMetadata.CodeChallengeMethodsSupported"/> lacks <c>S256</c>.
     /// Without it, the endpoints are <c>/oauth/authorize</c> and <c>/oauth/token</c>, and the
     /// challenge is sent (a server without PKCE ignores it).
@@ -338,10 +339,20 @@ public sealed class MastodonAuthorization {
     }
 
     // An endpoint the metadata names, when it is an absolute http or https address; else the path
-    // on the server.
-    private static Uri Endpoint(string? fromMetadata, Uri serverUri, string defaultPath) =>
-        Uri.TryCreate(fromMetadata, UriKind.Absolute, out var endpoint)
-        && (endpoint.Scheme == Uri.UriSchemeHttps || endpoint.Scheme == Uri.UriSchemeHttp)
-            ? endpoint
-            : new Uri(serverUri, defaultPath);
+    // on the server. An http endpoint of an https server (a proxy that writes http:// into its
+    // links) is taken as https on the same host, so that the client secret, the code and the PKCE
+    // verifier never go over plain HTTP.
+    private static Uri Endpoint(string? fromMetadata, Uri serverUri, string defaultPath) {
+        if (!Uri.TryCreate(fromMetadata, UriKind.Absolute, out var endpoint)
+            || (endpoint.Scheme != Uri.UriSchemeHttps && endpoint.Scheme != Uri.UriSchemeHttp)) {
+            return new Uri(serverUri, defaultPath);
+        }
+
+        return endpoint.Scheme == Uri.UriSchemeHttp && serverUri.Scheme == Uri.UriSchemeHttps
+            ? new UriBuilder(endpoint) {
+                Scheme = Uri.UriSchemeHttps,
+                Port = endpoint.IsDefaultPort ? -1 : endpoint.Port,
+            }.Uri
+            : endpoint;
+    }
 }

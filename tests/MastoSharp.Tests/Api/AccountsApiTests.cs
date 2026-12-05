@@ -744,6 +744,19 @@ public class AccountsApiTests {
     }
 
     [Fact]
+    public async Task ARegistrationResponseThatCannotBeRead_KeepsNoExcerptOfItsBody() {
+        // A creation time as a string: the body holds the new user's token, which must not reach BodyExcerpt.
+        handler.On(HttpMethod.Post, AccountsUri).WithBody(
+            """{"access_token":"access-token-Qp93sD","token_type":"Bearer","scope":"read","created_at":"2026-12-03T12:00:00Z"}""");
+
+        var act = () => handler.CreateMastodonClient(accessToken: "app-token").Accounts.RegisterAsync(NewAccount);
+
+        var exception = (await act.Should().ThrowAsync<MastodonResponseException>()).Which;
+        exception.BodyExcerpt.Should().BeEmpty();
+        exception.Message.Should().NotContain("access-token-Qp93sD");
+    }
+
+    [Fact]
     public async Task Register_WithAnEmptyRequiredField_IsRefused_BeforeSending() {
         var act = () => handler.CreateMastodonClient(accessToken: "app-token").Accounts.RegisterAsync(
             NewAccount with { Password = "" });

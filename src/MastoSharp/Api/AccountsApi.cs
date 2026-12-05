@@ -575,7 +575,7 @@ public sealed class AccountsApi {
 
         return client.Http.SendJsonAsync(
             HttpMethod.Post, AccountsPath, parameters.ToBody(), InternalJsonContext.Default.RegistrationBody,
-            MastodonJsonContext.Default.OAuthToken, cancellationToken);
+            MastodonJsonContext.Default.OAuthToken, cancellationToken, bodyHoldsSecrets: true);
     }
 
     /// <summary>

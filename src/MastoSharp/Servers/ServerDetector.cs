@@ -123,7 +123,13 @@ public sealed partial class ServerDetector {
 
         foreach (var host in new[] { candidateHost, typedHost }.OfType<Uri>().Distinct()) {
             var (found, failure) = await TryGetInstanceAsync(http, host, cancellationToken).ConfigureAwait(false);
-            lastFailure = failure ?? lastFailure;
+
+            // A transient failure on the API host is not replaced by the typed host's 404 (a
+            // split-domain server's typed host has no API), so a server that is down for now is
+            // not reported as having none.
+            if (failure is MastodonException { IsTransient: true } || lastFailure is not MastodonException { IsTransient: true }) {
+                lastFailure = failure ?? lastFailure;
+            }
 
             if (found is not null) {
                 instance = found;

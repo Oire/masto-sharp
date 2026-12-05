@@ -208,6 +208,38 @@ public class MastodonAuthorizationTests {
     }
 
     [Fact]
+    public async Task HttpEndpointsInTheMetadataOfAnHttpsServer_AreUsedOverHttps() {
+        // A proxy that writes http:// into the server's links: the secret, the code and the
+        // verifier must not go over plain HTTP.
+        handler.On(HttpMethod.Post, "https://auth.example.com:8443/oauth/token").WithFixture("mastodon/token.json");
+        var metadata = Metadata("mastodon/oauth-authorization-server.json") with {
+            AuthorizationEndpoint = "http://auth.example.com/oauth/authorize",
+            TokenEndpoint = "http://auth.example.com:8443/oauth/token",
+        };
+
+        var request = MastodonAuthorization.CreateAuthorizationRequest(ServerUri, App(), LoopbackUri, Scopes(), metadata);
+        await CreateAuthorization().ExchangeCodeAsync(App(), request, Code);
+
+        request.Url.GetLeftPart(UriPartial.Path).Should().Be("https://auth.example.com/oauth/authorize");
+        request.TokenEndpoint.Should().Be(new Uri("https://auth.example.com:8443/oauth/token"));
+        handler.Requests.Single().Uri.AbsoluteUri.Should().Be("https://auth.example.com:8443/oauth/token");
+    }
+
+    [Fact]
+    public void HttpEndpointsInTheMetadataOfAnHttpServer_AreKept() {
+        var metadata = Metadata("mastodon/oauth-authorization-server.json") with {
+            AuthorizationEndpoint = "http://localhost:8080/oauth/authorize",
+            TokenEndpoint = "http://localhost:8080/oauth/token",
+        };
+
+        var request = MastodonAuthorization.CreateAuthorizationRequest(
+            new Uri("http://localhost:8080"), App(), LoopbackUri, Scopes(), metadata);
+
+        request.Url.GetLeftPart(UriPartial.Path).Should().Be("http://localhost:8080/oauth/authorize");
+        request.TokenEndpoint.Should().Be(new Uri("http://localhost:8080/oauth/token"));
+    }
+
+    [Fact]
     public void TheAuthorizationUrl_WithMetadataWithoutS256_SendsNoChallenge() {
         var request = MastodonAuthorization.CreateAuthorizationRequest(
             ServerUri, App(), LoopbackUri, Scopes(), Metadata("mastodon/oauth-authorization-server-no-pkce.json"));

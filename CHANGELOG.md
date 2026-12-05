@@ -34,8 +34,8 @@ new.
   included), `MastodonRateLimitException` (429, with `RetryAfter` from `Retry-After` or the
   rate-limit reset), `MastodonServerException` (5xx), `MastodonConnectionException` (no
   response, or a timeout, a body cut off included) and `MastodonResponseException` (a body that
-  does not parse, with its start in `BodyExcerpt`, left empty for a token or an app registration,
-  which carry secrets), with `IsTransient` for a retry policy. Only the caller's own cancellation stays an
+  does not parse, with its start in `BodyExcerpt`, left empty for a token, a new account's token
+  or an app registration, which carry secrets), with `IsTransient` for a retry policy. Only the caller's own cancellation stays an
   `OperationCanceledException`.
 - The latest rate-limit headers in `MastodonClient.LastRateLimit` (`RateLimitStatus`).
 - Paging: `Paging`, `Page<T>` with `Next` and `Previous` from the `Link` header (opaque IDs
@@ -62,7 +62,8 @@ new.
   metadata, builds the authorization address with PKCE (and Mastodon 5.0's `OAuthPrompt.Create`
   and invite code for signing up), exchanges the code, reads a pasted code or address with
   `ParseCode`, gets an app token, revokes tokens, and verifies an app and the OpenID Connect
-  user information.
+  user information. An `http` endpoint in an `https` server's metadata is used over `https`, so
+  the client secret, the code and the PKCE verifier never go over plain HTTP.
 - `LoopbackRedirectListener`: receives the redirect on `127.0.0.1`, checks its state (a redirect
   with another state or none, from a stale tab say, is refused and the wait goes on), and shows
   a page the caller can replace. `AuthorizationParameters` asks for the sign-up form, an invite
@@ -83,7 +84,7 @@ new.
   address never leads to a plain-HTTP API host, whatever the discovered links say. A server
   without Mastodon's API, such as Misskey, is a `MastodonApiNotSupportedException` naming it; an
   API that fails for now (a timeout, a server error, a rate limit) keeps its own exception, to
-  retry.
+  retry, even when a split-domain server's other host answers 404.
 - `ServerFeatures`: Supported, Unsupported or Unknown for each `ServerFeature`, from Mastodon's
   version and API version, and for GoToSocial, Akkoma, Pleroma, Friendica, Mitra, Iceshrimp.NET,
   Sharkey, Pixelfed, Fedibird, glitch-soc and Hometown from tables written from their own
@@ -138,6 +139,7 @@ new.
   client certificate, a private root). A token the `Sec-WebSocket-Protocol` header cannot carry
   is refused by `ConnectAsync` without being repeated (or sent in the query with
   `TokenInQuery`), and a setting no socket can open with ends the connection instead of retrying.
+  An `https` client always streams over `wss`, even when the instance gives a `ws` address.
 
 #### The user's account
 

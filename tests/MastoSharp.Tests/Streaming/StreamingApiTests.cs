@@ -69,6 +69,52 @@ public class StreamingApiTests {
         StreamingApi.GetStreamingUri(new Uri(baseUri), instance).AbsoluteUri.Should().Be(expected);
     }
 
+    [Theory]
+    [InlineData("https://social.example.com", "ws://social.example.com", "wss://social.example.com/api/v1/streaming")]
+    [InlineData("https://social.example.com", "http://social.example.com", "wss://social.example.com/api/v1/streaming")]
+    [InlineData("https://social.example.com", "ws://streaming.example.com:4000", "wss://streaming.example.com:4000/api/v1/streaming")]
+    [InlineData("http://localhost:8080", "ws://localhost:4000", "ws://localhost:4000/api/v1/streaming")]
+    public void AnHttpsClient_NeverStreamsOverWs(string baseUri, string streaming, string expected) {
+        // A Mastodon behind a TLS-terminating proxy (LOCAL_HTTPS=false) gives its streaming address as ws://.
+        var instance = new Instance {
+            Configuration = new InstanceConfiguration { Urls = new InstanceUrls { Streaming = streaming } },
+        };
+
+        StreamingApi.GetStreamingUri(new Uri(baseUri), instance).AbsoluteUri.Should().Be(expected);
+    }
+
+    [Fact]
+    public async Task AnHttpsClient_SendsTheTokenOverWss_WhenTheInstanceGivesWs() {
+        var instance = new Instance {
+            Configuration = new InstanceConfiguration { Urls = new InstanceUrls { Streaming = "ws://social.example.com" } },
+        };
+        var transport = new InMemoryStreamingTransport();
+
+        await using var connection = await handler.CreateMastodonClient().Streaming.ConnectAsync(new StreamingOptions {
+            Instance = instance,
+            Transport = transport,
+            Multiplex = MultiplexMode.Multiplexed,
+            TokenInQuery = true,
+        });
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        transport.Connections.Single().Scheme.Should().Be("wss");
+    }
+
+    [Fact]
+    public async Task IsHealthy_AsksOverHttps_WhenAnHttpsClientsInstanceGivesWs() {
+        handler.On(HttpMethod.Get, "https://social.example.com/api/v1/streaming/health").WithBody("OK");
+        var instance = new Instance {
+            Configuration = new InstanceConfiguration { Urls = new InstanceUrls { Streaming = "ws://social.example.com" } },
+        };
+
+        (await handler.CreateMastodonClient().Streaming.IsHealthyAsync(new StreamingOptions { Instance = instance }))
+            .Should().BeTrue();
+
+        handler.Requests.Single().Uri.AbsoluteUri.Should().Be("https://social.example.com/api/v1/streaming/health");
+    }
+
     [Fact]
     public async Task TheLegacyInstancesStreamingAddress_IsUsed() {
         var legacy = System.Text.Json.JsonSerializer.Deserialize(

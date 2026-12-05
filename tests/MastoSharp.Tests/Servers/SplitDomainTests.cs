@@ -93,6 +93,23 @@ public class SplitDomainTests {
     }
 
     [Fact]
+    public async Task WhenTheApiHostIsDownForNow_ItsFailureIsKept_NotTheTypedHosts404() {
+        // The typed host has no API and answers 404 (the fake handler's answer to any other path).
+        handler.WithNodeInfo(Domain, "mastodon/nodeinfo-links-split.json", "mastodon/nodeinfo.json");
+        handler.On(HttpMethod.Get, $"https://{ApiHost}/api/v2/instance")
+            .WithStatus(System.Net.HttpStatusCode.ServiceUnavailable).WithBody("{}");
+        handler.On(HttpMethod.Get, $"https://{ApiHost}/api/v1/instance")
+            .WithStatus(System.Net.HttpStatusCode.ServiceUnavailable).WithBody("{}");
+
+        var act = () => Detect(Domain);
+
+        var exception = (await act.Should().ThrowAsync<MastodonServerException>()).Which;
+        exception.IsTransient.Should().BeTrue();
+        handler.Requests.Should().Contain(request =>
+            request.Uri.AbsoluteUri == $"https://{Domain}/api/v1/instance");
+    }
+
+    [Fact]
     public async Task AOneHostServer_HasTheSameApiHostAndAccountDomain() {
         handler.WithNodeInfo(ApiHost, "mastodon/nodeinfo-links.json", "mastodon/nodeinfo.json");
         handler.On(HttpMethod.Get, $"https://{ApiHost}/api/v2/instance")

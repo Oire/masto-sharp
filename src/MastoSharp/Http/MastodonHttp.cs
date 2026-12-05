@@ -116,12 +116,15 @@ internal sealed partial class MastodonHttp {
     /// <summary>
     /// Sends a request with a JSON body and reads the response as <typeparamref name="T"/>, with an
     /// <c>Idempotency-Key</c> header when <c>idempotencyKey</c> is given (<see cref="IdempotencyKeyOrNew"/>).
+    /// With <c>bodyHoldsSecrets</c> (a new account's token), a response that cannot be read keeps
+    /// no excerpt of its body.
     /// </summary>
     public Task<T> SendJsonAsync<TBody, T>(HttpMethod method, string path, TBody body, JsonTypeInfo<TBody> bodyType,
-        JsonTypeInfo<T> responseType, CancellationToken cancellationToken, string? idempotencyKey = null) =>
+        JsonTypeInfo<T> responseType, CancellationToken cancellationToken, string? idempotencyKey = null,
+        bool bodyHoldsSecrets = false) =>
         SendCoreAsync(
             method, BuildUri(path), CreateJsonContent(body, bodyType), options.RequestTimeout,
-            (response, responseBody) => ParseBody(response, responseBody, responseType),
+            (response, responseBody) => ParseBody(response, responseBody, responseType, keepExcerpt: !bodyHoldsSecrets),
             cancellationToken, idempotencyKey: idempotencyKey);
 
     /// <summary>
