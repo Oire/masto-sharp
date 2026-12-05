@@ -76,7 +76,11 @@ public sealed class TimelinesApi {
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The page of posts.</returns>
     /// <exception cref="ArgumentException"><paramref name="tag"/> is empty.</exception>
-    /// <exception cref="MastodonException">The request failed.</exception>
+    /// <exception cref="MastodonNotFoundException">
+    /// GoToSocial knows no such hashtag: it answers 404 for a hashtag no post on it has carried,
+    /// where Mastodon answers with an empty page.
+    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Status>> GetHashtagAsync(
         string tag, HashtagTimelineParameters? parameters = null, Paging? paging = null,
         CancellationToken cancellationToken = default) {

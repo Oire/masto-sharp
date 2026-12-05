@@ -34,14 +34,18 @@ public sealed class CollectionsApi {
     /// the start, if any.
     /// </summary>
     /// <param name="parameters">
-    /// The collection's name, settings and first accounts; a setting left <see langword="null"/>
-    /// gets the server's default.
+    /// The collection's name, settings and first accounts. <see cref="CollectionParameters.Sensitive"/>
+    /// and <see cref="CollectionParameters.Discoverable"/> are required, so the caller chooses the
+    /// collection's visibility (Mastodon 5.0 answers 422 without them); any other setting left
+    /// <see langword="null"/> gets the server's default.
     /// </param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The new collection.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="parameters"/> is null.</exception>
     /// <exception cref="ArgumentException">
-    /// The name is null, empty or white space, or one of the account IDs is null or empty.
+    /// The name is null, empty or white space, <see cref="CollectionParameters.Sensitive"/> or
+    /// <see cref="CollectionParameters.Discoverable"/> is null, or one of the account IDs is null or
+    /// empty. Nothing is sent.
     /// </exception>
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonForbiddenException">One of the accounts does not allow being featured.</exception>
@@ -201,7 +205,9 @@ public sealed class CollectionsApi {
     /// </exception>
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonForbiddenException">
-    /// The collection is another user's, or the account does not allow being featured.
+    /// The collection is another user's, or the account does not allow being featured. Mastodon
+    /// also answers 403 for a local account that is not discoverable
+    /// (<see cref="Account.Discoverable"/>).
     /// </exception>
     /// <exception cref="MastodonNotFoundException">There is no collection or account with that ID.</exception>
     /// <exception cref="MastodonValidationException">

@@ -31,6 +31,45 @@ public class StreamingApiTests {
     }
 
     [Fact]
+    public async Task APlainHttpGoToSocialsOwnWssAddress_IsUsedOverWs() {
+        // GoToSocial served over plain HTTP still gives its streaming address as wss:// on its own
+        // host and port, where nothing speaks TLS.
+        var instance = System.Text.Json.JsonSerializer.Deserialize(
+            Fixture.Read("gotosocial/instance-v2-plain-http.json"), MastodonJsonContext.Default.Instance)!;
+        instance.Configuration.Urls.Streaming.Should().Be("wss://localhost:8080");
+        var transport = new InMemoryStreamingTransport();
+        var client = new MastodonClient(
+            new Uri("http://localhost:8080"), "token",
+            new MastodonClientOptions { HttpClient = handler.CreateClient() });
+
+        await using var connection = await client.Streaming.ConnectAsync(new StreamingOptions {
+            Instance = instance,
+            Transport = transport,
+            Multiplex = MultiplexMode.Multiplexed,
+        });
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        transport.Connections.Single().AbsoluteUri.Should().Be("ws://localhost:8080/api/v1/streaming");
+    }
+
+    [Theory]
+    [InlineData("http://localhost:8080", "wss://LOCALHOST:8080", "ws://localhost:8080/api/v1/streaming")]
+    [InlineData("http://localhost:8080", "wss://localhost:8443", "wss://localhost:8443/api/v1/streaming")]
+    [InlineData("http://localhost:8080", "wss://localhost", "wss://localhost/api/v1/streaming")]
+    [InlineData("http://localhost:8080", "wss://example.org:8080", "wss://example.org:8080/api/v1/streaming")]
+    [InlineData("http://localhost:8080", "https://localhost:8080", "wss://localhost:8080/api/v1/streaming")]
+    [InlineData("https://localhost:8080", "wss://localhost:8080", "wss://localhost:8080/api/v1/streaming")]
+    public void OnlyAWssAddressOnAnHttpClientsOwnHostAndPort_IsUsedOverWs(
+        string baseUri, string streaming, string expected) {
+        var instance = new Instance {
+            Configuration = new InstanceConfiguration { Urls = new InstanceUrls { Streaming = streaming } },
+        };
+
+        StreamingApi.GetStreamingUri(new Uri(baseUri), instance).AbsoluteUri.Should().Be(expected);
+    }
+
+    [Fact]
     public async Task TheLegacyInstancesStreamingAddress_IsUsed() {
         var legacy = System.Text.Json.JsonSerializer.Deserialize(
             Fixture.Read("mastodon/instance-v1.json"), MastodonJsonContext.Default.LegacyInstance)!;

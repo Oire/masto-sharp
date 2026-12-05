@@ -50,12 +50,35 @@ public class CollectionsApiTests {
     }
 
     [Fact]
-    public async Task Create_WithANameAlone_SendsTheNameAlone() {
+    public async Task Create_WithTheRequiredMembersAlone_SendsThemAlone() {
         handler.On(HttpMethod.Post, CollectionsUri).WithFixture("mastodon/collection.json");
 
-        await handler.CreateMastodonClient().Collections.CreateAsync(new() { Name = "Railway people", AccountIds = [] });
+        await handler.CreateMastodonClient().Collections.CreateAsync(
+            new() { Name = "Railway people", Sensitive = false, Discoverable = false, AccountIds = [] });
 
-        AssertJson(handler.Requests.Single().Body, """{"name":"Railway people"}""");
+        AssertJson(
+            handler.Requests.Single().Body, """{"name":"Railway people","sensitive":false,"discoverable":false}""");
+    }
+
+    [Fact]
+    public async Task Create_WithoutSensitive_IsRefusedBeforeSending_NamingIt() {
+        // Mastodon 5.0 answers 422 to a new collection without sensitive and discoverable.
+        var act = () => handler.CreateMastodonClient().Collections.CreateAsync(
+            new() { Name = "Railway people", Discoverable = true });
+
+        (await act.Should().ThrowAsync<ArgumentException>()).WithParameterName("parameters")
+            .WithMessage("*Sensitive*");
+        handler.Requests.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Create_WithoutDiscoverable_IsRefusedBeforeSending_NamingIt() {
+        var act = () => handler.CreateMastodonClient().Collections.CreateAsync(
+            new() { Name = "Railway people", Sensitive = false });
+
+        (await act.Should().ThrowAsync<ArgumentException>()).WithParameterName("parameters")
+            .WithMessage("*Discoverable*");
+        handler.Requests.Should().BeEmpty();
     }
 
     [Theory]
@@ -72,7 +95,12 @@ public class CollectionsApiTests {
     [Fact]
     public async Task Create_WithAnEmptyAccountId_IsRefusedBeforeSending() {
         var act = () => handler.CreateMastodonClient().Collections.CreateAsync(
-            new() { Name = "Railway people", AccountIds = ["109302436954721990", string.Empty] });
+            new() {
+                Name = "Railway people",
+                Sensitive = false,
+                Discoverable = true,
+                AccountIds = ["109302436954721990", string.Empty],
+            });
 
         (await act.Should().ThrowAsync<ArgumentException>()).WithParameterName("parameters");
         handler.Requests.Should().BeEmpty();
@@ -96,7 +124,7 @@ public class CollectionsApiTests {
                 """);
 
         var act = () => handler.CreateMastodonClient().Collections.CreateAsync(
-            new() { Name = new string('a', 41) });
+            new() { Name = new string('a', 41), Sensitive = false, Discoverable = true });
 
         var exception = (await act.Should().ThrowAsync<MastodonValidationException>()).Which;
         exception.Error.Should().Be("Validation failed: Name is too long (maximum is 40 characters)");
@@ -111,7 +139,12 @@ public class CollectionsApiTests {
             .WithBody("""{"error":"This account cannot be added to collections"}""");
 
         var act = () => handler.CreateMastodonClient().Collections.CreateAsync(
-            new() { Name = "Railway people", AccountIds = ["109302436954722011"] });
+            new() {
+                Name = "Railway people",
+                Sensitive = false,
+                Discoverable = true,
+                AccountIds = ["109302436954722011"],
+            });
 
         await act.Should().ThrowAsync<MastodonForbiddenException>();
     }
@@ -120,7 +153,8 @@ public class CollectionsApiTests {
     public async Task Create_AnAnswerWithoutTheCollection_IsAResponseError() {
         handler.On(HttpMethod.Post, CollectionsUri).WithBody("{}");
 
-        var act = () => handler.CreateMastodonClient().Collections.CreateAsync(new() { Name = "Railway people" });
+        var act = () => handler.CreateMastodonClient().Collections.CreateAsync(
+            new() { Name = "Railway people", Sensitive = false, Discoverable = true });
 
         await act.Should().ThrowAsync<MastodonResponseException>();
     }
@@ -348,6 +382,17 @@ public class CollectionsApiTests {
         var act = () => handler.CreateMastodonClient().Collections.AddAccountAsync(CollectionId, "109302436954722011");
 
         await act.Should().ThrowAsync<MastodonResponseException>();
+    }
+
+    [Fact]
+    public async Task AddAccount_ALocalAccountThatIsNotDiscoverable_IsForbidden() {
+        handler.On(HttpMethod.Post, ItemsUri)
+            .WithStatus(HttpStatusCode.Forbidden)
+            .WithBody("""{"error":"This action is not allowed"}""");
+
+        var act = () => handler.CreateMastodonClient().Collections.AddAccountAsync(CollectionId, "109302436954722011");
+
+        await act.Should().ThrowAsync<MastodonForbiddenException>();
     }
 
     [Fact]

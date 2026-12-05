@@ -27,16 +27,12 @@ public class LiveStreamingTests {
         var aliceAccount = await alice.Accounts.VerifyCredentialsAsync();
         var instance = await alice.Instance.GetAsync();
 
-        // GoToSocial served over plain HTTP (GTS_PROTOCOL=http, for testing only) still gives its
-        // streaming address as wss:// on the same host and port, where nothing speaks TLS; the
-        // instance is left out there, so the client streams from its own address over ws://.
-        var streaming = instance.Configuration.Urls.Streaming;
-        var useInstance = !(LiveServer.Address!.Scheme == Uri.UriSchemeHttp
-            && streaming.StartsWith("wss://", StringComparison.OrdinalIgnoreCase));
-        output.WriteLine($"Instance streaming address: {streaming}{(useInstance ? string.Empty : " (not used)")}");
+        // GoToSocial served over plain HTTP gives its streaming address as wss:// on its own host
+        // and port; the library streams from it over ws://.
+        output.WriteLine($"Instance streaming address: {instance.Configuration.Urls.Streaming}");
 
         await using var connection = await alice.Streaming.ConnectAsync(LiveServer.StreamingOptions with {
-            Instance = useInstance ? instance : null,
+            Instance = instance,
             Multiplex = MultiplexMode.Auto,
         });
         output.WriteLine($"Streaming mode: {connection.Mode}");

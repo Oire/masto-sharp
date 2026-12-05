@@ -11,7 +11,8 @@ public sealed record StreamingOptions {
     /// Gets the server's instance document, whose streaming address
     /// (<see cref="InstanceUrls.Streaming"/>) names the streaming host where it differs from the
     /// API host, or <see langword="null"/> (the default) to stream from the client's
-    /// <see cref="MastodonClient.BaseUri"/>.
+    /// <see cref="MastodonClient.BaseUri"/>. A <c>wss</c> address on the same host and port as an
+    /// <c>http</c> client (GoToSocial served over plain HTTP) is used over <c>ws</c>.
     /// </summary>
     public Instance? Instance { get; init; }
 

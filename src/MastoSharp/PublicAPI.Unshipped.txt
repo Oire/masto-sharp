@@ -1784,6 +1784,7 @@ Oire.MastoSharp.MastodonForbiddenException
 Oire.MastoSharp.MastodonForbiddenException.MastodonForbiddenException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
 Oire.MastoSharp.MastodonId
 Oire.MastoSharp.MastodonNotFoundException
+Oire.MastoSharp.MastodonNotFoundException.MastodonNotFoundException(System.Net.HttpStatusCode statusCode, string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
 Oire.MastoSharp.MastodonNotFoundException.MastodonNotFoundException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit) -> void
 Oire.MastoSharp.MastodonRateLimitException
 Oire.MastoSharp.MastodonRateLimitException.MastodonRateLimitException(string? error, string? errorDescription, Oire.MastoSharp.RateLimitStatus? rateLimit, System.TimeSpan? retryAfter) -> void

@@ -49,6 +49,7 @@ public class RoundTripTests {
         "mastodon/instance-v2.json",
         "mastodon/instance-v2-glitch.json",
         "gotosocial/instance-v2.json",
+        "gotosocial/instance-v2-plain-http.json",
     ];
 
     public static TheoryData<string> LegacyInstanceFixtures => [

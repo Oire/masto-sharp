@@ -216,6 +216,19 @@ public class TimelinesApiTests {
         handler.Requests.Single().Uri.AbsoluteUri.Should().Be(uri);
     }
 
+    [Fact]
+    public async Task GetHashtag_ATagGoToSocialHasNeverSeen_IsNotFound() {
+        // GoToSocial answers 404 for a hashtag no post on it has carried.
+        handler.On(HttpMethod.Get, Base + "/api/v1/timelines/tag/neverseen")
+            .WithStatus(HttpStatusCode.NotFound)
+            .WithBody("""{"error":"Not Found"}""");
+
+        var act = () => handler.CreateMastodonClient().Timelines.GetHashtagAsync("neverseen");
+
+        (await act.Should().ThrowAsync<MastodonNotFoundException>())
+            .Which.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("#")]

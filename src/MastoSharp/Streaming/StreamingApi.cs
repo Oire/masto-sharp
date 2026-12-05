@@ -39,8 +39,10 @@ public sealed partial class StreamingApi {
     /// <para>
     /// The address is the instance's streaming address (<see cref="StreamingOptions.Instance"/>) when
     /// given, otherwise the client's <see cref="MastodonClient.BaseUri"/>, over <c>wss</c> (or
-    /// <c>ws</c> for an <c>http</c> server). The access token goes in the
-    /// <c>Sec-WebSocket-Protocol</c> header, or in the query with
+    /// <c>ws</c> for an <c>http</c> server). An instance's <c>wss</c> address on the same host and
+    /// port as an <c>http</c> client is used over <c>ws</c>, since GoToSocial served over plain
+    /// HTTP gives its streaming address so; any other instance address is used as it is. The
+    /// access token goes in the <c>Sec-WebSocket-Protocol</c> header, or in the query with
     /// <see cref="StreamingOptions.TokenInQuery"/>. With <see cref="MultiplexMode.Auto"/>, the
     /// client's server decides (<see cref="MastodonClient.GetServerAsync"/>, which detects it once
     /// when it is not known yet).
@@ -104,6 +106,8 @@ public sealed partial class StreamingApi {
     /// <summary>
     /// Gets the streaming address: the instance's streaming address when it names an absolute
     /// one, otherwise the base URI's host, with <c>ws</c> or <c>wss</c> and <c>/api/v1/streaming</c>.
+    /// An instance address with <c>wss</c> on the same host and port as an <c>http</c> base URI
+    /// is used with <c>ws</c>: GoToSocial served over plain HTTP still gives <c>wss</c> there.
     /// </summary>
     internal static Uri GetStreamingUri(Uri baseUri, Instance? instance) {
         var source = baseUri;
@@ -114,10 +118,18 @@ public sealed partial class StreamingApi {
             source = configuredUri;
         }
 
-        var scheme = source.Scheme is "wss" or "https" ? "wss" : "ws";
+        var scheme = source.Scheme is "wss" or "https" && !IsPlainHttpServersOwnHost(baseUri, source) ? "wss" : "ws";
 
         return new UriBuilder(scheme, source.Host, source.IsDefaultPort ? -1 : source.Port, StreamingPath).Uri;
     }
+
+    // GoToSocial over plain HTTP (GTS_PROTOCOL=http, which it allows for testing) gives its
+    // streaming address as wss:// on its own host and port, where nothing speaks TLS.
+    private static bool IsPlainHttpServersOwnHost(Uri baseUri, Uri streaming) =>
+        baseUri.Scheme == Uri.UriSchemeHttp
+        && streaming.Scheme == "wss"
+        && string.Equals(streaming.Host, baseUri.Host, StringComparison.OrdinalIgnoreCase)
+        && streaming.Port == baseUri.Port;
 
     private async Task<MultiplexMode> ChooseModeAsync(CancellationToken cancellationToken) {
         try {

@@ -296,5 +296,13 @@ in a major one.
   `Notifications.GetByIdAsync` and `DismissAsync` use Sharkey's singular
   `/api/v1/notification/:id`; and an instance document's
   `3.0.0 (compatible; Sharkey 2025.4.8; like Akkoma)` is read as Sharkey 2025.4.8.
+- What the live suite against GoToSocial and Mastodon 5.0 in Docker found: a notification
+  group's `most_recent_notification_id`, which Mastodon 5.0 sends as a number, is read as a
+  string; 410 (Gone), which GoToSocial answers for a deleted post, is a
+  `MastodonNotFoundException` like 404, with the status kept in `StatusCode`; streaming from an
+  `http` server whose instance gives a `wss` address on the same host and port (GoToSocial over
+  plain HTTP) connects over `ws`; and `Collections.CreateAsync` requires
+  `CollectionParameters.Sensitive` and `Discoverable`, which Mastodon 5.0 refuses a new
+  collection without, and refuses a null one with an `ArgumentException` before sending anything.
 
 [Unreleased]: https://github.com/Oire/masto-sharp/commits/master

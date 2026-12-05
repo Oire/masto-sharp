@@ -14,6 +14,7 @@ public class ErrorMappingTests {
     [InlineData(401, typeof(MastodonUnauthorizedException), false)]
     [InlineData(403, typeof(MastodonForbiddenException), false)]
     [InlineData(404, typeof(MastodonNotFoundException), false)]
+    [InlineData(410, typeof(MastodonNotFoundException), false)]
     [InlineData(409, typeof(MastodonConflictException), false)]
     [InlineData(422, typeof(MastodonValidationException), false)]
     [InlineData(429, typeof(MastodonRateLimitException), true)]
@@ -21,7 +22,6 @@ public class ErrorMappingTests {
     [InlineData(502, typeof(MastodonServerException), true)]
     [InlineData(503, typeof(MastodonServerException), true)]
     [InlineData(418, typeof(MastodonApiException), false)]
-    [InlineData(410, typeof(MastodonApiException), false)]
     public async Task EachStatus_MapsToItsException(int status, Type expectedType, bool transient) {
         handler.On(HttpMethod.Get, Uri).WithStatus((HttpStatusCode)status).WithFixture("mastodon/error.json");
 
@@ -67,6 +67,38 @@ public class ErrorMappingTests {
             Description = "has already been taken",
         });
         validation.Details["email"].Select(detail => detail.Error).Should().Equal("ERR_INVALID", "ERR_BLOCKED");
+    }
+
+    [Fact]
+    public async Task A410ForADeletedPost_IsANotFoundException_ThatKeepsItsStatus() {
+        // GoToSocial answers 410 (Gone) for a post that was deleted, where Mastodon answers 404.
+        handler.On(HttpMethod.Get, Uri).WithStatus(HttpStatusCode.Gone).WithBody("""{"error":"Gone"}""");
+
+        var exception = await GetFailureAsync();
+
+        var notFound = exception.Should().BeOfType<MastodonNotFoundException>().Subject;
+        notFound.StatusCode.Should().Be(HttpStatusCode.Gone);
+        notFound.Error.Should().Be("Gone");
+        notFound.Message.Should().Contain("410");
+    }
+
+    [Fact]
+    public void ANotFoundException_IsA404_UnlessGivenA410() {
+        new MastodonNotFoundException("Record not found", null, null).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        new MastodonNotFoundException(HttpStatusCode.NotFound, null, null, null)
+            .StatusCode.Should().Be(HttpStatusCode.NotFound);
+        new MastodonNotFoundException(HttpStatusCode.Gone, null, null, null)
+            .StatusCode.Should().Be(HttpStatusCode.Gone);
+    }
+
+    [Theory]
+    [InlineData(400)]
+    [InlineData(403)]
+    [InlineData(500)]
+    public void ANotFoundException_RefusesAnyOtherStatus(int status) {
+        var act = () => new MastodonNotFoundException((HttpStatusCode)status, null, null, null);
+
+        act.Should().Throw<ArgumentOutOfRangeException>().WithParameterName("statusCode");
     }
 
     [Fact]

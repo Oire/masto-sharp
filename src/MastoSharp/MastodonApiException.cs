@@ -4,8 +4,8 @@ namespace Oire.MastoSharp;
 
 /// <summary>
 /// The server answered with an HTTP error. A status with an exception of its own (400, 401, 403,
-/// 404, 409, 422, 429 and 5xx) throws that subclass; any other non-success status throws this
-/// class itself.
+/// 404 and 410, 409, 422, 429 and 5xx) throws that subclass; any other non-success status throws
+/// this class itself.
 /// </summary>
 public class MastodonApiException: MastodonException {
     /// <summary>Initializes the exception from an error response.</summary>

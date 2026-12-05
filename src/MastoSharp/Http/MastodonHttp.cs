@@ -276,7 +276,7 @@ internal sealed partial class MastodonHttp {
             400 => new MastodonBadRequestException(error, description, rateLimit),
             401 => new MastodonUnauthorizedException(error, description, rateLimit),
             403 => new MastodonForbiddenException(error, description, rateLimit),
-            404 => new MastodonNotFoundException(error, description, rateLimit),
+            404 or 410 => new MastodonNotFoundException(statusCode, error, description, rateLimit),
             409 => new MastodonConflictException(error, description, rateLimit),
             422 => new MastodonValidationException(error, description, ToDetails(errorResponse?.Details), rateLimit),
             429 => new MastodonRateLimitException(

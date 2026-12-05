@@ -27,7 +27,8 @@ macOS.
 Two throwaway servers run in Docker from `docker-compose.test.yml`:
 
 - **GoToSocial** on <http://localhost:8080>, over plain HTTP, which GoToSocial allows for
-  testing, with SQLite.
+  testing, with SQLite. It still gives its streaming address as `wss://localhost:8080`, which the
+  library streams from over `ws://`.
 - **Mastodon** on <https://localhost>: its web, streaming and Sidekiq processes over PostgreSQL and
   Redis, behind **Caddy**, because Mastodon in production mode accepts only HTTPS. Caddy answers
   with a certificate from its own internal authority, whose root certificate the start script
@@ -102,6 +103,17 @@ fails with 429 (Too many requests). Start the servers afresh to run again at onc
 
 A test for a feature the server does not support (`ServerFeatures` answers `Unsupported`) skips
 and says so; an `Unknown` answer runs it.
+
+Where the two servers differ, the suite allows for it:
+
+- GoToSocial's default post visibility is unlisted, where Mastodon's is public, and GoToSocial
+  answers 404 for the timeline of a hashtag no post on it has carried. Where writing is allowed,
+  the timeline test first posts three public posts with its tag; without them, a 404 for the tag
+  counts as an empty timeline.
+- GoToSocial answers 410 (Gone) for a post that was deleted, where Mastodon answers 404; both are
+  a `MastodonNotFoundException`.
+- Mastodon 5.0 features a local account in a collection only when the account is discoverable, so
+  the collection test makes `bob` discoverable and then puts his setting back.
 
 ## The variables
 

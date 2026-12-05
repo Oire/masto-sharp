@@ -737,13 +737,14 @@ Task 31's sources showed a few places where the library talks to the other serve
 ### Task 32a: ➕ What the live suite found
 
 #### Steps
-- [ ] HTTP 410 (Gone), which GoToSocial answers for a deleted post, maps to `MastodonNotFoundException`, the same as 404, with the status kept on the exception; the exception's doc comment and the error table in *Technical details* name 410. A test for each.
-- [ ] Streaming over plain HTTP: when the client's base address is `http` and the instance's streaming address names the same host and port with `wss`, the library connects with `ws` (GoToSocial over plain HTTP, as in the live suite, still gives `wss`). Any other streaming address is used as it is. The live streaming test then drops its workaround. A test with an instance fixture that gives `wss://localhost:8080` for an `http://localhost:8080` client.
-- [ ] Collections: Mastodon 5.0 answers 422 to a new collection without `sensitive` and `discoverable`. `Collections.CreateAsync` refuses a null `Sensitive` or `Discoverable` with an `ArgumentException` naming the property, before anything is sent, so the caller chooses the collection's visibility explicitly; `UpdateAsync` keeps leaving a null out. The doc comments say so, and the live collection test sets both as the API now requires.
-- [ ] Collections: `AddAccountAsync`'s doc comment says Mastodon answers 403 for a local account that is not discoverable.
-- [ ] `Timelines.GetHashtagAsync`'s doc comment says GoToSocial answers 404 for a hashtag it has never seen, and the live suite's notes in `TESTING.md` say its default post visibility is unlisted.
-- [ ] `CHANGELOG.md` records the fix Task 32 already made: Mastodon 5.0 sends a notification group's `most_recent_notification_id` as a number.
-- [ ] Tests: as named in each item above; the unit validation commands pass. The live suite is not rerun here; the next CI run of the pull request runs it.
+- [x] HTTP 410 (Gone), which GoToSocial answers for a deleted post, maps to `MastodonNotFoundException`, the same as 404, with the status kept on the exception; the exception's doc comment and the error table in *Technical details* name 410. A test for each.
+- [x] Streaming over plain HTTP: when the client's base address is `http` and the instance's streaming address names the same host and port with `wss`, the library connects with `ws` (GoToSocial over plain HTTP, as in the live suite, still gives `wss`). Any other streaming address is used as it is. The live streaming test then drops its workaround. A test with an instance fixture that gives `wss://localhost:8080` for an `http://localhost:8080` client.
+- [x] Collections: Mastodon 5.0 answers 422 to a new collection without `sensitive` and `discoverable`. `Collections.CreateAsync` refuses a null `Sensitive` or `Discoverable` with an `ArgumentException` naming the property, before anything is sent, so the caller chooses the collection's visibility explicitly; `UpdateAsync` keeps leaving a null out. The doc comments say so, and the live collection test sets both as the API now requires.
+- [x] Collections: `AddAccountAsync`'s doc comment says Mastodon answers 403 for a local account that is not discoverable.
+- [x] `Timelines.GetHashtagAsync`'s doc comment says GoToSocial answers 404 for a hashtag it has never seen, and the live suite's notes in `TESTING.md` say its default post visibility is unlisted.
+- [x] `CHANGELOG.md` records the fix Task 32 already made: Mastodon 5.0 sends a notification group's `most_recent_notification_id` as a number.
+- [x] Tests: as named in each item above; the unit validation commands pass. The live suite is not rerun here; the next CI run of the pull request runs it.
+- As built: `MastodonNotFoundException` gained a second constructor taking the status (`HttpStatusCode.NotFound` or `Gone`, any other an `ArgumentOutOfRangeException`); the first still means 404. `StreamingApi.GetStreamingUri` uses `ws` only when the base address is `http` and the instance's address is `wss` on the same host (in any letter case) and port; an `https` address there, another port or another host is used as it is. The fixture is `gotosocial/instance-v2-plain-http.json`, also in the round-trip tests. `CreateAsync`'s refusal keeps `parameters` as the parameter name, like its other checks, and names `Sensitive` or `Discoverable` in the message. `AddAccountAsync`'s 403 for a non-discoverable local account, and `GetHashtagAsync`'s 404 on GoToSocial, got a test each besides their doc comments. `TESTING.md` gained a list of where the two servers differ (unlisted default visibility and the unknown hashtag's 404, 410 for a deleted post, the discoverable account in a collection) and says GoToSocial's `wss` streaming address is used over `ws`. The live write test for a deleted post still accepts 404 or 410 through `MastodonApiException`, since no item asked to change it; the live collection test already set both settings, and only its comment changed.
 
 ### Task 33: Documentation and the API review
 
@@ -807,7 +808,7 @@ Types that would clash with common BCL or framework names are named apart: `Mast
   - `MastodonBadRequestException` (400: an empty search on Mastodon 5.0, a reaction to an announcement that refuses them, a malformed parameter);
   - `MastodonUnauthorizedException` (401): the token is missing, expired or revoked; signing in again is the cure;
   - `MastodonForbiddenException` (403);
-  - `MastodonNotFoundException` (404, also what servers answer for a post the user may not see);
+  - `MastodonNotFoundException` (404, also what servers answer for a post the user may not see; and 410, which GoToSocial answers for a deleted post, the status kept in `StatusCode`, Task 32a);
   - `MastodonConflictException` (409, markers);
   - `MastodonValidationException` (422), with `Details`: each field name with its list of `ValidationErrorDetail`s; Mastodon 5.0 also answers a failed authentication with 422 where it used to answer 200;
   - `MastodonRateLimitException` (429), with `RetryAfter`;

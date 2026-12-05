@@ -240,7 +240,7 @@ public class LiveWriteTests {
         await bob.Accounts.UpdateCredentialsAsync(new UpdateCredentialsParameters { Discoverable = true });
 
         // Mastodon 5.0 refuses a new collection without sensitive and discoverable (422, "is not
-        // included in the list"), so both are given.
+        // included in the list"), so CreateAsync requires both.
         var collection = await alice.Collections.CreateAsync(new CollectionParameters {
             Name = "Live test",
             Description = "A collection the live suite makes.",
