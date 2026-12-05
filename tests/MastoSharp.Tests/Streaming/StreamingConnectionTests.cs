@@ -85,6 +85,36 @@ public class StreamingConnectionTests {
     }
 
     [Fact]
+    public async Task OnTheSharedSocket_AnUnsubscribedStreamsEvents_AreDropped_UntilItIsSubscribedAgain() {
+        await using var connection = await ConnectAsync();
+        await connection.SubscribeAsync(StreamName.User);
+        await connection.SubscribeAsync(StreamName.Hashtag("Trains"));
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        await connection.UnsubscribeAsync(StreamName.Hashtag("Trains"));
+        // A server that ignores unsubscribe, or events already on their way.
+        transport.Enqueue(new DeleteEvent("1", ["hashtag", "Trains"]));
+        transport.Enqueue(new DeleteEvent("2", ["hashtag", "trains"]));
+        var user = new DeleteEvent("3", ["user"]);
+        var unnamed = new DeleteEvent("4", []);
+        var otherTag = new DeleteEvent("5", ["hashtag", "planes"]);
+        transport.Enqueue(user);
+        transport.Enqueue(unnamed);
+        transport.Enqueue(otherTag);
+
+        (await reader.NextAsync()).Should().BeSameAs(user);
+        (await reader.NextAsync()).Should().BeSameAs(unnamed);
+        (await reader.NextAsync()).Should().BeSameAs(otherTag);
+
+        await connection.SubscribeAsync(StreamName.Hashtag("Trains"));
+        var again = new DeleteEvent("6", ["hashtag", "Trains"]);
+        transport.Enqueue(again);
+
+        (await reader.NextAsync()).Should().BeSameAs(again);
+    }
+
+    [Fact]
     public async Task AReconnect_IsReported_InOrder_AndSendsEverySubscriptionAgain() {
         await using var connection = await ConnectAsync();
         await connection.SubscribeAsync(StreamName.User);
@@ -223,6 +253,27 @@ public class StreamingConnectionTests {
         await using var connection = await ConnectAsync(server: server);
 
         connection.Mode.Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("3.1.0")]
+    [InlineData("3.20.1")]
+    public async Task Auto_OpensASocketPerStream_OnAkkoma_WhichNeverTakesUnsubscribe(string version) {
+        ServerVersion.TryParse(version, out var parsed).Should().BeTrue();
+        var server = new ServerInfo {
+            Software = ServerSoftware.Akkoma,
+            Version = parsed,
+            ApiBaseUri = new Uri("https://social.example.com/"),
+        };
+
+        await using var connection = await ConnectAsync(server: server);
+        await connection.SubscribeAsync(StreamName.List("12"));
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        connection.Mode.Should().Be(MultiplexMode.PerStream);
+        transport.Connections.Single().Query.Should().Be("?stream=list&list=12");
+        transport.SentMessages.Should().BeEmpty();
     }
 
     [Fact]

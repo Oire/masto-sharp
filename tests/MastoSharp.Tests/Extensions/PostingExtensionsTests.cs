@@ -39,6 +39,8 @@ public class PostingExtensionsTests {
     [InlineData("fedibird", "0.1", QuoteIdBody)]
     [InlineData("friendica", "2026.05", QuoteIdBody)]
     [InlineData("sharkey", "2025.4.8", QuoteIdBody)]
+    // Firefish, treated like Sharkey, whose Mastodon layer came from it.
+    [InlineData("firefish", "1.0.5", QuoteIdBody)]
     // Mastodon and every server not named above.
     [InlineData("mastodon", "4.5.0", QuotedStatusIdBody)]
     [InlineData("gotosocial", "0.22.3", QuotedStatusIdBody)]

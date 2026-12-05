@@ -14,7 +14,8 @@ namespace Oire.MastoSharp.Servers;
 /// <i>Akkoma API</i> pages (<c>docs.akkoma.dev/stable/</c>). 3.0.0 (2022.07) is Akkoma's first
 /// release, so what it already had, from Pleroma, is on every Akkoma. Where the changelog does not
 /// name the release that added a route, it is the first tag whose router has it. A feature Akkoma
-/// has only in part is left unknown.
+/// has only in part is left unknown, except streaming on one socket, which is of no use without a
+/// way to end a subscription.
 /// </remarks>
 internal static class AkkomaFeatures {
     /// <summary>Gets the gate of each feature a source settles.</summary>
@@ -77,6 +78,11 @@ internal static class AkkomaFeatures {
             [ServerFeature.TrendingStatusesAndLinks] = FeatureGate.Never,
             [ServerFeature.Endorsements] = FeatureGate.Never,
 
+            // The streaming WebsocketHandler: the shared socket takes subscribe since 3.2.0 (2022.09)
+            // but never unsubscribe, so a stream once subscribed there cannot be ended. Unsupported,
+            // so MultiplexMode.Auto opens one socket per stream (?stream=), which every release takes.
+            [ServerFeature.StreamingMultiplex] = FeatureGate.Never,
+
             // Not in the router or the API specification at v3.20.1: no /api/v2/instance (the v2
             // scope has search, media and suggestions), only filters v1, no unread_count, no
             // /api/v1/admin or /api/v2/admin at any release (only Pleroma's /api/v1/pleroma/admin).
@@ -121,8 +127,7 @@ internal static class AkkomaFeatures {
             [ServerFeature.AdminMetrics] = FeatureGate.Never,
             [ServerFeature.AdminRetention] = FeatureGate.Never,
 
-            // Left unknown: StreamingMultiplex (the socket takes subscribe since 3.2.0, but never
-            // unsubscribe); MultipleAccountsAndStatuses (statuses only); QuotesWrite
+            // Left unknown: MultipleAccountsAndStatuses (statuses only); QuotesWrite
             // (quoted_status_id since 3.18.0, but no quotes list, policy or revocation);
             // OAuthSignUp (the OAuth controller was not read).
         };

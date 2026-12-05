@@ -177,9 +177,9 @@ new.
   (`InteractionPolicies`, `InteractionRequests`, `Status.InteractionPolicy`).
 - Akkoma's bubble timeline; local-only posts (glitch-soc, Hometown, GoToSocial, Akkoma and
   Pleroma) and expiring posts (Akkoma, Pleroma and Fedibird); quotes posted with the field each
-  server takes (`quote_id` on Mitra, Fedibird, Friendica, Sharkey, and Pleroma before 2.10.0 and
-  Akkoma before 3.18.0) and read from each server's shape; and the fields of Akkoma's and
-  Pleroma's `pleroma` objects.
+  server takes (`quote_id` on Mitra, Fedibird, Friendica, Sharkey, Firefish, and Pleroma before
+  2.10.0 and Akkoma before 3.18.0) and read from each server's shape; and the fields of Akkoma's
+  and Pleroma's `pleroma` objects.
 - Sharkey's single-notification path, and its version read from an instance document that says
   `like Akkoma`.
 

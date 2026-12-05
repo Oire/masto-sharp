@@ -56,6 +56,9 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     private readonly Dictionary<StreamName, (CancellationTokenSource Stop, Task Loop)> streamLoops = [];
     // Loops UnsubscribeAsync took out of streamLoops and is still stopping, which DisposeAsync waits for.
     private readonly HashSet<Task> stoppingLoops = [];
+    // Streams unsubscribed on the shared socket and not subscribed again, whose events still in
+    // flight (or sent by a server that ignores unsubscribe) the connection drops.
+    private readonly HashSet<StreamName> endedStreams = [];
     private Task? multiplexedLoop;
     private IStreamingSession? currentSession;
     private Exception? terminalException;
@@ -125,6 +128,7 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
             }
 
             subscriptions.Add(stream);
+            endedStreams.Remove(stream);
 
             if (Mode == MultiplexMode.PerStream) {
                 var stop = CancellationTokenSource.CreateLinkedTokenSource(stopSource.Token);
@@ -143,8 +147,9 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
 
     /// <summary>
     /// Unsubscribes from a stream: sends the unsubscribe message on a socket that carries every
-    /// subscription, or closes the stream's own socket. Unsubscribing from a stream the connection
-    /// is not subscribed to does nothing.
+    /// subscription, or closes the stream's own socket. On the shared socket, an event that names
+    /// only the stream and arrives later (sent before the server read the message) is dropped.
+    /// Unsubscribing from a stream the connection is not subscribed to does nothing.
     /// </summary>
     /// <param name="stream">The stream.</param>
     /// <param name="cancellationToken">Cancels sending the unsubscribe message.</param>
@@ -168,6 +173,7 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
                     stoppingLoops.Add(streamLoop.Loop);
                 }
             } else {
+                endedStreams.Add(stream);
                 session = currentSession;
             }
         }
@@ -329,7 +335,11 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
 
                         while (await session.ReceiveAsync(stopToken).ConfigureAwait(false) is { } frame) {
                             lastEventAt = timeProvider.GetUtcNow();
-                            Write(frame.Event ?? parser.Parse(frame.Text ?? string.Empty));
+                            var streamEvent = frame.Event ?? parser.Parse(frame.Text ?? string.Empty);
+
+                            if (stream is not null || !IsFromEndedStream(streamEvent)) {
+                                Write(streamEvent);
+                            }
                         }
                     } finally {
                         if (stream is null) {
@@ -425,6 +435,24 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     }
 
     private void Write(StreamEvent streamEvent) => channel.Writer.TryWrite(streamEvent);
+
+    // Whether an event on the shared socket names a stream unsubscribed from, and no stream still
+    // subscribed to. An event that names no stream is always kept. A hashtag is matched in any
+    // letter case, as the server matches it.
+    private bool IsFromEndedStream(StreamEvent streamEvent) {
+        if (streamEvent.Streams.Count == 0) {
+            return false;
+        }
+
+        lock (gate) {
+            return endedStreams.Count > 0
+                && endedStreams.Any(ended => Names(ended, streamEvent.Streams))
+                && !subscriptions.Any(subscribed => Names(subscribed, streamEvent.Streams));
+        }
+
+        static bool Names(StreamName stream, IReadOnlyList<string> streams) =>
+            stream.ToWireNames().SequenceEqual(streams, StringComparer.OrdinalIgnoreCase);
+    }
 
     private void Fail(Exception exception) {
         Interlocked.CompareExchange(ref terminalException, exception, null);

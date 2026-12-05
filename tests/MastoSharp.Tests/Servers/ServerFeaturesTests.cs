@@ -180,7 +180,7 @@ public class ServerFeaturesTests {
         var server = Server(ServerSoftware.Akkoma, "3.20.1");
 
         ServerFeatures.Get(server, ServerFeature.GroupedNotifications).Should().Be(FeatureSupport.Unsupported);
-        ServerFeatures.Get(server, ServerFeature.StreamingMultiplex).Should().Be(FeatureSupport.Unknown);
+        ServerFeatures.Get(server, ServerFeature.StreamingMultiplex).Should().Be(FeatureSupport.Unsupported);
         ServerFeatures.Get(server, ServerFeature.LocalOnlyPosts).Should().Be(FeatureSupport.Supported);
         ServerFeatures.Get(Server(ServerSoftware.Akkoma, "3.18.0-2-gabc1234"), ServerFeature.ExclusiveLists)
             .Should().Be(FeatureSupport.Unsupported);
