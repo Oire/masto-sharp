@@ -22,8 +22,9 @@ trimming- and NativeAOT-compatible.
 
 ## Status
 
-In development; the first release will be 1.0.0. Nothing is published on nuget.org yet, and
-until 1.0.0 any public name may still change.
+1.0.0 is released on nuget.org, and the public API is stable: additions come in a minor
+version, and breaking changes only in a major one. [CHANGELOG.md](CHANGELOG.md) lists what each
+release changed.
 
 ## Install
 

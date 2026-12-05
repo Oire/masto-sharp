@@ -770,10 +770,10 @@ Task 31's sources showed a few places where the library talks to the other serve
 
 #### Steps
 - [ ] Move every line of `PublicAPI.Unshipped.txt` into `PublicAPI.Shipped.txt`; move `[Unreleased]` to `## [1.0.0] - <date>`; `README.md`'s *Status* says 1.0.0 is released and breaking changes come only in a major version. Merge to `master`; CI is green.
-- [x] plan-exec creates the GitHub side itself: the `nuget` environment restricted to `v*` tags (`gh api -X PUT repos/Oire/masto-sharp/environments/nuget` with a tag deployment policy) and the `NUGET_USER` secret (`gh secret set NUGET_USER --repo Oire/masto-sharp`), asking the maintainer for the nuget.org user name, which is not secret but is the maintainer's.
+- [x] plan-exec creates the GitHub side itself: the `nuget` environment restricted to `v*` tags (`gh api -X PUT repos/Oire/masto-sharp/environments/nuget` with a tag deployment policy) and the `NUGET_USER` secret (`gh secret set NUGET_USER --repo Oire/masto-sharp`), asking the maintainer for the nuget.org user name, which is not secret but is the maintainer's. (done by the maintainer before the release: the `nuget` environment restricted to `v*` tags and the `NUGET_USER` repository secret, checked with gh on 2026-12-05; the nuget.org Trusted Publishing policy too)
 - Already done (2026-12-05, verified with `gh`): the maintainer created the `nuget` environment restricted to `v*` tags, the `NUGET_USER` repository secret and the nuget.org Trusted Publishing policy. The step above is ticked for that reason, and the maintainer's step 1 below is done: neither is created again, and the maintainer is not asked for the user name.
 - [ ] plan-exec stops here. The maintainer, in order:
-  1. (done on 2026-12-05) on nuget.org, creates the Trusted Publishing policy for `Oire/masto-sharp`, `release.yml` and the `nuget` environment, as the block at the top of `release.yml` says;
+  1. (done on 2026-12-05) on nuget.org, creates the Trusted Publishing policy for `Oire/masto-sharp`, `release.yml` and the `nuget` environment, as the block at the top of `release.yml` says (done by the maintainer);
   2. fetches the merged `master`: `git fetch origin`
   3. tags it, naming the commit so the tag cannot land on a task branch; this is the point of no return, since nuget.org versions are immutable: `git tag -a v1.0.0 origin/master -m "Version 1.0.0"`
   4. pushes the tag: `git push origin v1.0.0`

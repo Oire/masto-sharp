@@ -9,6 +9,8 @@ in a major one.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
 The first release: a Mastodon API client for .NET 10 covering the whole client API of
 Mastodon 5.0, the servers that implement it, and the extensions they add. Every entry below is
 new.
@@ -198,4 +200,5 @@ new.
 - The console sample (`samples/MastoSharp.Samples.Cli`): detects a server, signs in, reads the
   home timeline and a thread, and streams; it publishes under NativeAOT with no trimming warning.
 
-[Unreleased]: https://github.com/Oire/masto-sharp/commits/master
+[Unreleased]: https://github.com/Oire/masto-sharp/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Oire/masto-sharp/releases/tag/v1.0.0
