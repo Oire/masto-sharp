@@ -109,18 +109,39 @@ public sealed class LoopbackRedirectListenerTests: IAsyncLifetime, IDisposable {
         (await wait.WaitAsync(Patience)).Should().Be(Code);
     }
 
-    [Fact]
-    public async Task AWrongState_ServesTheErrorPage_AndThrows() {
+    [Theory]
+    [InlineData("code=" + Code + "&state=someone-else")]
+    // No state at all: the usual CSRF mistake checks the state only when there is one.
+    [InlineData("code=" + Code)]
+    // An error from another sign-in (a stale tab reloaded) does not end this one either.
+    [InlineData("error=access_denied&state=someone-else")]
+    [InlineData("error=access_denied")]
+    public async Task ARedirectWithAnotherStateOrNone_ServesTheErrorPage_AndTheWaitGoesOn(string query) {
         var wait = listener.WaitForCodeAsync(State);
 
-        using var response = await browser.GetAsync(Redirect($"code={Code}&state=someone-else"));
+        using var response = await browser.GetAsync(Redirect(query));
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         (await response.Content.ReadAsStringAsync()).Should().Be(listener.ErrorHtml);
+        wait.IsCompleted.Should().BeFalse();
+
+        using var redirect = await browser.GetAsync(Redirect($"code=auth-code-Zx81kQ&state={State}"));
+
+        (await wait.WaitAsync(Patience)).Should().Be("auth-code-Zx81kQ");
+        logs.Lines.Should().AllSatisfy(line => line.Should().NotContain(Code));
+    }
+
+    [Fact]
+    public async Task TheRightStateWithoutACode_ServesTheErrorPage_AndThrows() {
+        var wait = listener.WaitForCodeAsync(State);
+
+        using var response = await browser.GetAsync(Redirect($"state={State}"));
+
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         var exception = (await wait.Awaiting(task => task.WaitAsync(Patience)).Should()
             .ThrowAsync<OAuthAuthorizationException>()).Which;
         exception.Error.Should().BeNull();
-        exception.Message.Should().Contain("state").And.NotContain(Code);
+        exception.Message.Should().Contain("code");
     }
 
     [Fact]

@@ -5,7 +5,7 @@ namespace Oire.MastoSharp.Auth;
 
 /// <summary>
 /// What the server's authorization page shows first (OpenID Connect's <c>prompt</c>), set through
-/// <see cref="AuthorizationOptions.Prompt"/>. Mastodon 5.0 (<see cref="Servers.ServerFeature.OAuthSignUp"/>);
+/// <see cref="AuthorizationParameters.Prompt"/>. Mastodon 5.0 (<see cref="Servers.ServerFeature.OAuthSignUp"/>);
 /// <see cref="AuthorizationServerMetadata.PromptValuesSupported"/> lists the values a server takes.
 /// An open set: a value the library does not know is kept as the server sent it, and round-trips.
 /// </summary>

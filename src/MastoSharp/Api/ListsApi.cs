@@ -118,11 +118,8 @@ public sealed class ListsApi {
     public Task<Page<Account>> GetAccountsAsync(
         string id, Paging? paging = null, CancellationToken cancellationToken = default) {
         var path = ListPath(id) + "/accounts";
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            path, query, MastodonJsonContext.Default.IReadOnlyListAccount, cancellationToken);
+            path, query: null, paging, MastodonJsonContext.Default.IReadOnlyListAccount, cancellationToken);
     }
 
     /// <summary>

@@ -310,6 +310,9 @@ public class ProfileTests {
         var act = () => handler.CreateMastodonClient().Profile.GetAsync();
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/profile");
     }
 
     [Fact]

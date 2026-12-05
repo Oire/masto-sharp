@@ -37,11 +37,9 @@ public sealed class AdminDomainAllowsApi {
     /// <exception cref="MastodonForbiddenException">The user may not manage federation.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<AdminDomainAllow>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            DomainAllowsPath, query, MastodonJsonContext.Default.IReadOnlyListAdminDomainAllow, cancellationToken);
+            DomainAllowsPath, query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListAdminDomainAllow, cancellationToken);
     }
 
     /// <summary>

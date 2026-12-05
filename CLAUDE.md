@@ -36,6 +36,11 @@ dotnet publish samples/MastoSharp.Samples.Cli -c Release -p:PublishAot=true
 The last one is the trimming and NativeAOT smoke test, and must publish with no warning. On
 Windows it needs the Visual Studio C++ build tools, with `vswhere.exe` reachable on `PATH`.
 
+CI also publishes the sample with `-p:PublishTrimmed=true` and runs the AOT build with
+`--self-test` (`samples/MastoSharp.Samples.Cli/bin/Release/net10.0/<rid>/publish/MastoSharp.Samples.Cli --self-test`),
+which must exit 0: `SelfTest.cs` parses embedded JSON and a stream message through the library.
+A change to `SelfTest.cs`, the sample, or a model the self-test parses is checked with both.
+
 ## Solution layout
 
 The solution file is **`MastoSharp.slnx`** (XML format), not a `.sln`.
@@ -129,10 +134,12 @@ The solution file is **`MastoSharp.slnx`** (XML format), not a `.sln`.
   no Mastodon form (emoji reactions) fails.
 - Library code awaits with `ConfigureAwait(false)` (Roslynator `RCS1090`, an error under
   `TreatWarningsAsErrors`).
-- All JSON goes through `MastodonJsonContext`. Reflection-based `JsonSerializer` calls break
-  trimming and are not allowed. Internal wire types that never reach a caller (an error body, a
-  wrapper the client unwraps) go in the internal `InternalJsonContext` instead, because the
-  public context's generated properties are public. Its options must stay the same.
+- All JSON goes through a source-generated context: the public models through
+  `MastodonJsonContext`, and internal wire types that never reach a caller (a request body
+  `…Body`, an error body, a wrapper the client unwraps) through the internal
+  `InternalJsonContext`, because the public context's generated properties are public (CS0053).
+  Its options must stay the same. Reflection-based `JsonSerializer` calls break trimming and are
+  not allowed.
 - API calls go through the internal `MastodonHttp` (`MastodonClient.Http`), which adds the
   token per request, applies the timeout, reads the rate-limit and `Link` headers, and maps
   every failure to its exception. Query names are C# names that `QueryBuilder` turns into

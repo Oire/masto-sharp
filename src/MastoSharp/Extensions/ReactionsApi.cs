@@ -289,9 +289,8 @@ public sealed class ReactionsApi {
         Paging? paging = new(Limit: limit);
 
         while (paging is not null) {
-            var query = new QueryBuilder();
-            paging.AddTo(query);
-            var page = await client.Http.GetPageAsync(path, query, itemsType, cancellationToken).ConfigureAwait(false);
+            var page = await client.Http.GetPageAsync(path, query: null, paging, itemsType, cancellationToken)
+                .ConfigureAwait(false);
 
             if (page.Items.Count == 0 || read(page.Items) || page.Next == paging) {
                 return;

@@ -1,4 +1,3 @@
-using System.Globalization;
 using Oire.MastoSharp.Http;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
@@ -15,7 +14,6 @@ namespace Oire.MastoSharp.Api;
 /// </summary>
 public sealed class StatusesApi {
     private const string StatusesPath = "/api/v1/statuses";
-    private const string IdempotencyKeyHeader = "Idempotency-Key";
 
     private readonly MastodonClient client;
 
@@ -87,7 +85,7 @@ public sealed class StatusesApi {
         return await client.Http.SendJsonAsync(
             HttpMethod.Post, StatusesPath, parameters.ToBody(scheduledAt: null, quoteAsQuoteId),
             InternalJsonContext.Default.PostStatusBody, MastodonJsonContext.Default.Status, cancellationToken,
-            IdempotencyHeaders(parameters)).ConfigureAwait(false);
+            MastodonHttp.IdempotencyKeyOrNew(parameters.IdempotencyKey)).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -124,7 +122,7 @@ public sealed class StatusesApi {
         return await client.Http.SendJsonAsync(
             HttpMethod.Post, StatusesPath, parameters.ToBody(at.ToUniversalTime(), quoteAsQuoteId),
             InternalJsonContext.Default.PostStatusBody, MastodonJsonContext.Default.ScheduledStatus,
-            cancellationToken, IdempotencyHeaders(parameters)).ConfigureAwait(false);
+            cancellationToken, MastodonHttp.IdempotencyKeyOrNew(parameters.IdempotencyKey)).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -260,7 +258,9 @@ public sealed class StatusesApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Account>> GetRebloggedByAsync(
         string id, Paging? paging = null, CancellationToken cancellationToken = default) =>
-        GetAccountsPageAsync(StatusPath(id) + "/reblogged_by", paging, cancellationToken);
+        client.Http.GetPageAsync(
+            StatusPath(id) + "/reblogged_by", query: null, paging, MastodonJsonContext.Default.IReadOnlyListAccount,
+            cancellationToken);
 
     /// <summary>
     /// Gets a page of the accounts that favorited a status (<c>GET /api/v1/statuses/:id/…_by</c>,
@@ -279,7 +279,10 @@ public sealed class StatusesApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Account>> GetFavoritedByAsync(
         string id, Paging? paging = null, CancellationToken cancellationToken = default) =>
-        GetAccountsPageAsync($"{StatusPath(id)}/{WireNames.FavoritedBy}", paging, cancellationToken);
+        client.Http.GetPageAsync(
+            $"{StatusPath(id)}/{WireNames.FavoritedBy}", query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListAccount,
+            cancellationToken);
 
     /// <summary>
     /// Gets a status's thread (<c>GET /api/v1/statuses/:id/context</c>): the statuses above it and
@@ -517,10 +520,8 @@ public sealed class StatusesApi {
     public Task<Page<Status>> GetQuotesAsync(
         string id, Paging? paging = null, CancellationToken cancellationToken = default) {
         var path = StatusPath(id) + "/quotes";
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
-        return client.Http.GetPageAsync(path, query, MastodonJsonContext.Default.IReadOnlyListStatus, cancellationToken);
+        return client.Http.GetPageAsync(
+            path, query: null, paging, MastodonJsonContext.Default.IReadOnlyListStatus, cancellationToken);
     }
 
     /// <summary>
@@ -592,11 +593,9 @@ public sealed class StatusesApi {
             return false;
         }
 
-        try {
-            return TakesQuoteId(await client.GetServerAsync(cancellationToken).ConfigureAwait(false));
-        } catch (MastodonException) {
-            return false;
-        }
+        return await client.TryGetServerAsync("sending the quote as quoted_status_id", cancellationToken)
+            .ConfigureAwait(false) is { } server
+            && TakesQuoteId(server);
     }
 
     // Mitra, Fedibird, Friendica and Sharkey take a quote only as quote_id (their status
@@ -619,21 +618,8 @@ public sealed class StatusesApi {
             || software == ServerSoftware.Friendica || software == ServerSoftware.Sharkey;
     }
 
-    private static Dictionary<string, string> IdempotencyHeaders(PostStatusParameters parameters) =>
-        new(StringComparer.OrdinalIgnoreCase) {
-            [IdempotencyKeyHeader] = string.IsNullOrEmpty(parameters.IdempotencyKey)
-                ? Guid.NewGuid().ToString("D", CultureInfo.InvariantCulture)
-                : parameters.IdempotencyKey,
-        };
-
     private Task<Status> PostActionAsync(string path, CancellationToken cancellationToken) =>
         client.Http.SendAsync(
             HttpMethod.Post, path, query: null, content: null, MastodonJsonContext.Default.Status, cancellationToken);
 
-    private Task<Page<Account>> GetAccountsPageAsync(string path, Paging? paging, CancellationToken cancellationToken) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
-        return client.Http.GetPageAsync(path, query, MastodonJsonContext.Default.IReadOnlyListAccount, cancellationToken);
-    }
 }

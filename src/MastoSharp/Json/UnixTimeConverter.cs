@@ -10,11 +10,15 @@ namespace Oire.MastoSharp.Json;
 /// <c>null</c>. <see cref="UnixTimeNeverConverter"/> is the variant where 0 means "never".
 /// </summary>
 internal sealed class UnixTimeConverter: JsonConverter<DateTimeOffset?> {
+    // DateTimeOffset.MinValue and MaxValue in Unix seconds, the range FromUnixTimeSeconds accepts.
+    private const long MinSeconds = -62_135_596_800;
+    private const long MaxSeconds = 253_402_300_799;
+
     public override bool HandleNull => true;
 
     public override DateTimeOffset? Read(
         ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        ReadSeconds(ref reader) is { } seconds ? DateTimeOffset.FromUnixTimeSeconds(seconds) : null;
+        ReadSeconds(ref reader) is { } seconds ? FromSeconds(seconds) : null;
 
     public override void Write(Utf8JsonWriter writer, DateTimeOffset? value, JsonSerializerOptions options) {
         if (value is { } time) {
@@ -23,6 +27,17 @@ internal sealed class UnixTimeConverter: JsonConverter<DateTimeOffset?> {
             writer.WriteNullValue();
         }
     }
+
+    /// <summary>
+    /// Turns Unix seconds into a time, refusing a value outside <see cref="DateTimeOffset"/>'s range
+    /// (a time in milliseconds, say) with a <see cref="JsonException"/>, as every other unreadable
+    /// value is refused.
+    /// </summary>
+    internal static DateTimeOffset FromSeconds(long seconds) =>
+        seconds is >= MinSeconds and <= MaxSeconds
+            ? DateTimeOffset.FromUnixTimeSeconds(seconds)
+            : throw new JsonException(string.Create(
+                CultureInfo.InvariantCulture, $"Unix time {seconds} is outside the range of a time."));
 
     /// <summary>Reads Unix seconds from a number, a string of digits or <c>null</c>.</summary>
     internal static long? ReadSeconds(ref Utf8JsonReader reader) => reader.TokenType switch {

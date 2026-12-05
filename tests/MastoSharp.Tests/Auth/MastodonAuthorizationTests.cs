@@ -222,7 +222,7 @@ public class MastodonAuthorizationTests {
     public void SigningUp_SendsPromptCreate_AndTheInviteCode() {
         var request = MastodonAuthorization.CreateAuthorizationRequest(
             ServerUri, App(), LoopbackUri, Scopes(),
-            options: new AuthorizationOptions { Prompt = OAuthPrompt.Create, InviteCode = "Xy7Bq2Lm" });
+            parameters: new AuthorizationParameters { Prompt = OAuthPrompt.Create, InviteCode = "Xy7Bq2Lm" });
 
         var query = OAuthRedirect.Parse(request.Url.Query);
         query["prompt"].Should().Be("create");
@@ -234,7 +234,7 @@ public class MastodonAuthorizationTests {
     public void PromptLogin_ForceLogin_AndTheLanguage_AreSent() {
         var request = MastodonAuthorization.CreateAuthorizationRequest(
             ServerUri, App(), LoopbackUri, Scopes(),
-            options: new AuthorizationOptions { Prompt = OAuthPrompt.Login, ForceLogin = true, Language = "fr" });
+            parameters: new AuthorizationParameters { Prompt = OAuthPrompt.Login, ForceLogin = true, Language = "fr" });
 
         var query = OAuthRedirect.Parse(request.Url.Query);
         query["prompt"].Should().Be("login");
@@ -293,6 +293,31 @@ public class MastodonAuthorizationTests {
         exception.Error.Should().Be("invalid_grant");
         exception.ErrorDescription.Should().StartWith("The provided authorization grant is invalid");
         exception.Message.Should().NotContain(Code).And.NotContain(ClientSecret);
+    }
+
+    [Fact]
+    public async Task ATokenResponseThatCannotBeRead_KeepsNoExcerptOfItsBody() {
+        // A scope sent as an array: the body holds the token, which must not reach BodyExcerpt.
+        handler.On(HttpMethod.Post, $"{Server}/oauth/token")
+            .WithBody($$"""{"access_token":"{{AccessToken}}","token_type":"Bearer","scope":["read"],"created_at":1}""");
+
+        var act = () => CreateAuthorization().GetAppTokenAsync(ServerUri, App(), OAuthScopes.Parse("read"));
+
+        var exception = (await act.Should().ThrowAsync<MastodonResponseException>()).Which;
+        exception.BodyExcerpt.Should().BeEmpty();
+        exception.Message.Should().NotContain(AccessToken);
+    }
+
+    [Fact]
+    public async Task AnAppRegistrationThatCannotBeRead_KeepsNoExcerptOfItsBody() {
+        handler.On(HttpMethod.Post, $"{Server}/api/v1/apps")
+            .WithBody($$"""{"id":"1","name":["Sample"],"client_id":"client-id-7Hq2vN","client_secret":"{{ClientSecret}}"}""");
+
+        var act = () => CreateAuthorization().RegisterAppAsync(ServerUri, Parameters());
+
+        var exception = (await act.Should().ThrowAsync<MastodonResponseException>()).Which;
+        exception.BodyExcerpt.Should().BeEmpty();
+        exception.Message.Should().NotContain(ClientSecret);
     }
 
     [Fact]

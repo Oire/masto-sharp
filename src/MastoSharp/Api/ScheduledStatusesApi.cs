@@ -29,11 +29,9 @@ public sealed class ScheduledStatusesApi {
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<ScheduledStatus>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            ScheduledStatusesPath, query, MastodonJsonContext.Default.IReadOnlyListScheduledStatus, cancellationToken);
+            ScheduledStatusesPath, query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListScheduledStatus, cancellationToken);
     }
 
     /// <summary>Gets one of the user's scheduled statuses (<c>GET /api/v1/scheduled_statuses/:id</c>).</summary>

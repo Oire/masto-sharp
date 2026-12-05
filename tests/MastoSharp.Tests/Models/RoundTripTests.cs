@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Oire.MastoSharp.Json;
@@ -7,11 +8,70 @@ namespace Oire.MastoSharp.Tests.Models;
 
 /// <summary>
 /// Every model round-trips through the public <see cref="MastodonJsonContext"/>: a fixture
-/// parsed, serialized, parsed again and serialized again gives the same JSON text both times.
-/// Record equality is not the test, because it compares the models' lists by reference. Later
+/// parsed, serialized, parsed again and serialized again gives the same JSON text both times, and
+/// the first serialization keeps every member of the fixture but those the library leaves out on
+/// purpose (<c>IgnoredMembers</c>), so a member lost on reading cannot pass unseen. Record
+/// equality is not the test, because it compares the models' lists by reference. Later
 /// tasks add their fixtures here.
 /// </summary>
 public class RoundTripTests {
+    // Members of a fixture the library leaves out on purpose, by fixture, with the reason; a path
+    // names the member and everything under it.
+    private static readonly Dictionary<string, string[]> IgnoredMembers = new(StringComparer.Ordinal) {
+        // Akkoma's and Pleroma's own objects beyond the fields the library reads (Task 30), and the
+        // older character limit, which configuration.statuses.max_characters carries.
+        ["akkoma/instance-v1.json"] = [
+            "$.max_toot_chars", "$.pleroma.metadata.account_activation_required",
+            "$.pleroma.metadata.fields_limits", "$.pleroma.vapid_public_key",
+        ],
+        ["akkoma/status.json"] = ["$.account.akkoma", "$.account.source", "$.akkoma"],
+        // Akkoma's embedded quote is read into Status.Quote, a Quote holding the post, and written as
+        // Mastodon's quote.quoted_status.
+        ["akkoma/status-quote.json"] = ["$.quote"],
+        // Whether a notification is read is the markers' business; Pleroma's per-notification flags
+        // are not read.
+        ["akkoma/notification-emoji-reaction.json"] = ["$.pleroma"],
+        ["pleroma/notification-chat-mention.json"] = ["$.pleroma"],
+        ["pleroma/notification-emoji-reaction-custom.json"] = ["$.pleroma"],
+        // A notification's reaction says which emoji; its count, size and the viewer's own flag
+        // belong to the post's reactions, which the library reads there.
+        ["fedibird/notification-emoji-reaction.json"] = [
+            "$.emoji_reaction.count", "$.emoji_reaction.height", "$.emoji_reaction.me", "$.emoji_reaction.width",
+        ],
+        // Fedibird's expires_action (mute or delete) is not read: expiring posts read only their time.
+        ["fedibird/status-expiring.json"] = ["$.expires_action"],
+        // Fedibird's emoji_reactioned (whether the viewer reacted) is in each reaction's Me.
+        ["fedibird/status-reactions.json"] = ["$.emoji_reactioned"],
+        // Iceshrimp.NET's total is the sum of the reactions' counts.
+        ["iceshrimp/status-reactions.json"] = ["$.reactions_count"],
+        // GoToSocial's plain-text description, its custom CSS flag and its thumbnail's media type are
+        // not read; its policy lists are read under their newer names (automatic_approval and
+        // manual_approval), and written so; its accounts' RSS flag and role name are not read.
+        ["gotosocial/instance-v2.json"] = [
+            "$.configuration.accounts.allow_custom_css", "$.description_text", "$.thumbnail.type",
+        ],
+        ["gotosocial/instance-v2-plain-http.json"] = ["$.description_text"],
+        ["gotosocial/status.json"] = [
+            "$.account.enable_rss", "$.account.role", "$.interaction_policy.can_favourite.always",
+            "$.interaction_policy.can_favourite.with_approval", "$.interaction_policy.can_reblog.always",
+            "$.interaction_policy.can_reblog.with_approval", "$.interaction_policy.can_reply.always",
+            "$.interaction_policy.can_reply.with_approval",
+        ],
+        // The posting app's internal ID and the rate-limit flag are the server's own bookkeeping,
+        // and scheduled_at inside params repeats the scheduled post's own; an attachment's text_url,
+        // which Mastodon no longer sends, is not read.
+        ["mastodon/scheduled-status.json"] = [
+            "$.params.application_id", "$.params.scheduled_at", "$.params.with_rate_limit",
+        ],
+        ["mastodon/scheduled-statuses.json"] = [
+            "$[].media_attachments[].text_url", "$[].params.application_id", "$[].params.scheduled_at",
+            "$[].params.with_rate_limit",
+        ],
+        // glitch-soc's content_type on a post: the format it was written in, which the post's source
+        // (Statuses.GetSourceAsync) carries.
+        ["mastodon/status-local-only-glitch.json"] = ["$.content_type"],
+    };
+
     public static TheoryData<string> StatusFixtures => [
         "mastodon/status.json",
         "mastodon/status-reblog.json",
@@ -374,16 +434,54 @@ public class RoundTripTests {
     }
 
     private static void AssertRoundTrips<T>(string fixture, JsonTypeInfo<T> typeInfo) =>
-        AssertJsonRoundTrips(Fixture.Read(fixture), typeInfo);
+        AssertJsonRoundTrips(Fixture.Read(fixture), typeInfo, fixture);
 
-    private static void AssertRoundTrips<T>(JsonElement json, JsonTypeInfo<T> typeInfo) =>
-        AssertJsonRoundTrips(json.GetRawText(), typeInfo);
+    private static void AssertRoundTrips<T>(
+        JsonElement json, JsonTypeInfo<T> typeInfo, [CallerArgumentExpression(nameof(json))] string source = "") =>
+        AssertJsonRoundTrips(json.GetRawText(), typeInfo, source);
 
-    private static void AssertJsonRoundTrips<T>(string json, JsonTypeInfo<T> typeInfo) {
+    // The second serialization equals the first, and the first keeps every member of the fixture,
+    // except those IgnoredMembers names: a member lost on reading (one the model lacks, or reads
+    // under another name) is missing from both serializations, which the first check cannot see.
+    private static void AssertJsonRoundTrips<T>(
+        string json, JsonTypeInfo<T> typeInfo, [CallerArgumentExpression(nameof(json))] string source = "") {
         var first = JsonSerializer.Serialize(JsonSerializer.Deserialize(json, typeInfo)!, typeInfo);
         var second = JsonSerializer.Serialize(JsonSerializer.Deserialize(first, typeInfo)!, typeInfo);
 
         second.Should().Be(first);
+
+        var ignored = IgnoredMembers.GetValueOrDefault(source, []);
+        var lost = MemberPaths(json).Except(MemberPaths(first))
+            .Where(path => !ignored.Any(prefix => path == prefix
+                || path.StartsWith(prefix + ".", StringComparison.Ordinal)
+                || path.StartsWith(prefix + "[", StringComparison.Ordinal)))
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
+        lost.Should().BeEmpty($"every member of {source} is read and written again, or named in IgnoredMembers");
+    }
+
+    // Every member path in a JSON text, with array items as [] ("$.media_attachments[].id").
+    private static HashSet<string> MemberPaths(string json) {
+        using var document = JsonDocument.Parse(json);
+        var paths = new HashSet<string>(StringComparer.Ordinal);
+        Collect(document.RootElement, "$", paths);
+
+        return paths;
+
+        static void Collect(JsonElement element, string path, HashSet<string> paths) {
+            if (element.ValueKind == JsonValueKind.Object) {
+                foreach (var member in element.EnumerateObject()) {
+                    var memberPath = path + "." + member.Name;
+                    paths.Add(memberPath);
+                    Collect(member.Value, memberPath, paths);
+                }
+            } else if (element.ValueKind == JsonValueKind.Array) {
+                foreach (var item in element.EnumerateArray()) {
+                    Collect(item, path + "[]", paths);
+                }
+            }
+        }
     }
 
     // A fixture that holds a wrapped answer ({"collection": …}) round-trips the entity inside it,

@@ -5,7 +5,8 @@ namespace Oire.MastoSharp.Tests.TestSupport;
 
 /// <summary>
 /// What the <see cref="FakeHttpHandler"/> answers to one method and URI: a status, headers and a
-/// body, after an optional delay; or a redirect, or an exception. Further answers added with
+/// body, after an optional delay; or a redirect, or an exception, before the response or while
+/// its body is read. Further answers added with
 /// <see cref="Then"/> come one per request, in order, and the last one repeats.
 /// </summary>
 public sealed class FakeRoute {
@@ -31,6 +32,8 @@ public sealed class FakeRoute {
     internal Exception? Exception { get; private set; }
 
     internal Uri? RedirectTarget { get; private set; }
+
+    internal Exception? BodyException { get; private set; }
 
     internal IReadOnlyList<KeyValuePair<string, string>> Headers => headers;
 
@@ -76,6 +79,16 @@ public sealed class FakeRoute {
 
     public FakeRoute Throws(Exception exception) {
         Exception = exception;
+
+        return this;
+    }
+
+    /// <summary>
+    /// Answers with the status and headers, then fails while the body is read, as a connection
+    /// reset in the middle of a body does.
+    /// </summary>
+    public FakeRoute FailsWhileReadingTheBody(Exception exception) {
+        BodyException = exception;
 
         return this;
     }

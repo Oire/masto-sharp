@@ -1,4 +1,6 @@
 using Oire.MastoSharp.Http;
+using Oire.MastoSharp.Json;
+using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Tests.TestSupport;
 
 namespace Oire.MastoSharp.Tests;
@@ -69,17 +71,15 @@ public class PagingTests {
     public async Task APage_ReadsItsItemsAndItsLinkHeader() {
         var handler = new FakeHttpHandler();
         handler.On(HttpMethod.Get, Base)
-            .WithBody("""[{"error":"a"},{"error":"b"}]""")
+            .WithFixture("mastodon/timeline-home.json")
             .WithHeader("Link", $"<{Base}?max_id=100>; rel=\"next\", <{Base}?min_id=200>; rel=\"prev\"");
         var client = handler.CreateMastodonClient();
-        var query = new QueryBuilder();
-        Paging.Older("300", limit: 2).AddTo(query);
 
         var page = await client.Http.GetPageAsync(
-            "/api/v1/timelines/home", query, TestJsonContext.Default.IReadOnlyListValidationErrorDetail,
-            CancellationToken.None);
+            "/api/v1/timelines/home", query: null, Paging.Older("300", limit: 2),
+            MastodonJsonContext.Default.IReadOnlyListStatus, CancellationToken.None);
 
-        page.Items.Select(item => item.Error).Should().Equal("a", "b");
+        page.Items.Select(item => item.Id).Should().Equal("113597900000000001", "113597841203456789");
         page.Next.Should().Be(Paging.Older("100"));
         page.Previous.Should().Be(Paging.Newer("200"));
         handler.Requests.Single().Uri.Query.Should().Be("?max_id=300&limit=2");
@@ -92,10 +92,10 @@ public class PagingTests {
         var client = handler.CreateMastodonClient();
 
         var page = await client.Http.GetPageAsync(
-            "/api/v1/timelines/home", null, TestJsonContext.Default.IReadOnlyListValidationErrorDetail,
+            "/api/v1/timelines/home", query: null, paging: null, MastodonJsonContext.Default.IReadOnlyListStatus,
             CancellationToken.None);
 
-        page.Should().BeEquivalentTo(new Page<ValidationErrorDetail>([], null, null));
+        page.Should().BeEquivalentTo(new Page<Status>([], null, null));
     }
 
     [Fact]

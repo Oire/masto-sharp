@@ -116,6 +116,24 @@ public class PaginationTests {
     }
 
     [Fact]
+    public async Task Enumerate_StopsWhenAPageLinksToItself() {
+        var calls = 0;
+
+        var items = new List<int>();
+        await foreach (var item in Pagination.EnumerateAsync<int>(
+            (_, _) => {
+                calls++;
+                return Task.FromResult(new Page<int>([4], Paging.Older("5"), null));
+            },
+            Paging.Older("5"), CancellationToken.None)) {
+            items.Add(item);
+        }
+
+        calls.Should().Be(1);
+        items.Should().Equal(4);
+    }
+
+    [Fact]
     public async Task Enumerate_StopsAtAnEmptyPage_AndStartsWhereItIsTold() {
         var requested = new List<Paging>();
 

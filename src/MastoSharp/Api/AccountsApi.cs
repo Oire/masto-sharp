@@ -121,10 +121,9 @@ public sealed class AccountsApi {
 
         var query = new QueryBuilder();
         parameters?.AddTo(query);
-        paging?.AddTo(query);
 
         return client.Http.GetPageAsync(
-            $"/api/v1/accounts/{Uri.EscapeDataString(accountId)}/statuses", query,
+            $"/api/v1/accounts/{Uri.EscapeDataString(accountId)}/statuses", query, paging,
             MastodonJsonContext.Default.IReadOnlyListStatus, cancellationToken);
     }
 
@@ -219,7 +218,9 @@ public sealed class AccountsApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Account>> GetFollowersAsync(
         string id, Paging? paging = null, CancellationToken cancellationToken = default) =>
-        GetAccountsPageAsync(AccountPath(id) + "/followers", paging, cancellationToken);
+        client.Http.GetPageAsync(
+            AccountPath(id) + "/followers", query: null, paging, MastodonJsonContext.Default.IReadOnlyListAccount,
+            cancellationToken);
 
     /// <summary>
     /// Gets a page of the accounts an account follows (<c>GET /api/v1/accounts/:id/following</c>),
@@ -238,7 +239,9 @@ public sealed class AccountsApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Account>> GetFollowingAsync(
         string id, Paging? paging = null, CancellationToken cancellationToken = default) =>
-        GetAccountsPageAsync(AccountPath(id) + "/following", paging, cancellationToken);
+        client.Http.GetPageAsync(
+            AccountPath(id) + "/following", query: null, paging, MastodonJsonContext.Default.IReadOnlyListAccount,
+            cancellationToken);
 
     /// <summary>
     /// Gets the user's relationships with several accounts
@@ -482,7 +485,9 @@ public sealed class AccountsApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Account>> GetEndorsementsAsync(
         string id, Paging? paging = null, CancellationToken cancellationToken = default) =>
-        GetAccountsPageAsync(AccountPath(id) + "/endorsements", paging, cancellationToken);
+        client.Http.GetPageAsync(
+            AccountPath(id) + "/endorsements", query: null, paging, MastodonJsonContext.Default.IReadOnlyListAccount,
+            cancellationToken);
 
     /// <summary>
     /// Gets a page of the accounts the user features on their profile
@@ -498,7 +503,9 @@ public sealed class AccountsApi {
     /// <exception cref="MastodonException">The request failed.</exception>
     public Task<Page<Account>> GetMyEndorsementsAsync(
         Paging? paging = null, CancellationToken cancellationToken = default) =>
-        GetAccountsPageAsync("/api/v1/endorsements", paging, cancellationToken);
+        client.Http.GetPageAsync(
+            "/api/v1/endorsements", query: null, paging, MastodonJsonContext.Default.IReadOnlyListAccount,
+            cancellationToken);
 
     /// <summary>
     /// Gets the hashtags an account features on its profile
@@ -608,13 +615,6 @@ public sealed class AccountsApi {
             HttpMethod.Post, path, query: null, content: null, MastodonJsonContext.Default.Relationship,
             cancellationToken);
 
-    private Task<Page<Account>> GetAccountsPageAsync(string path, Paging? paging, CancellationToken cancellationToken) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
-        return client.Http.GetPageAsync(path, query, MastodonJsonContext.Default.IReadOnlyListAccount, cancellationToken);
-    }
-
     // The methods that take several accounts' IDs: id[]=…, and with_suspended where it is asked for.
     private async Task<IReadOnlyList<T>> GetByIdsAsync<T>(
         string path, IReadOnlyList<string> ids, bool withSuspended, JsonTypeInfo<IReadOnlyList<T>> responseType,
@@ -646,14 +646,10 @@ public sealed class AccountsApi {
         }
     }
 
-    private async Task<FeatureSupport> GetEndorsementSupportAsync(CancellationToken cancellationToken) {
-        try {
-            var server = await client.GetServerAsync(cancellationToken).ConfigureAwait(false);
-
-            return ServerFeatures.Get(server, ServerFeature.Endorsements);
-        } catch (MastodonException) {
-            // A server that could not be detected is treated as one whose version settles nothing.
-            return FeatureSupport.Unknown;
-        }
-    }
+    // A server that could not be detected is treated as one whose version settles nothing.
+    private async Task<FeatureSupport> GetEndorsementSupportAsync(CancellationToken cancellationToken) =>
+        await client.TryGetServerAsync("trying the newer endorsement path, then the older", cancellationToken)
+            .ConfigureAwait(false) is { } server
+            ? ServerFeatures.Get(server, ServerFeature.Endorsements)
+            : FeatureSupport.Unknown;
 }

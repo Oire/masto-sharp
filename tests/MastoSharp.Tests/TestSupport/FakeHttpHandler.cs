@@ -16,6 +16,12 @@ public sealed class FakeHttpHandler: HttpMessageHandler {
     private readonly List<FakeRoute> routes = [];
     private readonly List<RecordedRequest> requests = [];
 
+    /// <summary>
+    /// Gets or sets the clock each request's <see cref="RecordedRequest.ReceivedAt"/> is read from,
+    /// for a test on a fake clock that checks when requests were sent.
+    /// </summary>
+    public TimeProvider? Clock { get; set; }
+
     /// <summary>Gets the requests received so far, in order.</summary>
     public IReadOnlyList<RecordedRequest> Requests {
         get {
@@ -55,7 +61,7 @@ public sealed class FakeHttpHandler: HttpMessageHandler {
             .ToDictionary(header => header.Key, header => header.Value.ToString(), StringComparer.OrdinalIgnoreCase);
 
         lock (gate) {
-            requests.Add(new RecordedRequest(request.Method, request.RequestUri!, headers, body));
+            requests.Add(new RecordedRequest(request.Method, request.RequestUri!, headers, body, Clock?.GetUtcNow()));
         }
 
         for (var redirects = 0; ; redirects++) {
@@ -75,8 +81,13 @@ public sealed class FakeHttpHandler: HttpMessageHandler {
 
             if (route.RedirectTarget is null || redirects == MaxRedirects) {
                 var (status, responseBody) = route.TakeResponse();
+                var response = Respond(request, status, responseBody, route.Headers);
 
-                return Respond(request, status, responseBody, route.Headers);
+                if (route.BodyException is not null) {
+                    response.Content = new StreamContent(new FailingStream(route.BodyException));
+                }
+
+                return response;
             }
 
             request.RequestUri = route.RedirectTarget;

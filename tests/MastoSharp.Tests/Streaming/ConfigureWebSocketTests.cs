@@ -58,6 +58,25 @@ public class ConfigureWebSocketTests {
     }
 
     [Fact]
+    public async Task ASettingTheSocketRefuses_EndsTheReading_InsteadOfRetryingForever() {
+        await using var server = await LoopbackWebSocketServer.StartAsync(_ => Task.CompletedTask);
+        var calls = 0;
+
+        await using var connection = await CreateClient(server).Streaming.ConnectAsync(new StreamingOptions {
+            Multiplex = MultiplexMode.Multiplexed,
+            ConfigureWebSocket = options => {
+                Interlocked.Increment(ref calls);
+                options.AddSubProtocol("not a token");
+            },
+        });
+        await using var reader = new StreamEventReader(connection);
+
+        await FluentActions.Awaiting(reader.MoveNextAsync).Should().ThrowAsync<ArgumentException>();
+        calls.Should().Be(1);
+        server.Handshakes.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task WithoutAHook_TheConnectionStillOpens() {
         var stop = new TaskCompletionSource();
 

@@ -184,6 +184,9 @@ public class AccountsApiTests {
         var act = () => handler.CreateMastodonClient().Accounts.GetStatusesAsync("404");
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/accounts/404/statuses");
     }
 
     [Fact]
@@ -264,6 +267,10 @@ public class AccountsApiTests {
         var act = () => handler.CreateMastodonClient().Accounts.LookupAsync("nobody");
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/accounts/lookup");
+        request.Uri.Query.Should().Be("?acct=nobody");
     }
 
     [Fact]

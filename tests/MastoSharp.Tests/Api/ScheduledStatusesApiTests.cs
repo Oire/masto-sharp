@@ -81,6 +81,9 @@ public class ScheduledStatusesApiTests {
         var act = () => handler.CreateMastodonClient().ScheduledStatuses.CancelAsync("3299");
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Delete);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/scheduled_statuses/3299");
     }
 
     [Fact]

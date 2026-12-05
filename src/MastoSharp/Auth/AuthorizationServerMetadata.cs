@@ -62,7 +62,7 @@ public sealed record AuthorizationServerMetadata {
     public IReadOnlyList<string> TokenEndpointAuthMethodsSupported { get; init => field = value ?? []; } = [];
 
     /// <summary>
-    /// Gets the <see cref="AuthorizationOptions.Prompt"/> values the server takes. Empty when it
+    /// Gets the <see cref="AuthorizationParameters.Prompt"/> values the server takes. Empty when it
     /// takes none (before Mastodon 5.0, <see cref="Servers.ServerFeature.OAuthSignUp"/>), and a
     /// sign-up through OAuth is not possible.
     /// </summary>

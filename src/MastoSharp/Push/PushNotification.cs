@@ -12,7 +12,7 @@ namespace Oire.MastoSharp.Push;
 /// </summary>
 /// <remarks>
 /// A push carries only this summary. For the whole notification, fetch it by
-/// <see cref="NotificationId"/> with the account's client (<c>Notifications.GetAsync</c>).
+/// <see cref="NotificationId"/> with the account's client (<see cref="Api.NotificationsApi.GetByIdAsync"/>).
 /// </remarks>
 public sealed record PushNotification {
     /// <summary>

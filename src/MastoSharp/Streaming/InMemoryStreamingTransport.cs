@@ -18,17 +18,13 @@ namespace Oire.MastoSharp.Streaming;
 /// then a <see cref="ConnectedEvent"/>. With a socket per stream, the sockets take turns at one queue.
 /// </remarks>
 public sealed class InMemoryStreamingTransport: IStreamingTransport {
+    // A frame, or a drop: a failure, or (both null) a server's close.
     private readonly Channel<(StreamingFrame? Frame, Exception? Failure)> queue =
         Channel.CreateUnbounded<(StreamingFrame? Frame, Exception? Failure)>();
     private readonly Lock gate = new();
     private readonly Queue<int> failures = new();
     private readonly List<string> sentMessages = [];
     private readonly List<Uri> connections = [];
-
-    /// <summary>
-    /// Marks a queued close, which a session answers as a server's close (no frame), not as a failure.
-    /// </summary>
-    internal static Exception CloseMarker { get; } = new InvalidOperationException("The server closed the socket.");
 
     /// <summary>
     /// Gets the messages the connection sent, oldest first: the multiplexed subscribe and
@@ -74,7 +70,7 @@ public sealed class InMemoryStreamingTransport: IStreamingTransport {
     /// </summary>
     /// <param name="exception">What the socket fails with, or <see langword="null"/> for a close.</param>
     public void Disconnect(Exception? exception = null) =>
-        queue.Writer.TryWrite((null, exception ?? CloseMarker));
+        queue.Writer.TryWrite((null, exception));
 
     /// <summary>
     /// Refuses the next socket the connection opens, as a server refuses a WebSocket handshake with

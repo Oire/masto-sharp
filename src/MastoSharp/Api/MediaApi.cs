@@ -82,7 +82,7 @@ public sealed class MediaApi {
         ValidateFile(upload.Content, upload.FileName, upload.ContentType, nameof(upload));
 
         if (upload.Thumbnail is { } thumbnail) {
-            ValidateFile(thumbnail.Content, thumbnail.FileName, thumbnail.ContentType, nameof(upload));
+            ValidateFile(thumbnail, nameof(upload));
         }
 
         ValidateFocus(upload.Focus, nameof(upload));
@@ -94,11 +94,7 @@ public sealed class MediaApi {
         var content = new MultipartFormDataContent();
         AddFile(content, "file", upload.Content, upload.FileName, upload.ContentType, options.Progress);
 
-        if (upload.Thumbnail is { } uploadThumbnail) {
-            AddFile(
-                content, "thumbnail", uploadThumbnail.Content, uploadThumbnail.FileName, uploadThumbnail.ContentType,
-                progress: null);
-        }
+        AddFile(content, "thumbnail", upload.Thumbnail);
 
         AddDescriptionAndFocus(content, upload.Description, upload.Focus);
 
@@ -178,7 +174,7 @@ public sealed class MediaApi {
         ValidateFocus(focus, nameof(focus));
 
         if (thumbnail is not null) {
-            ValidateFile(thumbnail.Content, thumbnail.FileName, thumbnail.ContentType, nameof(thumbnail));
+            ValidateFile(thumbnail, nameof(thumbnail));
         }
 
         if (client.Options.RequireMediaDescriptions && description is not null
@@ -188,9 +184,7 @@ public sealed class MediaApi {
 
         var content = new MultipartFormDataContent();
 
-        if (thumbnail is not null) {
-            AddFile(content, "thumbnail", thumbnail.Content, thumbnail.FileName, thumbnail.ContentType, progress: null);
-        }
+        AddFile(content, "thumbnail", thumbnail);
 
         AddDescriptionAndFocus(content, description, focus);
 
@@ -277,12 +271,22 @@ public sealed class MediaApi {
         }
     }
 
+    internal static void ValidateFile(FileUpload file, string parameterName) =>
+        ValidateFile(file.Content, file.FileName, file.ContentType, parameterName);
+
     internal static void ValidateFocus(MediaFocus? focus, string parameterName) {
         if (focus is not null && (!IsCoordinate(focus.X) || !IsCoordinate(focus.Y))) {
             throw new ArgumentException("Each coordinate of a focal point runs from -1.0 to 1.0.", parameterName);
         }
 
         static bool IsCoordinate(double value) => value is >= -1.0 and <= 1.0;
+    }
+
+    // Adds a file part, when there is a file; a thumbnail or a profile image, which report no progress.
+    internal static void AddFile(MultipartFormDataContent content, string name, FileUpload? file) {
+        if (file is not null) {
+            AddFile(content, name, file.Content, file.FileName, file.ContentType, progress: null);
+        }
     }
 
     private static void AddFile(

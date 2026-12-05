@@ -1,4 +1,5 @@
 using Oire.MastoSharp;
+using Oire.MastoSharp.Auth;
 using Oire.MastoSharp.Samples.Cli;
 
 // This sample is also the trimming and NativeAOT smoke test: CI publishes it both ways and runs
@@ -24,7 +25,7 @@ try {
             await SampleCommands.ThreadAsync(address, token, statusId, stop.Token),
         ["stream", var address, var token] => await SampleCommands.StreamAsync(address, token, stop.Token),
         [] or ["--help"] or ["-h"] or ["help"] => PrintUsage(Console.Out, 0),
-        _ => PrintUsage(Console.Error, 2),
+        _ => PrintMistake(args),
     };
 } catch (OperationCanceledException) when (stop.IsCancellationRequested) {
     Console.WriteLine("Stopped.");
@@ -33,9 +34,48 @@ try {
 } catch (MastodonException exception) {
     Console.Error.WriteLine($"Error: {exception.Message}");
 
+    if (Hint(exception) is { } hint) {
+        Console.Error.WriteLine(hint);
+    }
+
     return 1;
 } catch (ArgumentException exception) {
-    Console.Error.WriteLine($"Error: {exception.Message}");
+    // The message without .NET's " (Parameter 'address')", which means nothing to a user.
+    var message = exception.ParamName is { } name
+        ? exception.Message.Replace($" (Parameter '{name}')", "", StringComparison.Ordinal)
+        : exception.Message;
+    Console.Error.WriteLine($"Error: {message}");
+
+    if (exception.ParamName == "address") {
+        Console.Error.WriteLine("Give a domain, a URL or a handle, such as @alice@example.com.");
+    }
+
+    return 2;
+}
+
+// What to do next, for the failures a user can act on.
+static string? Hint(MastodonException exception) => exception switch {
+    MastodonUnauthorizedException => "The token is not valid; run signin to get a new one.",
+    OAuthAuthorizationException { IsAccessDenied: true } => "You did not allow access; run signin again to retry.",
+    MastodonConnectionException => "Check the address and your connection.",
+    _ => null,
+};
+
+// One line that names what was wrong with the arguments, then where to find the usage.
+static int PrintMistake(string[] args) {
+    string[] commands = ["detect", "signin", "home", "thread", "stream"];
+    var mistake = args switch {
+        [var command, ..] when !commands.Contains(command, StringComparer.Ordinal) =>
+            $"unknown command \"{command}\"",
+        ["signin", _, var option, ..] when option != "--oob" => $"unknown option \"{option}\"",
+        ["detect", ..] => "detect needs <address>",
+        ["signin", ..] => "signin needs <address>, and takes only --oob after it",
+        ["home", ..] => "home needs <address> <token>",
+        ["thread", ..] => "thread needs <address> <token> <status id>",
+        _ => "stream needs <address> <token>",
+    };
+
+    Console.Error.WriteLine($"Error: {mistake}. Run with --help for the usage.");
 
     return 2;
 }

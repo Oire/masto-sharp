@@ -23,7 +23,7 @@ internal sealed class PushAlertsConverter: JsonConverter<PushAlerts> {
             var name = reader.GetString()!;
             reader.Read();
 
-            if (ReadFlag(ref reader) is { } flag) {
+            if (FlexibleBooleanConverter.ReadValue(ref reader) is { } flag) {
                 flags[new NotificationType(name)] = flag;
             }
         }
@@ -40,19 +40,4 @@ internal sealed class PushAlertsConverter: JsonConverter<PushAlerts> {
 
         writer.WriteEndObject();
     }
-
-    private static bool? ReadFlag(ref Utf8JsonReader reader) =>
-        reader.TokenType switch {
-            JsonTokenType.True => true,
-            JsonTokenType.False => false,
-            JsonTokenType.Null => null,
-            JsonTokenType.Number when reader.TryGetInt64(out var number) => number != 0,
-            JsonTokenType.String => reader.GetString() switch {
-                "true" or "1" => true,
-                "false" or "0" => false,
-                "" => null,
-                var text => throw new JsonException($"Could not read \"{text}\" as a push alert flag."),
-            },
-            _ => throw new JsonException($"Expected a boolean push alert flag, found {reader.TokenType}."),
-        };
 }

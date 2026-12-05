@@ -16,9 +16,10 @@ Fixes # (issue number)
 ## Checklist
 
 - [ ] I opened an issue before this pull request (or it is a trivial fix)
-- [ ] The build passes (`dotnet build`)
-- [ ] The test suite passes (`dotnet test`)
-- [ ] I ran `dotnet format` and there are no formatting differences
-- [ ] I added or updated tests for my change
-- [ ] I updated `CHANGELOG.md` for any user-visible change
-- [ ] Any new user-visible text comes from the caller, not from this library
+- [ ] `dotnet format --verify-no-changes`, `dotnet build` and `dotnet test` pass
+- [ ] Every new public member has a doc comment and its line in `src/MastoSharp/PublicAPI.Unshipped.txt`
+- [ ] One type per file, named after it, none nested
+- [ ] New endpoints and entities are ticked in `docs/coverage.md`
+- [ ] Test fixtures are hand-written with invented content (`alice`, `bob`, `example.com`)
+- [ ] A changed README example has its `ReadmeExampleTests` change
+- [ ] `CHANGELOG.md` has a line under `[Unreleased]` for any caller-visible change

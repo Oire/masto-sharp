@@ -41,10 +41,10 @@ public sealed class InteractionRequestsApi {
         CancellationToken cancellationToken = default) {
         var query = new QueryBuilder();
         parameters?.AddTo(query, nameof(parameters));
-        paging?.AddTo(query);
 
         return client.Http.GetPageAsync(
-            RequestsPath, query, MastodonJsonContext.Default.IReadOnlyListInteractionRequest, cancellationToken);
+            RequestsPath, query, paging,
+            MastodonJsonContext.Default.IReadOnlyListInteractionRequest, cancellationToken);
     }
 
     /// <summary>Gets one interaction request (<c>GET /api/v1/interaction_requests/:id</c>).</summary>

@@ -73,7 +73,7 @@ public sealed class MastodonAuthorization {
         var app = await CreateHttp(baseUri)
             .SendAsync(
                 HttpMethod.Post, AppsPath, query: null, form.ToFormContent(), MastodonJsonContext.Default.AppRegistration,
-                cancellationToken)
+                cancellationToken, bodyHoldsSecrets: true)
             .ConfigureAwait(false);
 
         // Before Mastodon 4.3, and on other servers, the response lists neither.
@@ -128,14 +128,14 @@ public sealed class MastodonAuthorization {
     /// Without it, the endpoints are <c>/oauth/authorize</c> and <c>/oauth/token</c>, and the
     /// challenge is sent (a server without PKCE ignores it).
     /// </param>
-    /// <param name="options">
-    /// Signing up instead of in (<see cref="AuthorizationOptions.Prompt"/>), an invite code, a
+    /// <param name="parameters">
+    /// Signing up instead of in (<see cref="AuthorizationParameters.Prompt"/>), an invite code, a
     /// forced sign-in and the page's language; or <see langword="null"/> for none.
     /// </param>
     /// <returns>The request, whose <see cref="AuthorizationRequest.Url"/> opens in the user's browser.</returns>
     public static AuthorizationRequest CreateAuthorizationRequest(
         Uri baseUri, AppRegistration app, Uri redirectUri, OAuthScopes scopes,
-        AuthorizationServerMetadata? metadata = null, AuthorizationOptions? options = null) {
+        AuthorizationServerMetadata? metadata = null, AuthorizationParameters? parameters = null) {
         ArgumentNullException.ThrowIfNull(baseUri);
         ArgumentNullException.ThrowIfNull(app);
         ArgumentNullException.ThrowIfNull(redirectUri);
@@ -157,10 +157,10 @@ public sealed class MastodonAuthorization {
             .Add(nameof(state), state)
             .Add("CodeChallenge", verifier is null ? null : Pkce.CreateChallenge(verifier))
             .Add("CodeChallengeMethod", verifier is null ? null : Pkce.ChallengeMethod)
-            .Add(nameof(AuthorizationOptions.ForceLogin), options?.ForceLogin == true ? true : null)
-            .Add("Lang", options?.Language)
-            .Add(nameof(AuthorizationOptions.Prompt), options?.Prompt?.Value)
-            .Add(nameof(AuthorizationOptions.InviteCode), options?.InviteCode);
+            .Add(nameof(AuthorizationParameters.ForceLogin), parameters?.ForceLogin == true ? true : null)
+            .Add("Lang", parameters?.Language)
+            .Add(nameof(AuthorizationParameters.Prompt), parameters?.Prompt?.Value)
+            .Add(nameof(AuthorizationParameters.InviteCode), parameters?.InviteCode);
 
         var separator = string.IsNullOrEmpty(authorizeEndpoint.Query) ? "?" : "&";
 
@@ -329,7 +329,7 @@ public sealed class MastodonAuthorization {
         CreateHttp(tokenEndpoint)
             .SendAsync(
                 HttpMethod.Post, tokenEndpoint.PathAndQuery, query: null, form.ToFormContent(),
-                MastodonJsonContext.Default.OAuthToken, cancellationToken);
+                MastodonJsonContext.Default.OAuthToken, cancellationToken, bodyHoldsSecrets: true);
 
     private MastodonHttp CreateHttp(Uri baseUri, string? accessToken = null) {
         ArgumentNullException.ThrowIfNull(baseUri);

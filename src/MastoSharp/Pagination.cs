@@ -14,7 +14,8 @@ public static class Pagination {
     /// </summary>
     /// <typeparam name="T">The type of the items.</typeparam>
     /// <param name="fetch">
-    /// Fetches one page, such as <c>(paging, token) =&gt; client.Timelines.GetHomeAsync(paging, token)</c>.
+    /// Fetches one page, such as
+    /// <c>(paging, token) =&gt; client.Timelines.GetHomeAsync(paging: paging, cancellationToken: token)</c>.
     /// Each page is expected newest first, as Mastodon sends it.
     /// </param>
     /// <param name="newestKnownId">The ID of the newest item the caller already has.</param>
@@ -65,7 +66,8 @@ public static class Pagination {
     /// </summary>
     /// <typeparam name="T">The type of the items.</typeparam>
     /// <param name="fetch">
-    /// Fetches one page, such as <c>(paging, token) =&gt; client.Timelines.GetHomeAsync(paging, token)</c>.
+    /// Fetches one page, such as
+    /// <c>(paging, token) =&gt; client.Timelines.GetHomeAsync(paging: paging, cancellationToken: token)</c>.
     /// </param>
     /// <param name="start">
     /// The first page's paging, or <see langword="null"/> to start from the newest items.

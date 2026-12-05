@@ -19,6 +19,8 @@ public class MediaApiTests {
     private readonly FakeHttpHandler handler = new();
     private readonly FakeTimeProvider clock = new();
 
+    public MediaApiTests() => handler.Clock = clock;
+
     [Fact]
     public async Task Upload_SendsTheFileDescriptionFocusAndThumbnail_AsMultipartParts() {
         handler.On(HttpMethod.Post, UploadUri).WithFixture("mastodon/media-processed.json");
@@ -106,7 +108,7 @@ public class MediaApiTests {
             (HttpMethod.Post, UploadUri), (HttpMethod.Get, VideoUri), (HttpMethod.Get, VideoUri),
             (HttpMethod.Get, VideoUri));
         // One second, then two, then four: the intervals double.
-        (clock.GetUtcNow() - started).Should().BeGreaterThanOrEqualTo(TimeSpan.FromSeconds(7));
+        PollTimes(started).Should().Equal(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(7));
         attachment.Id.Should().Be(VideoId);
         attachment.Type.Should().Be(MediaType.Video);
         attachment.Url.Should().EndWith("/original/waves.mp4");
@@ -153,8 +155,42 @@ public class MediaApiTests {
         exception.Message.Should().Contain(VideoId);
         (clock.GetUtcNow() - started).Should().BeGreaterThanOrEqualTo(TimeSpan.FromSeconds(10));
         // Polled after 1, 3, 7 and 10 seconds: the last wait is cut to the time left.
-        handler.Requests.Count(request => request.Method == HttpMethod.Get).Should().Be(4);
+        PollTimes(started).Should().Equal(
+            TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(7), TimeSpan.FromSeconds(10));
     }
+
+    [Fact]
+    public async Task Upload_TheIntervalStopsDoubling_AtMaxPollInterval() {
+        handler.On(HttpMethod.Post, UploadUri)
+            .WithStatus(HttpStatusCode.Accepted)
+            .WithFixture("mastodon/media-processing.json");
+        handler.On(HttpMethod.Get, VideoUri)
+            .WithStatus(HttpStatusCode.PartialContent)
+            .WithFixture("mastodon/media-processing.json");
+        using var file = Text("bytes");
+        var options = new MediaUploadOptions {
+            PollInterval = TimeSpan.FromSeconds(1),
+            MaxPollInterval = TimeSpan.FromSeconds(2),
+            ProcessingTimeout = TimeSpan.FromSeconds(10),
+        };
+        var started = clock.GetUtcNow();
+
+        var act = () => RunWithClockAsync(CreateClient().Media.UploadAsync(Video(file), options));
+
+        await act.Should().ThrowAsync<MediaProcessingTimeoutException>();
+        // One second, then two each time: six polls in ten seconds, where doubling would make four.
+        PollTimes(started).Should().Equal(
+            TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(7),
+            TimeSpan.FromSeconds(9), TimeSpan.FromSeconds(10));
+    }
+
+    // When each poll was sent, on the fake clock, counted from the start of the upload.
+    private List<TimeSpan> PollTimes(DateTimeOffset started) =>
+        [
+            .. handler.Requests
+                .Where(request => request.Method == HttpMethod.Get)
+                .Select(request => request.ReceivedAt!.Value - started),
+        ];
 
     [Fact]
     public async Task Upload_CanceledWhilePolling_ThrowsOperationCanceled() {

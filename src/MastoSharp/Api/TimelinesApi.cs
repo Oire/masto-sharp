@@ -188,8 +188,8 @@ public sealed class TimelinesApi {
 
     private Task<Page<Status>> GetPageAsync(
         string path, QueryBuilder query, Paging? paging, CancellationToken cancellationToken) {
-        paging?.AddTo(query);
 
-        return client.Http.GetPageAsync(path, query, MastodonJsonContext.Default.IReadOnlyListStatus, cancellationToken);
+        return client.Http.GetPageAsync(
+            path, query, paging, MastodonJsonContext.Default.IReadOnlyListStatus, cancellationToken);
     }
 }

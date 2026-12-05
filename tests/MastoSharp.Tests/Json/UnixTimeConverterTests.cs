@@ -32,10 +32,14 @@ public class UnixTimeConverterTests {
     [InlineData("\"soon\"")]
     [InlineData("true")]
     [InlineData("1.5")]
+    [InlineData("1700000000000000")]
+    [InlineData("\"99999999999999\"")]
     public void AnythingElse_IsAJsonError(string json) {
         var act = () => Read(new UnixTimeConverter(), json);
+        var never = () => Read(new UnixTimeNeverConverter(), json);
 
         act.Should().Throw<JsonException>();
+        never.Should().Throw<JsonException>();
     }
 
     [Fact]

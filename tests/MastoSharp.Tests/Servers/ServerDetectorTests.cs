@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.Json;
 using Oire.MastoSharp.Json;
 using Oire.MastoSharp.Models;
@@ -191,6 +192,62 @@ public class ServerDetectorTests {
         exception.RawVersion.Should().Be("2025.11.0");
         exception.Message.Should().Contain("misskey 2025.11.0");
         exception.InnerException.Should().BeOfType<MastodonNotFoundException>();
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.ServiceUnavailable)]
+    [InlineData(HttpStatusCode.BadGateway)]
+    [InlineData(HttpStatusCode.TooManyRequests)]
+    public async Task AKnownServer_WhoseApiFailsForNow_KeepsThatFailure_NotUnsupported(HttpStatusCode status) {
+        handler.WithNodeInfo(Host, "mastodon/nodeinfo-links.json", "mastodon/nodeinfo.json");
+        handler.On(HttpMethod.Get, $"https://{Host}/api/v2/instance").WithStatus(status).WithBody("{}");
+        handler.On(HttpMethod.Get, $"https://{Host}/api/v1/instance").WithStatus(status).WithBody("{}");
+
+        var act = () => Detect(Host);
+
+        var exception = (await act.Should().ThrowAsync<MastodonException>()).Which;
+        exception.Should().NotBeOfType<MastodonApiNotSupportedException>();
+        exception.IsTransient.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task AKnownServer_WhoseApiTimesOut_KeepsTheConnectionFailure() {
+        handler.WithNodeInfo(Host, "mastodon/nodeinfo-links.json", "mastodon/nodeinfo.json");
+        handler.On(HttpMethod.Get, $"https://{Host}/api/v2/instance").Throws(new HttpRequestException("Timed out"));
+        handler.On(HttpMethod.Get, $"https://{Host}/api/v1/instance").Throws(new HttpRequestException("Timed out"));
+
+        var act = () => Detect(Host);
+
+        await act.Should().ThrowAsync<MastodonConnectionException>();
+    }
+
+    [Fact]
+    public async Task AnHttpsAddress_NeverMovesToAnHttpHost_ItsNodeInfoLinksTo() {
+        handler.On(HttpMethod.Get, $"https://{Host}/.well-known/nodeinfo")
+            .WithBody("""{"links":[{"rel":"http://nodeinfo.diaspora.software/ns/schema/2.0","href":"http://api.example.com/nodeinfo/2.0"}]}""");
+        handler.On(HttpMethod.Get, "http://api.example.com/nodeinfo/2.0").WithFixture("mastodon/nodeinfo.json");
+        handler.On(HttpMethod.Get, "http://api.example.com/api/v2/instance").WithFixture("mastodon/instance-v2.json");
+        handler.WithInstanceV2("api.example.com", "mastodon/instance-v2.json");
+
+        var info = await Detect(Host);
+
+        info.ApiBaseUri.Should().Be(new Uri("https://api.example.com/"));
+        handler.Requests.Should().NotContain(request =>
+            request.Uri.Scheme == Uri.UriSchemeHttp
+            && request.Uri.AbsolutePath.StartsWith("/api/", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task AnHttpsAddress_NeverMovesToAnHttpHost_ItsHostMetaNames() {
+        handler.On(HttpMethod.Get, $"https://{Host}/.well-known/host-meta")
+            .WithBody("""{"links":[{"rel":"lrdd","template":"http://api.example.com/.well-known/webfinger?resource={uri}"}]}""");
+        handler.On(HttpMethod.Get, "http://api.example.com/api/v2/instance").WithFixture("mastodon/instance-v2.json");
+        handler.WithInstanceV2("api.example.com", "mastodon/instance-v2.json");
+
+        var info = await Detect(Host);
+
+        info.ApiBaseUri.Should().Be(new Uri("https://api.example.com/"));
+        handler.Requests.Should().NotContain(request => request.Uri.Scheme == Uri.UriSchemeHttp);
     }
 
     [Fact]

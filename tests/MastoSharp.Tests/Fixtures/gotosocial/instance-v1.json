@@ -1,5 +1,5 @@
 {
-  "uri": "example.org",
+  "uri": "gts.example.org",
   "account_domain": "example.org",
   "title": "Example GoToSocial",
   "description": "<p>A quiet single-user server.</p>",

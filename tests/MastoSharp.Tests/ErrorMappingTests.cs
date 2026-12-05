@@ -173,13 +173,20 @@ public class ErrorMappingTests {
     }
 
     [Fact]
-    public async Task AFailureWhileReadingTheBody_IsAConnectionException() {
-        handler.On(HttpMethod.Get, Uri).Throws(new IOException("The connection was reset."));
+    public async Task AFailureWhileReadingTheBody_IsAConnectionException_AfterTheRateLimitIsRead() {
+        handler.On(HttpMethod.Get, Uri)
+            .WithRateLimit(300, 120, "2026-12-04T12:05:00.000Z")
+            .FailsWhileReadingTheBody(new IOException("The connection was reset."));
+        var client = handler.CreateMastodonClient();
 
-        var exception = await GetFailureAsync();
+        var exception = await Record.ExceptionAsync(() => client.GetDetailAsync(Path));
 
-        exception.Should().BeOfType<MastodonConnectionException>()
-            .Which.InnerException.Should().BeOfType<IOException>();
+        var connectionException = exception.Should().BeOfType<MastodonConnectionException>().Subject;
+        connectionException.Message.Should().Contain("failed while reading the response");
+        connectionException.IsTransient.Should().BeTrue();
+        connectionException.InnerException.Should().NotBeNull();
+        connectionException.InnerException!.GetBaseException().Should().BeOfType<IOException>();
+        client.LastRateLimit!.Remaining.Should().Be(120);
     }
 
     [Fact]

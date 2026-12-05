@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Extensions;
@@ -17,7 +18,7 @@ namespace Oire.MastoSharp;
 /// only into the <c>Authorization</c> header of each request; it is never logged and never put
 /// into a shared <see cref="HttpClient"/>'s default headers.
 /// </remarks>
-public sealed class MastodonClient {
+public sealed partial class MastodonClient {
     private readonly Lock detectionGate = new();
     private ServerInfo? server;
     private Task<ServerInfo>? detection;
@@ -384,6 +385,23 @@ public sealed class MastodonClient {
 
     internal MastodonHttp Http { get; }
 
+    /// <summary>
+    /// Gets the server for a request that differs between servers, or <see langword="null"/> when
+    /// it cannot be detected, which is logged once here as a warning: the caller then sends
+    /// Mastodon's own request (<paramref name="fallback"/> says which, for the log).
+    /// </summary>
+    internal async Task<ServerInfo?> TryGetServerAsync(string fallback, CancellationToken cancellationToken) {
+        try {
+            return await GetServerAsync(cancellationToken).ConfigureAwait(false);
+        } catch (MastodonException exception) {
+            if (Options.LoggerFactory?.CreateLogger<MastodonClient>() is { } logger) {
+                LogDetectionFailed(logger, fallback, exception);
+            }
+
+            return null;
+        }
+    }
+
     private async Task<ServerInfo> DetectServerAsync() {
         // Not the first caller's token: other calls may wait for this detection.
         var detected = await new ServerDetector(Options)
@@ -394,6 +412,9 @@ public sealed class MastodonClient {
 
         return detected;
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not detect the server; {Fallback}")]
+    private static partial void LogDetectionFailed(ILogger logger, string fallback, Exception exception);
 
     internal static Uri NormalizeBaseUri(Uri baseUri) {
         if (!baseUri.IsAbsoluteUri || (baseUri.Scheme != Uri.UriSchemeHttps && baseUri.Scheme != Uri.UriSchemeHttp)) {

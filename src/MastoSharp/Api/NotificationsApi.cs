@@ -49,10 +49,9 @@ public sealed class NotificationsApi {
         CancellationToken cancellationToken = default) {
         var query = new QueryBuilder();
         parameters?.AddTo(query);
-        paging?.AddTo(query);
 
         return client.Http.GetPageAsync(
-            NotificationsPath, query, MastodonJsonContext.Default.IReadOnlyListNotification, cancellationToken);
+            NotificationsPath, query, paging, MastodonJsonContext.Default.IReadOnlyListNotification, cancellationToken);
     }
 
     /// <summary>Gets one notification (<c>GET /api/v1/notifications/:id</c>).</summary>
@@ -209,11 +208,9 @@ public sealed class NotificationsApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<NotificationRequest>> GetRequestsAsync(
         Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            RequestsPath, query, MastodonJsonContext.Default.IReadOnlyListNotificationRequest, cancellationToken);
+            RequestsPath, query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListNotificationRequest, cancellationToken);
     }
 
     /// <summary>
@@ -342,15 +339,10 @@ public sealed class NotificationsApi {
         return $"{path}/{Uri.EscapeDataString(id)}";
     }
 
-    private async Task<bool> IsSharkeyAsync(CancellationToken cancellationToken) {
-        try {
-            var server = await client.GetServerAsync(cancellationToken).ConfigureAwait(false);
-
-            return server.Software == ServerSoftware.Sharkey;
-        } catch (MastodonException) {
-            return false;
-        }
-    }
+    private async Task<bool> IsSharkeyAsync(CancellationToken cancellationToken) =>
+        await client.TryGetServerAsync("using Mastodon's path for a single notification", cancellationToken)
+            .ConfigureAwait(false) is { } server
+        && server.Software == ServerSoftware.Sharkey;
 
     // Every method's ID parameter is named id, so the exception names the caller's parameter.
     private static string RequestPath(string id) {

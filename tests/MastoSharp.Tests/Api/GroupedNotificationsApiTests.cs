@@ -172,6 +172,9 @@ public class GroupedNotificationsApiTests {
         var act = () => handler.CreateMastodonClient().GroupedNotifications.GetAsync();
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v2/notifications");
     }
 
     [Fact]

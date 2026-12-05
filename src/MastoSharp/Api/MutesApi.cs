@@ -31,10 +31,8 @@ public sealed class MutesApi {
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<MutedAccount>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            "/api/v1/mutes", query, MastodonJsonContext.Default.IReadOnlyListMutedAccount, cancellationToken);
+            "/api/v1/mutes", query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListMutedAccount, cancellationToken);
     }
 }

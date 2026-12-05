@@ -1377,18 +1377,18 @@ Oire.MastoSharp.Auth.ApplicationInfo.Scopes.get -> System.Collections.Generic.IR
 Oire.MastoSharp.Auth.ApplicationInfo.Scopes.init -> void
 Oire.MastoSharp.Auth.ApplicationInfo.Website.get -> string?
 Oire.MastoSharp.Auth.ApplicationInfo.Website.init -> void
-Oire.MastoSharp.Auth.AuthorizationOptions
-Oire.MastoSharp.Auth.AuthorizationOptions.<Clone>$() -> Oire.MastoSharp.Auth.AuthorizationOptions!
-Oire.MastoSharp.Auth.AuthorizationOptions.AuthorizationOptions() -> void
-Oire.MastoSharp.Auth.AuthorizationOptions.Equals(Oire.MastoSharp.Auth.AuthorizationOptions? other) -> bool
-Oire.MastoSharp.Auth.AuthorizationOptions.ForceLogin.get -> bool
-Oire.MastoSharp.Auth.AuthorizationOptions.ForceLogin.init -> void
-Oire.MastoSharp.Auth.AuthorizationOptions.InviteCode.get -> string?
-Oire.MastoSharp.Auth.AuthorizationOptions.InviteCode.init -> void
-Oire.MastoSharp.Auth.AuthorizationOptions.Language.get -> string?
-Oire.MastoSharp.Auth.AuthorizationOptions.Language.init -> void
-Oire.MastoSharp.Auth.AuthorizationOptions.Prompt.get -> Oire.MastoSharp.Auth.OAuthPrompt?
-Oire.MastoSharp.Auth.AuthorizationOptions.Prompt.init -> void
+Oire.MastoSharp.Auth.AuthorizationParameters
+Oire.MastoSharp.Auth.AuthorizationParameters.<Clone>$() -> Oire.MastoSharp.Auth.AuthorizationParameters!
+Oire.MastoSharp.Auth.AuthorizationParameters.AuthorizationParameters() -> void
+Oire.MastoSharp.Auth.AuthorizationParameters.Equals(Oire.MastoSharp.Auth.AuthorizationParameters? other) -> bool
+Oire.MastoSharp.Auth.AuthorizationParameters.ForceLogin.get -> bool
+Oire.MastoSharp.Auth.AuthorizationParameters.ForceLogin.init -> void
+Oire.MastoSharp.Auth.AuthorizationParameters.InviteCode.get -> string?
+Oire.MastoSharp.Auth.AuthorizationParameters.InviteCode.init -> void
+Oire.MastoSharp.Auth.AuthorizationParameters.Language.get -> string?
+Oire.MastoSharp.Auth.AuthorizationParameters.Language.init -> void
+Oire.MastoSharp.Auth.AuthorizationParameters.Prompt.get -> Oire.MastoSharp.Auth.OAuthPrompt?
+Oire.MastoSharp.Auth.AuthorizationParameters.Prompt.init -> void
 Oire.MastoSharp.Auth.AuthorizationRequest
 Oire.MastoSharp.Auth.AuthorizationRequest.<Clone>$() -> Oire.MastoSharp.Auth.AuthorizationRequest!
 Oire.MastoSharp.Auth.AuthorizationRequest.AuthorizationRequest() -> void
@@ -2395,6 +2395,8 @@ Oire.MastoSharp.Models.Instance.Contact.get -> Oire.MastoSharp.Models.InstanceCo
 Oire.MastoSharp.Models.Instance.Contact.init -> void
 Oire.MastoSharp.Models.Instance.Description.get -> string!
 Oire.MastoSharp.Models.Instance.Description.init -> void
+Oire.MastoSharp.Models.Instance.AccountDomain.get -> string?
+Oire.MastoSharp.Models.Instance.AccountDomain.init -> void
 Oire.MastoSharp.Models.Instance.Domain.get -> string!
 Oire.MastoSharp.Models.Instance.Domain.init -> void
 Oire.MastoSharp.Models.Instance.Equals(Oire.MastoSharp.Models.Instance? other) -> bool
@@ -2737,6 +2739,8 @@ Oire.MastoSharp.Models.LegacyInstance.Thumbnail.get -> string?
 Oire.MastoSharp.Models.LegacyInstance.Thumbnail.init -> void
 Oire.MastoSharp.Models.LegacyInstance.Title.get -> string!
 Oire.MastoSharp.Models.LegacyInstance.Title.init -> void
+Oire.MastoSharp.Models.LegacyInstance.AccountDomain.get -> string?
+Oire.MastoSharp.Models.LegacyInstance.AccountDomain.init -> void
 Oire.MastoSharp.Models.LegacyInstance.Uri.get -> string!
 Oire.MastoSharp.Models.LegacyInstance.Uri.init -> void
 Oire.MastoSharp.Models.LegacyInstance.Urls.get -> Oire.MastoSharp.Models.LegacyInstanceUrls!
@@ -4396,9 +4400,9 @@ override Oire.MastoSharp.Auth.AppRegistrationParameters.ToString() -> string!
 override Oire.MastoSharp.Auth.ApplicationInfo.Equals(object? obj) -> bool
 override Oire.MastoSharp.Auth.ApplicationInfo.GetHashCode() -> int
 override Oire.MastoSharp.Auth.ApplicationInfo.ToString() -> string!
-override Oire.MastoSharp.Auth.AuthorizationOptions.Equals(object? obj) -> bool
-override Oire.MastoSharp.Auth.AuthorizationOptions.GetHashCode() -> int
-override Oire.MastoSharp.Auth.AuthorizationOptions.ToString() -> string!
+override Oire.MastoSharp.Auth.AuthorizationParameters.Equals(object? obj) -> bool
+override Oire.MastoSharp.Auth.AuthorizationParameters.GetHashCode() -> int
+override Oire.MastoSharp.Auth.AuthorizationParameters.ToString() -> string!
 override Oire.MastoSharp.Auth.AuthorizationRequest.Equals(object? obj) -> bool
 override Oire.MastoSharp.Auth.AuthorizationRequest.GetHashCode() -> int
 override Oire.MastoSharp.Auth.AuthorizationRequest.ToString() -> string!
@@ -5195,14 +5199,14 @@ static Oire.MastoSharp.Auth.AppRegistrationParameters.operator !=(Oire.MastoShar
 static Oire.MastoSharp.Auth.AppRegistrationParameters.operator ==(Oire.MastoSharp.Auth.AppRegistrationParameters? left, Oire.MastoSharp.Auth.AppRegistrationParameters? right) -> bool
 static Oire.MastoSharp.Auth.ApplicationInfo.operator !=(Oire.MastoSharp.Auth.ApplicationInfo? left, Oire.MastoSharp.Auth.ApplicationInfo? right) -> bool
 static Oire.MastoSharp.Auth.ApplicationInfo.operator ==(Oire.MastoSharp.Auth.ApplicationInfo? left, Oire.MastoSharp.Auth.ApplicationInfo? right) -> bool
-static Oire.MastoSharp.Auth.AuthorizationOptions.operator !=(Oire.MastoSharp.Auth.AuthorizationOptions? left, Oire.MastoSharp.Auth.AuthorizationOptions? right) -> bool
-static Oire.MastoSharp.Auth.AuthorizationOptions.operator ==(Oire.MastoSharp.Auth.AuthorizationOptions? left, Oire.MastoSharp.Auth.AuthorizationOptions? right) -> bool
+static Oire.MastoSharp.Auth.AuthorizationParameters.operator !=(Oire.MastoSharp.Auth.AuthorizationParameters? left, Oire.MastoSharp.Auth.AuthorizationParameters? right) -> bool
+static Oire.MastoSharp.Auth.AuthorizationParameters.operator ==(Oire.MastoSharp.Auth.AuthorizationParameters? left, Oire.MastoSharp.Auth.AuthorizationParameters? right) -> bool
 static Oire.MastoSharp.Auth.AuthorizationRequest.OutOfBandRedirectUri.get -> System.Uri!
 static Oire.MastoSharp.Auth.AuthorizationRequest.operator !=(Oire.MastoSharp.Auth.AuthorizationRequest? left, Oire.MastoSharp.Auth.AuthorizationRequest? right) -> bool
 static Oire.MastoSharp.Auth.AuthorizationRequest.operator ==(Oire.MastoSharp.Auth.AuthorizationRequest? left, Oire.MastoSharp.Auth.AuthorizationRequest? right) -> bool
 static Oire.MastoSharp.Auth.AuthorizationServerMetadata.operator !=(Oire.MastoSharp.Auth.AuthorizationServerMetadata? left, Oire.MastoSharp.Auth.AuthorizationServerMetadata? right) -> bool
 static Oire.MastoSharp.Auth.AuthorizationServerMetadata.operator ==(Oire.MastoSharp.Auth.AuthorizationServerMetadata? left, Oire.MastoSharp.Auth.AuthorizationServerMetadata? right) -> bool
-static Oire.MastoSharp.Auth.MastodonAuthorization.CreateAuthorizationRequest(System.Uri! baseUri, Oire.MastoSharp.Auth.AppRegistration! app, System.Uri! redirectUri, Oire.MastoSharp.Auth.OAuthScopes! scopes, Oire.MastoSharp.Auth.AuthorizationServerMetadata? metadata = null, Oire.MastoSharp.Auth.AuthorizationOptions? options = null) -> Oire.MastoSharp.Auth.AuthorizationRequest!
+static Oire.MastoSharp.Auth.MastodonAuthorization.CreateAuthorizationRequest(System.Uri! baseUri, Oire.MastoSharp.Auth.AppRegistration! app, System.Uri! redirectUri, Oire.MastoSharp.Auth.OAuthScopes! scopes, Oire.MastoSharp.Auth.AuthorizationServerMetadata? metadata = null, Oire.MastoSharp.Auth.AuthorizationParameters? parameters = null) -> Oire.MastoSharp.Auth.AuthorizationRequest!
 static Oire.MastoSharp.Auth.MastodonAuthorization.ParseCode(string! pasted) -> string!
 static Oire.MastoSharp.Auth.OAuthPrompt.Create.get -> Oire.MastoSharp.Auth.OAuthPrompt
 static Oire.MastoSharp.Auth.OAuthPrompt.Login.get -> Oire.MastoSharp.Auth.OAuthPrompt

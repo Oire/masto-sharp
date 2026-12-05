@@ -46,10 +46,9 @@ public sealed class AdminReportsApi {
         CancellationToken cancellationToken = default) {
         var query = new QueryBuilder();
         parameters?.AddTo(query);
-        paging?.AddTo(query);
 
         return client.Http.GetPageAsync(
-            ReportsPath, query, MastodonJsonContext.Default.IReadOnlyListAdminReport, cancellationToken);
+            ReportsPath, query, paging, MastodonJsonContext.Default.IReadOnlyListAdminReport, cancellationToken);
     }
 
     /// <summary>

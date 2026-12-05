@@ -25,7 +25,9 @@ public sealed class MastodonResponseException: MastodonException {
     /// <summary>
     /// Gets the first 512 characters of the response body, for diagnosing what the server sent.
     /// It is kept out of <see cref="Exception.Message"/>, so logging the exception's message never
-    /// logs a response body.
+    /// logs a response body. It is empty for the responses that carry secrets (an app's registration
+    /// and a token, from <see cref="Auth.MastodonAuthorization"/>), so logging it never logs a client
+    /// secret or an access token.
     /// </summary>
     public string BodyExcerpt { get; }
 }

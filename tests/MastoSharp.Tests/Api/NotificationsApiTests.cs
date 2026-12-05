@@ -231,6 +231,9 @@ public class NotificationsApiTests {
         var act = () => CreateClientFor(ServerSoftware.Mastodon).Notifications.GetByIdAsync("404");
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/notifications/404");
     }
 
     [Fact]
@@ -341,6 +344,9 @@ public class NotificationsApiTests {
         var act = () => handler.CreateMastodonClient().Notifications.GetUnreadCountAsync();
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/notifications/unread_count");
     }
 
     [Fact]
@@ -416,13 +422,18 @@ public class NotificationsApiTests {
         // Only the notification route answers: every detection request is a 404.
         const string uri = NotificationsUri + "/9017";
         handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 0));
-        var client = handler.CreateMastodonClient();
+        var logs = new CapturingLoggerProvider();
+        var client = handler.CreateMastodonClient(options: new MastodonClientOptions { LoggerFactory = logs });
 
         var notification = await client.Notifications.GetByIdAsync("9017");
 
         handler.Requests[^1].Uri.AbsoluteUri.Should().Be(uri);
         notification.Type.Should().Be(NotificationType.Mention);
         client.Server.Should().BeNull();
+        // The fallback is logged, as streaming's is.
+        logs.Lines.Should()
+            .ContainSingle(line => line.Contains("Warning: Could not detect the server", StringComparison.Ordinal))
+            .Which.Should().Contain("Mastodon's path for a single notification");
     }
 
     [Fact]

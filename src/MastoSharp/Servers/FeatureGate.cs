@@ -1,7 +1,7 @@
 namespace Oire.MastoSharp.Servers;
 
 /// <summary>
-/// What a source says about one feature on one server other than Mastodon, for
+/// What a source says about one feature on one server, for
 /// <see cref="ServerFeatures"/>: the release that added it, a release known to have it, the release
 /// that removed it, or that the server lacks it. Versions compare through
 /// <see cref="ServerVersion.IsAtLeast"/>, so a prerelease and a git-describe build count as their

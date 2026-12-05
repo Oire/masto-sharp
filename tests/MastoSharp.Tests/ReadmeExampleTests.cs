@@ -105,6 +105,42 @@ public class ReadmeExampleTests {
     }
 
     [Fact]
+    public async Task SigningUp_AndSigningOut() {
+        var server = await DetectAsync();
+        AddSignInRoutes();
+        handler.On(HttpMethod.Post, ApiBase + "/oauth/revoke").WithBody("{}");
+        var authorization = new MastodonAuthorization(handler.CreateOptions());
+        var scopes = new OAuthScopes(OAuthScopes.Read, OAuthScopes.Write);
+        await using var listener = new LoopbackRedirectListener();
+        listener.Start();
+        var app = await authorization.RegisterAppAsync(server.ApiBaseUri, new AppRegistrationParameters {
+            ClientName = "A desktop client",
+            RedirectUris = [listener.RedirectUri],
+            Scopes = scopes,
+        });
+        var metadata = await authorization.GetServerMetadataAsync(server.ApiBaseUri);
+        const string inviteCode = "Xy7Bq2Lm";
+
+        var signUp = MastodonAuthorization.CreateAuthorizationRequest(
+            server.ApiBaseUri, app, listener.RedirectUri, scopes, metadata,
+            new AuthorizationParameters { Prompt = OAuthPrompt.Create, InviteCode = inviteCode });
+
+        var wait = listener.WaitForCodeAsync(signUp.State);
+        await BrowserReturnsAsync(listener.RedirectUri, $"code=code-from-the-server&state={signUp.State}");
+        var code = await wait.WaitAsync(TimeSpan.FromSeconds(10));
+        var token = await authorization.ExchangeCodeAsync(app, signUp, code);
+
+        // Later, to sign out:
+        await authorization.RevokeTokenAsync(server.ApiBaseUri, app, token.AccessToken);
+
+        signUp.Url.Query.Should().Contain("prompt=create").And.Contain("invite_code=Xy7Bq2Lm");
+        var revoke = handler.Requests[^1];
+        revoke.Method.Should().Be(HttpMethod.Post);
+        revoke.Uri.AbsoluteUri.Should().Be(ApiBase + "/oauth/revoke");
+        revoke.Body.Should().Contain("token=access-token-Qp93sD");
+    }
+
+    [Fact]
     public async Task ReadingATimelineAndAThread_Section() {
         var server = await DetectAsync();
         handler.On(HttpMethod.Get, ApiBase + "/api/v1/timelines/home?limit=20")
@@ -232,9 +268,12 @@ public class ReadmeExampleTests {
     [Fact]
     public async Task Streaming_FillsTheGap_AfterAReconnect() {
         var server = await DetectAsync();
-        // One route for both reads: the first page, and the gap fill after the reconnect, where the
-        // fixture's two posts stand in for the posts the stream missed.
-        handler.On(HttpMethod.Get, ApiBase + "/api/v1/timelines/home").WithFixture("mastodon/timeline-home.json");
+        // The gap fill after the reconnect (any query but the first page's) answers two posts
+        // newer than the streamed one, newest first, as Mastodon sends them.
+        handler.On(HttpMethod.Get, ApiBase + "/api/v1/timelines/home")
+            .WithBody($"[{MissedPost("113598400000000002")},{MissedPost("113598400000000001")}]");
+        handler.On(HttpMethod.Get, ApiBase + "/api/v1/timelines/home?limit=20")
+            .WithFixture("mastodon/timeline-home.json");
         var client = new MastodonClient(
             server.ApiBaseUri, "access-token-Qp93sD",
             new MastodonClientOptions { Server = server, HttpClient = handler.CreateClient() });
@@ -292,13 +331,14 @@ public class ReadmeExampleTests {
             }
         }
 
+        page.Items[0].Id.Should().Be("113597900000000001");
         connection.Mode.Should().Be(MultiplexMode.Multiplexed);
         offline.Should().ContainSingle();
         removed.Should().Equal("113597841203456789");
         // The streamed post, then the missed ones oldest first.
-        shown.Should().Equal("113598300000000001", "113597841203456789", "113597900000000001");
+        shown.Should().Equal("113598300000000001", "113598400000000001", "113598400000000002");
         lastMissed!.Complete.Should().BeTrue();
-        newestId.Should().Be("113597900000000001");
+        newestId.Should().Be("113598400000000002");
         handler.Requests[^1].Uri.Query.Should().Contain("min_id=113598300000000001");
         // The subscription is sent again on the new socket. Whether the first one reached the first
         // socket depends on whether the queued disconnect closed it before SubscribeAsync sent: a
@@ -423,4 +463,8 @@ public class ReadmeExampleTests {
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
+
+    // A post the stream missed: the status fixture under another ID.
+    private static string MissedPost(string id) =>
+        Fixture.Read("mastodon/status.json").Replace("113597841203456789", id, StringComparison.Ordinal);
 }

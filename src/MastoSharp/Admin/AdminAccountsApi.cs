@@ -41,10 +41,10 @@ public sealed class AdminAccountsApi {
         CancellationToken cancellationToken = default) {
         var query = new QueryBuilder();
         parameters?.AddTo(query);
-        paging?.AddTo(query);
 
         return client.Http.GetPageAsync(
-            "/api/v2/admin/accounts", query, MastodonJsonContext.Default.IReadOnlyListAdminAccount, cancellationToken);
+            "/api/v2/admin/accounts", query, paging,
+            MastodonJsonContext.Default.IReadOnlyListAdminAccount, cancellationToken);
     }
 
     /// <summary>
@@ -67,10 +67,9 @@ public sealed class AdminAccountsApi {
         CancellationToken cancellationToken = default) {
         var query = new QueryBuilder();
         parameters?.AddTo(query);
-        paging?.AddTo(query);
 
         return client.Http.GetPageAsync(
-            AccountsPath, query, MastodonJsonContext.Default.IReadOnlyListAdminAccount, cancellationToken);
+            AccountsPath, query, paging, MastodonJsonContext.Default.IReadOnlyListAdminAccount, cancellationToken);
     }
 
     /// <summary>

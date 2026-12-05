@@ -13,6 +13,21 @@ internal sealed class FlexibleBooleanConverter: JsonConverter<bool?> {
     public override bool HandleNull => true;
 
     public override bool? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        ReadValue(ref reader);
+
+    public override void Write(Utf8JsonWriter writer, bool? value, JsonSerializerOptions options) {
+        if (value is { } flag) {
+            writer.WriteBooleanValue(flag);
+        } else {
+            writer.WriteNullValue();
+        }
+    }
+
+    /// <summary>
+    /// Reads a flag in any of its forms: a boolean, a number (non-zero is true), or the string
+    /// <c>true</c>, <c>false</c>, <c>1</c>, <c>0</c> or empty (null); <c>null</c> reads as null.
+    /// </summary>
+    internal static bool? ReadValue(ref Utf8JsonReader reader) =>
         reader.TokenType switch {
             JsonTokenType.True => true,
             JsonTokenType.False => false,
@@ -26,12 +41,4 @@ internal sealed class FlexibleBooleanConverter: JsonConverter<bool?> {
             },
             _ => throw new JsonException($"Expected a boolean, found {reader.TokenType}."),
         };
-
-    public override void Write(Utf8JsonWriter writer, bool? value, JsonSerializerOptions options) {
-        if (value is { } flag) {
-            writer.WriteBooleanValue(flag);
-        } else {
-            writer.WriteNullValue();
-        }
-    }
 }

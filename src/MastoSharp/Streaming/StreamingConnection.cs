@@ -29,7 +29,8 @@ namespace Oire.MastoSharp.Streaming;
 /// Events wait in a buffer of <see cref="StreamingOptions.BufferSize"/>; when the reader falls
 /// behind, the oldest are dropped, and the reader receives one <see cref="EventsDroppedEvent"/>
 /// with their number before the next event. A handshake the server answers with 401 ends the
-/// connection: the reader's enumeration throws a <see cref="MastodonUnauthorizedException"/>.
+/// connection: the reader's enumeration throws a <see cref="MastodonUnauthorizedException"/>; so
+/// does a setting no socket can be opened with, with an <see cref="ArgumentException"/>.
 /// </para>
 /// <para>
 /// Subscribing and unsubscribing are safe from several threads at once; one reader at a time.
@@ -53,6 +54,8 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     private readonly Lock gate = new();
     private readonly List<StreamName> subscriptions = [];
     private readonly Dictionary<StreamName, (CancellationTokenSource Stop, Task Loop)> streamLoops = [];
+    // Loops UnsubscribeAsync took out of streamLoops and is still stopping, which DisposeAsync waits for.
+    private readonly HashSet<Task> stoppingLoops = [];
     private Task? multiplexedLoop;
     private IStreamingSession? currentSession;
     private Exception? terminalException;
@@ -160,14 +163,23 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
             }
 
             if (Mode == MultiplexMode.PerStream) {
-                loop = streamLoops.Remove(stream, out var streamLoop) ? streamLoop : null;
+                if (streamLoops.Remove(stream, out var streamLoop)) {
+                    loop = streamLoop;
+                    stoppingLoops.Add(streamLoop.Loop);
+                }
             } else {
                 session = currentSession;
             }
         }
 
         if (loop is var (stop, task)) {
-            await StopLoopAsync(stop, task).ConfigureAwait(false);
+            try {
+                await StopLoopAsync(stop, task).ConfigureAwait(false);
+            } finally {
+                lock (gate) {
+                    stoppingLoops.Remove(task);
+                }
+            }
         } else if (session is not null) {
             await SendAsync(session, stream.ToMessage(Unsubscribe), cancellationToken).ConfigureAwait(false);
         }
@@ -186,6 +198,10 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     /// <exception cref="InvalidOperationException">Another reader is reading.</exception>
     /// <exception cref="MastodonUnauthorizedException">
     /// The server answered a handshake with 401: the token is missing, expired or revoked.
+    /// </exception>
+    /// <exception cref="ArgumentException">
+    /// No socket can be opened with the connection's settings, which no retry would change (a
+    /// <see cref="StreamingOptions.ConfigureWebSocket"/> that sets something the socket refuses).
     /// </exception>
     public async IAsyncEnumerable<StreamEvent> ReadEventsAsync(
         [EnumeratorCancellation] CancellationToken cancellationToken = default) {
@@ -232,7 +248,7 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
             }
 
             disposed = true;
-            loops = [.. streamLoops.Values.Select(loop => loop.Loop)];
+            loops = [.. streamLoops.Values.Select(loop => loop.Loop), .. stoppingLoops];
 
             if (multiplexedLoop is not null) {
                 loops.Add(multiplexedLoop);
@@ -251,8 +267,9 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
             streamLoops.Clear();
         }
 
-        stopSource.Dispose();
-        sendGate.Dispose();
+        // stopSource and sendGate are not disposed: a SubscribeAsync or UnsubscribeAsync that began
+        // before the dispose may still be sending through sendGate, and neither holds anything that
+        // needs disposing (no timer, and sendGate's wait handle is never asked for).
     }
 
     /// <summary>Opens the socket that carries every subscription, when there is one.</summary>
@@ -330,6 +347,13 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
                 LogUnauthorized(streamingUri.Host);
                 Fail(new MastodonUnauthorizedException(
                     error: null, "The streaming server refused the access token.", rateLimit: null));
+
+                return;
+            } catch (ArgumentException exception) {
+                // A setting no retry can fix, such as an access token the Sec-WebSocket-Protocol
+                // header cannot carry: retrying forever would only log it forever.
+                LogCannotConnect(streamingUri.Host, exception);
+                Fail(exception);
 
                 return;
             } catch (Exception exception) {
@@ -429,6 +453,10 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
         Level = LogLevel.Information,
         Message = "The streaming socket on {Host} dropped or could not be opened; trying again in {Delay}")]
     private partial void LogDisconnected(string host, TimeSpan delay, Exception? exception);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning, Message = "The streaming socket on {Host} cannot be opened with these settings")]
+    private partial void LogCannotConnect(string host, Exception exception);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "The streaming server on {Host} refused the access token")]
     private partial void LogUnauthorized(string host);

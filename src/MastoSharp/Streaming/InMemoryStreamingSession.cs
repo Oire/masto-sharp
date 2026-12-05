@@ -31,13 +31,14 @@ internal sealed class InMemoryStreamingSession: IStreamingSession {
 
         var (frame, failure) = await transport.ReadAsync(cancellationToken).ConfigureAwait(false);
 
-        if (failure is null) {
+        if (frame is not null) {
             return frame;
         }
 
+        // A drop: a failure, or a server's close when there is none.
         closed = true;
 
-        return ReferenceEquals(failure, InMemoryStreamingTransport.CloseMarker) ? null : throw failure;
+        return failure is null ? null : throw failure;
     }
 
     public ValueTask DisposeAsync() {

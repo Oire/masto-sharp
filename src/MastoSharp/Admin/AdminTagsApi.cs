@@ -33,11 +33,8 @@ public sealed class AdminTagsApi {
     /// <exception cref="MastodonForbiddenException">The user may not manage taxonomies.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<AdminTag>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            TagsPath, query, MastodonJsonContext.Default.IReadOnlyListAdminTag, cancellationToken);
+            TagsPath, query: null, paging, MastodonJsonContext.Default.IReadOnlyListAdminTag, cancellationToken);
     }
 
     /// <summary>

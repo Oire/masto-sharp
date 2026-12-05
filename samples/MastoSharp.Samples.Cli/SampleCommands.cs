@@ -75,8 +75,16 @@ internal static class SampleCommands {
 
         if (outOfBand) {
             Console.WriteLine(
-                "Then paste the code the server shows, or the whole address it sent you to, and press Enter:");
+                "Then paste the code the server shows, or the whole address it sent you to, and press Enter, "
+                + "or press Ctrl+C to give up:");
             var pasted = Console.ReadLine();
+
+            if (pasted is null) {
+                // Ctrl+C (or the end of the input) while waiting: the same outcome as Ctrl+C anywhere else.
+                Console.WriteLine("Stopped.");
+
+                return 0;
+            }
 
             if (string.IsNullOrWhiteSpace(pasted)) {
                 Console.Error.WriteLine("No code was pasted.");

@@ -33,8 +33,9 @@ new.
   `MastodonValidationException` (422, with each field's details, nested error objects
   included), `MastodonRateLimitException` (429, with `RetryAfter` from `Retry-After` or the
   rate-limit reset), `MastodonServerException` (5xx), `MastodonConnectionException` (no
-  response, or a timeout) and `MastodonResponseException` (a body that does not parse), with
-  `IsTransient` for a retry policy. Only the caller's own cancellation stays an
+  response, or a timeout, a body cut off included) and `MastodonResponseException` (a body that
+  does not parse, with its start in `BodyExcerpt`, left empty for a token or an app registration,
+  which carry secrets), with `IsTransient` for a retry policy. Only the caller's own cancellation stays an
   `OperationCanceledException`.
 - The latest rate-limit headers in `MastodonClient.LastRateLimit` (`RateLimitStatus`).
 - Paging: `Paging`, `Page<T>` with `Next` and `Previous` from the `Link` header (opaque IDs
@@ -49,8 +50,9 @@ new.
   collections are `IReadOnlyList<T>` and a missing or `null` one reads as empty.
 - Open enums (`StatusVisibility`, `NotificationType`, `MediaType`, `QuoteState`,
   `StatusContentType` and the rest) keep values the library does not know and round-trip them.
-- Times read from full timestamps, dates alone and Unix seconds; IDs sent as numbers read as
-  strings.
+- Times read from full timestamps, dates alone and Unix seconds (one outside the range of a time
+  is a `JsonException`, so a `MastodonResponseException`, like any value that cannot be read); IDs
+  sent as numbers read as strings.
 - `MastodonJsonContext`, the public source-generated JSON context, through which every model
   round-trips without reflection, for a cache say.
 
@@ -61,8 +63,10 @@ new.
   and invite code for signing up), exchanges the code, reads a pasted code or address with
   `ParseCode`, gets an app token, revokes tokens, and verifies an app and the OpenID Connect
   user information.
-- `LoopbackRedirectListener`: receives the redirect on `127.0.0.1`, checks its state, and shows
-  a page the caller can replace. `OAuthScopes` names every scope.
+- `LoopbackRedirectListener`: receives the redirect on `127.0.0.1`, checks its state (a redirect
+  with another state or none, from a stale tab say, is refused and the wait goes on), and shows
+  a page the caller can replace. `AuthorizationParameters` asks for the sign-up form, an invite
+  code, a forced sign-in and the page's language. `OAuthScopes` names every scope.
 - `Accounts.RegisterAsync`: registering an account with an app token, deprecated by Mastodon 5.0
   in favor of signing up through OAuth, and still the way on other servers.
 
@@ -74,8 +78,12 @@ new.
   Hometown, Fedibird, GoToSocial, Akkoma, Pleroma, Friendica, Mitra, Iceshrimp.NET, Sharkey,
   Firefish, Pixelfed, Hollo, snac, Takahē, or any other name as reported), its `ServerVersion`
   (prereleases, build labels and git-describe builds included), Mastodon's API version, the
-  account domain, the instance document and the post formats it accepts. A server without
-  Mastodon's API, such as Misskey, is a `MastodonApiNotSupportedException` naming it.
+  account domain (GoToSocial's `account_domain`, read into `Instance.AccountDomain`, where its
+  `domain` is its host), the instance document and the post formats it accepts. An `https`
+  address never leads to a plain-HTTP API host, whatever the discovered links say. A server
+  without Mastodon's API, such as Misskey, is a `MastodonApiNotSupportedException` naming it; an
+  API that fails for now (a timeout, a server error, a rate limit) keeps its own exception, to
+  retry.
 - `ServerFeatures`: Supported, Unsupported or Unknown for each `ServerFeature`, from Mastodon's
   version and API version, and for GoToSocial, Akkoma, Pleroma, Friendica, Mitra, Iceshrimp.NET,
   Sharkey, Pixelfed, Fedibird, glitch-soc and Hometown from tables written from their own
@@ -127,7 +135,9 @@ new.
   dropped events (`EventsDroppedEvent`) and stops for good on a refused token. Every event type
   has a public constructor, and `InMemoryStreamingTransport` feeds a connection in an
   application's tests. `StreamingOptions.ConfigureWebSocket` sets up each socket (a proxy, a
-  client certificate, a private root).
+  client certificate, a private root). A token the `Sec-WebSocket-Protocol` header cannot carry
+  is refused by `ConnectAsync` without being repeated (or sent in the query with
+  `TokenInQuery`), and a setting no socket can open with ends the connection instead of retrying.
 
 #### The user's account
 

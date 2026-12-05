@@ -126,7 +126,8 @@ public class ChatsApiTests {
         await chats.SendAsync("7", new ChatMessageParameters { MediaId = "m2" });
 
         var keys = handler.Requests.Select(request => request.Header("Idempotency-Key")).ToList();
-        keys.Should().OnlyContain(key => !string.IsNullOrEmpty(key));
+        // The same format as a post's key.
+        keys.Should().AllSatisfy(key => Guid.TryParseExact(key, "D", out _).Should().BeTrue());
         keys.Should().OnlyHaveUniqueItems();
         AssertJson(handler.Requests[0].Body, """{"content":"One"}""");
         AssertJson(handler.Requests[1].Body, """{"media_id":"m2"}""");

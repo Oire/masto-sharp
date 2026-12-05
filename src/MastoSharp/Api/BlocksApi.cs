@@ -32,10 +32,7 @@ public sealed class BlocksApi {
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Account>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            "/api/v1/blocks", query, MastodonJsonContext.Default.IReadOnlyListAccount, cancellationToken);
+            "/api/v1/blocks", query: null, paging, MastodonJsonContext.Default.IReadOnlyListAccount, cancellationToken);
     }
 }

@@ -4,8 +4,10 @@ using Oire.MastoSharp.Json;
 namespace Oire.MastoSharp.Tests.TestSupport;
 
 /// <summary>
-/// Sends requests through a client's pipeline before any API group exists, reading the response as
-/// a <see cref="ValidationErrorDetail"/>, the one public model the library has yet.
+/// Sends a GET through a client's pipeline (<c>client.Http</c>) without any API group, reading the
+/// response as a small neutral model, <see cref="ValidationErrorDetail"/>: the error-mapping,
+/// rate-limit and client tests test the pipeline itself, so no group's paths or models decide
+/// whether they pass.
 /// </summary>
 internal static class MastodonClientTestExtensions {
     public static Task<ValidationErrorDetail> GetDetailAsync(

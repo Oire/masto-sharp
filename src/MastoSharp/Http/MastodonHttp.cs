@@ -22,6 +22,7 @@ namespace Oire.MastoSharp.Http;
 /// </remarks>
 internal sealed partial class MastodonHttp {
     private const int BodyExcerptLength = 512;
+    private const string IdempotencyKeyHeader = "Idempotency-Key";
 
     private readonly Uri baseUri;
     private readonly string? accessToken;
@@ -61,12 +62,17 @@ internal sealed partial class MastodonHttp {
         SendAsync(HttpMethod.Get, path, query, content: null, responseType, cancellationToken);
 
     /// <summary>
-    /// Sends a GET for one page of a list, and reads its <c>Link</c> header into the paging of
-    /// the pages beside it.
+    /// Sends a GET for one page of a list, with the paging added after the rest of the query, and
+    /// reads its <c>Link</c> header into the paging of the pages beside it.
     /// </summary>
-    public Task<Page<T>> GetPageAsync<T>(string path, QueryBuilder? query, JsonTypeInfo<IReadOnlyList<T>> responseType,
-        CancellationToken cancellationToken) =>
-        SendCoreAsync(
+    public Task<Page<T>> GetPageAsync<T>(string path, QueryBuilder? query, Paging? paging,
+        JsonTypeInfo<IReadOnlyList<T>> responseType, CancellationToken cancellationToken) {
+        if (paging is not null) {
+            query ??= new QueryBuilder();
+            paging.AddTo(query);
+        }
+
+        return SendCoreAsync(
             HttpMethod.Get, BuildUri(path, query), content: null, options.RequestTimeout,
             (response, body) => {
                 var items = ParseBody(response, body, responseType);
@@ -75,6 +81,7 @@ internal sealed partial class MastodonHttp {
                 return new Page<T>(items, next, previous);
             },
             cancellationToken);
+    }
 
     /// <summary>
     /// Sends a GET for a paged response that is not a plain list (grouped notifications), and
@@ -95,26 +102,34 @@ internal sealed partial class MastodonHttp {
     /// <summary>
     /// Sends a request with an optional body (JSON, form or multipart) and reads the response as
     /// <typeparamref name="T"/>, within <c>timeout</c>, or <see cref="MastodonClientOptions.RequestTimeout"/>
-    /// when it is null.
+    /// when it is null. With <c>bodyHoldsSecrets</c> (a token or an app registration, which carry
+    /// an access token or a client secret), a response that cannot be read keeps no excerpt of its body.
     /// </summary>
     public Task<T> SendAsync<T>(HttpMethod method, string path, QueryBuilder? query, HttpContent? content,
-        JsonTypeInfo<T> responseType, CancellationToken cancellationToken, TimeSpan? timeout = null) =>
+        JsonTypeInfo<T> responseType, CancellationToken cancellationToken, TimeSpan? timeout = null,
+        bool bodyHoldsSecrets = false) =>
         SendCoreAsync(
             method, BuildUri(path, query), content, timeout ?? options.RequestTimeout,
-            (response, body) => ParseBody(response, body, responseType),
+            (response, body) => ParseBody(response, body, responseType, keepExcerpt: !bodyHoldsSecrets),
             cancellationToken);
 
     /// <summary>
-    /// Sends a request with a JSON body and reads the response as <typeparamref name="T"/>, with
-    /// any further headers the request needs (an <c>Idempotency-Key</c>).
+    /// Sends a request with a JSON body and reads the response as <typeparamref name="T"/>, with an
+    /// <c>Idempotency-Key</c> header when <c>idempotencyKey</c> is given (<see cref="IdempotencyKeyOrNew"/>).
     /// </summary>
     public Task<T> SendJsonAsync<TBody, T>(HttpMethod method, string path, TBody body, JsonTypeInfo<TBody> bodyType,
-        JsonTypeInfo<T> responseType, CancellationToken cancellationToken,
-        IReadOnlyDictionary<string, string>? headers = null) =>
+        JsonTypeInfo<T> responseType, CancellationToken cancellationToken, string? idempotencyKey = null) =>
         SendCoreAsync(
             method, BuildUri(path), CreateJsonContent(body, bodyType), options.RequestTimeout,
             (response, responseBody) => ParseBody(response, responseBody, responseType),
-            cancellationToken, headers: headers);
+            cancellationToken, idempotencyKey: idempotencyKey);
+
+    /// <summary>
+    /// The <c>Idempotency-Key</c> to send: the caller's, or a new GUID when it gave none, so that
+    /// every post and chat message sends one, in one format.
+    /// </summary>
+    public static string IdempotencyKeyOrNew(string? given) =>
+        string.IsNullOrEmpty(given) ? Guid.NewGuid().ToString("D", CultureInfo.InvariantCulture) : given;
 
     /// <summary>
     /// Sends a request with an optional body and reads the response as <typeparamref name="T"/>,
@@ -182,7 +197,7 @@ internal sealed partial class MastodonHttp {
     private async Task<TResult> SendCoreAsync<TResult>(
         HttpMethod method, Uri uri, HttpContent? content, TimeSpan timeout,
         Func<HttpResponseMessage, byte[], TResult> readResponse, CancellationToken cancellationToken,
-        string accept = "application/json", IReadOnlyDictionary<string, string>? headers = null) {
+        string accept = "application/json", string? idempotencyKey = null) {
         cancellationToken.ThrowIfCancellationRequested();
 
         // The path alone, never the query, goes into logs and exception messages.
@@ -191,7 +206,7 @@ internal sealed partial class MastodonHttp {
         using var timeoutSource = new CancellationTokenSource(timeout, options.TimeProvider);
         using var linkedSource =
             CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeoutSource.Token);
-        using var request = CreateRequest(method, uri, content, accept, headers);
+        using var request = CreateRequest(method, uri, content, accept, idempotencyKey);
 
         LogSending(method.Method, path);
 
@@ -206,7 +221,17 @@ internal sealed partial class MastodonHttp {
                 Volatile.Write(ref lastRateLimit, rateLimit);
             }
 
-            var body = await response.Content.ReadAsByteArrayAsync(linkedSource.Token).ConfigureAwait(false);
+            byte[] body;
+
+            try {
+                body = await response.Content.ReadAsByteArrayAsync(linkedSource.Token).ConfigureAwait(false);
+            } catch (Exception exception) when (exception is HttpRequestException or IOException) {
+                // HttpContent reports a body cut off midway as an HttpRequestException ("Error while
+                // copying content to a stream"), which would read as a failure to connect.
+                LogFailed(method.Method, path, exception);
+                throw new MastodonConnectionException(
+                    $"{method.Method} {path} failed while reading the response: {exception.Message}", exception);
+            }
 
             LogReceived(method.Method, path, (int)response.StatusCode);
 
@@ -242,16 +267,14 @@ internal sealed partial class MastodonHttp {
     }
 
     private HttpRequestMessage CreateRequest(
-        HttpMethod method, Uri uri, HttpContent? content, string accept, IReadOnlyDictionary<string, string>? headers) {
+        HttpMethod method, Uri uri, HttpContent? content, string accept, string? idempotencyKey) {
         var request = new HttpRequestMessage(method, uri) { Content = content };
 
         request.Headers.TryAddWithoutValidation("Accept", accept);
         request.Headers.TryAddWithoutValidation("User-Agent", options.UserAgent);
 
-        if (headers is not null) {
-            foreach (var (name, value) in headers) {
-                request.Headers.TryAddWithoutValidation(name, value);
-            }
+        if (idempotencyKey is not null) {
+            request.Headers.TryAddWithoutValidation(IdempotencyKeyHeader, idempotencyKey);
         }
 
         if (accessToken is not null) {
@@ -316,18 +339,20 @@ internal sealed partial class MastodonHttp {
             IReadOnlyList<ValidationErrorDetail> (field) => field.Value ?? [],
             StringComparer.Ordinal);
 
-    private static T ParseBody<T>(HttpResponseMessage response, byte[] body, JsonTypeInfo<T> responseType) {
+    private static T ParseBody<T>(
+        HttpResponseMessage response, byte[] body, JsonTypeInfo<T> responseType, bool keepExcerpt = true) {
         var request = $"{response.RequestMessage?.Method.Method} {response.RequestMessage?.RequestUri?.AbsolutePath}";
+        var excerpt = keepExcerpt ? Excerpt(body) : string.Empty;
 
         try {
             return JsonSerializer.Deserialize(body, responseType)
                 ?? throw new MastodonResponseException(
                     $"The response to {request} was null where {typeof(T).Name} was expected.",
-                    response.StatusCode, Excerpt(body), innerException: null);
+                    response.StatusCode, excerpt, innerException: null);
         } catch (JsonException exception) {
             throw new MastodonResponseException(
                 $"The response to {request} is not the JSON expected for {typeof(T).Name}: {exception.Message}",
-                response.StatusCode, Excerpt(body), exception);
+                response.StatusCode, excerpt, exception);
         }
     }
 

@@ -159,7 +159,8 @@ public class InstanceApiTests {
         var legacy = await Client().Instance.GetLegacyAsync();
 
         AssertRequest("/api/v1/instance");
-        legacy.Uri.Should().Be("example.org");
+        legacy.Uri.Should().Be("gts.example.org");
+        legacy.AccountDomain.Should().Be("example.org");
         legacy.ShortDescription.Should().Be("<p>A quiet server.</p>");
         legacy.Stats.UserCount.Should().Be(1);
         legacy.Stats.StatusCount.Should().Be(1830);
@@ -280,6 +281,9 @@ public class InstanceApiTests {
         var act = () => Client().Instance.GetTermsOfServiceAsync();
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/instance/terms_of_service");
     }
 
     [Fact]

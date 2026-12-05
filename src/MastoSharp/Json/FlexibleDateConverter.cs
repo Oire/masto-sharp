@@ -17,7 +17,7 @@ internal sealed class FlexibleDateConverter: JsonConverter<DateTimeOffset> {
     public override DateTimeOffset Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) {
         if (reader.TokenType == JsonTokenType.Number) {
             return reader.TryGetInt64(out var seconds)
-                ? DateTimeOffset.FromUnixTimeSeconds(seconds)
+                ? UnixTimeConverter.FromSeconds(seconds)
                 : throw new JsonException("Expected whole Unix seconds for a time.");
         }
 
@@ -28,7 +28,7 @@ internal sealed class FlexibleDateConverter: JsonConverter<DateTimeOffset> {
         var text = reader.GetString()!;
 
         if (long.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var unixSeconds)) {
-            return DateTimeOffset.FromUnixTimeSeconds(unixSeconds);
+            return UnixTimeConverter.FromSeconds(unixSeconds);
         }
 
         // A time without an offset (Pleroma's last_status_at, and any date alone) is UTC, never

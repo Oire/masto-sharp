@@ -62,8 +62,8 @@ both come before there is a token.
 ## Usage
 
 Every call is async and takes an optional `CancellationToken`, last. The examples below leave
-it out. A runnable console sample that does all of this is in
-[samples/MastoSharp.Samples.Cli](samples/README.md).
+it out. A runnable console sample that detects a server, signs in, reads the home timeline and
+a thread, and streams is in [samples/MastoSharp.Samples.Cli](samples/README.md).
 
 ### Detecting the server
 
@@ -155,6 +155,20 @@ var token = await authorization.ExchangeCodeAsync(app, request, code);
 An app, its token and the `AuthorizationRequest` are records; their secrets never appear in
 their `ToString()`.
 
+To let the user create an account instead (Mastodon 5.0, `ServerFeature.OAuthSignUp`), ask the
+authorization page for its sign-up form; the code comes back and is exchanged as for a sign-in.
+On other servers, `client.Accounts.RegisterAsync` with an app token is still the way. To sign
+out, revoke the token:
+
+```csharp
+var signUp = MastodonAuthorization.CreateAuthorizationRequest(
+    server.ApiBaseUri, app, listener.RedirectUri, scopes, metadata,
+    new AuthorizationParameters { Prompt = OAuthPrompt.Create, InviteCode = inviteCode });
+
+// Later, to sign out:
+await authorization.RevokeTokenAsync(server.ApiBaseUri, app, token.AccessToken);
+```
+
 ### Reading a timeline and a thread
 
 A `MastodonClient` is one account on one server, and is safe to share between threads. Pass it
@@ -178,8 +192,9 @@ if (page.Next is { } next) {
 ```
 
 `Page<T>.Next` (older items) and `Previous` (newer ones) come from the server's `Link` header;
-pass them back as they are, since some lists page by IDs of their own. A post's content is
-HTML. A boost is a status whose `Reblog` is the boosted post.
+pass them back as they are, since some lists page by IDs of their own.
+`Pagination.EnumerateAsync` walks every page of a list for you, following `Next`. A post's
+content is HTML. A boost is a status whose `Reblog` is the boosted post.
 
 A thread is a post's context: the posts it replies to, oldest first, and the replies to it.
 
@@ -320,7 +335,7 @@ build.
 
 ### Errors, timeouts and rate limits
 
-Every failure is a `MastodonException`. A response with an error status has its own type, with
+Every failure of a request is a `MastodonException`. A response with an error status has its own type, with
 the server's `Error` and `ErrorDescription`: 400, 401, 403, 404 (and 410, which GoToSocial
 answers for a deleted post), 409, 422 (with each field's details), 429 and server errors. A
 connection failure or a timeout is a `MastodonConnectionException`. Only your own cancellation
@@ -345,7 +360,14 @@ Each request may take `MastodonClientOptions.RequestTimeout` (30 seconds by defa
 upload `UploadTimeout` (10 minutes). Without an `HttpClient` of yours, every client shares one
 the library creates; if you pass your own, set its `Timeout` to `Timeout.InfiniteTimeSpan`, since
 the library applies its own timeouts and the default 100 seconds would cut a long upload short,
-and give its handler `AutomaticDecompression = DecompressionMethods.All`.
+and give its handler `AutomaticDecompression = DecompressionMethods.All`. Streaming opens its own
+WebSocket and does not use that `HttpClient`: set the same proxy, client certificate or
+certificate check for it with `StreamingOptions.ConfigureWebSocket`, which is called before
+every connect, reconnects included.
+
+Pass an `ILoggerFactory` as `MastodonClientOptions.LoggerFactory` to log each request and its
+outcome; an access token, a client secret, a PKCE verifier or an authorization code never
+appears in a log message.
 
 The rate-limit headers of the latest response are in `client.LastRateLimit`:
 
@@ -389,6 +411,10 @@ The library sends a request the way the client's server takes it (the quote fiel
 reaction paths, Sharkey's single-notification path), so it asks which server that is: pass the
 detected `ServerInfo` as `MastodonClientOptions.Server`, or the client detects it on the first
 call that needs it.
+
+Emoji reactions have no Mastodon form: on a server without a reaction API the library knows
+(Mastodon itself included), `client.Reactions` throws `NotSupportedException` before sending
+anything. Check `ServerFeatures.Get(server, ServerFeature.EmojiReactions)` first.
 
 ### Web Push
 

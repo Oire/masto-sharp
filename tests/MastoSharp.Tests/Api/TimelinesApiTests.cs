@@ -255,6 +255,9 @@ public class TimelinesApiTests {
         var act = () => handler.CreateMastodonClient().Timelines.GetListAsync("404");
 
         await act.Should().ThrowAsync<MastodonNotFoundException>();
+        var request = handler.Requests.Single();
+        request.Method.Should().Be(HttpMethod.Get);
+        request.Uri.AbsolutePath.Should().Be("/api/v1/timelines/list/404");
     }
 
     [Fact]

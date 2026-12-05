@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json.Serialization.Metadata;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
@@ -81,11 +82,14 @@ public sealed partial class ServerDetector {
     /// <returns>The server.</returns>
     /// <exception cref="ArgumentException"><paramref name="address"/> is empty or not an address.</exception>
     /// <exception cref="MastodonApiNotSupportedException">
-    /// The server names its software in NodeInfo, but serves no Mastodon API (Misskey, say).
+    /// The server names its software in NodeInfo, but serves no Mastodon API (Misskey, say): its
+    /// instance document is not found, or is not one.
     /// </exception>
     /// <exception cref="MastodonException">
-    /// Nothing answered at all: the last failure, such as a <see cref="MastodonConnectionException"/>
-    /// or a <see cref="MastodonNotFoundException"/>.
+    /// Nothing answered at all, or the instance document failed in a way that may pass (a timeout, a
+    /// server error, a rate limit; <see cref="MastodonException.IsTransient"/> is true): the last
+    /// failure, such as a <see cref="MastodonConnectionException"/> or a
+    /// <see cref="MastodonNotFoundException"/>.
     /// </exception>
     public async Task<ServerInfo> DetectAsync(string address, CancellationToken cancellationToken = default) {
         var (typedHost, handle) = ParseAddress(address);
@@ -94,13 +98,14 @@ public sealed partial class ServerDetector {
         LogDetecting(typedHost.Authority);
 
         var nodeInfo = await TryGetNodeInfoAsync(http, typedHost, cancellationToken).ConfigureAwait(false);
-        var candidateHost = nodeInfo?.Host;
+        var candidateHost = KeepHttps(nodeInfo?.Host, typedHost);
 
         if (nodeInfo is null) {
             var discovered = handle is not null
                 ? await TryWebFingerAsync(http, typedHost, handle, cancellationToken).ConfigureAwait(false)
                 : null;
             discovered ??= await TryHostMetaAsync(http, typedHost, cancellationToken).ConfigureAwait(false);
+            discovered = KeepHttps(discovered, typedHost);
 
             if (discovered is not null && discovered != typedHost) {
                 LogDiscovered(typedHost.Authority, discovered.Authority);
@@ -108,7 +113,7 @@ public sealed partial class ServerDetector {
                 nodeInfo = await TryGetNodeInfoAsync(http, discovered, cancellationToken).ConfigureAwait(false);
 
                 if (nodeInfo is not null) {
-                    candidateHost = nodeInfo.Value.Host;
+                    candidateHost = KeepHttps(nodeInfo.Value.Host, typedHost);
                 }
             }
         }
@@ -129,7 +134,9 @@ public sealed partial class ServerDetector {
         var software = nodeInfo?.Document.Software;
 
         if (instance is not { } answered) {
-            if (software is { Name.Length: > 0 }) {
+            // A timeout, a 5xx or a 429 says the API is down for now, not that there is none: the
+            // failure is kept, with its IsTransient and RetryAfter, for the caller to retry.
+            if (software is { Name.Length: > 0 } && lastFailure is not MastodonException { IsTransient: true }) {
                 throw new MastodonApiNotSupportedException(
                     ServerSoftware.FromName(software.Name), software.Name, software.Version, lastFailure);
             }
@@ -193,7 +200,10 @@ public sealed partial class ServerDetector {
             RawVersion = rawVersion,
             MastodonApiVersion = instance.ApiVersions.Mastodon,
             ApiBaseUri = apiHost,
-            AccountDomain = instance.Domain.Length > 0 ? instance.Domain : apiHost.Authority,
+            // GoToSocial's domain is its host, and its handles' domain is account_domain.
+            AccountDomain = instance.AccountDomain is { Length: > 0 } accountDomain ? accountDomain
+                : instance.Domain.Length > 0 ? instance.Domain
+                : apiHost.Authority,
             Instance = instance,
             PostFormats = ReadPostFormats(instance),
         };
@@ -304,7 +314,7 @@ public sealed partial class ServerDetector {
                     new Uri(host, InstanceV2Path), MastodonJsonContext.Default.Instance, cancellationToken)
                 .ConfigureAwait(false);
 
-            return ((instance, MastodonClient.NormalizeBaseUri(finalUri)), null);
+            return ((instance, KeepHttps(MastodonClient.NormalizeBaseUri(finalUri), host)), null);
         } catch (MastodonException exception) {
             LogStepFailed("The instance document v2", host.Authority, exception);
         }
@@ -315,7 +325,7 @@ public sealed partial class ServerDetector {
                     new Uri(host, InstanceV1Path), MastodonJsonContext.Default.LegacyInstance, cancellationToken)
                 .ConfigureAwait(false);
 
-            return ((legacy.ToInstance(), MastodonClient.NormalizeBaseUri(finalUri)), null);
+            return ((legacy.ToInstance(), KeepHttps(MastodonClient.NormalizeBaseUri(finalUri), host)), null);
         } catch (MastodonException exception) {
             LogStepFailed("The instance document v1", host.Authority, exception);
 
@@ -333,6 +343,15 @@ public sealed partial class ServerDetector {
             return null;
         }
     }
+
+    // A host found in a link or after a redirect, never plain HTTP when the user asked for HTTPS:
+    // an http link (a proxy that writes http:// into its links) is taken as https on the same host,
+    // so that the sign-in, its secrets and the token never go over plain HTTP.
+    [return: NotNullIfNotNull(nameof(found))]
+    private static Uri? KeepHttps(Uri? found, Uri asked) =>
+        found is not null && found.Scheme == Uri.UriSchemeHttp && asked.Scheme == Uri.UriSchemeHttps
+            ? new UriBuilder(found) { Scheme = Uri.UriSchemeHttps, Port = found.IsDefaultPort ? -1 : found.Port }.Uri
+            : found;
 
     // The scheme, host and port of an address or an address template ({uri} in it is not part of
     // the host); null when there is none.

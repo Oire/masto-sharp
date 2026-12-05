@@ -27,7 +27,15 @@ internal sealed class WebSocketStreamingTransport: IStreamingTransport {
             socket.Options.SetRequestHeader("User-Agent", clientOptions.UserAgent);
 
             foreach (var subprotocol in subprotocols) {
-                socket.Options.AddSubProtocol(subprotocol);
+                try {
+                    socket.Options.AddSubProtocol(subprotocol);
+                } catch (ArgumentException) {
+                    // Not the socket's own exception, whose message repeats the value: the access token.
+                    throw new ArgumentException(
+                        "A WebSocket subprotocol (the access token) has a character the Sec-WebSocket-Protocol "
+                        + "header cannot carry, such as a space or a line break.",
+                        nameof(subprotocols));
+                }
             }
 
             options.ConfigureWebSocket?.Invoke(socket.Options);

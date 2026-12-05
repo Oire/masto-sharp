@@ -13,7 +13,7 @@ internal sealed class UnixTimeNeverConverter: JsonConverter<DateTimeOffset?> {
     public override DateTimeOffset? Read(
         ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
         UnixTimeConverter.ReadSeconds(ref reader) is { } seconds and not 0
-            ? DateTimeOffset.FromUnixTimeSeconds(seconds)
+            ? UnixTimeConverter.FromSeconds(seconds)
             : null;
 
     public override void Write(Utf8JsonWriter writer, DateTimeOffset? value, JsonSerializerOptions options) =>

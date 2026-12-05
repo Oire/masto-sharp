@@ -35,11 +35,9 @@ public sealed class ConversationsApi {
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Conversation>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            ConversationsPath, query, MastodonJsonContext.Default.IReadOnlyListConversation, cancellationToken);
+            ConversationsPath, query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListConversation, cancellationToken);
     }
 
     /// <summary>

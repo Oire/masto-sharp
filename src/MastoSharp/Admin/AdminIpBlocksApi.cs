@@ -35,11 +35,9 @@ public sealed class AdminIpBlocksApi {
     /// <exception cref="MastodonForbiddenException">The user may not manage blocks.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<AdminIpBlock>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            IpBlocksPath, query, MastodonJsonContext.Default.IReadOnlyListAdminIpBlock, cancellationToken);
+            IpBlocksPath, query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListAdminIpBlock, cancellationToken);
     }
 
     /// <summary>

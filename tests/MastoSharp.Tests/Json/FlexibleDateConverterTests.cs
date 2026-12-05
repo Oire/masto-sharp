@@ -30,6 +30,10 @@ public class FlexibleDateConverterTests {
     [InlineData("\"next tuesday\"")]
     [InlineData("true")]
     [InlineData("1.5")]
+    // Out of DateTimeOffset's range: milliseconds, as a number and in a string.
+    [InlineData("1700000000000000")]
+    [InlineData("\"99999999999999\"")]
+    [InlineData("-99999999999999")]
     public void Read_RefusesWhatIsNotATime(string json) {
         var act = () => Read(json);
 
@@ -47,6 +51,14 @@ public class FlexibleDateConverterTests {
             MastodonJsonContext.Default.AccountField)!;
 
         field.VerifiedAt.Should().BeNull();
+    }
+
+    [Fact]
+    public void AnOutOfRangeTime_InAModel_IsAJsonError_ThroughTheContext() {
+        var act = () => JsonSerializer.Deserialize(
+            """{"id": "1", "created_at": 1700000000000000}""", MastodonJsonContext.Default.Status);
+
+        act.Should().Throw<JsonException>();
     }
 
     private DateTimeOffset Read(string json) {

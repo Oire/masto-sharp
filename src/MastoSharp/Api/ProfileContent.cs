@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Oire.MastoSharp.Http;
@@ -18,11 +17,11 @@ internal static class ProfileContent {
         FileUpload? avatar, FileUpload? header, IReadOnlyList<ProfileFieldParameters>? fields,
         IReadOnlyList<string>? attributionDomains, string parameterName) {
         if (avatar is not null) {
-            MediaApi.ValidateFile(avatar.Content, avatar.FileName, avatar.ContentType, parameterName);
+            MediaApi.ValidateFile(avatar, parameterName);
         }
 
         if (header is not null) {
-            MediaApi.ValidateFile(header.Content, header.FileName, header.ContentType, parameterName);
+            MediaApi.ValidateFile(header, parameterName);
         }
 
         if (fields is not null && fields.Any(field => field?.Name is null || field.Value is null)) {
@@ -62,8 +61,8 @@ internal static class ProfileContent {
             AddParts(content, name: null, json.RootElement);
         }
 
-        AddFile(content, "avatar", avatar);
-        AddFile(content, "header", header);
+        MediaApi.AddFile(content, "avatar", avatar);
+        MediaApi.AddFile(content, "header", header);
 
         return content;
     }
@@ -116,15 +115,5 @@ internal static class ProfileContent {
                 // A null is left out, as in the JSON body.
                 break;
         }
-    }
-
-    private static void AddFile(MultipartFormDataContent content, string name, FileUpload? file) {
-        if (file is null) {
-            return;
-        }
-
-        var part = new ProgressStreamContent(file.Content, progress: null);
-        part.Headers.ContentType = MediaTypeHeaderValue.Parse(file.ContentType);
-        content.Add(part, name, file.FileName);
     }
 }

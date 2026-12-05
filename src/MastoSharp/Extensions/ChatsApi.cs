@@ -16,7 +16,6 @@ namespace Oire.MastoSharp.Extensions;
 /// </remarks>
 public sealed class ChatsApi {
     private const string ChatsPath = "/api/v1/pleroma/chats";
-    private const string IdempotencyKeyHeader = "Idempotency-Key";
 
     private readonly MastodonClient client;
 
@@ -45,10 +44,9 @@ public sealed class ChatsApi {
         var query = new QueryBuilder()
             .Add(nameof(withMuted), withMuted ? true : null)
             .Add("Pinned", pinnedOnly ? true : null);
-        paging?.AddTo(query);
 
         return client.Http.GetPageAsync(
-            "/api/v2/pleroma/chats", query, MastodonJsonContext.Default.IReadOnlyListChat, cancellationToken);
+            "/api/v2/pleroma/chats", query, paging, MastodonJsonContext.Default.IReadOnlyListChat, cancellationToken);
     }
 
     /// <summary>
@@ -93,11 +91,8 @@ public sealed class ChatsApi {
     public Task<Page<ChatMessage>> GetMessagesAsync(
         string chatId, Paging? paging = null, CancellationToken cancellationToken = default) {
         var path = ChatPath(chatId) + "/messages";
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            path, query, MastodonJsonContext.Default.IReadOnlyListChatMessage, cancellationToken);
+            path, query: null, paging, MastodonJsonContext.Default.IReadOnlyListChatMessage, cancellationToken);
     }
 
     /// <summary>Sends a message in a chat (<c>POST /api/v1/pleroma/chats/:id/messages</c>).</summary>
@@ -121,15 +116,10 @@ public sealed class ChatsApi {
         ArgumentNullException.ThrowIfNull(parameters);
         parameters.Validate(nameof(parameters));
 
-        var headers = new Dictionary<string, string>(StringComparer.Ordinal) {
-            [IdempotencyKeyHeader] = string.IsNullOrEmpty(parameters.IdempotencyKey)
-                ? Guid.NewGuid().ToString("N")
-                : parameters.IdempotencyKey,
-        };
-
         return client.Http.SendJsonAsync(
             HttpMethod.Post, path, parameters.ToBody(), InternalJsonContext.Default.ChatMessageBody,
-            MastodonJsonContext.Default.ChatMessage, cancellationToken, headers);
+            MastodonJsonContext.Default.ChatMessage, cancellationToken,
+            MastodonHttp.IdempotencyKeyOrNew(parameters.IdempotencyKey));
     }
 
     /// <summary>

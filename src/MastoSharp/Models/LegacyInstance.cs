@@ -10,6 +10,13 @@ public sealed record LegacyInstance {
     /// </summary>
     public string Uri { get; init => field = value ?? string.Empty; } = string.Empty;
 
+    /// <summary>
+    /// Gets the domain in the server's handles where the server sends it apart from <see cref="Uri"/>
+    /// (GoToSocial's <c>account_domain</c>; GoToSocial gives its host in <see cref="Uri"/>), or
+    /// <see langword="null"/> when the server sends none.
+    /// </summary>
+    public string? AccountDomain { get; init; }
+
     /// <summary>Gets the server's name.</summary>
     public string Title { get; init => field = value ?? string.Empty; } = string.Empty;
 
@@ -65,6 +72,7 @@ public sealed record LegacyInstance {
         new() {
             // Pleroma and Akkoma send an address here; Mastodon sends the domain.
             Domain = System.Uri.TryCreate(Uri, UriKind.Absolute, out var address) ? address.Authority : Uri,
+            AccountDomain = AccountDomain,
             Title = Title,
             Version = Version,
             Description = ShortDescription.Length > 0 ? ShortDescription : Description,

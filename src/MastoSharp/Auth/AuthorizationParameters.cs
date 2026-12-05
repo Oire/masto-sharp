@@ -4,7 +4,7 @@ namespace Oire.MastoSharp.Auth;
 /// The optional parts of an authorization request, for
 /// <see cref="MastodonAuthorization.CreateAuthorizationRequest"/>.
 /// </summary>
-public sealed record AuthorizationOptions {
+public sealed record AuthorizationParameters {
     /// <summary>
     /// Gets whether the server asks the user to sign in again even when they are signed in
     /// (<c>force_login</c>), so that a second account on the same server can be added. Every

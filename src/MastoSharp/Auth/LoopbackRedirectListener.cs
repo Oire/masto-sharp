@@ -22,7 +22,9 @@ namespace Oire.MastoSharp.Auth;
 /// Browsers open idle connections ahead of time that never send anything, so each connection is
 /// handled on its own, with ten seconds to send its request, and an idle one never holds up the
 /// real redirect. Anything but a GET to the listener's path (a browser's <c>/favicon.ico</c>) is
-/// answered 404 and ignored. The code never appears in a log message.
+/// answered 404 and ignored, and a redirect whose state is not the sign-in's (a stale tab of an
+/// earlier sign-in) is answered with <see cref="ErrorHtml"/> and ignored. The code never appears
+/// in a log message.
 /// </para>
 /// </remarks>
 public sealed partial class LoopbackRedirectListener: IAsyncDisposable {
@@ -132,8 +134,9 @@ public sealed partial class LoopbackRedirectListener: IAsyncDisposable {
     /// <param name="cancellationToken">Cancels the wait, for a user who gives up.</param>
     /// <returns>The authorization code.</returns>
     /// <exception cref="OAuthAuthorizationException">
-    /// The user refused (<c>access_denied</c>), the server sent another error, the redirect's
-    /// state does not match, or it carries no code.
+    /// The user refused (<c>access_denied</c>), the server sent another error, or the redirect
+    /// carries no code. Only a redirect with <paramref name="expectedState"/> ends the wait: one
+    /// with another state, or none, is answered with <see cref="ErrorHtml"/> and the wait goes on.
     /// </exception>
     /// <exception cref="InvalidOperationException">The listener has not started.</exception>
     /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
@@ -216,10 +219,22 @@ public sealed partial class LoopbackRedirectListener: IAsyncDisposable {
                     return;
                 }
 
+                var query = queryStart < 0 ? string.Empty : target[(queryStart + 1)..];
+
+                if (!OAuthRedirect.StateMatches(query, expectedState)) {
+                    // Not this sign-in's redirect (a stale tab of an earlier one, or another page or
+                    // process on this machine): it is refused, and cannot end the wait.
+                    LogStateMismatch();
+                    await TryWriteResponseAsync(stream, HttpStatusCode.BadRequest, ErrorHtml, stopToken)
+                        .ConfigureAwait(false);
+
+                    return;
+                }
+
                 string code;
 
                 try {
-                    code = OAuthRedirect.ReadCode(queryStart < 0 ? string.Empty : target[(queryStart + 1)..], expectedState);
+                    code = OAuthRedirect.ReadCode(query, expectedState);
                 } catch (OAuthAuthorizationException exception) {
                     LogRefused(exception.Error);
                     await TryWriteResponseAsync(stream, HttpStatusCode.BadRequest, ErrorHtml, stopToken).ConfigureAwait(false);
@@ -307,6 +322,11 @@ public sealed partial class LoopbackRedirectListener: IAsyncDisposable {
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Received a sign-in redirect that does not authorize: {Error}")]
     private partial void LogRefused(string? error);
+
+    [LoggerMessage(
+        Level = LogLevel.Debug,
+        Message = "Refused a sign-in redirect whose state is not this sign-in's; still waiting")]
+    private partial void LogStateMismatch();
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Closed a connection that sent no request in time")]
     private partial void LogIdleConnectionClosed();

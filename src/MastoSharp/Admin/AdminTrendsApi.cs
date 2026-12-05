@@ -187,11 +187,9 @@ public sealed class AdminTrendsApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<AdminLinkPublisher>> GetLinkPublishersAsync(
         Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            TrendsPath + "/links/publishers", query, MastodonJsonContext.Default.IReadOnlyListAdminLinkPublisher,
+            TrendsPath + "/links/publishers", query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListAdminLinkPublisher,
             cancellationToken);
     }
 

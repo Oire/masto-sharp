@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
 using Oire.MastoSharp.Models;
 using Oire.MastoSharp.Servers;
 
@@ -9,18 +7,16 @@ namespace Oire.MastoSharp.Streaming;
 /// Streaming: new posts, notifications, deletions and edits as they happen, over a WebSocket.
 /// Reached through <see cref="MastodonClient.Streaming"/>.
 /// </summary>
-public sealed partial class StreamingApi {
+public sealed class StreamingApi {
     private const string StreamingPath = "/api/v1/streaming";
     private const string HealthPath = StreamingPath + "/health";
 
     private static readonly StreamingOptions DefaultOptions = new();
 
     private readonly MastodonClient client;
-    private readonly ILogger logger;
 
     internal StreamingApi(MastodonClient client) {
         this.client = client;
-        logger = client.Options.LoggerFactory?.CreateLogger<StreamingApi>() ?? NullLogger<StreamingApi>.Instance;
     }
 
     /// <summary>
@@ -53,12 +49,23 @@ public sealed partial class StreamingApi {
     /// <returns>The connection, which the caller disposes.</returns>
     /// <exception cref="ArgumentException">
     /// <paramref name="options"/> has a buffer size below 1, or a delay or timeout that is not
-    /// positive.
+    /// positive; or the client's access token has a character the <c>Sec-WebSocket-Protocol</c>
+    /// header cannot carry (a space, a line break, a separator such as <c>=</c> or <c>/</c>) and
+    /// <see cref="StreamingOptions.TokenInQuery"/> is not set.
     /// </exception>
     public async Task<StreamingConnection> ConnectAsync(
         StreamingOptions? options = null, CancellationToken cancellationToken = default) {
         options ??= DefaultOptions;
         options.Validate(nameof(options));
+
+        if (!options.TokenInQuery && client.Http.AccessToken is { } token && !IsHeaderToken(token)) {
+            // The message never repeats the token.
+            throw new ArgumentException(
+                "The access token has a character the Sec-WebSocket-Protocol header cannot carry (a space, a line "
+                + "break or a separator such as '=' or '/'): check it for a 'Bearer ' prefix or a trailing line "
+                + "break, or set StreamingOptions.TokenInQuery.",
+                nameof(options));
+        }
 
         var mode = options.Multiplex == MultiplexMode.Auto
             ? await ChooseModeAsync(cancellationToken).ConfigureAwait(false)
@@ -123,6 +130,11 @@ public sealed partial class StreamingApi {
         return new UriBuilder(scheme, source.Host, source.IsDefaultPort ? -1 : source.Port, StreamingPath).Uri;
     }
 
+    // An HTTP token (RFC 9110's tchar), which is what a WebSocket subprotocol must be.
+    private static bool IsHeaderToken(string value) =>
+        value.Length > 0
+        && value.All(character => char.IsAsciiLetterOrDigit(character) || "!#$%&'*+-.^_`|~".Contains(character));
+
     // GoToSocial over plain HTTP (GTS_PROTOCOL=http, which it allows for testing) gives its
     // streaming address as wss:// on its own host and port, where nothing speaks TLS.
     private static bool IsPlainHttpServersOwnHost(Uri baseUri, Uri streaming) =>
@@ -131,24 +143,12 @@ public sealed partial class StreamingApi {
         && string.Equals(streaming.Host, baseUri.Host, StringComparison.OrdinalIgnoreCase)
         && streaming.Port == baseUri.Port;
 
-    private async Task<MultiplexMode> ChooseModeAsync(CancellationToken cancellationToken) {
-        try {
-            var server = await client.GetServerAsync(cancellationToken).ConfigureAwait(false);
-
-            return ServerFeatures.Get(server, ServerFeature.StreamingMultiplex) == FeatureSupport.Unsupported
-                ? MultiplexMode.PerStream
-                : MultiplexMode.Multiplexed;
-        } catch (MastodonException exception) {
-            // Streaming reports its own connection failures; a server it cannot name is multiplexed,
-            // as an unknown one would be.
-            LogDetectionFailed(exception);
-
-            return MultiplexMode.Multiplexed;
-        }
-    }
-
-    [LoggerMessage(
-        Level = LogLevel.Warning,
-        Message = "Could not detect the server to choose how to stream; using one socket for every stream")]
-    private partial void LogDetectionFailed(Exception exception);
+    // Streaming reports its own connection failures; a server it cannot name is multiplexed, as an
+    // unknown one would be.
+    private async Task<MultiplexMode> ChooseModeAsync(CancellationToken cancellationToken) =>
+        await client.TryGetServerAsync("streaming with one socket for every stream", cancellationToken)
+            .ConfigureAwait(false) is { } server
+        && ServerFeatures.Get(server, ServerFeature.StreamingMultiplex) == FeatureSupport.Unsupported
+            ? MultiplexMode.PerStream
+            : MultiplexMode.Multiplexed;
 }

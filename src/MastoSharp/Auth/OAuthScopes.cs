@@ -1,4 +1,5 @@
 using System.Collections;
+using Oire.MastoSharp.Http;
 
 namespace Oire.MastoSharp.Auth;
 
@@ -52,7 +53,7 @@ public sealed class OAuthScopes: IReadOnlyCollection<string>, IEquatable<OAuthSc
     /// Reading the user's favorites, which Mastodon 5.0 calls likes (<c>read:</c> and the word
     /// spelled the British way, as the server knows it).
     /// </summary>
-    public const string ReadFavorites = "read:favourites"; // american-english: allow
+    public const string ReadFavorites = "read:" + WireNames.Favorites;
 
     /// <summary>Reading the user's filters (<c>read:filters</c>).</summary>
     public const string ReadFilters = "read:filters";
@@ -94,7 +95,7 @@ public sealed class OAuthScopes: IReadOnlyCollection<string>, IEquatable<OAuthSc
     /// Favoriting and undoing favorites, which Mastodon 5.0 calls likes (<c>write:</c> and the
     /// word spelled the British way, as the server knows it).
     /// </summary>
-    public const string WriteFavorites = "write:favourites"; // american-english: allow
+    public const string WriteFavorites = "write:" + WireNames.Favorites;
 
     /// <summary>Changing the user's filters (<c>write:filters</c>).</summary>
     public const string WriteFilters = "write:filters";

@@ -101,11 +101,9 @@ public sealed class TagsApi {
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<Tag>> GetFollowedAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            "/api/v1/followed_tags", query, MastodonJsonContext.Default.IReadOnlyListTag, cancellationToken);
+            "/api/v1/followed_tags", query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListTag, cancellationToken);
     }
 
     /// <summary>

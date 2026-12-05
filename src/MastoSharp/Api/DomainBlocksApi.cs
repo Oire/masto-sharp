@@ -32,11 +32,8 @@ public sealed class DomainBlocksApi {
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<string>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            DomainBlocksPath, query, MastodonJsonContext.Default.IReadOnlyListString, cancellationToken);
+            DomainBlocksPath, query: null, paging, MastodonJsonContext.Default.IReadOnlyListString, cancellationToken);
     }
 
     /// <summary>

@@ -37,11 +37,9 @@ public sealed class AdminCanonicalEmailBlocksApi {
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public Task<Page<AdminCanonicalEmailBlock>> GetAsync(
         Paging? paging = null, CancellationToken cancellationToken = default) {
-        var query = new QueryBuilder();
-        paging?.AddTo(query);
-
         return client.Http.GetPageAsync(
-            CanonicalEmailBlocksPath, query, MastodonJsonContext.Default.IReadOnlyListAdminCanonicalEmailBlock,
+            CanonicalEmailBlocksPath, query: null, paging,
+            MastodonJsonContext.Default.IReadOnlyListAdminCanonicalEmailBlock,
             cancellationToken);
     }
 

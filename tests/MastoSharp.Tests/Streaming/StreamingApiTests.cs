@@ -131,6 +131,53 @@ public class StreamingApiTests {
                 new StreamingOptions { MaxReconnectDelay = TimeSpan.Zero, Multiplex = MultiplexMode.Multiplexed }))
             .Should().ThrowAsync<ArgumentException>();
 
+    [Theory]
+    [InlineData("SECRET-TOKEN-123\n")]
+    [InlineData("Bearer SECRET-TOKEN-123")]
+    [InlineData("SECRET/TOKEN=123")]
+    public async Task ConnectAsync_RefusesATokenTheSubprotocolCannotCarry_WithoutRepeatingIt(string token) {
+        var client = new MastodonClient(
+            new Uri("https://social.example.com"), token,
+            new MastodonClientOptions { HttpClient = handler.CreateClient() });
+
+        var act = () => client.Streaming.ConnectAsync(new StreamingOptions {
+            Transport = new InMemoryStreamingTransport(),
+            Multiplex = MultiplexMode.Multiplexed,
+        });
+
+        var exception = (await act.Should().ThrowAsync<ArgumentException>()).Which;
+        exception.ToString().Should().NotContain("SECRET").And.Contain("TokenInQuery");
+    }
+
+    [Fact]
+    public async Task ConnectAsync_TakesSuchAToken_InTheQuery() {
+        var transport = new InMemoryStreamingTransport();
+        var client = new MastodonClient(
+            new Uri("https://social.example.com"), "SECRET/TOKEN=123",
+            new MastodonClientOptions { HttpClient = handler.CreateClient() });
+
+        await using var connection = await client.Streaming.ConnectAsync(new StreamingOptions {
+            Transport = transport,
+            Multiplex = MultiplexMode.Multiplexed,
+            TokenInQuery = true,
+        });
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        transport.Connections.Single().Query.Should().Be("?access_token=SECRET%2FTOKEN%3D123");
+    }
+
+    [Fact]
+    public async Task TheTransport_RefusesASubprotocolItCannotCarry_WithoutRepeatingIt() {
+        var transport = new WebSocketStreamingTransport(new StreamingOptions(), new MastodonClientOptions());
+
+        var act = () => transport.ConnectAsync(
+            new Uri("ws://127.0.0.1:1/api/v1/streaming"), ["SECRET TOKEN\n"], CancellationToken.None);
+
+        var exception = (await act.Should().ThrowAsync<ArgumentException>()).Which;
+        exception.ToString().Should().NotContain("SECRET");
+    }
+
     [Fact]
     public void StreamNames_AreEqualByValue_AndRefuseEmptyValues() {
         StreamName.Hashtag("#cats").Should().Be(StreamName.Hashtag("cats"));

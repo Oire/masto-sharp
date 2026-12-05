@@ -106,6 +106,29 @@ public class SplitDomainTests {
         handler.Requests.Should().NotContain(request => request.Uri.Host == Domain);
     }
 
+    [Fact]
+    public async Task GoToSocial_NamesItsHandlesDomain_InAccountDomain_NotInDomain() {
+        // GoToSocial's domain is its host; account_domain is the domain in its handles.
+        handler.WithInstanceV2("gts.example.org", "gotosocial/instance-v2.json");
+
+        var info = await Detect("gts.example.org");
+
+        info.Software.Should().Be(ServerSoftware.GoToSocial);
+        info.ApiBaseUri.Should().Be(new Uri("https://gts.example.org/"));
+        info.Instance!.Domain.Should().Be("gts.example.org");
+        info.AccountDomain.Should().Be("example.org");
+    }
+
+    [Fact]
+    public async Task GoToSocial_OnlyWithTheV1Document_NamesItsHandlesDomainToo() {
+        handler.WithInstanceV1("gts.example.org", "gotosocial/instance-v1.json");
+
+        var info = await Detect("gts.example.org");
+
+        info.Instance!.Domain.Should().Be("gts.example.org");
+        info.AccountDomain.Should().Be("example.org");
+    }
+
     private static void AssertSplit(ServerInfo info) {
         info.Software.Should().Be(ServerSoftware.Mastodon);
         info.ApiBaseUri.Should().Be(new Uri($"https://{ApiHost}/"));

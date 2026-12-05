@@ -46,6 +46,37 @@ public class LoopbackWebSocketTests {
         server.Handshakes[0].Query.Should().BeEmpty();
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task WithTheTokenInTheQuery_OrNoToken_NoSubprotocolIsOffered(bool hasToken) {
+        var stop = new TaskCompletionSource();
+
+        await using var server = await LoopbackWebSocketServer.StartAsync(async context => {
+            using var socket = await context.WebSockets.AcceptWebSocketAsync();
+            await stop.Task.WaitAsync(TimeSpan.FromSeconds(30)).ContinueWith(_ => { }, TaskScheduler.Default);
+        });
+
+        try {
+            await using var connection = await CreateClient(server, hasToken ? Token : null).Streaming.ConnectAsync(
+                new StreamingOptions { Multiplex = MultiplexMode.Multiplexed, TokenInQuery = hasToken });
+            await using var reader = new StreamEventReader(connection);
+
+            await reader.NextAsync<ConnectedEvent>();
+        } finally {
+            stop.TrySetResult();
+        }
+
+        var handshake = server.Handshakes.Should().ContainSingle().Subject;
+        handshake.Subprotocols.Should().BeNull();
+
+        if (hasToken) {
+            handshake.Query.Should().Be($"?access_token={Token}");
+        } else {
+            handshake.Query.Should().BeEmpty();
+        }
+    }
+
     [Fact]
     public async Task AHandshakeAnsweredWith401_EndsTheReading_WithUnauthorized() {
         await using var server = await LoopbackWebSocketServer.StartAsync(context => {
@@ -93,8 +124,8 @@ public class LoopbackWebSocketTests {
         }
     }
 
-    private static MastodonClient CreateClient(LoopbackWebSocketServer server) =>
-        new(server.BaseUri, Token, new MastodonClientOptions {
+    private static MastodonClient CreateClient(LoopbackWebSocketServer server, string? token = Token) =>
+        new(server.BaseUri, token, new MastodonClientOptions {
             Server = new ServerInfo { Software = ServerSoftware.Mastodon, ApiBaseUri = server.BaseUri },
         });
 

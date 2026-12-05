@@ -28,10 +28,23 @@ internal static partial class Display {
             Console.WriteLine($"  {text}");
         }
 
-        if (shown.MediaAttachments.Count > 0) {
-            Console.WriteLine($"  Attachments: {shown.MediaAttachments.Count}");
+        // Each attachment with its description, the text alternative its author wrote: in a
+        // terminal read by a screen reader, the only way to know what an image shows.
+        foreach (var attachment in shown.MediaAttachments) {
+            var kind = AttachmentKind(attachment.Type);
+
+            Console.WriteLine(string.IsNullOrWhiteSpace(attachment.Description)
+                ? $"  {kind}, no description"
+                : $"  {kind}: {attachment.Description}");
         }
     }
+
+    private static string AttachmentKind(MediaType type) =>
+        type == MediaType.Image ? "Image"
+        : type == MediaType.Gifv ? "Animated image"
+        : type == MediaType.Video ? "Video"
+        : type == MediaType.Audio ? "Audio"
+        : "Attachment";
 
     /// <summary>
     /// Turns a post's HTML into one line of text, crudely: paragraph and line breaks become

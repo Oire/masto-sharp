@@ -7,10 +7,18 @@ namespace Oire.MastoSharp.Models;
 /// </summary>
 public sealed record Instance {
     /// <summary>
-    /// Gets the domain in the server's handles (its WebFinger domain), which can differ from the host that serves the
-    /// API.
+    /// Gets the server's domain. On Mastodon it is the domain in the server's handles (its WebFinger domain), which can
+    /// differ from the host that serves the API; GoToSocial gives its host here and the handles' domain in
+    /// <see cref="AccountDomain"/>. <see cref="Servers.ServerInfo.AccountDomain"/> reads the right one.
     /// </summary>
     public string Domain { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>
+    /// Gets the domain in the server's handles where the server sends it apart from <see cref="Domain"/>
+    /// (GoToSocial's <c>account_domain</c>, which differs from its host on a split-domain server), or
+    /// <see langword="null"/> when the server sends none (Mastodon, whose <see cref="Domain"/> is that domain).
+    /// </summary>
+    public string? AccountDomain { get; init; }
 
     /// <summary>Gets the server's name.</summary>
     public string Title { get; init => field = value ?? string.Empty; } = string.Empty;
