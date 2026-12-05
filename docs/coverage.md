@@ -206,9 +206,9 @@ spelling lives in one place, `Http/WireNames.cs`.
 #### Notifications
 
 - [x] `GET /api/v1/notifications`: `Notifications.GetAsync`, with `NotificationParameters` (Task 8)
-- [x] `GET /api/v1/notifications/:id`: `Notifications.GetByIdAsync` (Task 8; not a `GetAsync` overload, which the public API analyzer refuses beside the list's optional parameters); Sharkey's singular `/api/v1/notification/:id` there (Task 31a)
+- [x] `GET /api/v1/notifications/:id`: `Notifications.GetByIdAsync` (Task 8; not a `GetAsync` overload, which the public API analyzer refuses beside the list's optional parameters); Sharkey's and Firefish's singular `/api/v1/notification/:id` there (Task 31a)
 - [x] `POST /api/v1/notifications/clear`: `Notifications.ClearAsync` (Task 8)
-- [x] `POST /api/v1/notifications/:id/dismiss`: `Notifications.DismissAsync` (Task 8); Sharkey's singular `/api/v1/notification/:id/dismiss` there (Task 31a)
+- [x] `POST /api/v1/notifications/:id/dismiss`: `Notifications.DismissAsync` (Task 8); Sharkey's and Firefish's singular `/api/v1/notification/:id/dismiss` there (Task 31a)
 - [ ] `POST /api/v1/notifications/dismiss` (removed in 3.0): not planned, replaced by the line above (confirmed at Task 33)
 - [x] `GET /api/v1/notifications/unread_count`: `Notifications.GetUnreadCountAsync`, with `UnreadCountParameters` (Task 8)
 - [x] `GET /api/v2/notifications/policy`: `Notifications.GetPolicyAsync` (Task 23)

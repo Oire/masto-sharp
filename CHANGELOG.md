@@ -81,7 +81,8 @@ new.
   (prereleases, build labels and git-describe builds included), Mastodon's API version, the
   account domain (GoToSocial's `account_domain`, read into `Instance.AccountDomain`, where its
   `domain` is its host), the instance document and the post formats it accepts. An `https`
-  address never leads to a plain-HTTP API host, whatever the discovered links say. A server
+  address never leads to a plain-HTTP request, NodeInfo document or API host, whatever the
+  discovered links say. A server
   without Mastodon's API, such as Misskey, is a `MastodonApiNotSupportedException` naming it; an
   API that fails for now (a timeout, a server error, a rate limit) keeps its own exception, to
   retry, even when a split-domain server's other host answers 404.
@@ -180,7 +181,7 @@ new.
   server takes (`quote_id` on Mitra, Fedibird, Friendica, Sharkey, Firefish, and Pleroma before
   2.10.0 and Akkoma before 3.18.0) and read from each server's shape; and the fields of Akkoma's
   and Pleroma's `pleroma` objects.
-- Sharkey's single-notification path, and its version read from an instance document that says
+- Sharkey's single-notification path (Firefish's too), and Sharkey's version read from an instance document that says
   `like Akkoma`.
 
 #### Documentation and samples

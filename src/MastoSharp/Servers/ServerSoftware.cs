@@ -81,6 +81,11 @@ public readonly record struct ServerSoftware: IOpenEnum<ServerSoftware> {
     /// </summary>
     public string Value => name ?? string.Empty;
 
+    // Sharkey's Mastodon layer came from Firefish's, so Firefish gets Sharkey's requests wherever
+    // they differ from Mastodon's: the quote field, the reaction paths and the single
+    // notification's path.
+    internal bool IsSharkeyLike => this == Sharkey || this == Firefish;
+
     /// <summary>
     /// Gets the value for a name a server reports: the known value when the name is one the library
     /// knows, in any letter case, otherwise the name as reported.

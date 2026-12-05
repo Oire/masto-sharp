@@ -225,16 +225,15 @@ public class ServerDetectorTests {
     public async Task AnHttpsAddress_NeverMovesToAnHttpHost_ItsNodeInfoLinksTo() {
         handler.On(HttpMethod.Get, $"https://{Host}/.well-known/nodeinfo")
             .WithBody("""{"links":[{"rel":"http://nodeinfo.diaspora.software/ns/schema/2.0","href":"http://api.example.com/nodeinfo/2.0"}]}""");
-        handler.On(HttpMethod.Get, "http://api.example.com/nodeinfo/2.0").WithFixture("mastodon/nodeinfo.json");
-        handler.On(HttpMethod.Get, "http://api.example.com/api/v2/instance").WithFixture("mastodon/instance-v2.json");
+        handler.On(HttpMethod.Get, "https://api.example.com/nodeinfo/2.0").WithFixture("mastodon/nodeinfo.json");
         handler.WithInstanceV2("api.example.com", "mastodon/instance-v2.json");
 
         var info = await Detect(Host);
 
         info.ApiBaseUri.Should().Be(new Uri("https://api.example.com/"));
-        handler.Requests.Should().NotContain(request =>
-            request.Uri.Scheme == Uri.UriSchemeHttp
-            && request.Uri.AbsolutePath.StartsWith("/api/", StringComparison.Ordinal));
+        info.Software.Should().Be(ServerSoftware.Mastodon);
+        handler.Requests.Should().Contain(request => request.Uri.AbsoluteUri == "https://api.example.com/nodeinfo/2.0");
+        handler.Requests.Should().NotContain(request => request.Uri.Scheme == Uri.UriSchemeHttp);
     }
 
     [Fact]

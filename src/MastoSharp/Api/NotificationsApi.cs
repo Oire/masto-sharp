@@ -56,8 +56,8 @@ public sealed class NotificationsApi {
 
     /// <summary>Gets one notification (<c>GET /api/v1/notifications/:id</c>).</summary>
     /// <remarks>
-    /// Sharkey serves it at <c>/api/v1/notification/:id</c> (singular), which the client uses
-    /// there, from the server it talks to (<see cref="MastodonClient.GetServerAsync"/>, which
+    /// Sharkey and Firefish serve it at <c>/api/v1/notification/:id</c> (singular), which the
+    /// client uses there, from the server it talks to (<see cref="MastodonClient.GetServerAsync"/>, which
     /// detects it on the first call when <see cref="MastodonClientOptions.Server"/> was not given).
     /// When the server cannot be detected, the client uses Mastodon's path, and tries detecting
     /// again on the next call.
@@ -91,8 +91,8 @@ public sealed class NotificationsApi {
     /// the user's notifications.
     /// </summary>
     /// <remarks>
-    /// Sharkey serves it at <c>/api/v1/notification/:id/dismiss</c> (singular), which the client
-    /// uses there, from the server it talks to, as <see cref="GetByIdAsync"/> does.
+    /// Sharkey and Firefish serve it at <c>/api/v1/notification/:id/dismiss</c> (singular), which
+    /// the client uses there, from the server it talks to, as <see cref="GetByIdAsync"/> does.
     /// </remarks>
     /// <param name="id">The notification's ID.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -329,20 +329,21 @@ public sealed class NotificationsApi {
     }
 
     // Sharkey's Mastodon layer has the single notification at /api/v1/notification/:id, singular,
-    // in every release (its endpoints/notifications.ts), while its list stays plural. A server that
-    // cannot be detected gets Mastodon's plural path, which every other server serves.
+    // in every release (its endpoints/notifications.ts), while its list stays plural. Firefish,
+    // whose Mastodon layer Sharkey's came from, gets the same path. A server that cannot be
+    // detected gets Mastodon's plural path, which every other server serves.
     private async Task<string> NotificationPathAsync(string id, CancellationToken cancellationToken) {
-        var path = await IsSharkeyAsync(cancellationToken).ConfigureAwait(false)
+        var path = await IsSharkeyLikeAsync(cancellationToken).ConfigureAwait(false)
             ? SharkeyNotificationPath
             : NotificationsPath;
 
         return $"{path}/{Uri.EscapeDataString(id)}";
     }
 
-    private async Task<bool> IsSharkeyAsync(CancellationToken cancellationToken) =>
+    private async Task<bool> IsSharkeyLikeAsync(CancellationToken cancellationToken) =>
         await client.TryGetServerAsync("using Mastodon's path for a single notification", cancellationToken)
             .ConfigureAwait(false) is { } server
-        && server.Software == ServerSoftware.Sharkey;
+        && server.Software.IsSharkeyLike;
 
     // Every method's ID parameter is named id, so the exception names the caller's parameter.
     private static string RequestPath(string id) {

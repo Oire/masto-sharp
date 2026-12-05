@@ -281,6 +281,26 @@ public class NotificationsApiTests {
     }
 
     [Fact]
+    public async Task GetById_OnFirefish_UsesSharkeysSingularPath() {
+        const string uri = Base + "/api/v1/notification/9017";
+        handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 0));
+
+        await CreateClientFor(ServerSoftware.Firefish).Notifications.GetByIdAsync("9017");
+
+        handler.Requests.Single().Uri.AbsoluteUri.Should().Be(uri);
+    }
+
+    [Fact]
+    public async Task Dismiss_OnFirefish_UsesSharkeysSingularPath() {
+        const string uri = Base + "/api/v1/notification/9017/dismiss";
+        handler.On(HttpMethod.Post, uri).WithBody("{}");
+
+        await CreateClientFor(ServerSoftware.Firefish).Notifications.DismissAsync("9017");
+
+        handler.Requests.Single().Uri.AbsoluteUri.Should().Be(uri);
+    }
+
+    [Fact]
     public async Task GetById_OnAnotherServer_UsesThePluralPath() {
         const string uri = NotificationsUri + "/9017";
         handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 0));

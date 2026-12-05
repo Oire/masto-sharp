@@ -279,6 +279,11 @@ public sealed partial class ServerDetector {
             return null;
         }
 
+        // An http link from an https host is fetched as https: over plain HTTP, anyone on the
+        // network could redirect the request to a host of their own, which would become the API
+        // host, and could name the software and its version.
+        documentUri = KeepHttps(documentUri, host);
+
         var document = await TryGetAsync(http, documentUri, InternalJsonContext.Default.NodeInfo, cancellationToken)
             .ConfigureAwait(false);
 
@@ -350,9 +355,10 @@ public sealed partial class ServerDetector {
         }
     }
 
-    // A host found in a link or after a redirect, never plain HTTP when the user asked for HTTPS:
-    // an http link (a proxy that writes http:// into its links) is taken as https on the same host,
-    // so that the sign-in, its secrets and the token never go over plain HTTP.
+    // An address found in a link or after a redirect, never plain HTTP when the user asked for
+    // HTTPS: an http link (a proxy that writes http:// into its links) is taken as https on the
+    // same host, so that the NodeInfo document, the sign-in, its secrets and the token never go
+    // over plain HTTP.
     [return: NotNullIfNotNull(nameof(found))]
     private static Uri? KeepHttps(Uri? found, Uri asked) =>
         found is not null && found.Scheme == Uri.UriSchemeHttp && asked.Scheme == Uri.UriSchemeHttps

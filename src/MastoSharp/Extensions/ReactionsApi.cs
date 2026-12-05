@@ -332,7 +332,7 @@ public sealed class ReactionsApi {
             return ReactionApiStyle.IceshrimpNet;
         }
 
-        return software == ServerSoftware.Sharkey || software == ServerSoftware.Firefish
+        return software.IsSharkeyLike
             ? ReactionApiStyle.Sharkey
             : ReactionApiStyle.None;
     }

@@ -599,7 +599,8 @@ public sealed class StatusesApi {
     }
 
     // Mitra, Fedibird, Friendica and Sharkey take a quote only as quote_id (their status
-    // controllers); Firefish is treated like Sharkey, whose Mastodon layer came from Firefish's. Pleroma 2.10.0 and Akkoma 3.18.0 added Mastodon's quoted_status_id and kept
+    // controllers); Firefish is treated like Sharkey (ServerSoftware.IsSharkeyLike), whose
+    // Mastodon layer came from Firefish's. Pleroma 2.10.0 and Akkoma 3.18.0 added Mastodon's quoted_status_id and kept
     // quote_id as a deprecated alias (their StatusOperation), so they get quoted_status_id from
     // those versions on, and quote_id before them or when the version is unknown, which every
     // Pleroma and Akkoma with quotes takes. Every other server gets quoted_status_id.
@@ -615,8 +616,7 @@ public sealed class StatusesApi {
         }
 
         return software == ServerSoftware.Mitra || software == ServerSoftware.Fedibird
-            || software == ServerSoftware.Friendica || software == ServerSoftware.Sharkey
-            || software == ServerSoftware.Firefish;
+            || software == ServerSoftware.Friendica || software.IsSharkeyLike;
     }
 
     private Task<Status> PostActionAsync(string path, CancellationToken cancellationToken) =>
