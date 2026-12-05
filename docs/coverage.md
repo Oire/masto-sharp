@@ -5,10 +5,10 @@ Mastodon 5.0, grouped as the documentation groups them, each with the C# member 
 covers it and the task of [the plan](plans/001-mastosharp-library.md) that adds it. A second part
 lists the extensions the other servers add.
 
-A line is ticked by the task that covers it. Where the plan does not yet name a member, the
-line says which task decides: that task adds the method or records here why it does not. A line
-marked *not planned* is an endpoint the documentation lists as removed, or deprecated with a
-replacement; Task 33 confirms each and records the reason. The list was written from the
+A ticked line names the member or type that covers it and the task that added it. An unticked
+line says why it is not covered: *not planned* marks an endpoint the documentation lists as
+removed, or deprecated with a replacement (each confirmed at Task 33), and *not covered* marks an
+extension, or a part of one, that the library leaves out. The list was written from the
 documentation's source (the `mastodon/documentation` repository) on 2026-12-04.
 
 The C# names are those the plan gives, on the `MastodonClient` property of each API group
@@ -61,7 +61,7 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v1/accounts/familiar_followers`: `Accounts.GetFamiliarFollowersAsync` (Task 16)
 - [x] `GET /api/v1/accounts/search`: `Accounts.SearchAsync` (Task 16)
 - [x] `GET /api/v1/accounts/lookup`: `Accounts.LookupAsync` (Task 16)
-- [ ] `GET /api/v1/accounts/:id/identity_proofs` (deprecated in 3.5): not planned, identity proofs are gone (Task 33)
+- [ ] `GET /api/v1/accounts/:id/identity_proofs` (deprecated in 3.5): not planned, identity proofs are gone: Mastodon answers an empty list, and no server the library covers fills it (confirmed at Task 33)
 - [x] `GET /api/v1/bookmarks`: `Timelines.GetBookmarksAsync` (Task 7)
 - [x] The favorites list (`GET`, under `/api/v1/`): `Timelines.GetFavoritesAsync` (Task 7)
 - [x] `GET /api/v1/mutes`: `Mutes.GetAsync`, returning `MutedAccount`s (Task 20)
@@ -141,17 +141,17 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `PUT /api/v1/statuses/:id/interaction_policy`: `Statuses.SetQuotePolicyAsync` (Task 15)
 - [x] `GET /api/v1/statuses/:id/history`: `Statuses.GetHistoryAsync` (Task 15)
 - [x] `GET /api/v1/statuses/:id/source`: `Statuses.GetSourceAsync` (Task 15)
-- [ ] `GET /api/v1/statuses/:id/card` (removed in 3.0): not planned, the status carries its card (Task 33)
+- [ ] `GET /api/v1/statuses/:id/card` (removed in 3.0): not planned, the status carries its card (`Status.Card`; confirmed at Task 33)
 - [x] `GET /api/v1_alpha/async_refreshes/:id`: `Statuses.GetAsyncRefreshAsync`, for the refresh `StatusContext.AsyncRefresh` reports (Task 9)
 - [x] `POST /api/v2/media`: `Media.UploadAsync`, polling until processed (Task 10)
 - [x] `GET /api/v1/media/:id`: `Media.GetAsync` (Task 10)
 - [x] `PUT /api/v1/media/:id`: `Media.UpdateAsync` (Task 10)
 - [x] `DELETE /api/v1/media/:id` (4.4): `Media.DeleteAsync` (Task 10)
-- [ ] `POST /api/v1/media` (deprecated in 3.1.3): not planned, v2 replaces it on Mastodon 3.1.3 and later and on the other servers the library covers (Task 10; Task 33 confirms)
+- [ ] `POST /api/v1/media` (deprecated in 3.1.3): not planned, v2 replaces it on Mastodon 3.1.3 and later, and every server in the feature table has v2 (`ServerFeature.MediaV2`) (Task 10; confirmed at Task 33)
 - [x] `GET /api/v1/polls/:id`: `Polls.GetAsync` (Task 15)
 - [x] `POST /api/v1/polls/:id/votes`: `Polls.VoteAsync` (Task 15)
-- [x] `GET /api/v1/scheduled_statuses`: `ScheduledStatuses.GetAllAsync` (Task 15)
-- [x] `GET /api/v1/scheduled_statuses/:id`: `ScheduledStatuses.GetAsync` (Task 15)
+- [x] `GET /api/v1/scheduled_statuses`: `ScheduledStatuses.GetAsync` (Task 15)
+- [x] `GET /api/v1/scheduled_statuses/:id`: `ScheduledStatuses.GetByIdAsync` (Task 15)
 - [x] `PUT /api/v1/scheduled_statuses/:id`: `ScheduledStatuses.RescheduleAsync` (Task 15)
 - [x] `DELETE /api/v1/scheduled_statuses/:id`: `ScheduledStatuses.CancelAsync` (Task 15)
 
@@ -162,7 +162,7 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v1/timelines/home` (5.0's `exclude_*` filters included): `Timelines.GetHomeAsync` (Task 7)
 - [x] `GET /api/v1/timelines/link`: `Timelines.GetLinkAsync` (Task 7)
 - [x] `GET /api/v1/timelines/list/:list_id`: `Timelines.GetListAsync` (Task 7)
-- [ ] `GET /api/v1/timelines/direct` (deprecated in 2.6, removed in 3.0): not planned, conversations (Task 14) replace it (Task 7; Task 33 confirms)
+- [ ] `GET /api/v1/timelines/direct` (deprecated in 2.6, removed in 3.0): not planned, conversations (Task 14) replace it, on Mastodon and on the servers that still route it (Task 7; confirmed at Task 33)
 - [x] `GET /api/v1/conversations`: `Conversations.GetAsync` (Task 14)
 - [x] `DELETE /api/v1/conversations/:id`: `Conversations.DeleteAsync` (Task 14)
 - [x] `POST /api/v1/conversations/:id/read`: `Conversations.MarkReadAsync` (Task 14)
@@ -181,7 +181,7 @@ spelling lives in one place, `Http/WireNames.cs`.
 
 - [x] WebSocket `/api/v1/streaming` (subscribe and unsubscribe messages, or `?stream=`): `Streaming.ConnectAsync` and `StreamingConnection` (Task 11)
 - [x] `GET /api/v1/streaming/health`: `Streaming.IsHealthyAsync` (Task 11)
-- [ ] Server-sent events (`GET /api/v1/streaming/user` and the other HTTP stream paths): not planned, the library streams over WebSockets (Task 33)
+- [ ] Server-sent events (`GET /api/v1/streaming/user` and the other HTTP stream paths): not planned, the library streams over WebSockets, which every server with streaming serves (confirmed at Task 33)
 - [x] Stream `user`: `StreamName.User` (Task 11)
 - [x] Stream `user:notification`: `StreamName.UserNotification` (Task 11)
 - [x] Stream `public`: `StreamName.Public` (Task 11)
@@ -209,7 +209,7 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v1/notifications/:id`: `Notifications.GetByIdAsync` (Task 8; not a `GetAsync` overload, which the public API analyzer refuses beside the list's optional parameters); Sharkey's singular `/api/v1/notification/:id` there (Task 31a)
 - [x] `POST /api/v1/notifications/clear`: `Notifications.ClearAsync` (Task 8)
 - [x] `POST /api/v1/notifications/:id/dismiss`: `Notifications.DismissAsync` (Task 8); Sharkey's singular `/api/v1/notification/:id/dismiss` there (Task 31a)
-- [ ] `POST /api/v1/notifications/dismiss` (removed in 3.0): not planned, replaced by the line above (Task 33)
+- [ ] `POST /api/v1/notifications/dismiss` (removed in 3.0): not planned, replaced by the line above (confirmed at Task 33)
 - [x] `GET /api/v1/notifications/unread_count`: `Notifications.GetUnreadCountAsync`, with `UnreadCountParameters` (Task 8)
 - [x] `GET /api/v2/notifications/policy`: `Notifications.GetPolicyAsync` (Task 23)
 - [x] `PATCH /api/v2/notifications/policy`: `Notifications.UpdatePolicyAsync`, with `NotificationPolicyParameters` (Task 23)
@@ -219,13 +219,13 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `POST /api/v1/notifications/requests/:id/dismiss`: `Notifications.DismissRequestAsync` (Task 23)
 - [x] `POST /api/v1/notifications/requests/accept`: `Notifications.AcceptRequestsAsync` (Task 23)
 - [x] `POST /api/v1/notifications/requests/dismiss`: `Notifications.DismissRequestsAsync` (Task 23)
-- [x] `GET /api/v1/notifications/requests/merged`: `Notifications.GetRequestsMergedAsync` (Task 23)
+- [x] `GET /api/v1/notifications/requests/merged`: `Notifications.AreRequestsMergedAsync` (Task 23)
 - [x] `GET /api/v2/notifications`: `GroupedNotifications.GetAsync`, with `GroupedNotificationParameters` (Task 8)
 - [x] `GET /api/v2/notifications/:group_key`: `GroupedNotifications.GetGroupAsync` (Task 8)
 - [x] `POST /api/v2/notifications/:group_key/dismiss`: `GroupedNotifications.DismissGroupAsync` (Task 8)
 - [x] `GET /api/v2/notifications/:group_key/accounts`: `GroupedNotifications.GetGroupAccountsAsync` (Task 8)
 - [x] `GET /api/v2/notifications/unread_count`: `GroupedNotifications.GetUnreadCountAsync`, with `GroupedUnreadCountParameters` (Task 8)
-- [ ] `/api/v2_alpha/notifications` and its sub-paths (the 4.3 alpha): not planned, replaced by `/api/v2/notifications` (Task 33)
+- [ ] `/api/v2_alpha/notifications` and its sub-paths (the 4.3 alpha): not planned, replaced by `/api/v2/notifications`, and no release still serves it (confirmed at Task 33)
 - [x] `POST /api/v1/push/subscription`: `Push.SubscribeAsync`, with `PushSubscriptionParameters`, `PushAlerts` and `PushPolicy` (Task 26)
 - [x] `GET /api/v1/push/subscription`: `Push.GetAsync` (Task 26)
 - [x] `PUT /api/v1/push/subscription`: `Push.UpdateAsync` (Task 26)
@@ -234,7 +234,7 @@ spelling lives in one place, `Http/WireNames.cs`.
 #### Search
 
 - [x] `GET /api/v2/search`: `Search.SearchAsync`, with `SearchParameters` and `SearchType` (Task 22)
-- [ ] `GET /api/v1/search` (removed in 3.0): not planned, replaced by v2 (Task 33)
+- [ ] `GET /api/v1/search` (removed in 3.0): not planned, replaced by v2, which every server the library covers serves (confirmed at Task 33)
 
 #### Instance and discovery
 
@@ -254,13 +254,13 @@ spelling lives in one place, `Http/WireNames.cs`.
 - [x] `GET /api/v1/trends/statuses`: `Trends.GetStatusesAsync` (Task 22)
 - [x] `GET /api/v1/trends/links`: `Trends.GetLinksAsync` (Task 22)
 - [x] `GET /api/v1/directory`: `Directory.GetAsync`, with `DirectoryParameters` and `DirectoryOrder` (Task 22)
-- [x] `GET /api/v1/announcements`: `Announcements.GetAllAsync`, without a `with_dismissed` parameter, which no Mastodon version reads (Task 25)
+- [x] `GET /api/v1/announcements`: `Announcements.GetAsync`, without a `with_dismissed` parameter, which no Mastodon version reads (Task 25)
 - [x] `POST /api/v1/announcements/:id/dismiss`: `Announcements.DismissAsync` (Task 25)
 - [x] `PUT /api/v1/announcements/:id/reactions/:name`: `Announcements.AddReactionAsync`; the 400 for reactions turned off (5.0) is a `MastodonBadRequestException` (Task 25)
 - [x] `DELETE /api/v1/announcements/:id/reactions/:name`: `Announcements.RemoveReactionAsync` (Task 25)
 - [x] `GET /health`: `Instance.IsHealthyAsync` (Task 6)
 - [x] `GET /api/oembed`: `Instance.GetOEmbedAsync`, returning `OEmbed` (Task 6)
-- [ ] `GET /api/proofs` (removed in 3.5): not planned, identity proofs are gone (Task 33)
+- [ ] `GET /api/proofs` (removed in 3.5): not planned, identity proofs are gone (confirmed at Task 33)
 
 Named in the plan but not on the documentation's methods pages as of 2026-12-04: Mastodon serves
 it since 4.0 (`Api::V1::Instances::LanguagesController`, which its web app reads), with each
@@ -282,7 +282,7 @@ language's `code` and `name`:
 - [x] `GET /api/v1/collections/:id`: `Collections.GetAsync` (Task 24)
 - [x] `GET /api/v1/accounts/:account_id/collections`: `Collections.GetForAccountAsync` (Task 24)
 - [x] `GET /api/v1/accounts/:account_id/in_collections`: `Collections.GetContainingAsync` (Task 24)
-- [x] `PATCH /api/v1/collections/:id`: `Collections.UpdateAsync` (Task 24)
+- [x] `PATCH /api/v1/collections/:id`: `Collections.UpdateAsync` (Task 24); it cannot remove the hashtag, which Mastodon does only for a JSON `null` (Task 33)
 - [x] `DELETE /api/v1/collections/:id`: `Collections.DeleteAsync` (Task 24)
 - [x] `POST /api/v1/collections/:collection_id/items`: `Collections.AddAccountAsync` (Task 24)
 - [x] `DELETE /api/v1/collections/:collection_id/items/:id`: `Collections.RemoveItemAsync` (Task 24)
@@ -324,7 +324,7 @@ language's `code` and `name`:
 - [x] `GET /api/v1/admin/ip_blocks`: `Admin.IpBlocks.GetAsync` (Task 28)
 - [x] `GET /api/v1/admin/ip_blocks/:id`: `Admin.IpBlocks.GetByIdAsync` (Task 28)
 - [x] `POST /api/v1/admin/ip_blocks`: `Admin.IpBlocks.CreateAsync`, with the `AdminIpBlockSeverity` open enum (Task 28)
-- [x] `PUT /api/v1/admin/ip_blocks/:id`: `Admin.IpBlocks.UpdateAsync`, with `AdminIpBlockParameters` (Task 28)
+- [x] `PUT /api/v1/admin/ip_blocks/:id`: `Admin.IpBlocks.UpdateAsync`, with `AdminIpBlockParameters` (Task 28); it cannot make an expiring block permanent, which Mastodon does only for a JSON `null` (Task 33)
 - [x] `DELETE /api/v1/admin/ip_blocks/:id`: `Admin.IpBlocks.DeleteAsync` (Task 28)
 - [x] `GET /api/v1/admin/canonical_email_blocks`: `Admin.CanonicalEmailBlocks.GetAsync` (Task 28)
 - [x] `GET /api/v1/admin/canonical_email_blocks/:id`: `Admin.CanonicalEmailBlocks.GetByIdAsync` (Task 28)
@@ -395,7 +395,7 @@ each against Mastodon's routes, controllers and serializers (`config/routes/api.
 - [x] `FilterKeyword`: `FilterKeyword` (Task 4)
 - [x] `FilterResult`: `FilterResult` (Task 4)
 - [x] `FilterStatus`: `FilterStatus` (Task 4)
-- [ ] `IdentityProof` (deprecated in 3.5): not planned, identity proofs are gone (Task 33)
+- [ ] `IdentityProof` (deprecated in 3.5): not planned, identity proofs are gone (confirmed at Task 33)
 - [x] `Instance`: `Instance` and its parts, `configuration.collections`, `wrapstodon` and `configuration.vapid` included (Task 6)
 - [x] `InstanceIcon`: `InstanceIcon`, a part of `Instance` (Task 6)
 - [x] `List`: `MastodonList`, with the `ListRepliesPolicy` open enum (Task 16)
@@ -440,7 +440,7 @@ each against Mastodon's routes, controllers and serializers (`config/routes/api.
 - [x] `Translation::Poll`, `Translation::Poll::Option` and `Translation::Attachment`: `StatusTranslationPoll`, `StatusTranslationPollOption` and `StatusTranslationAttachment` (Task 15)
 - [x] `V1::Filter`: `LegacyFilter` (Task 19)
 - [x] `V1::Instance`: `LegacyInstance` (Task 6)
-- [ ] `V1::NotificationPolicy` (deprecated): not planned, the documentation says it never shipped in a release, and v2 replaces it (Task 23; Task 33 confirms)
+- [ ] `V1::NotificationPolicy` (deprecated): not planned, the documentation says it never shipped in a release, and v2 replaces it (Task 23; confirmed at Task 33)
 - [x] `WebPushSubscription`: `WebPushSubscription`, its `alerts` a `PushAlerts` (Task 26)
 
 ## Part 2: The other servers
@@ -477,16 +477,16 @@ it, and corrects the path here if the source differs.
 
 Sources, read on 2026-12-04: Pleroma's *Chats* page (`docs-develop.pleroma.social/backend/development/API/chats/`), and its `ChatController`, `ChatOperation`, `ChatView` and `Chat.MessageReferenceView` from the official GitHub mirror (`pleroma-social/pleroma`, `develop`), since `git.pleroma.social` answered automated reads with 404. Akkoma removed chats in 2022.08 (its `CHANGELOG.md`, read from a GitHub mirror, since `akkoma.dev` refuses automated reads).
 
-- [x] `GET /api/v2/pleroma/chats` (`with_muted`, `pinned`, paged by the `Link` header): `Chats.GetAllAsync` (Task 30)
+- [x] `GET /api/v2/pleroma/chats` (`with_muted`, `pinned`, paged by the `Link` header): `Chats.GetAsync` (Task 30)
 - [x] `POST /api/v1/pleroma/chats/by-account-id/:id`: `Chats.GetOrCreateAsync` (Task 30)
-- [x] `GET /api/v1/pleroma/chats/:id`: `Chats.GetAsync` (Task 30)
+- [x] `GET /api/v1/pleroma/chats/:id`: `Chats.GetByIdAsync` (Task 30)
 - [x] `GET /api/v1/pleroma/chats/:id/messages` (paged by the `Link` header): `Chats.GetMessagesAsync` (Task 30)
 - [x] `POST /api/v1/pleroma/chats/:id/messages` (`content`, `media_id`, the `Idempotency-Key` header): `Chats.SendAsync` with `ChatMessageParameters` (Task 30)
 - [x] `DELETE /api/v1/pleroma/chats/:id/messages/:message_id`, returning the message: `Chats.DeleteMessageAsync` (Task 30)
 - [x] `POST /api/v1/pleroma/chats/:id/read` (`last_read_id`, which Pleroma requires): `Chats.MarkReadAsync` (Task 30)
 - [x] `POST /api/v1/pleroma/chats/:id/messages/:message_id/read`: `Chats.MarkMessageReadAsync` (Task 30)
 - [x] `POST /api/v1/pleroma/chats/:id/pin` and `…/unpin`: `Chats.PinAsync` and `Chats.UnpinAsync` (Task 30)
-- [ ] `GET /api/v1/pleroma/chats`, the unpaged list `v2` replaces: not covered, `Chats.GetAllAsync` reads `v2` (Task 30)
+- [ ] `GET /api/v1/pleroma/chats`, the unpaged list `v2` replaces: not covered, `Chats.GetAsync` reads `v2` (Task 30)
 - [x] `Chat` (`id`, `account`, `unread`, `last_message`, `updated_at`, `pinned`) and `ChatMessage` (`id`, `chat_id`, `account_id`, `content`, `created_at`, `emojis`, `attachment`, `card`, `unread`, `idempotency_key`): `Chat` and `ChatMessage` (Task 30)
 - [x] `pleroma:chat_mention` notifications, with `chat_message`: `NotificationType.PleromaChatMention` and `Notification.ChatMessage` (Task 30)
 - [x] `pleroma:chat_update` stream events, whose payload is the chat, on `user:pleroma_chat`: `ChatUpdateEvent` and `StreamName.UserPleromaChat` (Task 30)

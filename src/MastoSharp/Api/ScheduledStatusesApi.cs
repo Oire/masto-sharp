@@ -28,7 +28,7 @@ public sealed class ScheduledStatusesApi {
     /// <returns>The page of scheduled statuses.</returns>
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<Page<ScheduledStatus>> GetAllAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
+    public Task<Page<ScheduledStatus>> GetAsync(Paging? paging = null, CancellationToken cancellationToken = default) {
         var query = new QueryBuilder();
         paging?.AddTo(query);
 
@@ -45,7 +45,7 @@ public sealed class ScheduledStatusesApi {
     /// The user has no scheduled status with that ID (it may have been posted already).
     /// </exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<ScheduledStatus> GetAsync(string id, CancellationToken cancellationToken = default) =>
+    public Task<ScheduledStatus> GetByIdAsync(string id, CancellationToken cancellationToken = default) =>
         client.Http.GetAsync(ItemPath(id), query: null, MastodonJsonContext.Default.ScheduledStatus, cancellationToken);
 
     /// <summary>

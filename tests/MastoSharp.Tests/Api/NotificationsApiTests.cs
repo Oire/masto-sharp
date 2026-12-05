@@ -412,6 +412,30 @@ public class NotificationsApiTests {
     }
 
     [Fact]
+    public async Task GetById_WhenTheServerCannotBeDetected_UsesThePluralPath() {
+        // Only the notification route answers: every detection request is a 404.
+        const string uri = NotificationsUri + "/9017";
+        handler.On(HttpMethod.Get, uri).WithBody(FixtureItem("mastodon/notifications.json", 0));
+        var client = handler.CreateMastodonClient();
+
+        var notification = await client.Notifications.GetByIdAsync("9017");
+
+        handler.Requests[^1].Uri.AbsoluteUri.Should().Be(uri);
+        notification.Type.Should().Be(NotificationType.Mention);
+        client.Server.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Dismiss_WhenTheServerCannotBeDetected_UsesThePluralPath() {
+        const string uri = NotificationsUri + "/9017/dismiss";
+        handler.On(HttpMethod.Post, uri).WithBody("{}");
+
+        await handler.CreateMastodonClient().Notifications.DismissAsync("9017");
+
+        handler.Requests[^1].Uri.AbsoluteUri.Should().Be(uri);
+    }
+
+    [Fact]
     public void AnEmojiTheServerSentItself_WinsOverTheReactionObject() {
         const string json = """
             {"id":"1","type":"emoji_reaction","emoji":"❄","emoji_url":null,

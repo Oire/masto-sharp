@@ -78,9 +78,7 @@ public sealed class StatusesApi {
     /// <exception cref="MastodonValidationException">
     /// The server refused the status, such as a text over its character limit, with the details.
     /// </exception>
-    /// <exception cref="MastodonException">
-    /// The request, or the detection of the server for a quote, failed otherwise.
-    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public async Task<Status> PostAsync(PostStatusParameters parameters, CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(parameters);
         parameters.Validate(nameof(parameters));
@@ -116,9 +114,7 @@ public sealed class StatusesApi {
     /// <exception cref="MastodonValidationException">
     /// The server refused the status or the time, with the details.
     /// </exception>
-    /// <exception cref="MastodonException">
-    /// The request, or the detection of the server for a quote, failed otherwise.
-    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public async Task<ScheduledStatus> ScheduleAsync(
         PostStatusParameters parameters, DateTimeOffset at, CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(parameters);
@@ -589,13 +585,18 @@ public sealed class StatusesApi {
         return $"{StatusesPath}/{Uri.EscapeDataString(id)}";
     }
 
-    // The server is asked only for a quote, so a post without one never waits for detection.
+    // The server is asked only for a quote, so a post without one never waits for detection. A
+    // server that cannot be detected gets Mastodon's quoted_status_id, as any server not named does.
     private async Task<bool> QuotesAsQuoteIdAsync(PostStatusParameters parameters, CancellationToken cancellationToken) {
         if (string.IsNullOrEmpty(parameters.QuotedStatusId)) {
             return false;
         }
 
-        return TakesQuoteId(await client.GetServerAsync(cancellationToken).ConfigureAwait(false));
+        try {
+            return TakesQuoteId(await client.GetServerAsync(cancellationToken).ConfigureAwait(false));
+        } catch (MastodonException) {
+            return false;
+        }
     }
 
     // Mitra, Fedibird, Friendica and Sharkey take a quote only as quote_id (their status

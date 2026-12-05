@@ -28,5 +28,10 @@ public sealed record AdminIpBlockParameters {
     /// fraction of a second dropped), or <see langword="null"/> (the default) to leave it. At
     /// least one second.
     /// </summary>
+    /// <remarks>
+    /// A block that expires cannot be made permanent here: Mastodon does that only for a JSON
+    /// <c>null</c>, which the library never sends. Delete the block and create it again without
+    /// an expiry instead. A later version may add a way.
+    /// </remarks>
     public TimeSpan? ExpiresIn { get; init; }
 }

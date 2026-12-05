@@ -30,7 +30,7 @@ public sealed class AnnouncementsApi {
     /// <returns>The announcements; empty when there are none.</returns>
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<IReadOnlyList<Announcement>> GetAllAsync(CancellationToken cancellationToken = default) =>
+    public Task<IReadOnlyList<Announcement>> GetAsync(CancellationToken cancellationToken = default) =>
         client.Http.GetAsync(
             AnnouncementsPath, query: null, MastodonJsonContext.Default.IReadOnlyListAnnouncement, cancellationToken);
 

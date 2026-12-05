@@ -39,7 +39,7 @@ public sealed class ChatsApi {
     /// <returns>The page of chats.</returns>
     /// <exception cref="MastodonUnauthorizedException">The client has no token, or the token is no longer valid.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<Page<Chat>> GetAllAsync(
+    public Task<Page<Chat>> GetAsync(
         bool withMuted = false, bool pinnedOnly = false, Paging? paging = null,
         CancellationToken cancellationToken = default) {
         var query = new QueryBuilder()
@@ -76,7 +76,7 @@ public sealed class ChatsApi {
     /// <exception cref="ArgumentException"><paramref name="chatId"/> is empty.</exception>
     /// <exception cref="MastodonNotFoundException">The user has no chat with that ID.</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public Task<Chat> GetAsync(string chatId, CancellationToken cancellationToken = default) =>
+    public Task<Chat> GetByIdAsync(string chatId, CancellationToken cancellationToken = default) =>
         client.Http.GetAsync(ChatPath(chatId), query: null, MastodonJsonContext.Default.Chat, cancellationToken);
 
     /// <summary>

@@ -33,6 +33,32 @@ dotnet add package Oire.MastoSharp
 
 Targets .NET 10.
 
+## What it covers
+
+Every method and entity of Mastodon's client API as of Mastodon 5.0, each listed with the C#
+member that covers it in [docs/coverage.md](docs/coverage.md), which also names the few
+endpoints left out and why. A `MastodonClient` holds one API group per property:
+
+- Reading: `Timelines` (home, public, hashtag, list, link, favorites, bookmarks), `Statuses`
+  (threads, edits and their history, translation, quotes), `Polls`, `Search`, `Trends`,
+  `Directory`, `Suggestions`, `Instance` (the instance document, custom emoji, rules, policies).
+- Posting: `Statuses` (posting, scheduling, editing, deleting, boosting, favoriting,
+  bookmarking, pinning), `Media` (upload with processing), `ScheduledStatuses`.
+- Notifications: `Notifications` (the plain list, the notification policy and filtered
+  requests) and `GroupedNotifications`; `Conversations` and `Markers`.
+- The account: `Accounts` (accounts, relationships, following, blocking and muting, sign-up),
+  `Profile`, `Lists`, `Filters` and `LegacyFilters`, `FollowRequests`, `Blocks`, `Mutes`,
+  `DomainBlocks`, `Reports`, `Tags`, `FeaturedTags`, `Collections`, `Announcements`,
+  `AnnualReports`.
+- `Streaming` (WebSockets, with reconnection) and `Push` (Web Push subscriptions; decryption in
+  `Oire.MastoSharp.Push`).
+- `Admin`: the moderation API, in `Oire.MastoSharp.Admin`.
+- The other servers' extensions, in `Oire.MastoSharp.Extensions`: `Reactions`, `Chats`,
+  `InteractionPolicies` and `InteractionRequests`.
+
+Outside the client, `MastodonAuthorization` signs in and `ServerDetector` finds the server, since
+both come before there is a token.
+
 ## Usage
 
 Every call is async and takes an optional `CancellationToken`, last. The examples below leave
@@ -57,9 +83,16 @@ Console.WriteLine(server.ApiBaseUri);    // https://social.example.com/
 Console.WriteLine(server.AccountDomain); // example.com
 ```
 
+The detected software is one of Mastodon (glitch-soc and Hometown included), Fedibird,
+GoToSocial, Akkoma, Pleroma, Friendica, Mitra, Iceshrimp.NET, Sharkey, Firefish, Pixelfed, Hollo,
+snac and Takahē, or any other name, kept as the server reports it. A split-domain server, whose
+accounts are `@alice@example.com` while its API is at `social.example.com`, is found from either.
+
 `ServerFeatures` answers whether that server supports a feature: `Supported`, `Unsupported`, or
 `Unknown` for a server the library knows too little about, where trying the call and handling
-the error is the way to find out.
+the error is the way to find out. Mastodon is answered from its version and API version, the
+other servers from tables written from their own documentation and changelogs. Every member a
+server may lack names its `ServerFeature` in its documentation.
 
 ```csharp
 var grouped = ServerFeatures.Get(server, ServerFeature.GroupedNotifications); // Supported
@@ -157,6 +190,23 @@ Console.WriteLine(context.Ancestors.Count);   // 1
 Console.WriteLine(context.Descendants.Count); // 2
 ```
 
+### Another server's timeline
+
+A client without a token makes anonymous calls, which is how to read another server's public
+timeline where that server lets visitors read it:
+
+```csharp
+using Oire.MastoSharp.Api;
+
+var other = new MastodonClient(new Uri("https://other.example.org"), accessToken: null);
+var local = await other.Timelines.GetPublicAsync(new PublicTimelineParameters { Local = true });
+
+Console.WriteLine(local.Items.Count); // 2
+```
+
+A server that keeps its timelines to signed-in users answers with an error, a
+`MastodonUnauthorizedException` or a `MastodonValidationException` depending on the server.
+
 ### Posting
 
 `PostAsync` sends an idempotency key with every post, so a request sent twice after a dropped
@@ -194,7 +244,23 @@ await client.Statuses.PostAsync(new PostStatusParameters {
 
 `MediaUploadOptions` reports the bytes sent and bounds the processing wait. With
 `MastodonClientOptions.RequireMediaDescriptions` on, an upload without a description is refused
-before anything is sent.
+before anything is sent, and so is clearing one: a safety net for an application that asks for
+descriptions in its own interface, so that none slips through.
+
+### Post formats
+
+Plain text is every server's format. Some servers also take Markdown, HTML or BBCode, which the
+detected `ServerInfo.PostFormats` lists (an administrator can turn them off, so the list comes
+from the server, not from its software):
+
+```csharp
+if (server.PostFormats.Contains(StatusContentType.Markdown)) {
+    await client.Statuses.PostAsync(new PostStatusParameters {
+        Text = "The night train was *forty minutes* late again.",
+        ContentType = StatusContentType.Markdown,
+    });
+}
+```
 
 ### Streaming
 
@@ -252,12 +318,14 @@ enumeration with a `MastodonUnauthorizedException`. For your own tests,
 `InMemoryStreamingTransport` (`StreamingOptions.Transport`) feeds a connection the events you
 build.
 
-### Errors and rate limits
+### Errors, timeouts and rate limits
 
 Every failure is a `MastodonException`. A response with an error status has its own type, with
-the server's `Error` and `ErrorDescription`; a connection failure or a timeout is a
-`MastodonConnectionException`. Only your own cancellation stays an
-`OperationCanceledException`.
+the server's `Error` and `ErrorDescription`: 400, 401, 403, 404 (and 410, which GoToSocial
+answers for a deleted post), 409, 422 (with each field's details), 429 and server errors. A
+connection failure or a timeout is a `MastodonConnectionException`. Only your own cancellation
+stays an `OperationCanceledException`. The library never retries and never waits out a rate
+limit: your retry policy decides, from `IsTransient` and `RetryAfter`.
 
 ```csharp
 try {
@@ -272,6 +340,12 @@ try {
     // No connection, a timeout or a server error: try again later.
 }
 ```
+
+Each request may take `MastodonClientOptions.RequestTimeout` (30 seconds by default), and each
+upload `UploadTimeout` (10 minutes). Without an `HttpClient` of yours, every client shares one
+the library creates; if you pass your own, set its `Timeout` to `Timeout.InfiniteTimeSpan`, since
+the library applies its own timeouts and the default 100 seconds would cut a long upload short,
+and give its handler `AutomaticDecompression = DecompressionMethods.All`.
 
 The rate-limit headers of the latest response are in `client.LastRateLimit`:
 
@@ -292,6 +366,75 @@ on other servers, use the plain list throughout.
 `ServerFeatures.Get(server, ServerFeature.GroupedNotifications)` tells you which applies.
 Streaming delivers plain notifications on every server.
 
+### The other servers' extensions
+
+What other servers add to Mastodon's API is covered where a client can use it, each gated by its
+`ServerFeature`:
+
+- emoji reactions on posts (`Status.EmojiReactions`, and `client.Reactions` to react, unreact
+  and list who reacted), on Akkoma, Pleroma, Mitra, Fedibird, Iceshrimp.NET, Sharkey and
+  Firefish, each on its own paths;
+- Pleroma's chats (`client.Chats`) and Akkoma's bubble timeline
+  (`Timelines.GetBubbleAsync`);
+- local-only posts (`PostStatusParameters.LocalOnly`, or `StatusVisibility.Local` on Akkoma and
+  Pleroma; `Status.LocalOnly` reads both) and expiring posts (`PostStatusParameters.ExpiresIn`);
+- quotes on the servers that had them before Mastodon, posted with the field each server takes
+  and read from each server's shape into `Status.Quote`;
+- GoToSocial's interaction policies (`Status.InteractionPolicy`, `client.InteractionPolicies`
+  and `client.InteractionRequests`);
+- the post formats above, and the fields of Akkoma's and Pleroma's `pleroma` objects a client
+  can use (`Status.PlainTextContent`, `Account.IsAdmin` and others).
+
+The library sends a request the way the client's server takes it (the quote field, the
+reaction paths, Sharkey's single-notification path), so it asks which server that is: pass the
+detected `ServerInfo` as `MastodonClientOptions.Server`, or the client detects it on the first
+call that needs it.
+
+### Web Push
+
+`WebPushKeys` makes the keys a push subscription needs; keep `keys.Export()` with the account,
+in the system's credential store. Subscribe with the address your push service gave you:
+
+```csharp
+using Oire.MastoSharp.Push;
+
+var keys = WebPushKeys.Create();
+
+var subscription = await client.Push.SubscribeAsync(new PushSubscriptionParameters {
+    Endpoint = endpoint,
+    P256dh = keys.PublicKey,
+    Auth = keys.AuthSecret,
+    Standard = true,
+    Alerts = new PushAlerts { Mention = true, Follow = true },
+});
+
+Console.WriteLine(subscription.Alerts.Mention); // True
+```
+
+When a push reaches your endpoint, `WebPushDecryptor.Decrypt(keys, body, …)` takes its body and
+its encryption headers and returns a `PushNotification`: the notification's ID and type, and a
+title and text ready to show. `Standard` asks for RFC 8291's encoding (Mastodon 4.4,
+`ServerFeature.StandardWebPush`); the decryptor reads that and the older one alike.
+
+### The admin API
+
+Moderators reach the admin API through `client.Admin`, with a token that has the `admin:read`
+and `admin:write` scopes it needs (`OAuthScopes` names each):
+
+```csharp
+using Oire.MastoSharp.Admin;
+
+var pending = await client.Admin.Accounts.GetAsync(
+    new AdminAccountParameters { Status = AdminAccountStatus.Pending });
+
+foreach (var account in pending.Items) {
+    await client.Admin.Accounts.ApproveAsync(account.Id);
+}
+```
+
+It covers accounts, reports, domain blocks and allows, e-mail domain and canonical e-mail
+blocks, IP blocks, trends, hashtags, the dashboard's metrics, and Mastodon 5.0's server checks.
+
 ### Blocks and mutes
 
 `client.Blocks`, `client.Mutes` and `client.DomainBlocks` list the accounts and servers the user
@@ -299,6 +442,43 @@ blocks or mutes, a page at a time; blocking or muting one account is `client.Acc
 or `MuteAsync`. Nothing lists who blocks or mutes the user, because no server exposes it: ask
 about one account at a time with `client.Accounts.GetRelationshipsAsync`, whose
 `Relationship.BlockedBy` says whether that account blocks the user.
+
+### Names and spelling
+
+C# names are American English and PascalCase (`FavoriteAsync`, `Status.Favorited`), and
+otherwise keep Mastodon's own terms (`Status`, `Reblog` for a boost), so they are easy to find
+next to Mastodon's documentation. Mastodon's paths, JSON names and notification type spell
+favorite the British way, and the library sends that spelling unchanged, since a server
+understands no other. Mastodon 5.0's interface calls favorites "likes", bookmarks "saved posts"
+and lists "custom feeds", but its API keeps the old names, and so does the library. A few types
+are named apart from common .NET names: `MastodonList`, `StatusContext`, `StatusApplication`,
+`OAuthToken`.
+
+## What is not covered
+
+- Misskey's own API, which is not Mastodon's: a Misskey server without a Mastodon-compatible
+  layer is detected and reported as unsupported. Sharkey's and Iceshrimp.NET's Mastodon layers
+  are covered like any other server's.
+- Server-to-server ActivityPub: signing requests, fetching actors and objects directly.
+- Endpoints Mastodon removed or replaced (each listed in [docs/coverage.md](docs/coverage.md)
+  with its reason), and the web interface's own routes.
+- Two changes Mastodon makes only for a JSON `null`, which the library never sends: removing a
+  collection's hashtag, and making an expiring IP block permanent (delete it and create it again).
+
+## Contributing
+
+Issues and pull requests are welcome. A few rules keep the library as it is:
+
+- One type per file, named after it, and no nested types; `SourceLayoutTests` checks it.
+- Every public member has a doc comment and its line in `src/MastoSharp/PublicAPI.Unshipped.txt`;
+  the build fails otherwise.
+- Test fixtures are JSON written by hand from the API documentation, with invented content
+  (`alice` and `bob` at `example.com`), never copied from the documentation or from real posts.
+- Every example in this README has its test in `tests/MastoSharp.Tests/ReadmeExampleTests.cs`.
+- A live suite runs against GoToSocial and Mastodon in Docker; [TESTING.md](TESTING.md) says how
+  to run it.
+
+[CLAUDE.md](CLAUDE.md) has the full conventions and the commands CI runs.
 
 ## License
 

@@ -67,6 +67,18 @@ public class PostingExtensionsTests {
     }
 
     [Fact]
+    public async Task Post_AQuote_WhenTheServerCannotBeDetected_SendsQuotedStatusId() {
+        // Only the statuses route answers: every detection request is a 404.
+        handler.On(HttpMethod.Post, StatusesUri).WithFixture("mastodon/status-posted.json");
+        var client = handler.CreateMastodonClient();
+
+        await client.Statuses.PostAsync(new PostStatusParameters { Text = "Look at this", QuotedStatusId = "Q1" });
+
+        AssertJson(handler.Requests[^1].Body, QuotedStatusIdBody);
+        client.Server.Should().BeNull();
+    }
+
+    [Fact]
     public async Task Post_WithoutAQuote_DoesNotDetectTheServer() {
         handler.On(HttpMethod.Post, StatusesUri).WithFixture("mastodon/status-posted.json");
         var client = handler.CreateMastodonClient();

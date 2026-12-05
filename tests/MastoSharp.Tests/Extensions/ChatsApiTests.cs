@@ -27,7 +27,7 @@ public class ChatsApiTests {
             .WithFixture("pleroma/chats.json")
             .WithHeader("Link", $"<{Base}/api/v2/pleroma/chats?max_id=8>; rel=\"next\"");
 
-        var page = await handler.CreateMastodonClient().Chats.GetAllAsync();
+        var page = await handler.CreateMastodonClient().Chats.GetAsync();
 
         var request = handler.Requests.Single();
         request.Method.Should().Be(HttpMethod.Get);
@@ -53,7 +53,7 @@ public class ChatsApiTests {
     public async Task GetAll_WithMutedAndPinnedOnly_SendsBoth_AndThePaging() {
         handler.On(HttpMethod.Get, Base + "/api/v2/pleroma/chats").WithFixture("pleroma/chats.json");
 
-        await handler.CreateMastodonClient().Chats.GetAllAsync(
+        await handler.CreateMastodonClient().Chats.GetAsync(
             withMuted: true, pinnedOnly: true, paging: new Paging { MaxId = "9", Limit = 5 });
 
         handler.Requests.Single().Uri.Query.Should().Be("?with_muted=true&pinned=true&max_id=9&limit=5");
@@ -75,7 +75,7 @@ public class ChatsApiTests {
     public async Task Get_ReadsOneChat_WithItsIdEscaped() {
         handler.On(HttpMethod.Get, ChatsUri + "/a%2Fb").WithFixture("pleroma/chat.json");
 
-        var chat = await handler.CreateMastodonClient().Chats.GetAsync("a/b");
+        var chat = await handler.CreateMastodonClient().Chats.GetByIdAsync("a/b");
 
         handler.Requests.Single().Uri.AbsoluteUri.Should().Be(ChatsUri + "/a%2Fb");
         chat.Account.DisplayName.Should().Be("Frank");
@@ -189,7 +189,7 @@ public class ChatsApiTests {
     public async Task EmptyIds_AreRefused_WithTheCallersParameterName() {
         var chats = handler.CreateMastodonClient().Chats;
 
-        (await FluentActions.Awaiting(() => chats.GetAsync("")).Should().ThrowAsync<ArgumentException>())
+        (await FluentActions.Awaiting(() => chats.GetByIdAsync("")).Should().ThrowAsync<ArgumentException>())
             .Which.ParamName.Should().Be("chatId");
         (await FluentActions.Awaiting(() => chats.GetOrCreateAsync("")).Should().ThrowAsync<ArgumentException>())
             .Which.ParamName.Should().Be("accountId");

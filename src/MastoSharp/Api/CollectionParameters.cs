@@ -38,6 +38,11 @@ public sealed record CollectionParameters {
     /// <c>#</c>, or <see langword="null"/> (the default) for none, or to keep a changed
     /// collection's.
     /// </summary>
+    /// <remarks>
+    /// The library cannot remove a collection's hashtag: Mastodon removes it only for a JSON
+    /// <c>null</c>, which the library never sends, and answers an empty string with a
+    /// <see cref="MastodonValidationException"/>. A later version may add a way.
+    /// </remarks>
     public string? TagName { get; init; }
 
     /// <summary>

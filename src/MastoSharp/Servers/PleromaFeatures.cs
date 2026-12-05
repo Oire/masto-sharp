@@ -38,7 +38,7 @@ internal static class PleromaFeatures {
             [ServerFeature.MediaV2] = FeatureGate.Since(2, 1, 0),
 
             // CHANGELOG 2.1.0 added chats; 2.3.0 the paged GET /api/v2/pleroma/chats, which
-            // Chats.GetAllAsync reads. 2.11.0 lets an administrator turn chats off.
+            // Chats.GetAsync reads. 2.11.0 lets an administrator turn chats off.
             [ServerFeature.Chats] = FeatureGate.Since(2, 3, 0),
 
             // CHANGELOG 2.3.0: "Support for local-only statuses" (the local visibility).

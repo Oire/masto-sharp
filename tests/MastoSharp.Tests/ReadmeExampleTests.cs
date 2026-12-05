@@ -1,8 +1,10 @@
 using System.Net;
 using System.Text;
+using Oire.MastoSharp.Admin;
 using Oire.MastoSharp.Api;
 using Oire.MastoSharp.Auth;
 using Oire.MastoSharp.Models;
+using Oire.MastoSharp.Push;
 using Oire.MastoSharp.Servers;
 using Oire.MastoSharp.Streaming;
 using Oire.MastoSharp.Tests.TestSupport;
@@ -146,6 +148,22 @@ public class ReadmeExampleTests {
     }
 
     [Fact]
+    public async Task AnotherServersTimeline_Section() {
+        handler.On(HttpMethod.Get, "https://other.example.org/api/v1/timelines/public")
+            .WithFixture("mastodon/timeline-public.json");
+
+        var other = new MastodonClient(
+            new Uri("https://other.example.org"), accessToken: null,
+            new MastodonClientOptions { HttpClient = handler.CreateClient() });
+        var local = await other.Timelines.GetPublicAsync(new PublicTimelineParameters { Local = true });
+
+        local.Items.Count.Should().Be(2);
+        var request = handler.Requests.Single();
+        request.Uri.Query.Should().Be("?local=true");
+        request.Header("Authorization").Should().BeNull();
+    }
+
+    [Fact]
     public async Task Posting_WithAnIdempotencyKey() {
         handler.On(HttpMethod.Post, ApiBase + "/api/v1/statuses").WithFixture("mastodon/status-posted.json");
         var client = CreateClient();
@@ -187,6 +205,28 @@ public class ReadmeExampleTests {
         media.Id.Should().Be("113598200000000001");
         handler.Requests.Select(request => request.Uri.AbsolutePath).Should().Equal("/api/v2/media", "/api/v1/statuses");
         handler.Requests[1].Body.Should().Contain("\"media_ids\":[\"113598200000000001\"]");
+    }
+
+    [Fact]
+    public async Task PostFormats_Section() {
+        handler.WithNodeInfo("social.example.com", "gotosocial/nodeinfo-links.json", "gotosocial/nodeinfo.json", "2.1")
+            .WithInstanceV2("social.example.com", "gotosocial/instance-v2.json");
+        var server = await new ServerDetector(handler.CreateOptions()).DetectAsync("social.example.com");
+        handler.On(HttpMethod.Post, ApiBase + "/api/v1/statuses").WithFixture("mastodon/status-posted.json");
+        var client = new MastodonClient(
+            server.ApiBaseUri, "access-token-Qp93sD",
+            new MastodonClientOptions { Server = server, HttpClient = handler.CreateClient() });
+
+        if (server.PostFormats.Contains(StatusContentType.Markdown)) {
+            await client.Statuses.PostAsync(new PostStatusParameters {
+                Text = "The night train was *forty minutes* late again.",
+                ContentType = StatusContentType.Markdown,
+            });
+        }
+
+        server.Software.Should().Be(ServerSoftware.GoToSocial);
+        handler.Requests[^1].Uri.AbsolutePath.Should().Be("/api/v1/statuses");
+        handler.Requests[^1].Body.Should().Contain("\"content_type\":\"text/markdown\"");
     }
 
     [Fact]
@@ -260,8 +300,56 @@ public class ReadmeExampleTests {
         lastMissed!.Complete.Should().BeTrue();
         newestId.Should().Be("113597900000000001");
         handler.Requests[^1].Uri.Query.Should().Contain("min_id=113598300000000001");
-        transport.SentMessages.Should().Equal("""{"type":"subscribe","stream":"user"}""",
-            """{"type":"subscribe","stream":"user"}""");
+        // The subscription is sent again on the new socket. Whether the first one reached the first
+        // socket depends on whether the queued disconnect closed it before SubscribeAsync sent: a
+        // send on a closed socket is dropped, since the reconnect sends every subscription anyway.
+        transport.SentMessages.Should().HaveCountGreaterThanOrEqualTo(1)
+            .And.OnlyContain(message => message == """{"type":"subscribe","stream":"user"}""");
+        transport.Connections.Should().HaveCount(2);
+    }
+
+    [Fact]
+    public async Task WebPush_Section() {
+        handler.On(HttpMethod.Post, ApiBase + "/api/v1/push/subscription").WithFixture("mastodon/push-subscription.json");
+        var client = CreateClient();
+        var endpoint = new Uri("https://push.example.com/send/alice-phone");
+
+        var keys = WebPushKeys.Create();
+
+        var subscription = await client.Push.SubscribeAsync(new PushSubscriptionParameters {
+            Endpoint = endpoint,
+            P256dh = keys.PublicKey,
+            Auth = keys.AuthSecret,
+            Standard = true,
+            Alerts = new PushAlerts { Mention = true, Follow = true },
+        });
+
+        subscription.Alerts.Mention.ToString().Should().Be("True");
+        var body = handler.Requests.Single().Body;
+        body.Should().Contain(keys.PublicKey).And.Contain("\"standard\":true");
+        WebPushKeys.Import(keys.Export()).PublicKey.Should().Be(keys.PublicKey);
+    }
+
+    [Fact]
+    public async Task TheAdminApi_Section() {
+        handler.On(HttpMethod.Get, ApiBase + "/api/v2/admin/accounts").WithFixture("mastodon/admin-accounts.json");
+        handler.On(HttpMethod.Post, ApiBase + "/api/v1/admin/accounts/113600011122233344/approve")
+            .WithFixture("mastodon/admin-account.json");
+        handler.On(HttpMethod.Post, ApiBase + "/api/v1/admin/accounts/109302436954722020/approve")
+            .WithFixture("mastodon/admin-account.json");
+        var client = CreateClient();
+
+        var pending = await client.Admin.Accounts.GetAsync(
+            new AdminAccountParameters { Status = AdminAccountStatus.Pending });
+
+        foreach (var account in pending.Items) {
+            await client.Admin.Accounts.ApproveAsync(account.Id);
+        }
+
+        handler.Requests[0].Uri.Query.Should().Contain("status=pending");
+        handler.Requests.Skip(1).Select(request => request.Uri.AbsolutePath).Should().Equal(
+            "/api/v1/admin/accounts/113600011122233344/approve",
+            "/api/v1/admin/accounts/109302436954722020/approve");
     }
 
     [Fact]

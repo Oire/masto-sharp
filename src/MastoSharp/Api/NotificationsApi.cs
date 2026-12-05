@@ -60,6 +60,8 @@ public sealed class NotificationsApi {
     /// Sharkey serves it at <c>/api/v1/notification/:id</c> (singular), which the client uses
     /// there, from the server it talks to (<see cref="MastodonClient.GetServerAsync"/>, which
     /// detects it on the first call when <see cref="MastodonClientOptions.Server"/> was not given).
+    /// When the server cannot be detected, the client uses Mastodon's path, and tries detecting
+    /// again on the next call.
     /// </remarks>
     /// <param name="id">The notification's ID.</param>
     /// <param name="supportedTypes">
@@ -72,9 +74,7 @@ public sealed class NotificationsApi {
     /// <returns>The notification.</returns>
     /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
     /// <exception cref="MastodonNotFoundException">The user has no notification with that ID.</exception>
-    /// <exception cref="MastodonException">
-    /// The request, or the detection of the server, failed otherwise.
-    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public async Task<Notification> GetByIdAsync(
         string id, IReadOnlyList<NotificationType>? supportedTypes = null,
         CancellationToken cancellationToken = default) {
@@ -100,9 +100,7 @@ public sealed class NotificationsApi {
     /// <returns>A task that completes when the server has dismissed it.</returns>
     /// <exception cref="ArgumentException"><paramref name="id"/> is empty.</exception>
     /// <exception cref="MastodonNotFoundException">The user has no notification with that ID.</exception>
-    /// <exception cref="MastodonException">
-    /// The request, or the detection of the server, failed otherwise.
-    /// </exception>
+    /// <exception cref="MastodonException">The request failed otherwise.</exception>
     public async Task DismissAsync(string id, CancellationToken cancellationToken = default) {
         ArgumentException.ThrowIfNullOrEmpty(id);
 
@@ -238,7 +236,7 @@ public sealed class NotificationsApi {
     /// filtered. Mastodon 4.3 (<see cref="Servers.ServerFeature.NotificationPolicy"/>).
     /// </summary>
     /// <remarks>
-    /// The server merges the notifications in the background; <see cref="GetRequestsMergedAsync"/>
+    /// The server merges the notifications in the background; <see cref="AreRequestsMergedAsync"/>
     /// and the stream's <see cref="Streaming.NotificationsMergedEvent"/> say when it is done.
     /// </remarks>
     /// <param name="id">The request's ID.</param>
@@ -307,7 +305,7 @@ public sealed class NotificationsApi {
     /// <returns><see langword="true"/> once every accepted request is merged.</returns>
     /// <exception cref="MastodonNotFoundException">The server has no notification requests (before Mastodon 4.3).</exception>
     /// <exception cref="MastodonException">The request failed otherwise.</exception>
-    public async Task<bool> GetRequestsMergedAsync(CancellationToken cancellationToken = default) {
+    public async Task<bool> AreRequestsMergedAsync(CancellationToken cancellationToken = default) {
         var merged = await client.Http
             .GetAsync(RequestsPath + "/merged", query: null, InternalJsonContext.Default.NotificationRequestsMerged,
                 cancellationToken)
@@ -334,12 +332,24 @@ public sealed class NotificationsApi {
     }
 
     // Sharkey's Mastodon layer has the single notification at /api/v1/notification/:id, singular,
-    // in every release (its endpoints/notifications.ts), while its list stays plural.
+    // in every release (its endpoints/notifications.ts), while its list stays plural. A server that
+    // cannot be detected gets Mastodon's plural path, which every other server serves.
     private async Task<string> NotificationPathAsync(string id, CancellationToken cancellationToken) {
-        var server = await client.GetServerAsync(cancellationToken).ConfigureAwait(false);
-        var path = server.Software == ServerSoftware.Sharkey ? SharkeyNotificationPath : NotificationsPath;
+        var path = await IsSharkeyAsync(cancellationToken).ConfigureAwait(false)
+            ? SharkeyNotificationPath
+            : NotificationsPath;
 
         return $"{path}/{Uri.EscapeDataString(id)}";
+    }
+
+    private async Task<bool> IsSharkeyAsync(CancellationToken cancellationToken) {
+        try {
+            var server = await client.GetServerAsync(cancellationToken).ConfigureAwait(false);
+
+            return server.Software == ServerSoftware.Sharkey;
+        } catch (MastodonException) {
+            return false;
+        }
     }
 
     // Every method's ID parameter is named id, so the exception names the caller's parameter.

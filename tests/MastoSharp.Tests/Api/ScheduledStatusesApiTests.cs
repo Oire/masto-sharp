@@ -15,7 +15,7 @@ public class ScheduledStatusesApiTests {
             .WithFixture("mastodon/scheduled-statuses.json")
             .WithHeader("Link", $"<{ScheduledUri}?max_id=3224>; rel=\"next\", <{ScheduledUri}?min_id=3221>; rel=\"prev\"");
 
-        var page = await handler.CreateMastodonClient().ScheduledStatuses.GetAllAsync(Paging.Latest(40));
+        var page = await handler.CreateMastodonClient().ScheduledStatuses.GetAsync(Paging.Latest(40));
 
         var request = handler.Requests.Single();
         request.Method.Should().Be(HttpMethod.Get);
@@ -39,7 +39,7 @@ public class ScheduledStatusesApiTests {
     public async Task Get_SendsItsPath_AndReadsTheScheduledStatus() {
         handler.On(HttpMethod.Get, ScheduledUri + "/3221").WithFixture("mastodon/scheduled-status.json");
 
-        var scheduled = await handler.CreateMastodonClient().ScheduledStatuses.GetAsync("3221");
+        var scheduled = await handler.CreateMastodonClient().ScheduledStatuses.GetByIdAsync("3221");
 
         handler.Requests.Single().Uri.AbsoluteUri.Should().Be(ScheduledUri + "/3221");
         scheduled.Id.Should().Be("3221");
@@ -88,7 +88,7 @@ public class ScheduledStatusesApiTests {
         var scheduledStatuses = handler.CreateMastodonClient().ScheduledStatuses;
 
         Func<Task>[] calls = [
-            () => scheduledStatuses.GetAsync(""),
+            () => scheduledStatuses.GetByIdAsync(""),
             () => scheduledStatuses.RescheduleAsync("", DateTimeOffset.UnixEpoch),
             () => scheduledStatuses.CancelAsync(""),
         ];

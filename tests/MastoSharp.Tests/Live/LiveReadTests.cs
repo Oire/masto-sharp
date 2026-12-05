@@ -204,7 +204,7 @@ public class LiveReadTests {
         var client = await LiveServer.GetAliceAsync();
         await LiveServer.RequireFeatureAsync(client, ServerFeature.Announcements);
 
-        await client.Announcements.GetAllAsync();
+        await client.Announcements.GetAsync();
     }
 
     // Reads a page of two and the page after it; with full, both pages must have items.

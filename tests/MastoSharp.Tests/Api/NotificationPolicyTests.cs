@@ -310,7 +310,7 @@ public class NotificationPolicyTests {
     public async Task GetRequestsMerged_ReadsTheFlag(string body, bool expected) {
         handler.On(HttpMethod.Get, RequestsUri + "/merged").WithBody(body);
 
-        var merged = await handler.CreateMastodonClient().Notifications.GetRequestsMergedAsync();
+        var merged = await handler.CreateMastodonClient().Notifications.AreRequestsMergedAsync();
 
         var request = handler.Requests.Single();
         request.Method.Should().Be(HttpMethod.Get);

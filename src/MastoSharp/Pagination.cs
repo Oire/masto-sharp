@@ -28,7 +28,7 @@ public static class Pagination {
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="maxItems"/> is less than 1.</exception>
     public static async Task<GapFill<T>> FetchNewerAsync<T>(
         Func<Paging, CancellationToken, Task<Page<T>>> fetch, string newestKnownId, int maxItems,
-        CancellationToken cancellationToken) {
+        CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(fetch);
         ArgumentException.ThrowIfNullOrEmpty(newestKnownId);
         ArgumentOutOfRangeException.ThrowIfLessThan(maxItems, 1);

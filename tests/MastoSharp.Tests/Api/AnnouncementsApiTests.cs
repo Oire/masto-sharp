@@ -14,7 +14,7 @@ public class AnnouncementsApiTests {
     public async Task GetAll_SendsAGet_AndReadsEveryMember() {
         handler.On(HttpMethod.Get, AnnouncementsUri).WithFixture("mastodon/announcements.json");
 
-        var announcements = await handler.CreateMastodonClient().Announcements.GetAllAsync();
+        var announcements = await handler.CreateMastodonClient().Announcements.GetAsync();
 
         var request = handler.Requests.Single();
         request.Method.Should().Be(HttpMethod.Get);
@@ -73,7 +73,7 @@ public class AnnouncementsApiTests {
               "mentions":null,"reactions":[{"name":"👋","count":"2"}]}]
             """);
 
-        var announcement = (await handler.CreateMastodonClient().Announcements.GetAllAsync()).Single();
+        var announcement = (await handler.CreateMastodonClient().Announcements.GetAsync()).Single();
 
         announcement.ReactionsAllowed.Should().BeNull();
         announcement.Read.Should().BeNull();
@@ -94,7 +94,7 @@ public class AnnouncementsApiTests {
     public async Task GetAll_None_IsAnEmptyList() {
         handler.On(HttpMethod.Get, AnnouncementsUri).WithBody("[]");
 
-        (await handler.CreateMastodonClient().Announcements.GetAllAsync()).Should().BeEmpty();
+        (await handler.CreateMastodonClient().Announcements.GetAsync()).Should().BeEmpty();
     }
 
     [Fact]
@@ -103,7 +103,7 @@ public class AnnouncementsApiTests {
             .WithStatus(HttpStatusCode.Unauthorized)
             .WithBody("""{"error":"The access token is invalid"}""");
 
-        var act = () => handler.CreateMastodonClient(accessToken: null).Announcements.GetAllAsync();
+        var act = () => handler.CreateMastodonClient(accessToken: null).Announcements.GetAsync();
 
         await act.Should().ThrowAsync<MastodonUnauthorizedException>();
         handler.Requests.Single().Header("Authorization").Should().BeNull();

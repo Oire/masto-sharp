@@ -40,11 +40,36 @@ Windows it needs the Visual Studio C++ build tools, with `vswhere.exe` reachable
 
 The solution file is **`Oire.MastoSharp.slnx`** (XML format), not a `.sln`.
 
-- `src/MastoSharp`: the library, the only shipped package (`Oire.MastoSharp`).
-- `tests/MastoSharp.Tests`: xUnit and AwesomeAssertions, with `SourceLayoutTests`.
+- `src/MastoSharp`: the library, the only shipped package (`Oire.MastoSharp`). Each folder is its
+  namespace:
+  - the root (`Oire.MastoSharp`): `MastodonClient`, `MastodonClientOptions`, `MastoSharpInfo`,
+    `Paging`, `Page<T>`, `Pagination`, `GapFill<T>`, `MastodonId`, `RateLimitStatus`, the
+    exceptions and `ValidationErrorDetail`;
+  - `Api/`: one class per API group (`TimelinesApi`, `StatusesApi` and the rest), reached through
+    `MastodonClient`'s properties, with their parameter records (`PostStatusParameters` and the
+    rest) and the internal request bodies;
+  - `Models/`: the entities and their open enums;
+  - `Auth/`: sign-in (`MastodonAuthorization`, `LoopbackRedirectListener`, `OAuthScopes`);
+  - `Servers/`: detection (`ServerDetector`, `ServerInfo`, `ServerSoftware`, `ServerVersion`) and
+    features (`ServerFeature`, `ServerFeatures`, and one internal table per other server,
+    `GoToSocialFeatures` and the rest, each entry naming its source);
+  - `Streaming/`: the streaming connection, its transport and its events;
+  - `Push/`: Web Push keys, decryption and the subscription's parameters;
+  - `Admin/`: the moderation API's groups, parameters and entities (`MastodonClient.Admin`);
+  - `Extensions/`: the API groups and entities the other servers add (reactions, chats,
+    interaction policies);
+  - `Json/`: `MastodonJsonContext` (public), `InternalJsonContext` and the converters;
+  - `Http/`: the internal request pipeline (`MastodonHttp`, `QueryBuilder`, `WireNames`) and the
+    shared default `HttpClient`.
+- `tests/MastoSharp.Tests`: xUnit and AwesomeAssertions, in the same folders as the library, with
+  `TestSupport/` (`FakeHttpHandler`, `Fixture`, `ServerRoutes`, `LoopbackWebSocketServer`,
+  `CapturingLoggerProvider`), `Fixtures/<server>/`, `Live/` (the live suite),
+  `SourceLayoutTests` and `ReadmeExampleTests`.
 - `samples/MastoSharp.Samples.Cli`: a console sample, and the trimming and NativeAOT smoke test.
   Its namespace is `Samples.Cli`, not `Samples.Console`, which would hide `System.Console`.
 - `docs/coverage.md`: the coverage checklist. `docs/plans/`: the implementation plans.
+- `docker-compose.test.yml`, `docker/` and `scripts/`: the live suite's servers and scripts
+  (`TESTING.md`), and `Get-ChangelogSection.ps1`, which the release workflow reads its notes with.
 
 ## Conventions
 
@@ -74,11 +99,34 @@ The solution file is **`Oire.MastoSharp.slnx`** (XML format), not a `.sln`.
   No public setters, no `List<T>` on the public surface. The JSON source generator sets every
   `init` property, passing `null` for one the JSON lacks, which overwrites an initializer, so a
   non-nullable collection, string or object coalesces in its accessor:
-  `{ get; init => field = value ?? []; } = [];` (or `?? string.Empty`, `?? new()`). Open enums
-  are `readonly record struct` types over a `string? Value`, with `OpenEnumConverter<T>` and an
-  explicit `IOpenEnum<T>.FromValue`. Times are `DateTimeOffset`, read by the context-wide
-  `FlexibleDateConverter`.
-- Every call is async and takes a `CancellationToken`, last.
+  `{ get; init => field = value ?? []; } = [];` (or `?? string.Empty`, `?? new()`).
+- **Open enums and tolerance.** Every string value a server may extend (notification types,
+  visibility, media types, quote states, the admin ones and the rest) is an open enum: a
+  `readonly record struct` over a `string? Value`, with known values as static PascalCase
+  properties (`NotificationType.AdminSignUp` for `admin.sign_up`), `OpenEnumConverter<T>` and an
+  explicit `IOpenEnum<T>.FromValue`. An unknown value is kept, equals no known one, and
+  round-trips. Closed C# enums are only for values the library itself defines (`ServerFeature`,
+  `FeatureSupport`, `MultiplexMode`, `ExpandAccounts`, `SearchType`, `DirectoryOrder`). A model
+  never fails on what a server adds or leaves out: unknown members are skipped, a missing or
+  `null` collection is empty, times are `DateTimeOffset` read by the context-wide
+  `FlexibleDateConverter` (a date alone is midnight UTC; OAuth's times are Unix seconds), an ID a
+  server sends as a number reads as a string (`StringOrNumberConverter`), and IDs are compared
+  with `MastodonId.Compare`, never parsed as numbers. Every model round-trips through
+  `MastodonJsonContext`.
+- Every call is async and takes a `CancellationToken`, last, defaulting to `default` (an
+  interface a caller implements, such as `IStreamingTransport`, takes it without a default).
+- **Method names in an API group:** where a group has both a list and a single item, a paged
+  list (`Page<T>`, taking `Paging`) is `GetAsync` and the single item `GetByIdAsync`
+  (`Notifications`, `ScheduledStatuses`, `Chats`, the admin groups); an unpaged list is
+  `GetAllAsync` and the single item `GetAsync` (`Lists`, `Filters`, `AnnualReports`). A group
+  with only a list or only an item names it `GetAsync` (`Blocks`, `Announcements`, `Instance`). A yes-or-no answer is `Is…Async` or `Are…Async`.
+  Request records are `…Parameters`; `…Options` configure the library itself.
+- **Requests that differ between servers** (the quote field, the reaction paths, Sharkey's
+  single-notification path, endorsements, multiplexed streaming) ask
+  `MastodonClient.GetServerAsync`, which detects the server once when
+  `MastodonClientOptions.Server` was not given. Where Mastodon's own request is a sensible
+  default, a failed detection falls back to it instead of failing the call; only a feature with
+  no Mastodon form (emoji reactions) fails.
 - Library code awaits with `ConfigureAwait(false)` (Roslynator `RCS1090`, an error under
   `TreatWarningsAsErrors`).
 - All JSON goes through `MastodonJsonContext`. Reflection-based `JsonSerializer` calls break
@@ -115,6 +163,23 @@ from `v*` tags; no project sets a `<Version>`. The first release is 1.0.0, with 
 before it. Pushing a `v*` tag runs `.github/workflows/release.yml`, which publishes to nuget.org
 through Trusted Publishing. The tag is the point of no return: nuget.org versions are immutable.
 
+Releasing, in order:
+
+1. On a branch: move every line of `PublicAPI.Unshipped.txt` into `PublicAPI.Shipped.txt`, move
+   `CHANGELOG.md`'s `[Unreleased]` to `## [x.y.z] - <date>` (the release notes come from that
+   section, through `scripts/Get-ChangelogSection.ps1`), and merge to `master` with CI green.
+2. Once, before the first release: the `nuget` environment restricted to `v*` tags, the
+   `NUGET_USER` secret, and the Trusted Publishing policy on nuget.org, as the block at the top
+   of `release.yml` says.
+3. Tag the merged commit by name, so the tag cannot land on a branch:
+   `git fetch origin`, `git tag -a vX.Y.Z origin/master -m "Version X.Y.Z"`,
+   `git push origin vX.Y.Z`.
+4. Check the package on nuget.org and the GitHub release's notes.
+
+After 1.0.0, breaking changes come only in a major version; turn on `EnablePackageValidation`
+with `PackageValidationBaselineVersion` set to the last major version, as the csproj's comment
+says.
+
 ## Tests
 
 - Unit tests run against JSON fixtures through a fake `HttpMessageHandler` and a fake WebSocket
@@ -127,5 +192,12 @@ through Trusted Publishing. The tag is the point of no return: nuget.org version
 - Every example in `README.md`'s *Usage* is copied by hand into `ReadmeExampleTests`, which runs
   it against `FakeHttpHandler` and asserts the values the README shows. A change to an example
   changes its test, and the other way round.
-- The live suite runs against GoToSocial and Mastodon in Docker, and skips where
-  `MASTOSHARP_LIVE_SERVER` is not set.
+- The live suite (`Live/`, trait `Category=Live`) runs against GoToSocial and Mastodon 5.0 in
+  Docker, through the library's own sign-in, and skips where `MASTOSHARP_LIVE_SERVER` is not set.
+  `pwsh scripts/Start-LiveServers.ps1` starts the servers of `docker-compose.test.yml` (Mastodon
+  behind Caddy with an internal certificate) and writes `.env.live`;
+  `pwsh scripts/Run-LiveTests.ps1` runs the suite against each; `pwsh scripts/Stop-LiveServers.ps1`
+  removes them. Tests that change anything also need `MASTOSHARP_LIVE_WRITE=1`, and admin tests
+  `MASTOSHARP_LIVE_ADMIN=1`, which are never set against an account with real followers. CI's
+  `live` job runs the same scripts on Ubuntu. `TESTING.md` has the details. A field or shape the
+  live suite finds that no fixture has gets a fixture.

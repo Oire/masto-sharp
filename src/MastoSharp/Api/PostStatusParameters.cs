@@ -67,7 +67,8 @@ public sealed record PostStatusParameters {
     /// take <c>quote_id</c> instead (Mitra, Fedibird, Friendica, Sharkey, and Pleroma before 2.10.0
     /// and Akkoma before 3.18.0, or either when its version is unknown), the client sends that,
     /// from the server it talks to (<see cref="MastodonClient.GetServerAsync"/>, which detects it
-    /// on the first quote when <see cref="MastodonClientOptions.Server"/> was not given).
+    /// on the first quote when <see cref="MastodonClientOptions.Server"/> was not given); a server
+    /// that cannot be detected gets <c>quoted_status_id</c>.
     /// </summary>
     public string? QuotedStatusId { get; init; }
 

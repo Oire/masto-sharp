@@ -673,7 +673,7 @@ Oire.MastoSharp.Api.AccountsApi.VerifyCredentialsAsync(bool allowNonfunctional =
 Oire.MastoSharp.Api.AnnouncementsApi
 Oire.MastoSharp.Api.AnnouncementsApi.AddReactionAsync(string! id, string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.AnnouncementsApi.DismissAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-Oire.MastoSharp.Api.AnnouncementsApi.GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Announcement!>!>!
+Oire.MastoSharp.Api.AnnouncementsApi.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Oire.MastoSharp.Models.Announcement!>!>!
 Oire.MastoSharp.Api.AnnouncementsApi.RemoveReactionAsync(string! id, string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Oire.MastoSharp.Api.AnnualReportsApi
 Oire.MastoSharp.Api.AnnualReportsApi.GenerateAsync(int year, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
@@ -1041,7 +1041,7 @@ Oire.MastoSharp.Api.NotificationsApi.GetByIdAsync(string! id, System.Collections
 Oire.MastoSharp.Api.NotificationsApi.GetPolicyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.NotificationPolicy!>!
 Oire.MastoSharp.Api.NotificationsApi.GetRequestAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.NotificationRequest!>!
 Oire.MastoSharp.Api.NotificationsApi.GetRequestsAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.NotificationRequest!>!>!
-Oire.MastoSharp.Api.NotificationsApi.GetRequestsMergedAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+Oire.MastoSharp.Api.NotificationsApi.AreRequestsMergedAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
 Oire.MastoSharp.Api.NotificationsApi.GetUnreadCountAsync(Oire.MastoSharp.Api.UnreadCountParameters? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
 Oire.MastoSharp.Api.NotificationsApi.UpdatePolicyAsync(Oire.MastoSharp.Api.NotificationPolicyParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.NotificationPolicy!>!
 Oire.MastoSharp.Api.PollParameters
@@ -1161,8 +1161,8 @@ Oire.MastoSharp.Api.ReportsApi
 Oire.MastoSharp.Api.ReportsApi.CreateAsync(Oire.MastoSharp.Api.ReportParameters! parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.Report!>!
 Oire.MastoSharp.Api.ScheduledStatusesApi
 Oire.MastoSharp.Api.ScheduledStatusesApi.CancelAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-Oire.MastoSharp.Api.ScheduledStatusesApi.GetAllAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.ScheduledStatus!>!>!
-Oire.MastoSharp.Api.ScheduledStatusesApi.GetAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.ScheduledStatus!>!
+Oire.MastoSharp.Api.ScheduledStatusesApi.GetAsync(Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Models.ScheduledStatus!>!>!
+Oire.MastoSharp.Api.ScheduledStatusesApi.GetByIdAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.ScheduledStatus!>!
 Oire.MastoSharp.Api.ScheduledStatusesApi.RescheduleAsync(string! id, System.DateTimeOffset at, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.ScheduledStatus!>!
 Oire.MastoSharp.Api.SearchApi
 Oire.MastoSharp.Api.SearchApi.SearchAsync(string! query, Oire.MastoSharp.Api.SearchParameters? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Models.SearchResults!>!
@@ -1557,8 +1557,8 @@ Oire.MastoSharp.Extensions.ChatUpdateEvent.ChatUpdateEvent(Oire.MastoSharp.Exten
 Oire.MastoSharp.Extensions.ChatUpdateEvent.Equals(Oire.MastoSharp.Extensions.ChatUpdateEvent? other) -> bool
 Oire.MastoSharp.Extensions.ChatsApi
 Oire.MastoSharp.Extensions.ChatsApi.DeleteMessageAsync(string! chatId, string! messageId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Extensions.ChatMessage!>!
-Oire.MastoSharp.Extensions.ChatsApi.GetAllAsync(bool withMuted = false, bool pinnedOnly = false, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Extensions.Chat!>!>!
-Oire.MastoSharp.Extensions.ChatsApi.GetAsync(string! chatId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Extensions.Chat!>!
+Oire.MastoSharp.Extensions.ChatsApi.GetAsync(bool withMuted = false, bool pinnedOnly = false, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Extensions.Chat!>!>!
+Oire.MastoSharp.Extensions.ChatsApi.GetByIdAsync(string! chatId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Extensions.Chat!>!
 Oire.MastoSharp.Extensions.ChatsApi.GetMessagesAsync(string! chatId, Oire.MastoSharp.Paging? paging = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Page<Oire.MastoSharp.Extensions.ChatMessage!>!>!
 Oire.MastoSharp.Extensions.ChatsApi.GetOrCreateAsync(string! accountId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Extensions.Chat!>!
 Oire.MastoSharp.Extensions.ChatsApi.MarkMessageReadAsync(string! chatId, string! messageId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.Extensions.ChatMessage!>!
@@ -5666,7 +5666,7 @@ static Oire.MastoSharp.Models.WebPushSubscription.operator ==(Oire.MastoSharp.Mo
 static Oire.MastoSharp.Page<T>.operator !=(Oire.MastoSharp.Page<T>? left, Oire.MastoSharp.Page<T>? right) -> bool
 static Oire.MastoSharp.Page<T>.operator ==(Oire.MastoSharp.Page<T>? left, Oire.MastoSharp.Page<T>? right) -> bool
 static Oire.MastoSharp.Pagination.EnumerateAsync<T>(System.Func<Oire.MastoSharp.Paging!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Oire.MastoSharp.Page<T>!>!>! fetch, Oire.MastoSharp.Paging? start = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<T>!
-static Oire.MastoSharp.Pagination.FetchNewerAsync<T>(System.Func<Oire.MastoSharp.Paging!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Oire.MastoSharp.Page<T>!>!>! fetch, string! newestKnownId, int maxItems, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Oire.MastoSharp.GapFill<T>!>!
+static Oire.MastoSharp.Pagination.FetchNewerAsync<T>(System.Func<Oire.MastoSharp.Paging!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Oire.MastoSharp.Page<T>!>!>! fetch, string! newestKnownId, int maxItems, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Oire.MastoSharp.GapFill<T>!>!
 static Oire.MastoSharp.Paging.Latest(int? limit = null) -> Oire.MastoSharp.Paging!
 static Oire.MastoSharp.Paging.Newer(string! minId, int? limit = null) -> Oire.MastoSharp.Paging!
 static Oire.MastoSharp.Paging.Older(string! maxId, int? limit = null) -> Oire.MastoSharp.Paging!
