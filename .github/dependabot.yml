@@ -13,7 +13,6 @@
 #   - Microsoft.Extensions.* major versions: the library targets net10.0 only, and these packages
 #     stay on their 10.0 line to match it. Their next major version comes with the move to the
 #     next .NET.
-#   - GitVersion.MsBuild 7: it refuses the shared GitVersion.yml until that file is migrated.
 #   - The .NET SDK's major version: a new major SDK comes with the move to the next .NET.
 #   - PostgreSQL's and Redis's major versions: Mastodon documents which ones it supports, so
 #     those move with a Mastodon release, by hand.
@@ -56,8 +55,6 @@ updates:
           - "Microsoft.Extensions.TimeProvider.Testing"
     ignore:
       - dependency-name: "Microsoft.Extensions.*"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "GitVersion.MsBuild"
         update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "Deps"

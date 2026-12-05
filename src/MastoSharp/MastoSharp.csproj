@@ -104,9 +104,9 @@
          .NET 10 is never pulled onto a newer runtime's packages by this one. -->
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
     <!-- Build-only: none of the packages below is a dependency of the published package. -->
-    <!-- 6.x, not 7: GitVersion 7 refuses GitVersion.yml's v6 configuration structure, which the
-         house libraries share, until the file is migrated (`gitversion config migrate`). -->
-    <PackageReference Include="GitVersion.MsBuild" Version="6.8.2">
+    <!-- GitVersion 7 reads only the v7 configuration structure (`calculation:` and `output:`),
+         which GitVersion.yml uses; `gitversion config migrate` converts a v6 file. -->
+    <PackageReference Include="GitVersion.MsBuild" Version="7.0.1">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Roslynator.Analyzers" Version="5.0.1">
