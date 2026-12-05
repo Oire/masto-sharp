@@ -15,7 +15,7 @@ It has no UI and no user-facing text. It is built on `HttpClient` and `ClientWeb
 model is source-generated System.Text.Json, every call is async, a client is safe to share
 between threads, and the package is trimming- and NativeAOT-compatible.
 
-The plan it is built from is [docs/plans/001-mastosharp-library.md](docs/plans/001-mastosharp-library.md),
+The plan it is built from is [docs/plans/completed/001-mastosharp-library.md](docs/plans/completed/001-mastosharp-library.md),
 and [docs/coverage.md](docs/coverage.md) tracks every Mastodon method and entity.
 
 ## Commands
