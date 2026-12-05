@@ -1,3 +1,23 @@
+# Dependabot keeps four things current, each on Saturday morning (Paris time), one ecosystem
+# after another so their pull requests do not land at once:
+#   - the NuGet packages of the library, the tests and the sample;
+#   - the .NET SDK pinned in global.json;
+#   - the GitHub Actions the workflows use;
+#   - the live suite's server images in docker-compose.test.yml.
+#
+# Related updates come as one pull request per group, so CI runs once per group instead of once
+# per package. A cooldown holds back versions released in the last few days: most broken releases
+# are pulled or patched within that time.
+#
+# What is held back on purpose (the ignore rules below):
+#   - Microsoft.Extensions.* major versions: the library targets net10.0 only, and these packages
+#     stay on their 10.0 line to match it. Their next major version comes with the move to the
+#     next .NET.
+#   - GitVersion.MsBuild 7: it refuses the shared GitVersion.yml until that file is migrated.
+#   - The .NET SDK's major version: a new major SDK comes with the move to the next .NET.
+#   - PostgreSQL's and Redis's major versions: Mastodon documents which ones it supports, so
+#     those move with a Mastodon release, by hand.
+
 version: 2
 updates:
   - package-ecosystem: "nuget"
@@ -7,22 +27,63 @@ updates:
       day: "saturday"
       time: "05:00"
       timezone: "Europe/Paris"
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
     open-pull-requests-limit: 10
     pull-request-branch-name:
       separator: "-"
     groups:
+      analyzers:
+        patterns:
+          - "Microsoft.CodeAnalysis.*"
+          - "Roslynator.*"
       microsoft-packages:
         patterns:
           - "Microsoft.*"
           - "System.*"
+        exclude-patterns:
+          - "Microsoft.CodeAnalysis.*"
+          - "Microsoft.NET.Test.Sdk"
+          - "Microsoft.Extensions.TimeProvider.Testing"
       test-dependencies:
         patterns:
           - "xunit*"
+          - "Xunit.*"
           - "AwesomeAssertions*"
           - "coverlet*"
+          - "Microsoft.NET.Test.Sdk"
+          - "Microsoft.Extensions.TimeProvider.Testing"
+    ignore:
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "GitVersion.MsBuild"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "Deps"
       prefix-development: "Deps-dev"
+      include: "scope"
+    labels:
+      - "dependencies"
+    assignees:
+      - "Menelion"
+
+  - package-ecosystem: "dotnet-sdk"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "05:30"
+      timezone: "Europe/Paris"
+    cooldown:
+      default-days: 3
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    pull-request-branch-name:
+      separator: "-"
+    commit-message:
+      prefix: "SDK"
       include: "scope"
     labels:
       - "dependencies"
@@ -36,9 +97,15 @@ updates:
       day: "saturday"
       time: "06:00"
       timezone: "Europe/Paris"
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     pull-request-branch-name:
       separator: "-"
+    groups:
+      actions:
+        patterns:
+          - "*"
     commit-message:
       prefix: "CI deps"
       include: "scope"
@@ -48,7 +115,8 @@ updates:
       - "Menelion"
 
   # The live suite's servers (docker-compose.test.yml): GoToSocial, Mastodon, PostgreSQL, Redis
-  # and Caddy, pinned there and kept current here.
+  # and Caddy, pinned there and kept current here. Mastodon's web and streaming images share
+  # one version, so they come in one pull request.
   - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
@@ -56,9 +124,20 @@ updates:
       day: "saturday"
       time: "06:30"
       timezone: "Europe/Paris"
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     pull-request-branch-name:
       separator: "-"
+    groups:
+      mastodon:
+        patterns:
+          - "*mastodon*"
+    ignore:
+      - dependency-name: "*postgres*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "*redis*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "Live deps"
       include: "scope"
