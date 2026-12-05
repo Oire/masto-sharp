@@ -141,6 +141,10 @@ new.
   is refused by `ConnectAsync` without being repeated (or sent in the query with
   `TokenInQuery`), and a setting no socket can open with ends the connection instead of retrying.
   An `https` client always streams over `wss`, even when the instance gives a `ws` address.
+  On the shared socket, subscribe and unsubscribe messages reach the server in the order the
+  subscriptions changed, even from several threads; a subscribe or unsubscribe canceled before
+  its message is sent is undone, and a message that cannot be sent drops the socket, whose
+  reconnect sends every subscription again.
 
 #### The user's account
 

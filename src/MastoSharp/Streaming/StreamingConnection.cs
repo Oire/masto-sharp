@@ -61,6 +61,9 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     private readonly HashSet<StreamName> endedStreams = [];
     private Task? multiplexedLoop;
     private IStreamingSession? currentSession;
+    // Cancels currentSession's receive, to drop it after a failed send, and what that send failed with.
+    private CancellationTokenSource? currentSessionStop;
+    private Exception? currentSessionFailure;
     private Exception? terminalException;
     private int droppedCount;
     private int reading;
@@ -113,35 +116,69 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     /// socket per stream, it opens the stream's socket. Subscribing to a stream twice does nothing.
     /// </summary>
     /// <param name="stream">The stream.</param>
-    /// <param name="cancellationToken">Cancels sending the subscribe message.</param>
+    /// <param name="cancellationToken">
+    /// Cancels sending the subscribe message; a subscribe canceled before its message is sent is
+    /// not recorded, so calling it again subscribes.
+    /// </param>
     /// <returns>A task that completes once the subscription is sent, or will be when a socket opens.</returns>
     /// <exception cref="ObjectDisposedException">The connection was disposed.</exception>
+    /// <exception cref="OperationCanceledException">
+    /// <paramref name="cancellationToken"/> was canceled before the message was sent.
+    /// </exception>
     public async Task SubscribeAsync(StreamName stream, CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(stream);
-        IStreamingSession? session;
 
-        lock (gate) {
-            ObjectDisposedException.ThrowIf(disposed, this);
+        if (Mode == MultiplexMode.PerStream) {
+            lock (gate) {
+                ObjectDisposedException.ThrowIf(disposed, this);
 
-            if (subscriptions.Contains(stream)) {
-                return;
+                if (!subscriptions.Contains(stream)) {
+                    subscriptions.Add(stream);
+                    var stop = CancellationTokenSource.CreateLinkedTokenSource(stopSource.Token);
+                    streamLoops[stream] = (stop, Task.Run(() => RunAsync(stream, stop.Token), CancellationToken.None));
+                }
             }
 
-            subscriptions.Add(stream);
-            endedStreams.Remove(stream);
-
-            if (Mode == MultiplexMode.PerStream) {
-                var stop = CancellationTokenSource.CreateLinkedTokenSource(stopSource.Token);
-                streamLoops[stream] = (stop, Task.Run(() => RunAsync(stream, stop.Token), CancellationToken.None));
-
-                return;
-            }
-
-            session = currentSession;
+            return;
         }
 
-        if (session is not null) {
-            await SendAsync(session, stream.ToMessage(Subscribe), cancellationToken).ConfigureAwait(false);
+        // The send gate is held from the change to the send, so the server gets the messages in the
+        // order the subscriptions changed, and a canceled send is undone before anyone else changes them.
+        await sendGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+        try {
+            IStreamingSession? session;
+            bool wasEnded;
+
+            lock (gate) {
+                ObjectDisposedException.ThrowIf(disposed, this);
+
+                if (subscriptions.Contains(stream)) {
+                    return;
+                }
+
+                subscriptions.Add(stream);
+                wasEnded = endedStreams.Remove(stream);
+                session = currentSession;
+            }
+
+            if (session is not null) {
+                try {
+                    await SendAsync(session, stream.ToMessage(Subscribe), cancellationToken).ConfigureAwait(false);
+                } catch (OperationCanceledException) {
+                    lock (gate) {
+                        subscriptions.Remove(stream);
+
+                        if (wasEnded) {
+                            endedStreams.Add(stream);
+                        }
+                    }
+
+                    throw;
+                }
+            }
+        } finally {
+            sendGate.Release();
         }
     }
 
@@ -152,42 +189,61 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     /// Unsubscribing from a stream the connection is not subscribed to does nothing.
     /// </summary>
     /// <param name="stream">The stream.</param>
-    /// <param name="cancellationToken">Cancels sending the unsubscribe message.</param>
+    /// <param name="cancellationToken">
+    /// Cancels sending the unsubscribe message; an unsubscribe canceled before its message is sent
+    /// leaves the stream subscribed.
+    /// </param>
     /// <returns>A task that completes once the subscription has ended.</returns>
     /// <exception cref="ObjectDisposedException">The connection was disposed.</exception>
+    /// <exception cref="OperationCanceledException">
+    /// <paramref name="cancellationToken"/> was canceled before the message was sent.
+    /// </exception>
     public async Task UnsubscribeAsync(StreamName stream, CancellationToken cancellationToken = default) {
         ArgumentNullException.ThrowIfNull(stream);
-        IStreamingSession? session = null;
-        (CancellationTokenSource Stop, Task Loop)? loop = null;
 
-        lock (gate) {
-            ObjectDisposedException.ThrowIf(disposed, this);
+        if (Mode == MultiplexMode.PerStream) {
+            await UnsubscribePerStreamAsync(stream).ConfigureAwait(false);
 
-            if (!subscriptions.Remove(stream)) {
-                return;
-            }
+            return;
+        }
 
-            if (Mode == MultiplexMode.PerStream) {
-                if (streamLoops.Remove(stream, out var streamLoop)) {
-                    loop = streamLoop;
-                    stoppingLoops.Add(streamLoop.Loop);
+        // Held from the change to the send, as in SubscribeAsync.
+        await sendGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+        try {
+            IStreamingSession? session;
+            int index;
+
+            lock (gate) {
+                ObjectDisposedException.ThrowIf(disposed, this);
+                index = subscriptions.IndexOf(stream);
+
+                if (index < 0) {
+                    return;
                 }
-            } else {
+
+                subscriptions.RemoveAt(index);
+                // A subscribed stream is never in endedStreams, so the undo below removes it again.
                 endedStreams.Add(stream);
                 session = currentSession;
             }
-        }
 
-        if (loop is var (stop, task)) {
-            try {
-                await StopLoopAsync(stop, task).ConfigureAwait(false);
-            } finally {
-                lock (gate) {
-                    stoppingLoops.Remove(task);
+            if (session is not null) {
+                try {
+                    await SendAsync(session, stream.ToMessage(Unsubscribe), cancellationToken).ConfigureAwait(false);
+                } catch (OperationCanceledException) {
+                    // Nobody else changed the subscriptions while the send gate was held, so the
+                    // stream goes back where it was.
+                    lock (gate) {
+                        subscriptions.Insert(index, stream);
+                        endedStreams.Remove(stream);
+                    }
+
+                    throw;
                 }
             }
-        } else if (session is not null) {
-            await SendAsync(session, stream.ToMessage(Unsubscribe), cancellationToken).ConfigureAwait(false);
+        } finally {
+            sendGate.Release();
         }
     }
 
@@ -293,6 +349,28 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
         return dropped > 0 ? new EventsDroppedEvent(dropped) : null;
     }
 
+    private async Task UnsubscribePerStreamAsync(StreamName stream) {
+        (CancellationTokenSource Stop, Task Loop) loop;
+
+        lock (gate) {
+            ObjectDisposedException.ThrowIf(disposed, this);
+
+            if (!subscriptions.Remove(stream) || !streamLoops.Remove(stream, out loop)) {
+                return;
+            }
+
+            stoppingLoops.Add(loop.Loop);
+        }
+
+        try {
+            await StopLoopAsync(loop.Stop, loop.Loop).ConfigureAwait(false);
+        } finally {
+            lock (gate) {
+                stoppingLoops.Remove(loop.Loop);
+            }
+        }
+    }
+
     private static async Task StopLoopAsync(CancellationTokenSource stop, Task loop) {
         await stop.CancelAsync().ConfigureAwait(false);
         await loop.ConfigureAwait(false);
@@ -314,16 +392,19 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
 
         while (!stopToken.IsCancellationRequested) {
             Exception? failure = null;
+            Exception? sendFailure = null;
             DateTimeOffset? connectedAt = null;
 
             try {
                 LogConnecting(streamingUri.Host);
                 var session = await transport.ConnectAsync(url, subprotocols, stopToken).ConfigureAwait(false);
+                // Canceled to drop the shared socket when a message could not be sent on it.
+                using var sessionStop = CancellationTokenSource.CreateLinkedTokenSource(stopToken);
 
                 await using (session.ConfigureAwait(false)) {
                     try {
                         if (stream is null) {
-                            await OpenMultiplexedAsync(session, stopToken).ConfigureAwait(false);
+                            await OpenMultiplexedAsync(session, sessionStop, stopToken).ConfigureAwait(false);
                         }
 
                         // Every time is taken before the reader can see the event, so a test that moves the
@@ -333,7 +414,7 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
                         Write(new ConnectedEvent(hasConnected, disconnectedAt, lastEventAt, socketStreams));
                         hasConnected = true;
 
-                        while (await session.ReceiveAsync(stopToken).ConfigureAwait(false) is { } frame) {
+                        while (await session.ReceiveAsync(sessionStop.Token).ConfigureAwait(false) is { } frame) {
                             lastEventAt = timeProvider.GetUtcNow();
                             var streamEvent = frame.Event ?? parser.Parse(frame.Text ?? string.Empty);
 
@@ -346,7 +427,11 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
                             lock (gate) {
                                 if (currentSession == session) {
                                     currentSession = null;
+                                    currentSessionStop = null;
                                 }
+
+                                sendFailure = currentSessionFailure;
+                                currentSessionFailure = null;
                             }
                         }
                     }
@@ -367,7 +452,8 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
 
                 return;
             } catch (Exception exception) {
-                failure = exception;
+                // A socket dropped for a failed send reports that failure, not the canceled receive.
+                failure = sendFailure ?? exception;
             }
 
             if (stopToken.IsCancellationRequested) {
@@ -401,7 +487,8 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
 
     // Publishes the session for SubscribeAsync and sends it every subscription. The send gate is
     // taken first, so a subscribe or unsubscribe that sees the new session sends after these.
-    private async Task OpenMultiplexedAsync(IStreamingSession session, CancellationToken stopToken) {
+    private async Task OpenMultiplexedAsync(
+        IStreamingSession session, CancellationTokenSource sessionStop, CancellationToken stopToken) {
         await sendGate.WaitAsync(stopToken).ConfigureAwait(false);
 
         try {
@@ -409,6 +496,8 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
 
             lock (gate) {
                 currentSession = session;
+                currentSessionStop = sessionStop;
+                currentSessionFailure = null;
                 streams = [.. subscriptions];
             }
 
@@ -420,17 +509,29 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
         }
     }
 
+    // Sends a message on the shared socket; the caller holds the send gate. A send the caller
+    // canceled throws, for the caller to undo its change. Any other failure drops the socket, whose
+    // loop reconnects and sends every subscription again, so the change stands.
     private async Task SendAsync(IStreamingSession session, string message, CancellationToken cancellationToken) {
-        await sendGate.WaitAsync(cancellationToken).ConfigureAwait(false);
-
         try {
             await session.SendTextAsync(message, cancellationToken).ConfigureAwait(false);
         } catch (Exception exception) when (exception is not OperationCanceledException
             || !cancellationToken.IsCancellationRequested) {
-            // The socket is dropping: its loop reconnects and sends every subscription again.
             LogSendFailed(exception);
-        } finally {
-            sendGate.Release();
+            CancellationTokenSource? sessionStop = null;
+
+            lock (gate) {
+                if (currentSession == session) {
+                    currentSessionFailure = exception;
+                    sessionStop = currentSessionStop;
+                }
+            }
+
+            try {
+                await (sessionStop?.CancelAsync() ?? Task.CompletedTask).ConfigureAwait(false);
+            } catch (ObjectDisposedException) {
+                // The socket closed on its own in the meantime, and its loop is already reconnecting.
+            }
         }
     }
 
@@ -490,6 +591,7 @@ public sealed partial class StreamingConnection: IAsyncDisposable {
     private partial void LogUnauthorized(string host);
 
     [LoggerMessage(
-        Level = LogLevel.Debug, Message = "Could not send a streaming subscription; it is sent again on reconnect")]
+        Level = LogLevel.Debug,
+        Message = "Could not send a streaming subscription; dropping the socket, which sends it again on reconnect")]
     private partial void LogSendFailed(Exception exception);
 }

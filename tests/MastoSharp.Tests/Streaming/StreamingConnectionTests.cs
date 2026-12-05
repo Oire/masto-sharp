@@ -115,6 +115,106 @@ public class StreamingConnectionTests {
     }
 
     [Fact]
+    public async Task ChangesCanceledWhileAnotherSends_AreNotRecorded_AndSubscribingAgainSends() {
+        var gated = new GatedStreamingTransport();
+        await using var connection = await ConnectAsync(through: gated);
+        await connection.SubscribeAsync(StreamName.User);
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        gated.HoldSends();
+        var waiting = gated.SendWaiting;
+        var list = connection.SubscribeAsync(StreamName.List("12"));
+        await waiting.WaitAsync(TimeSpan.FromSeconds(10));
+
+        using var cancel = new CancellationTokenSource();
+        var trains = connection.SubscribeAsync(StreamName.Hashtag("trains"), cancel.Token);
+        var user = connection.UnsubscribeAsync(StreamName.User, cancel.Token);
+        await cancel.CancelAsync();
+
+        await FluentActions.Awaiting(() => trains).Should().ThrowAsync<OperationCanceledException>();
+        await FluentActions.Awaiting(() => user).Should().ThrowAsync<OperationCanceledException>();
+        gated.ReleaseSends();
+        await list.WaitAsync(TimeSpan.FromSeconds(10));
+        connection.Subscriptions.Should().Equal(StreamName.User, StreamName.List("12"));
+
+        await connection.SubscribeAsync(StreamName.Hashtag("trains"));
+
+        connection.Subscriptions.Should().Equal(StreamName.User, StreamName.List("12"), StreamName.Hashtag("trains"));
+        gated.Inner.SentMessages.Should().Equal(
+            """{"type":"subscribe","stream":"user"}""",
+            """{"type":"subscribe","stream":"list","list":"12"}""",
+            """{"type":"subscribe","stream":"hashtag","tag":"trains"}""");
+    }
+
+    [Fact]
+    public async Task AnUnsubscribeCanceledWhileItSends_IsUndone() {
+        var gated = new GatedStreamingTransport();
+        await using var connection = await ConnectAsync(through: gated);
+        await connection.SubscribeAsync(StreamName.User);
+        await connection.SubscribeAsync(StreamName.List("12"));
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        gated.HoldSends();
+        using var cancel = new CancellationTokenSource();
+        var waiting = gated.SendWaiting;
+        var unsubscribe = connection.UnsubscribeAsync(StreamName.User, cancel.Token);
+        await waiting.WaitAsync(TimeSpan.FromSeconds(10));
+        await cancel.CancelAsync();
+
+        await FluentActions.Awaiting(() => unsubscribe).Should().ThrowAsync<OperationCanceledException>();
+        gated.ReleaseSends();
+        connection.Subscriptions.Should().Equal(StreamName.User, StreamName.List("12"));
+
+        // Still subscribed, so its events are kept.
+        var user = new DeleteEvent("1", ["user"]);
+        gated.Inner.Enqueue(user);
+        (await reader.NextAsync()).Should().BeSameAs(user);
+    }
+
+    [Fact]
+    public async Task AnUnsubscribeAndASubscribeAtOnce_LeaveTheServerAsTheSubscriptionsSay() {
+        var trains = StreamName.Hashtag("trains");
+        await using var connection = await ConnectAsync();
+        await connection.SubscribeAsync(trains);
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        for (var i = 0; i < 200; i++) {
+            await Task.WhenAll(
+                Task.Run(() => connection.UnsubscribeAsync(trains)), Task.Run(() => connection.SubscribeAsync(trains)));
+
+            transport.SentMessages[^1].Should().StartWith(
+                connection.Subscriptions.Contains(trains) ? """{"type":"subscribe",""" : """{"type":"unsubscribe",""");
+        }
+    }
+
+    [Fact]
+    public async Task ASendThatFails_DropsTheSocket_AndTheReconnectSendsTheSubscription() {
+        var gated = new GatedStreamingTransport();
+        await using var connection = await ConnectAsync(through: gated);
+        await connection.SubscribeAsync(StreamName.User);
+        await using var reader = new StreamEventReader(connection);
+        await reader.NextAsync<ConnectedEvent>();
+
+        var broken = new IOException("Broken pipe");
+        gated.FailNextSend(broken);
+        await connection.SubscribeAsync(StreamName.Hashtag("trains"));
+
+        var disconnected = await reader.NextAsync<DisconnectedEvent>();
+        disconnected.Exception.Should().BeSameAs(broken);
+        clock.Advance(disconnected.RetryIn);
+        (await reader.NextAsync<ConnectedEvent>()).IsReconnect.Should().BeTrue();
+
+        connection.Subscriptions.Should().Equal(StreamName.User, StreamName.Hashtag("trains"));
+        gated.Inner.SentMessages.Should().Equal(
+            """{"type":"subscribe","stream":"user"}""",
+            """{"type":"subscribe","stream":"user"}""",
+            """{"type":"subscribe","stream":"hashtag","tag":"trains"}""");
+    }
+
+    [Fact]
     public async Task AReconnect_IsReported_InOrder_AndSendsEverySubscriptionAgain() {
         await using var connection = await ConnectAsync();
         await connection.SubscribeAsync(StreamName.User);
@@ -383,7 +483,8 @@ public class StreamingConnectionTests {
         logs.Lines.Should().OnlyContain(line => !line.Contains(Token, StringComparison.Ordinal));
     }
 
-    private Task<StreamingConnection> ConnectAsync(StreamingOptions? options = null, ServerInfo? server = null) {
+    private Task<StreamingConnection> ConnectAsync(
+        StreamingOptions? options = null, ServerInfo? server = null, IStreamingTransport? through = null) {
         var client = new MastodonClient(
             new Uri("https://social.example.com"), Token,
             new MastodonClientOptions {
@@ -397,7 +498,7 @@ public class StreamingConnectionTests {
             });
 
         return client.Streaming.ConnectAsync(
-            (options ?? new StreamingOptions()) with { Transport = transport, Random = new Random(11) });
+            (options ?? new StreamingOptions()) with { Transport = through ?? transport, Random = new Random(11) });
     }
 
     private static async Task WaitUntilAsync(Func<bool> condition) {
