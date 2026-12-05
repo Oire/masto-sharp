@@ -183,9 +183,10 @@ Releasing, in order:
    `git push origin vX.Y.Z`.
 4. Check the package on nuget.org and the GitHub release's notes.
 
-After 1.0.0, breaking changes come only in a major version; turn on `EnablePackageValidation`
-with `PackageValidationBaselineVersion` set to the last major version, as the csproj's comment
-says.
+Since 1.0.0, breaking changes come only in a major version. `EnablePackageValidation` is on, so
+every pack compares the package with `PackageValidationBaselineVersion` (1.0.0) from nuget.org
+and fails on a removed or changed public type or member; after a breaking major ships, raise the
+baseline to it, as the csproj's comment says.
 
 ## Tests
 

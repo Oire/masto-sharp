@@ -49,20 +49,18 @@
     <PackageIcon>icon.png</PackageIcon>
     <PackageReleaseNotes>Release notes for every version are in CHANGELOG.md, shipped in this package under docs/ and published at https://github.com/Oire/masto-sharp/blob/master/CHANGELOG.md</PackageReleaseNotes>
 
-    <!-- Compare every pack against the last published stable package and fail on a breaking
-         change to the public surface, which is what makes the semantic-versioning promise in
-         the README something the build enforces rather than something we remember.
+    <!-- Package validation: every pack compares the new package with the baseline package,
+         downloaded from nuget.org, and fails on a breaking change to the public surface (a
+         removed or changed type or member, an assembly or target framework dropped), which is
+         what makes the semantic-versioning promise in the README something the build enforces
+         rather than something we remember. Additions pass.
 
-         OFF until 1.0.0 is on nuget.org, and deliberately so: the promise starts at 1.0, and
-         a baseline before then would lock in decisions at the one moment they are still
-         open to revision. The baseline also has to name a package that already exists on a
-         feed, so it cannot point at 1.0.0 in advance.
-
-         TO ENABLE, in the first change after 1.0.0 is published:
-           <EnablePackageValidation>true</EnablePackageValidation>
-           <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
-         Thereafter bump the baseline to the newest published version whenever a deliberate
-         breaking change ships in a new major. -->
+         The baseline is the first release of the newest published major version, 1.0.0 now,
+         so the check compares against what every 1.x caller may depend on. Bump it only when
+         a deliberate breaking change ships: in the first change after that new major (2.0.0)
+         is on nuget.org, since the baseline has to name a package that already exists there. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
 
     <!-- Reproducible build + source debugging. SourceLink is bundled in the .NET SDK, so no explicit
          package reference is needed; the properties below turn it on. -->
