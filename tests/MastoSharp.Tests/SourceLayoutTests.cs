@@ -10,7 +10,7 @@ namespace Oire.MastoSharp.Tests;
 /// arity left out: <c>Page&lt;T&gt;</c> in <c>Page.cs</c>), and no type is nested in another.
 /// </summary>
 public class SourceLayoutTests {
-    private const string SolutionFileName = "Oire.MastoSharp.slnx";
+    private const string SolutionFileName = "MastoSharp.slnx";
 
     private static readonly string[] SourceFolders = ["src", "tests", "samples"];
 

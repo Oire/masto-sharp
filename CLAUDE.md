@@ -38,7 +38,7 @@ Windows it needs the Visual Studio C++ build tools, with `vswhere.exe` reachable
 
 ## Solution layout
 
-The solution file is **`Oire.MastoSharp.slnx`** (XML format), not a `.sln`.
+The solution file is **`MastoSharp.slnx`** (XML format), not a `.sln`.
 
 - `src/MastoSharp`: the library, the only shipped package (`Oire.MastoSharp`). Each folder is its
   namespace:
