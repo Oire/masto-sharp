@@ -1,7 +1,3 @@
-[![Build](https://github.com/Oire/masto-sharp/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/Oire/masto-sharp/actions/workflows/dotnet.yml)
-[![NuGet](https://img.shields.io/nuget/v/Oire.MastoSharp?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Oire.MastoSharp)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/Oire/masto-sharp/blob/master/LICENSE)
-
 # MastoSharp
 
 A Mastodon API client for .NET, written for what a full-featured client needs. It covers the
@@ -9,6 +5,11 @@ whole client API: sign-in and sign-up through OAuth, every timeline, notificatio
 grouped), posting with media, polls and quotes, threads, collections, announcements, streaming
 with reconnection, the account, list and filter management around them, Web Push subscriptions
 and the moderation (admin) API.
+
+[![Build](https://github.com/Oire/masto-sharp/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/Oire/masto-sharp/actions/workflows/dotnet.yml)
+[![NuGet](https://img.shields.io/nuget/v/Oire.MastoSharp?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Oire.MastoSharp)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/Oire/masto-sharp/blob/master/LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download)
 
 It works with Mastodon and its forks (glitch-soc, Hometown, Fedibird) and with the servers that
 implement Mastodon's client API (GoToSocial, Akkoma, Pleroma, Friendica, Mitra, Iceshrimp.NET,
