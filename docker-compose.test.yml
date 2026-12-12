@@ -69,7 +69,7 @@ services:
       retries: 30
 
   mastodon-web:
-    image: ghcr.io/mastodon/mastodon:v5.0.0
+    image: ghcr.io/mastodon/mastodon:v5.0.1
     command: ["bundle", "exec", "puma", "-C", "config/puma.rb"]
     environment: &mastodon-environment
       RAILS_ENV: production
@@ -111,7 +111,7 @@ services:
       start_period: 20s
 
   mastodon-streaming:
-    image: ghcr.io/mastodon/mastodon-streaming:v5.0.0
+    image: ghcr.io/mastodon/mastodon-streaming:v5.0.1
     command: ["node", "./streaming/index.js"]
     environment: *mastodon-environment
     depends_on:
@@ -127,7 +127,7 @@ services:
       start_period: 10s
 
   mastodon-sidekiq:
-    image: ghcr.io/mastodon/mastodon:v5.0.0
+    image: ghcr.io/mastodon/mastodon:v5.0.1
     command: ["bundle", "exec", "sidekiq"]
     environment: *mastodon-environment
     depends_on:
