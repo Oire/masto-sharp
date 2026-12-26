@@ -104,7 +104,7 @@
     <!-- Build-only: none of the packages below is a dependency of the published package. -->
     <!-- GitVersion 7 reads only the v7 configuration structure (`calculation:` and `output:`),
          which GitVersion.yml uses; `gitversion config migrate` converts a v6 file. -->
-    <PackageReference Include="GitVersion.MsBuild" Version="7.0.1">
+    <PackageReference Include="GitVersion.MsBuild" Version="7.0.2">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Roslynator.Analyzers" Version="5.1.0">
